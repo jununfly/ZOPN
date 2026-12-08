@@ -1,0 +1,16 @@
+name: zopn
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: zopn
+      POSTGRES_USER: ${POSTGRES_USER:-zopn}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-zopn}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
