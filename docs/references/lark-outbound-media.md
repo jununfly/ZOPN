@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.lark-outbound-media
+model-elements: [entity.lark-outbound, attr.lark-outbound-limits, rule.lark-outbound-size-fallback]
+---
+
 # Lark outbound images and files
 
 The Lark integration delivers attachments bound to the assistant message in a

@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.lark-inbound-media
+model-elements: [entity.lark-inbound, attr.lark-inbound-sources, rel.lark-direction-shared-binding, rule.lark-auto-history-not-collected]
+---
+
 # Lark inbound context media
 
 Lark/Feishu chat turns retain attachments from the trigger message, explicit

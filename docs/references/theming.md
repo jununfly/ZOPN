@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.theming
+model-elements: [entity.theme, attr.theme-manifest, attr.theme-css-vars, rule.theme-no-js]
+---
+
 # Theming Zopn
 
 A Zopn theme is a folder with a `manifest.json` and a `theme.css`, plus any
@@ -396,7 +403,7 @@ through.
 
 They follow the theme and mode as they change: a plugin surface receives a
 new set (`zopn.ui.onThemeChange` in the
-[SDK](../packages/plugin-sdk/README.md#theme)), and an HTML block that
+[SDK](../../packages/plugin-sdk/README.md#theme)), and an HTML block that
 uses any of them rebuilds with the new values, reruns its scripts and takes
 the app's `color-scheme`. In an HTML block, `--background` is the
 block's own surface, so a document that paints it sits flush in its frame.

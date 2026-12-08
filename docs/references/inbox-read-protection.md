@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.inbox-read-protection
+model-elements: [entity.inbox-read-budget, attr.inbox-exec-budget, attr.inbox-timeouts, rule.inbox-read-only-txn]
+---
+
 # Inbox read protection
 
 Inbox list, unread count, account summary, snoozed list, legacy archive,

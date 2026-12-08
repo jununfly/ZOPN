@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.agent-secret-encryption
+model-elements: [entity.secret-seal, attr.secret-columns, attr.secret-algorithm, rule.secret-authoritative-sealed]
+---
+
 # Agent secret encryption at rest
 
 Agent settings that routinely carry credentials are stored encrypted:

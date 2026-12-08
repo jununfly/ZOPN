@@ -1,3 +1,10 @@
+---
+doc-kind: design
+authority: primary
+authority-id: design.issue-status-lifecycle
+model-elements: [entity.issue-status-lifecycle, attr.status-categories, attr.status-archive-rule, rule.done-not-toward-closed, rule.archive-requires-empty]
+---
+
 # Four-category issue lifecycle (MUL-7240)
 
 ## Contract

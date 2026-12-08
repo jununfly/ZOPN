@@ -4,6 +4,8 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 
 Zopn is a task management platform where people and agents collaborate on issues. These instructions apply to all coding agents working in this repository.
 
+docs-map: docs/README.md
+
 ## Scope and Reading Order
 
 - Before changing `apps/mobile/`, also read [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md), even if your tool does not load nested instructions automatically. Platform-specific sections below apply only to the named platform.

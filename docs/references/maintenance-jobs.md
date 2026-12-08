@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.maintenance-jobs
+model-elements: [entity.maintenance-job, attr.maintenance-listener, attr.maintenance-processor, rel.maintenance-acts-on-issue-status, rule.maintenance-loopback-only]
+---
+
 # Operator-driven maintenance jobs
 
 Maintenance runs through a separate HTTP listener in the API container. There

@@ -1,3 +1,10 @@
+---
+doc-kind: reference
+authority: primary
+authority-id: ref.lark-typing-cleanup
+model-elements: [entity.lark-typing, attr.lark-typing-ledger, rule.lark-typing-operator-app]
+---
+
 # Lark Typing reaction cleanup
 
 Before sending an Add request, the server records each input in
