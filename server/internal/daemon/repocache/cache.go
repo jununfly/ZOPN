@@ -1785,7 +1785,7 @@ func isGitWorktree(path string) bool {
 }
 
 // updateExistingCheckoutContext handles a checkout CreateWorktree finds already
-// in place. Re-running checkout must never silently lose work (MUL-7284), and
+// in place. Re-running checkout must never silently lose work (ZOPN-7284), and
 // a reused workdir reaches here within one task (a repeated checkout), in a
 // follow-up turn, and from a fresh session that has no memory of the directory.
 // So unless fresh is set, a checkout keepReason claims is left exactly as it
@@ -2064,7 +2064,7 @@ var daemonInstalledHookSignatures = []string{
 // caches (`<root>/<workspace-id>/`) and is rewritten every time the daemon
 // learns the setting, so a checkout made before the toggle was flipped still
 // commits under the current value. Without it the decision would be frozen
-// into the hook file at checkout time (MUL-6921).
+// into the hook file at checkout time (ZOPN-6921).
 const (
 	coAuthoredByStateFile     = ".zopn_co_authored_by"
 	coAuthoredByStateEnabled  = "1"
@@ -2073,7 +2073,7 @@ const (
 
 // CoAuthoredByStatePath returns the file the prepare-commit-msg hook consults
 // at commit time for a workspace. Empty when the workspace is unknown, which
-// installs a hook with no gate — the pre-MUL-6921 behavior.
+// installs a hook with no gate — the pre-ZOPN-6921 behavior.
 func (c *Cache) CoAuthoredByStatePath(workspaceID string) string {
 	if workspaceID == "" {
 		return ""

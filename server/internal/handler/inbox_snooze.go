@@ -16,7 +16,7 @@ import (
 // SnoozedInboxResponse is one snoozed issue in the caller's inbox.
 type SnoozedInboxResponse struct {
 	IssueID string `json:"issue_id"`
-	// The identifier (MUL-123) the row links to; see InboxItemResponse.
+	// The identifier (ZOPN-123) the row links to; see InboxItemResponse.
 	IssueIdentifier *string `json:"issue_identifier"`
 	// The issue's title and status, so the row renders without fetching it.
 	IssueTitle   *string `json:"issue_title"`
@@ -29,7 +29,7 @@ type SnoozedInboxResponse struct {
 }
 
 // ListSnoozedInbox returns the caller's snoozed issues, soonest back first,
-// for the Snoozed view (MUL-9333). An issue whose time has passed is back in
+// for the Snoozed view (ZOPN-9333). An issue whose time has passed is back in
 // the main list and no longer here.
 func (h *Handler) ListSnoozedInbox(w http.ResponseWriter, r *http.Request) {
 	r, cancel := h.inboxReadRequest(r)
@@ -83,7 +83,7 @@ type snoozeInboxRequest struct {
 }
 
 // SnoozeInboxItem takes the item's issue out of the caller's inbox until a
-// time (MUL-9333). Issue-level, like archive: every active row on the issue
+// time (ZOPN-9333). Issue-level, like archive: every active row on the issue
 // is snoozed, and rows written later join the snooze unless they need the
 // caller (inbox.WakesSnooze). Snoozing a snoozed issue changes its time.
 func (h *Handler) SnoozeInboxItem(w http.ResponseWriter, r *http.Request) {

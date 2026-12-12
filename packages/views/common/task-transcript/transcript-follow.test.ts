@@ -188,7 +188,7 @@ describe("createLiveEndFollow", () => {
   });
 
   it("a pin back into the edge zone does not erase the reader's progress", () => {
-    // Regression (MUL-10304): scrolling up mounts an older row whose measured
+    // Regression (ZOPN-10304): scrolling up mounts an older row whose measured
     // height moves the viewport further in the same scroll event, so that
     // notch is pinned back. Landing back in the edge zone used to count as the
     // reader returning, wiping what they had taken — every attempt started

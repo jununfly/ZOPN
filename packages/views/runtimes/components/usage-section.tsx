@@ -235,7 +235,7 @@ export function UsageSection({ runtime }: { runtime: AgentRuntime }) {
 
 // WhenChart — answers "WHEN was this runtime spending money?".
 // Daily / Weekly is card-scoped and offers only the grains the period allows,
-// so it never changes the period (MUL-5759). Heatmap is an independent view
+// so it never changes the period (ZOPN-5759). Heatmap is an independent view
 // toggled inside this card; it ignores both, always showing 26 weeks.
 
 type DailyMetric = "cost" | "tokens";
@@ -284,7 +284,7 @@ function WhenChart({
   const metricToggleVisible = !showHeatmap;
   // Both metrics carry a cache-read segment now: the token stack always did,
   // and the cost stack gained one when it stopped dropping cache-read spend
-  // from its total (MUL-6334).
+  // from its total (ZOPN-6334).
   const legendIncludesCacheRead = !showHeatmap;
 
   return (

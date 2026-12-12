@@ -77,7 +77,7 @@ func headerListContains(header, want string) bool {
 // It is also the header whose name must not change casually. A rolled-back
 // server allowlists only the names it shipped with, so a client that starts
 // sending a NEW header can be blocked by a version of the server that predates
-// it — which is why MUL-7436 carries two CSRF cookie values through this one
+// it — which is why ZOPN-7436 carries two CSRF cookie values through this one
 // header name rather than adding a second.
 func TestRouterCORSAllowsTheCSRFHeader(t *testing.T) {
 	const origin = "https://cors-client.example"

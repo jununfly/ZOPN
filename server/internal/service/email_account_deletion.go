@@ -9,7 +9,7 @@ import (
 	"github.com/resend/resend-go/v2"
 )
 
-// Account deletion emails (MUL-10578). Deleting an account cannot be undone,
+// Account deletion emails (ZOPN-10578). Deleting an account cannot be undone,
 // so the confirmation code email spells out what the code will do before it
 // shows the code, and the second email confirms the deletion to the address
 // that just lost its account.

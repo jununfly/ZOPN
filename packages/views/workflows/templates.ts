@@ -1,7 +1,7 @@
 export type WorkflowTemplateId = "delivery" | "content" | "community";
 
 /**
- * Starting points for a new workflow (MUL-7420). Each lists only its middle
+ * Starting points for a new workflow (ZOPN-7420). Each lists only its middle
  * columns; `status` names a status in the library, `name` creates one (or
  * reuses a status of that name) when the workflow is saved. Names are i18n
  * keys under `workflows.templates.<id>.statuses`.

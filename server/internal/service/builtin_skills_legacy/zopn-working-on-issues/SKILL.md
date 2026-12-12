@@ -21,7 +21,7 @@ names the reference for every other platform domain: mentions, agents, squads,
 autopilots, projects, runtimes, and skill import.
 
 The contracts were reorganized, not shortened — with one exception. The issue
-`metadata` guidance was retired (MUL-6966), so a brief that sends you here for
+`metadata` guidance was retired (ZOPN-6966), so a brief that sends you here for
 it points at something that is no longer there. What replaces it: durable state
 a person should see and filter by goes on a custom property, the stage the issue
 is at goes in its status, and everything else — what you did this run, what you

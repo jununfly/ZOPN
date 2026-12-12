@@ -319,7 +319,7 @@ describe("runIndexAt", () => {
   });
 
   it("reports no run between runs instead of snapping across the gap", () => {
-    // Review repro (MUL-7780): the crosshair used to jump to whichever run
+    // Review repro (ZOPN-7780): the crosshair used to jump to whichever run
     // was nearest, hundreds of pixels from the pointer.
     expect(at("2026-09-24T11:00:00")).toBeNull();
     expect(at("2026-09-24T13:00:00")).toBeNull();

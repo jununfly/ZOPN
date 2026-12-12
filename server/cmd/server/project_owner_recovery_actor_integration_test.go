@@ -14,7 +14,7 @@ import (
 
 // TestPrivateProjectOwnerRecoveryRejectsMachineCredentials runs the real
 // Auth -> router -> handler chain for the workspace owner's way into private
-// projects (MUL-9284). A task token (mat_) authenticates as the owner, but
+// projects (ZOPN-9284). A task token (mat_) authenticates as the owner, but
 // may not list private projects or add the owner to one; the owner's own JWT and PAT keep both abilities.
 func TestPrivateProjectOwnerRecoveryRejectsMachineCredentials(t *testing.T) {
 	if testPool == nil {

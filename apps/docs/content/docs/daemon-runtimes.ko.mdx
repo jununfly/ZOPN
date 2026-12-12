@@ -292,7 +292,7 @@ Codex 기본 하위 에이전트도 기본적으로 꺼져 있습니다. Zopn는
 
 ### 시크릿 관리 도구로 실행하기 [#secrets-managers]
 
-`doppler run -- claude`처럼 시크릿 관리 도구를 거쳐 에이전트를 실행하는 팀도 있습니다. 시크릿 관리 도구는 데몬 다음에 실행되며 시크릿 프로젝트의 값으로 에이전트 환경을 다시 구성합니다. 그 프로젝트에 `ZOPN_TOKEN`(스크립트용 개인 `mul_` 토큰 등)도 저장되어 있으면 작업 토큰을 덮어쓰고, 작업 안의 모든 Zopn CLI 호출이 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token` 오류로 실패합니다. CLI는 `ZOPN_TASK_ID`와 함께 `mul_` 토큰을 발견하면 오류 메시지에서 이 섹션을 안내합니다.
+`doppler run -- claude`처럼 시크릿 관리 도구를 거쳐 에이전트를 실행하는 팀도 있습니다. 시크릿 관리 도구는 데몬 다음에 실행되며 시크릿 프로젝트의 값으로 에이전트 환경을 다시 구성합니다. 그 프로젝트에 `ZOPN_TOKEN`(스크립트용 개인 `zopn_` 토큰 등)도 저장되어 있으면 작업 토큰을 덮어쓰고, 작업 안의 모든 Zopn CLI 호출이 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token` 오류로 실패합니다. CLI는 `ZOPN_TASK_ID`와 함께 `zopn_` 토큰을 발견하면 오류 메시지에서 이 섹션을 안내합니다.
 
 데몬이 주입한 값이 우선하도록 설정하세요.
 

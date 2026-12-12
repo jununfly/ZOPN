@@ -13,7 +13,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// A chat bound to a private project (MUL-8472) hands the project's title,
+// A chat bound to a private project (ZOPN-8472) hands the project's title,
 // description and resources to every run. A member removed from the project
 // keeps the chat, so the claim must stop carrying the project then.
 func TestPrivateProjectChatClaimDropsContextAfterRemoval(t *testing.T) {

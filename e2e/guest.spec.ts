@@ -9,7 +9,7 @@ import { API_BASE, TestApiClient } from "./fixtures";
 // allowlisted in server/internal/middleware/guest.go, while guest pages reuse
 // member components. A member component that starts reading a route the list
 // lacks fails with 403 for a guest only, which no member-side test notices
-// (MUL-9873). This walks every page a guest can reach and fails on any 4xx
+// (ZOPN-9873). This walks every page a guest can reach and fails on any 4xx
 // response or page error, and on member write actions showing up.
 
 const RUN = `${process.env.TEST_WORKER_INDEX ?? "0"}-${process.env.E2E_RUN_ID ?? `${Date.now().toString(36)}-${process.pid.toString(36)}`}`;
@@ -263,7 +263,7 @@ test.describe("as a guest", () => {
     await card.click({ button: "right" });
     const menu = page.getByRole("menu");
     // Opening the menu used to load the issue's runs and the quick actions,
-    // both refused to a guest (MUL-9883).
+    // both refused to a guest (ZOPN-9883).
     await expect(menu.getByRole("menuitem")).toHaveText(GUEST_ISSUE_MENU);
     await expectClean(seen);
     await page.keyboard.press("Escape");

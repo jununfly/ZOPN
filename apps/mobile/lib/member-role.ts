@@ -13,7 +13,7 @@ export function memberRoleOf(
 }
 
 /**
- * A guest (MUL-9420) reads and comments on the issues of the projects shared
+ * A guest (ZOPN-9420) reads and comments on the issues of the projects shared
  * with it. It cannot create issues, change their properties, or use agents,
  * so those controls are hidden from it. False while the member list loads.
  */

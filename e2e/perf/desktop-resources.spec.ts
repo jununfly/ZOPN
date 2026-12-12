@@ -1,5 +1,5 @@
 /**
- * Desktop-only resource scenarios (MUL-9612): what the Electron app costs the
+ * Desktop-only resource scenarios (ZOPN-9612): what the Electron app costs the
  * machine while someone reads, and whether its memory keeps growing while
  * someone works through their Inbox.
  *

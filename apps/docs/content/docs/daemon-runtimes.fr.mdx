@@ -292,7 +292,7 @@ Lorsqu'elles sont injectées directement dans l'environnement du processus (y co
 
 ### Lancement via un gestionnaire de secrets [#secrets-managers]
 
-Certaines équipes démarrent l'agent via un gestionnaire de secrets, avec une commande comme `doppler run -- claude`. Le gestionnaire de secrets démarre après le daemon et reconstruit l'environnement de l'agent à partir de votre projet de secrets. Si ce projet contient aussi un `ZOPN_TOKEN`, souvent un jeton personnel `mul_` conservé pour des scripts, il remplace le jeton de l'exécution, et chaque appel au CLI Zopn dans l'exécution échoue avec `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. Quand le CLI voit un jeton `mul_` à côté de `ZOPN_TASK_ID`, l'erreur renvoie à cette section.
+Certaines équipes démarrent l'agent via un gestionnaire de secrets, avec une commande comme `doppler run -- claude`. Le gestionnaire de secrets démarre après le daemon et reconstruit l'environnement de l'agent à partir de votre projet de secrets. Si ce projet contient aussi un `ZOPN_TOKEN`, souvent un jeton personnel `zopn_` conservé pour des scripts, il remplace le jeton de l'exécution, et chaque appel au CLI Zopn dans l'exécution échoue avec `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. Quand le CLI voit un jeton `zopn_` à côté de `ZOPN_TASK_ID`, l'erreur renvoie à cette section.
 
 Donnez la priorité aux valeurs du daemon :
 

@@ -13,7 +13,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/util"
 )
 
-// Attachment storage limit (MUL-9489).
+// Attachment storage limit (ZOPN-9489).
 //
 // Cloud sends the bytes a workspace may hold through the "storage_bytes"
 // gate. Usage is not kept in a counter: it is the sum of the workspace's

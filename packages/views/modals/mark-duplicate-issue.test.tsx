@@ -29,15 +29,15 @@ vi.mock("@zopn/core/issue-statuses/hooks", () => ({
 }));
 
 const source: Issue = {
-  id: "source", workspace_id: "ws-1", identifier: "MUL-1", title: "Source issue",
+  id: "source", workspace_id: "ws-1", identifier: "ZOPN-1", title: "Source issue",
   status: "todo", revision: 1, parent_issue_id: null, labels: [], properties: {},
   number: 1, description: null, priority: "none", assignee_type: null, assignee_id: null,
   creator_type: "member", creator_id: "user-1", project_id: null, position: 0,
   stage: null, start_date: null, due_date: null, metadata: {},
   created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z",
 };
-const target = { ...source, id: "target", identifier: "MUL-2", title: "Original issue" };
-const original = { ...source, id: "original", identifier: "MUL-3", title: "Stable original" };
+const target = { ...source, id: "target", identifier: "ZOPN-2", title: "Original issue" };
+const original = { ...source, id: "original", identifier: "ZOPN-3", title: "Stable original" };
 
 function deferred() {
   let resolve!: (issue: Issue) => void;
@@ -90,13 +90,13 @@ describe("duplicate marking after the picker unmounts", () => {
     expect(client.getQueryData<Issue>(issueKeys.detail("ws-1", source.id))?.status).toBe("cancelled");
     const saved = { ...source, status: "cancelled", revision: 2, duplicate_of: target };
     await act(async () => request.resolve(saved));
-    await waitFor(() => expect(mocks.toast.success).toHaveBeenCalledExactlyOnceWith("Marked as a duplicate of MUL-2"));
+    await waitFor(() => expect(mocks.toast.success).toHaveBeenCalledExactlyOnceWith("Marked as a duplicate of ZOPN-2"));
     expect(mocks.toast.error).not.toHaveBeenCalled();
     expect(client.getQueryData<Issue>(issueKeys.detail("ws-1", source.id))?.duplicate_of?.id).toBe(target.id);
   });
 
   it.each([
-    ["duplicate target", new ApiError("server conflict", 409, "Conflict", { code: "duplicate_target_is_duplicate" }), "MUL-2 is itself a duplicate. Pick its original instead."],
+    ["duplicate target", new ApiError("server conflict", 409, "Conflict", { code: "duplicate_target_is_duplicate" }), "ZOPN-2 is itself a duplicate. Pick its original instead."],
     ["source has duplicates", new ApiError("server conflict", 409, "Conflict", { code: "issue_has_duplicates" }), "Other issues are marked as duplicates of this one. Remove those marks first."],
     ["unknown API code", new ApiError("Another server reason", 409, "Conflict", { code: "unknown_code" }), "Another server reason"],
     ["network failure", new TypeError("Failed to fetch"), "Failed to fetch"],
@@ -121,9 +121,9 @@ describe("duplicate marking after the picker unmounts", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reopen" }));
     await select(original);
     await act(async () => second.resolve({ ...source, status: "cancelled", revision: 2, duplicate_of: original }));
-    await waitFor(() => expect(mocks.toast.success).toHaveBeenCalledExactlyOnceWith("Marked as a duplicate of MUL-3"));
+    await waitFor(() => expect(mocks.toast.success).toHaveBeenCalledExactlyOnceWith("Marked as a duplicate of ZOPN-3"));
     await act(async () => first.reject(new ApiError("conflict", 409, "Conflict", { code: "duplicate_target_is_duplicate" })));
-    await waitFor(() => expect(mocks.toast.error).toHaveBeenCalledExactlyOnceWith("MUL-2 is itself a duplicate. Pick its original instead."));
+    await waitFor(() => expect(mocks.toast.error).toHaveBeenCalledExactlyOnceWith("ZOPN-2 is itself a duplicate. Pick its original instead."));
     expect(mocks.updateIssue).toHaveBeenNthCalledWith(1, source.id, { status: "cancelled", duplicate_of_issue_id: target.id });
     expect(mocks.updateIssue).toHaveBeenNthCalledWith(2, source.id, { status: "cancelled", duplicate_of_issue_id: original.id });
   });

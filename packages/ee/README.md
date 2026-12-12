@@ -14,4 +14,4 @@ by [LICENSE](./LICENSE), not by the Zopn License. The server half lives in
 
 | Feature |
 | --- |
-| `project-folders` (MUL-9390) |
+| `project-folders` (ZOPN-9390) |

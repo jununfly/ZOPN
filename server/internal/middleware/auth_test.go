@@ -262,7 +262,7 @@ func TestAuth_InvalidPAT(t *testing.T) {
 	}))
 
 	req := httptest.NewRequest("GET", "/api/me", nil)
-	req.Header.Set("Authorization", "Bearer mul_invalid_token_here")
+	req.Header.Set("Authorization", "Bearer zopn_invalid_token_here")
 	w := httptest.NewRecorder()
 	handler.ServeHTTP(w, req)
 
@@ -274,10 +274,10 @@ func TestAuth_InvalidPAT(t *testing.T) {
 // TestAuth_StripsClientSuppliedActorSource enforces the invariant that
 // X-Actor-Source is a server-only header: any value the client sends
 // must be discarded before downstream code sees it. Without this
-// guarantee a client carrying a normal mul_ PAT could supply a forged
+// guarantee a client carrying a normal zopn_ PAT could supply a forged
 // `X-Actor-Source: task_token` (or any other value) to fool a handler
 // into treating the request differently — exactly the kind of trust
-// boundary MUL-2600 introduces.
+// boundary ZOPN-2600 introduces.
 func TestAuth_StripsClientSuppliedActorSource(t *testing.T) {
 	var gotActorSource string
 	mw := Auth(nil, nil,nil)
@@ -312,7 +312,7 @@ func TestAuth_StripsClientSuppliedActorSource(t *testing.T) {
 // agent" rule proved nothing, because both ids are readable by any workspace
 // member (GET /api/issues/{id}/task-runs returns the pair). A member could
 // replay a live pair on their own JWT and be resolved as that agent — and,
-// since MUL-6951, act with the authority of that run's originator. MUL-3428.
+// since ZOPN-6951, act with the authority of that run's originator. ZOPN-3428.
 func TestAuth_StripsForgedAgentIdentityHeaders(t *testing.T) {
 	var gotAgentID, gotTaskID string
 	mw := Auth(nil, nil,nil)
@@ -353,7 +353,7 @@ func TestAuth_PATCacheHit(t *testing.T) {
 		t.Fatal("expected non-nil cache")
 	}
 
-	const rawToken = "mul_cache_hit_test_token"
+	const rawToken = "zopn_cache_hit_test_token"
 	hash := auth.HashToken(rawToken)
 	cache.Set(context.Background(), hash, "cached-user-id", auth.AuthCacheTTL)
 

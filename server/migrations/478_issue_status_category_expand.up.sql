@@ -1,4 +1,4 @@
--- MUL-7365: expand only. Pending 469 is skipped by cmd/migrate; applied 469
+-- ZOPN-7365: expand only. Pending 469 is skipped by cmd/migrate; applied 469
 -- remains historical fact. No catalog rows (including archived rows) change.
 -- The runner sends this file as one implicit transaction. Bound lock acquisition
 -- and execution; NOT VALID avoids a table scan while holding the DDL lock.

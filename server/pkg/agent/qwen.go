@@ -70,7 +70,7 @@ func buildQwenArgs(opts ExecOptions, logger *slog.Logger) []string {
 	// --yolo is daemon-owned: Qwen Code's non-interactive mode filters out
 	// approval-requiring tools (run_shell_command, edit, write_file, etc.)
 	// unless bypass mode is active. All other adapters use an equivalent
-	// mechanism; this keeps Qwen headless runs consistent (MUL-5134).
+	// mechanism; this keeps Qwen headless runs consistent (ZOPN-5134).
 	args = append(args, "--yolo")
 	args = append(args, filterCustomArgs(opts.ExtraArgs, qwenBlockedArgs, logger)...)
 	args = append(args, filterCustomArgs(opts.CustomArgs, qwenBlockedArgs, logger)...)

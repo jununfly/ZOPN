@@ -80,8 +80,8 @@ Manage and run saved quick actions with `zopn quick-action`:
 ```bash
 zopn quick-action list
 zopn quick-action create --name "Code Review" --agent Reviewer --prompt-file ./review.md
-zopn quick-action run "Code Review" MUL-123 --dry-run
-zopn quick-action run "Code Review" MUL-123
+zopn quick-action run "Code Review" ZOPN-123 --dry-run
+zopn quick-action run "Code Review" ZOPN-123
 ```
 
 Actions can be referenced by UUID, unique UUID prefix, or exact name (case-insensitive). `--dry-run` previews the rendered comment without posting it. Creating, updating, archiving, restoring, and deleting quick actions require a human member (`--visibility` defaults to `private`; `public` requires workspace `owner` or `admin`). See [Using the CLI](/cli) for the full subcommand list and flags.

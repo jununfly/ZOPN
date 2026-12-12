@@ -388,7 +388,7 @@ export function useSettingsSearchIndex(
         anchor: "auto-link",
         title: t(($) => $.github.feature_auto_link_label),
         description: t(($) => $.github.feature_auto_link_description, {
-          example: "MUL-123",
+          example: "ZOPN-123",
         }),
       },
       {

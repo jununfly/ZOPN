@@ -159,7 +159,7 @@ describe("ModelDropdown", () => {
     );
   });
 
-  // MUL-6606: a runtime that could not enumerate its models used to report an
+  // ZOPN-6606: a runtime that could not enumerate its models used to report an
   // empty catalog with no error, which rendered as an authoritative empty
   // dropdown. The reason has to reach the user, because for hermes it names the
   // exact command that fixes the problem.
@@ -203,7 +203,7 @@ describe("ModelDropdown", () => {
     expect(onChange).toHaveBeenCalledWith("vertex/gemini-3.1-pro");
   });
 
-  // MUL-6961: Claude Code reports a model its own version cannot run in a
+  // ZOPN-6961: Claude Code reports a model its own version cannot run in a
   // separate list. It must be visible — a missing row reads as "Zopn doesn't
   // support Fable 5.1" when the truth is the user's CLI is behind — and it must
   // be impossible to pick, because picking one is a guaranteed 400.

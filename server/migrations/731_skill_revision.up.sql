@@ -1,4 +1,4 @@
--- Optimistic-concurrency counter for workspace skills (MUL-9874).
+-- Optimistic-concurrency counter for workspace skills (ZOPN-9874).
 --
 -- Every write to a skill's name, description, content, config or supporting
 -- files bumps it in the same statement that takes the row lock (UpdateSkill /

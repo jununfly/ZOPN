@@ -9,7 +9,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// MUL-6951. An autopilot run carries the human who armed its trigger as the run's
+// ZOPN-6951. An autopilot run carries the human who armed its trigger as the run's
 // ORIGINATOR, so the assign surfaces judge it with the ordinary invoke gate — the
 // same predicate that human gets acting directly. There is no autopilot-shaped
 // authority to borrow and no scope to bound it with.
@@ -21,8 +21,8 @@ import (
 //   - the run's human holds none            -> 403 / silently skipped in a batch
 //   - the run carries no human at all       -> fail closed
 //
-// These files previously pinned the borrow bounds instead (MUL-4857's
-// autopilot-created-issue binding, MUL-6691's authored-by-this-task binding).
+// These files previously pinned the borrow bounds instead (ZOPN-4857's
+// autopilot-created-issue binding, ZOPN-6691's authored-by-this-task binding).
 // Those bounds existed only because the run had no human of its own; with one,
 // they describe nothing.
 
@@ -47,13 +47,13 @@ func newRunOnlyAutopilotFixture(t *testing.T, targetAgentID, triggerOwnerUserID 
 	t.Helper()
 
 	runtimeID := handlerTestRuntimeID(t)
-	leaderID := dbfx.Agent(t, fmt.Sprintf("mul6951-run-only-leader-%d", runOnlyFixtureSeq.Add(1)), runtimeID, testutil.Cols{
+	leaderID := dbfx.Agent(t, fmt.Sprintf("zopn6951-run-only-leader-%d", runOnlyFixtureSeq.Add(1)), runtimeID, testutil.Cols{
 		"permission_mode": "public_to",
 		"visibility":      "workspace",
 	})
 	autopilotID := dbfx.Insert(t, "autopilot", testutil.Cols{
 		"workspace_id":    testWorkspaceID,
-		"title":           "MUL-6951 run_only",
+		"title":           "ZOPN-6951 run_only",
 		"assignee_id":     targetAgentID,
 		"execution_mode":  "run_only",
 		"created_by_type": "member",
@@ -106,7 +106,7 @@ func noHumanOnRun() testutil.Cols {
 func topLevelIssueRequest(t *testing.T, assigneeType, assigneeID, status, actorAgentID, taskID string) *http.Request {
 	t.Helper()
 	r := newRequest(http.MethodPost, "/api/issues?workspace_id="+testWorkspaceID, map[string]any{
-		"title":           "MUL-6951 top-level " + t.Name(),
+		"title":           "ZOPN-6951 top-level " + t.Name(),
 		"status":          status,
 		"priority":        "low",
 		"assignee_type":   assigneeType,
@@ -154,7 +154,7 @@ func cleanupAutopilotChildIssue(t *testing.T, issueID string) {
 func createUnassignedIssueAsRun(t *testing.T, actorAgentID, taskID string) string {
 	t.Helper()
 	r := newRequest(http.MethodPost, "/api/issues?workspace_id="+testWorkspaceID, map[string]any{
-		"title":           "MUL-6951 unassigned " + t.Name(),
+		"title":           "ZOPN-6951 unassigned " + t.Name(),
 		"status":          "todo",
 		"priority":        "low",
 		"allow_duplicate": true,
@@ -176,7 +176,7 @@ func seedMemberIssue(t *testing.T, creatorMemberID string) string {
 		"workspace_id": testWorkspaceID,
 		"creator_type": "member",
 		"creator_id":   creatorMemberID,
-		"title":        "MUL-6951 member-created " + t.Name(),
+		"title":        "ZOPN-6951 member-created " + t.Name(),
 		"status":       "todo",
 		"number":       nextWorkspaceIssueNumber(t),
 	})
@@ -248,7 +248,7 @@ func TestCreateIssue_AutopilotRunAssignsPrivateAgent(t *testing.T) {
 		if total != 1 {
 			t.Fatalf("dispatched %d tasks, want 1", total)
 		}
-		// MUL-6951: the dispatched run inherits the trigger owner, so the chain no
+		// ZOPN-6951: the dispatched run inherits the trigger owner, so the chain no
 		// longer has to re-establish authority at each hop. Under the previous
 		// design this count was 0 and every hop re-borrowed.
 		if withOriginator != 1 {
@@ -258,7 +258,7 @@ func TestCreateIssue_AutopilotRunAssignsPrivateAgent(t *testing.T) {
 
 	t.Run("top-level create accepts a private-leader squad", func(t *testing.T) {
 		workerID, ownerID, _ := privateAgentTestFixture(t)
-		squadID := dbfx.Squad(t, "MUL-6951 squad "+t.Name(), workerID, testutil.Cols{"creator_id": ownerID})
+		squadID := dbfx.Squad(t, "ZOPN-6951 squad "+t.Name(), workerID, testutil.Cols{"creator_id": ownerID})
 		fx := newRunOnlyAutopilotFixture(t, workerID, ownerID)
 
 		var created IssueResponse
@@ -328,12 +328,12 @@ func TestCreateIssue_AutopilotRunAssignsPrivateAgent(t *testing.T) {
 			// parent even though the gate no longer needs it.
 			workerID, ownerID, _ := privateAgentTestFixture(t)
 			fx := newRunOnlyAutopilotFixture(t, workerID, ownerID)
-			foreignUserID := dbfx.User(t, "MUL-6951 Foreign", fmt.Sprintf("mul6951-foreign-%d@zopn.test", runOnlyFixtureSeq.Add(1)))
-			foreignWorkspaceID := dbfx.Workspace(t, "MUL-6951 Foreign WS", fmt.Sprintf("mul6951-foreign-ws-%d", runOnlyFixtureSeq.Add(1)))
+			foreignUserID := dbfx.User(t, "ZOPN-6951 Foreign", fmt.Sprintf("zopn6951-foreign-%d@zopn.test", runOnlyFixtureSeq.Add(1)))
+			foreignWorkspaceID := dbfx.Workspace(t, "ZOPN-6951 Foreign WS", fmt.Sprintf("zopn6951-foreign-ws-%d", runOnlyFixtureSeq.Add(1)))
 			var foreignIssueID string
 			dbfx.QueryRow(t, `
 				INSERT INTO issue (workspace_id, creator_type, creator_id, title, status, number)
-				VALUES ($1, 'member', $2, 'MUL-6951 foreign parent', 'todo', 1) RETURNING id
+				VALUES ($1, 'member', $2, 'ZOPN-6951 foreign parent', 'todo', 1) RETURNING id
 			`, foreignWorkspaceID, foreignUserID).Scan(&foreignIssueID)
 			dbfx.Cleanup(t, `DELETE FROM issue WHERE id = $1`, foreignIssueID)
 
@@ -403,7 +403,7 @@ func TestUpdateIssue_AutopilotRunAssignsPrivateAgent(t *testing.T) {
 		}
 	})
 
-	// MUL-6951 (Elon review). A run represents its human only while it is live.
+	// ZOPN-6951 (Elon review). A run represents its human only while it is live.
 	// Task-token revocation at the terminal transition is the primary guard, but it
 	// is best-effort and non-fatal on failure with a 24h expiry behind it, so a
 	// failed revocation would otherwise leave a finished run spending a member's

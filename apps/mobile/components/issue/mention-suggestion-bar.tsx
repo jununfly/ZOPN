@@ -85,7 +85,7 @@ export function MentionSuggestionBar({
   const wsId = useWorkspaceStore((s) => s.currentWorkspaceId);
   const isChat = mode === "chat";
   // Rows are icon-only, so colour is the only thing that can carry a custom
-  // status's identity here. (MUL-6243)
+  // status's identity here. (ZOPN-6243)
   const catalog = useIssueStatuses();
   const { t } = useT("issues");
 
@@ -164,7 +164,7 @@ export function MentionSuggestionBar({
     // Comment mode.
     const myRole =
       members.find((m) => m.user_id === userId)?.role ?? null;
-    // A guest (MUL-9420) mentions people only — see comment-mention-candidates.
+    // A guest (ZOPN-9420) mentions people only — see comment-mention-candidates.
     const guest = isGuestRole(myRole);
     const showAll = !guest && (!q || "all".startsWith(q));
     const matchedMembers = [...members]
@@ -371,7 +371,7 @@ export function MentionSuggestionBar({
           // By CATEGORY, not by key: a custom status in the completed category is
           // done, and `status === "done"` silently disagrees — the row would
           // render at full opacity as though the work were still open.
-          // (MUL-6243)
+          // (ZOPN-6243)
           const closed = issueBehavesAsAny(item.issue, CLOSED_CATEGORIES);
           return (
             <Pressable

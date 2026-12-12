@@ -6,7 +6,7 @@ WHERE workspace_id = $1 AND visibility = 'private';
 
 -- name: ListHiddenProjectIDsForUser :many
 -- Private projects a workspace member cannot see: the ones they are not a
--- member of. A workspace role grants no access (MUL-9284).
+-- member of. A workspace role grants no access (ZOPN-9284).
 SELECT p.id FROM project p
 WHERE p.workspace_id = sqlc.arg('workspace_id')
   AND p.visibility = 'private'
@@ -16,7 +16,7 @@ WHERE p.workspace_id = sqlc.arg('workspace_id')
   );
 
 -- name: ListHiddenProjectIDsForGuest :many
--- Every project a guest (MUL-9420) cannot see: all but the ones it is a
+-- Every project a guest (ZOPN-9420) cannot see: all but the ones it is a
 -- member of, whatever their visibility.
 SELECT p.id FROM project p
 WHERE p.workspace_id = sqlc.arg('workspace_id')
@@ -70,7 +70,7 @@ WHERE pm.workspace_id = $1 AND m.role = 'guest'
 ORDER BY pm.created_at, pm.project_id;
 
 -- name: AddUserToProjects :many
--- A guest's (MUL-9420) projects. Unlike AddProjectMembers this does not
+-- A guest's (ZOPN-9420) projects. Unlike AddProjectMembers this does not
 -- require a member row, so an invitation's projects can be written in the
 -- same transaction that creates the member.
 INSERT INTO project_member (workspace_id, project_id, user_id, added_by)
@@ -104,7 +104,7 @@ WHERE workspace_id = sqlc.arg('workspace_id') AND user_id = sqlc.arg('user_id');
 
 -- name: GetProjectAccessManager :one
 -- The one project member who manages a private project's access besides the
--- workspace owners and admins on its list (MUL-9284): its lead when that is a
+-- workspace owners and admins on its list (ZOPN-9284): its lead when that is a
 -- person on the list, otherwise its creator when on the list, otherwise its
 -- longest-standing member. The lead itself is free to be an agent or nobody,
 -- so this is what keeps a project with members from having no person in
@@ -170,7 +170,7 @@ WHERE r.id = ANY(sqlc.arg('ids')::uuid[]);
 
 -- name: CountProjectsUserIsNotMemberOf :one
 -- How many of project_ids the user is not a member of yet: setting a guest's
--- projects to these adds that many (MUL-9420).
+-- projects to these adds that many (ZOPN-9420).
 SELECT count(*)::bigint FROM unnest(sqlc.arg('project_ids')::uuid[]) AS requested(id)
 WHERE NOT EXISTS (
     SELECT 1 FROM project_member pm
@@ -180,7 +180,7 @@ WHERE NOT EXISTS (
 );
 
 -- name: CountGuestsNotInProject :one
--- How many of user_ids are guests (MUL-9420) of the workspace who are not
+-- How many of user_ids are guests (ZOPN-9420) of the workspace who are not
 -- members of project_id yet: adding them shares another project with a
 -- guest. A project that does not exist yet (the nil uuid) has no members.
 SELECT count(*)::bigint FROM member m
@@ -194,7 +194,7 @@ WHERE m.workspace_id = sqlc.arg('workspace_id')
   );
 
 -- name: ListAgentIDsSeenByGuest :many
--- The agents a guest (MUL-9420) meets in its projects: as an issue's
+-- The agents a guest (ZOPN-9420) meets in its projects: as an issue's
 -- assignee or creator, a comment's author, a reaction, an activity entry, a
 -- subscriber or a project lead. A guest is shown only these, to render their
 -- names and avatars, not the workspace's agent directory.

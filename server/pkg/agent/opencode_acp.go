@@ -584,7 +584,7 @@ func (b *opencodeBackend) executeACP(ctx context.Context, execPath, prompt strin
 
 		// OpenCode reads the runtime brief from the AGENTS.md the daemon writes
 		// into the workdir, so SystemPrompt is not prepended — same as the run
-		// transport (MUL-5392).
+		// transport (ZOPN-5392).
 		streaming.Store(true)
 		turnStart := time.Now()
 		type promptOutcome struct{ err error }

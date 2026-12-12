@@ -10,8 +10,8 @@ import (
 // when the server actually compared the issue against this agent's previous run
 // on it — what that comparison found.
 //
-// The problem it solves is the mirror of the comment delta's (MUL-6984, and
-// MUL-7344 for the `--since` form). A follow-up turn that resumes its provider
+// The problem it solves is the mirror of the comment delta's (ZOPN-6984, and
+// ZOPN-7344 for the `--since` form). A follow-up turn that resumes its provider
 // session already holds the issue body it read minutes ago, yet the per-turn
 // message told it to run `zopn issue get` again before doing anything. On an
 // issue that did not move, that read returns bytes the session already has.
@@ -41,13 +41,13 @@ import (
 //
 // Like every other per-turn helper, this must never reach the runtime brief:
 // its values are per-run, and the brief stays byte-identical across runs of a
-// resumed session (MUL-5377).
+// resumed session (ZOPN-5377).
 func BuildIssueStateHint(issueID, issueStatus, assigneeType, assigneeID string, changedFields []string, deltaKnown, resumed bool) string {
 	readCommand := fmt.Sprintf("`zopn issue get %s --output json`", issueID)
 	// The cold instruction is a literal, not a format of the other two: it is
 	// what every non-resumed run is handed, and the tests that pin the cold
 	// path pin these exact bytes. It asks for the issue read in the same turn
-	// as the comment reads, since neither depends on the other (MUL-10028).
+	// as the comment reads, since neither depends on the other (ZOPN-10028).
 	cold := fmt.Sprintf("Read the issue with %s in the same turn as any comment reads below (workflow step 2).\n\n", readCommand)
 	// issueStatus empty means the server sent no issue state at all, which can
 	// only happen on a server predating these fields. Treat it as unknown even

@@ -15,7 +15,7 @@ import (
 
 // The tier GET /api/issues/{id}/subscribers reports for each member is the
 // tier the fanout delivers to them. The issue page badges read that field, so
-// a mismatch here is a badge telling someone the wrong thing (MUL-9360).
+// a mismatch here is a badge telling someone the wrong thing (ZOPN-9360).
 func TestSubscriberDeliveryMatchesFanout(t *testing.T) {
 	queries := db.New(testPool)
 	bus := newNotificationBus(t, queries)

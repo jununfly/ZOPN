@@ -211,7 +211,7 @@ func TestListAutopilots_DefaultExcludesArchived(t *testing.T) {
 }
 
 // TestListAutopilots_SubscribersMatchDetail is the regression guard for
-// MUL-6680: GET /api/autopilots used to hard-code an empty subscriber slice to
+// ZOPN-6680: GET /api/autopilots used to hard-code an empty subscriber slice to
 // avoid an N+1, which serialized as "subscribers": [] on every row. The key was
 // present and looked authoritative, so callers could not tell "no subscribers"
 // from "not fetched" — and the detail endpoint reported something different for
@@ -310,7 +310,7 @@ func hideAutopilotSubscriberTable(t *testing.T) {
 }
 
 // TestAutopilotSubscriberReadFailureFailsClosed guards the error path of the
-// MUL-6680 fix. "subscribers" has no omitempty and is documented as
+// ZOPN-6680 fix. "subscribers" has no omitempty and is documented as
 // authoritative, so degrading a failed read to an empty array would recreate
 // the very defect this change removes: the caller cannot tell "none
 // configured" from "read failed", and a client that round-trips the response

@@ -101,7 +101,7 @@ describe("AttachmentList — inline attachment filtering", () => {
   });
 });
 
-describe("AttachmentList — layout (MUL-7649)", () => {
+describe("AttachmentList — layout (ZOPN-7649)", () => {
   const file = (id: string, filename: string, content_type: string) =>
     ({
       id,
@@ -132,7 +132,7 @@ describe("AttachmentList — layout (MUL-7649)", () => {
     expect(screen.queryByRole("button", { name: "Preview" })).toBeNull();
   });
 
-  // MUL-7736: several screenshots used to shrink into one row of thumbnails,
+  // ZOPN-7736: several screenshots used to shrink into one row of thumbnails,
   // so reading any of them took a click. Each keeps its full size instead.
   it("shows every image at full size, one under another", () => {
     const { container } = renderList(
@@ -173,7 +173,7 @@ describe("AttachmentList — layout (MUL-7649)", () => {
     expect(image.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  // Reverses the MUL-2330 pin. An uploaded HTML file is a deliverable, not
+  // Reverses the ZOPN-2330 pin. An uploaded HTML file is a deliverable, not
   // part of the text: it is a card that opens the viewer, and its contents are
   // not fetched to embed. HTML meant to be read in place is a ```html block.
   it("shows a standalone HTML file as a card, not an embedded preview", () => {

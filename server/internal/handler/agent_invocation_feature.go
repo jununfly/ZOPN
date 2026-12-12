@@ -4,7 +4,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Paid feature agent_invocation_members (MUL-9491): letting specific members
+// Paid feature agent_invocation_members (ZOPN-9491): letting specific members
 // invoke an agent. "Only me" and "whole workspace" are free; a member list is
 // the paid configuration. Team targets are not honored by the invoke check
 // yet, so they count like members.

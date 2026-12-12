@@ -12,7 +12,7 @@ import (
 
 // Every write on the autopilot surface is judged as the human it acts FOR — the
 // caller themselves for a member, the run's ORIGINATOR for an agent — never as
-// the runtime owner whose task token authenticated the request (MUL-7108).
+// the runtime owner whose task token authenticated the request (ZOPN-7108).
 //
 // The escalation these tests exist for: a task token carries its runtime's
 // OWNER as X-User-ID (daemon.go mints it from rt.OwnerID), so judging the
@@ -364,7 +364,7 @@ func TestCreateAutopilot_StampsTheOrderingHuman(t *testing.T) {
 
 // TestCreateAutopilot_NoOrderingHumanRefused: an autopilot created with nobody
 // behind it would have a NULL-equivalent creator and no accountable human at
-// dispatch time, which is exactly the state MUL-4302 §3.4 exists to prevent.
+// dispatch time, which is exactly the state ZOPN-4302 §3.4 exists to prevent.
 func TestCreateAutopilot_NoOrderingHumanRefused(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")
@@ -398,7 +398,7 @@ func TestCreateAutopilot_NoOrderingHumanRefused(t *testing.T) {
 // refusal. It is a different fact from the other endpoints' "you hold no grant
 // on this autopilot" — there is no autopilot yet — so it carries its own code:
 // telling someone to ask for a collaborator grant would send them after
-// something that could not help (MUL-7108).
+// something that could not help (ZOPN-7108).
 func TestCreateAutopilot_OrderingHumanMustBeAWorkspaceMember(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")
@@ -433,7 +433,7 @@ func TestCreateAutopilot_OrderingHumanMustBeAWorkspaceMember(t *testing.T) {
 
 // TestCreateAutopilotTrigger_StampsTheOrderingHuman pins the durable half of the
 // escalation. A trigger's created_by is the immutable authorization principal
-// every future firing acts as (MUL-6951, "the run acts as this member forever"),
+// every future firing acts as (ZOPN-6951, "the run acts as this member forever"),
 // so a trigger stamped with the runtime owner is not a one-off unauthorized
 // edit — it is a standing execution right in that owner's name, minted by
 // someone who holds nothing, and outliving the run that asked for it.

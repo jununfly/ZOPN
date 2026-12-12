@@ -63,7 +63,7 @@ func deleteWorkspaceWithDeadline(t *testing.T, wsID string, deadline time.Durati
 	case <-time.After(deadline):
 		unblock()
 		<-done
-		t.Fatal("DeleteWorkspace was still waiting at the deadline — this is the hang users see as 'delete workspace does nothing' (MUL-5983)")
+		t.Fatal("DeleteWorkspace was still waiting at the deadline — this is the hang users see as 'delete workspace does nothing' (ZOPN-5983)")
 	}
 	return w
 }
@@ -90,7 +90,7 @@ func TestDeleteWorkspace_DoesNotWaitForRollupLock(t *testing.T) {
 
 	// Taking 4246 by hand is exactly what the rollup family's cross-binary
 	// guard exists to serialise: internal/scheduler runs in parallel against
-	// the same database, and its own 4246 tests read the lock's state (MUL-3980).
+	// the same database, and its own 4246 tests read the lock's state (ZOPN-3980).
 	lockRollupSingleton(t)
 
 	// A real wait on 4246 would run out this budget and answer 503.

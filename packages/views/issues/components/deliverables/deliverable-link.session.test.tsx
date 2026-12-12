@@ -31,7 +31,7 @@ vi.mock("../../../navigation", () => ({
     push: vi.fn(),
     replace: vi.fn(),
     back: vi.fn(),
-    pathname: "/acme/issues/MUL-1",
+    pathname: "/acme/issues/ZOPN-1",
     searchParams: new URLSearchParams(),
     hash: "",
     getShareableUrl: (p: string) => `https://app.example.test${p}`,
@@ -108,7 +108,7 @@ function LinkedIssue({ onLinkDone }: { onLinkDone: () => void }) {
         open={overview.open}
         onClose={closeOverview}
         returnKey={overview.returnKey}
-        identifier="MUL-1"
+        identifier="ZOPN-1"
         files={FILES}
         commentById={new Map()}
         onLocate={() => {}}
@@ -128,7 +128,7 @@ function renderLink() {
   return { onLinkDone };
 }
 
-const overviewTitle = () => screen.queryByText("MUL-1 deliverables");
+const overviewTitle = () => screen.queryByText("ZOPN-1 deliverables");
 const viewerFile = (name: string) => screen.queryByRole("img", { name });
 
 async function waitForViewerClosed() {

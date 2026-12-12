@@ -1,4 +1,4 @@
--- Local search index change log (MUL-7754).
+-- Local search index change log (ZOPN-7754).
 --
 -- Web and Desktop keep a per-workspace copy of issue, comment, and project text
 -- for instant search. Clients catch up by asking which entities changed since

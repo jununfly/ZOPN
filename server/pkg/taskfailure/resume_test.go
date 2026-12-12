@@ -61,7 +61,7 @@ func TestUnresumableHistory(t *testing.T) {
 			want:   true,
 		},
 		{
-			// MUL-8188, verbatim from the Kiro panic the backend surfaces.
+			// ZOPN-8188, verbatim from the Kiro panic the backend surfaces.
 			name:   "kiro invalid conversation history panic",
 			errMsg: `kiro runtime panicked: The application panicked (crashed). | Message:  first agent loop request should never fail: AgentLoopResponse(Custom("invalid conversation history received")) | Location: crates/agent/src/agent/mod.rs:3744`,
 			want:   true,

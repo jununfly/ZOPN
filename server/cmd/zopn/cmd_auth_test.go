@@ -343,7 +343,7 @@ func TestLoginTokenHelpOutputRendersCleanly(t *testing.T) {
 // TestLoginTokenFlagParsing exercises every documented invocation form
 // against a cobra command wired up exactly the same way as the production
 // loginCmd, then runs runAuthLogin's flag-resolution logic to confirm the
-// right downstream branch is taken: `--token mul_xxx` and `--token=mul_xxx`
+// right downstream branch is taken: `--token zopn_xxx` and `--token=zopn_xxx`
 // both consume the value (the bug from #1994), `--token` alone falls
 // through to the prompt sentinel (preserves the legacy headless form), and
 // no flag at all leaves the browser flow untouched.
@@ -361,13 +361,13 @@ func TestLoginTokenFlagParsing(t *testing.T) {
 	}{
 		{
 			name: "space-separated value (the form from #1994)",
-			argv: []string{"--token", "mul_xxx"},
-			want: want{changed: true, resolvedToken: "mul_xxx"},
+			argv: []string{"--token", "zopn_xxx"},
+			want: want{changed: true, resolvedToken: "zopn_xxx"},
 		},
 		{
 			name: "equals-separated value",
-			argv: []string{"--token=mul_yyy"},
-			want: want{changed: true, resolvedToken: "mul_yyy"},
+			argv: []string{"--token=zopn_yyy"},
+			want: want{changed: true, resolvedToken: "zopn_yyy"},
 		},
 		{
 			name: "no value falls through to prompt (legacy CLI_INSTALL.md form)",
@@ -486,7 +486,7 @@ func TestRunAuthStatusReportsServerVersion(t *testing.T) {
 			redirectTestHome(t, t.TempDir())
 			t.Chdir(t.TempDir())
 			clearDaemonTaskEnv(t)
-			t.Setenv("ZOPN_TOKEN", "mul_status_test_token")
+			t.Setenv("ZOPN_TOKEN", "zopn_status_test_token")
 
 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				switch r.URL.Path {
@@ -535,7 +535,7 @@ func TestRunAuthStatusDoesNotWaitOnAHangingVersionLookup(t *testing.T) {
 	redirectTestHome(t, t.TempDir())
 	t.Chdir(t.TempDir())
 	clearDaemonTaskEnv(t)
-	t.Setenv("ZOPN_TOKEN", "mul_status_test_token")
+	t.Setenv("ZOPN_TOKEN", "zopn_status_test_token")
 
 	release := make(chan struct{})
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -584,7 +584,7 @@ func TestRunAuthStatusTaskContextRequiresTaskToken(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(ownerPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"mul_owner_sentinel\"\n}\n")
+	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"zopn_owner_sentinel\"\n}\n")
 	if err := os.WriteFile(ownerPath, ownerBytes, 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -602,7 +602,7 @@ func TestRunAuthStatusTaskContextRequiresTaskToken(t *testing.T) {
 		token string
 	}{
 		{name: "missing token", token: ""},
-		{name: "human token", token: "mul_owner_sentinel"},
+		{name: "human token", token: "zopn_owner_sentinel"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Setenv("ZOPN_TOKEN", tc.token)
@@ -653,14 +653,14 @@ func TestHumanAuthCommandsFailClosedInTaskContext(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(ownerPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"mul_owner_sentinel\"\n}\n")
+	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"zopn_owner_sentinel\"\n}\n")
 	if err := os.WriteFile(ownerPath, ownerBytes, 0o600); err != nil {
 		t.Fatal(err)
 	}
 
 	loginCmd := testCmd()
-	loginCmd.Flags().String("token", "mul_fake_login", "")
-	_ = loginCmd.Flags().Set("token", "mul_fake_login")
+	loginCmd.Flags().String("token", "zopn_fake_login", "")
+	_ = loginCmd.Flags().Set("token", "zopn_fake_login")
 	for name, run := range map[string]func() error{
 		"login":  func() error { return runAuthLogin(loginCmd, nil) },
 		"logout": func() error { return runAuthLogout(testCmd(), nil) },
@@ -700,21 +700,21 @@ func TestNormalizeAPIBaseURL(t *testing.T) {
 }
 
 // TestValidateLoginTokenPrefix pins the accepted PAT prefix set for
-// `zopn login --token`: only user PATs (`mul_`).
+// `zopn login --token`: only user PATs (`zopn_`).
 func TestValidateLoginTokenPrefix(t *testing.T) {
 	cases := []struct {
 		name    string
 		token   string
 		wantErr bool
 	}{
-		{name: "mul_ PAT", token: "mul_abc123", wantErr: false},
+		{name: "zopn_ PAT", token: "zopn_abc123", wantErr: false},
 		{name: "retired cloud node prefix mcn_", token: "mcn_abc123", wantErr: true},
 		{name: "empty token", token: "", wantErr: true},
 		{name: "no prefix", token: "abc123", wantErr: true},
 		{name: "wrong prefix mdt_", token: "mdt_abc123", wantErr: true},
 		{name: "wrong prefix mat_", token: "mat_abc123", wantErr: true},
-		{name: "case-sensitive: MUL_ rejected", token: "MUL_abc123", wantErr: true},
-		{name: "leading whitespace not allowed (callers TrimSpace first)", token: " mul_abc", wantErr: true},
+		{name: "case-sensitive: ZOPN_ rejected", token: "ZOPN_abc123", wantErr: true},
+		{name: "leading whitespace not allowed (callers TrimSpace first)", token: " zopn_abc", wantErr: true},
 	}
 	for _, tc := range cases {
 		tc := tc
@@ -737,7 +737,7 @@ func TestValidateLoginTokenPrefix(t *testing.T) {
 	if err == nil {
 		t.Fatal("expected error for unknown prefix")
 	}
-	for _, p := range []string{"mul_"} {
+	for _, p := range []string{"zopn_"} {
 		if !strings.Contains(err.Error(), p) {
 			t.Errorf("error %q does not mention prefix %q", err.Error(), p)
 		}
@@ -770,7 +770,7 @@ func TestRunAuthStatusDistinguishesVerificationFailure(t *testing.T) {
 		{"task unauthorized with debug", http.StatusUnauthorized, "This task token was rejected", false, true, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			token := "mul_test_auth_status"
+			token := "zopn_test_auth_status"
 			if tc.task {
 				token = "mat_test_auth_status"
 				t.Setenv("ZOPN_AGENT_ID", "agent-test")

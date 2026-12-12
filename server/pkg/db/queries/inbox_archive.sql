@@ -28,7 +28,7 @@ WITH base AS MATERIALIZED (
       AND i.recipient_type = 'member'
       AND i.recipient_id = sqlc.arg(recipient_id)::uuid
       AND i.archived = true
-      -- MUL-8472: private projects the caller cannot see.
+      -- ZOPN-8472: private projects the caller cannot see.
       -- A row without an issue counts as outside any project, which a guest's
       -- hidden set holds (projectaccess.NoProject), as ListInboxItems does.
       AND (sqlc.narg('hidden_project_ids')::uuid[] IS NULL OR NOT (COALESCE(
@@ -144,7 +144,7 @@ WITH base AS MATERIALIZED (
       AND i.recipient_type = 'member'
       AND i.recipient_id = sqlc.arg(recipient_id)::uuid
       AND i.archived = true
-      -- MUL-8472: private projects the caller cannot see.
+      -- ZOPN-8472: private projects the caller cannot see.
       -- A row without an issue counts as outside any project, which a guest's
       -- hidden set holds (projectaccess.NoProject), as ListInboxItems does.
       AND (sqlc.narg('hidden_project_ids')::uuid[] IS NULL OR NOT (COALESCE(

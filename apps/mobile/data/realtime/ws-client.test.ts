@@ -95,7 +95,7 @@ describe("WSClient application heartbeat", () => {
 
 // A phone reconnects constantly — after every backgrounding, every network
 // switch. By the time it does, a sliding session may have been renewed, and
-// the token captured when this client was built is on its way out (MUL-7436).
+// the token captured when this client was built is on its way out (ZOPN-7436).
 describe("WSClient session renewal", () => {
   beforeEach(() => {
     vi.stubGlobal("WebSocket", MockWebSocket);

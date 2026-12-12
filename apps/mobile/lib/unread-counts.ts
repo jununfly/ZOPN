@@ -31,7 +31,7 @@ import { chatSessionsOptions } from "@/data/queries/chat";
  * (lib/inbox-display.ts) applies before render — so the N here still equals
  * the N web shows and the N the inbox tab lists. Counting the list locally
  * meant fetching the entire unbounded inbox on app start just to render this
- * number (MUL-6967).
+ * number (ZOPN-6967).
  *
  * The lookup mirrors `unreadCountForWorkspace` in
  * packages/core/inbox/queries.ts rather than importing it — that module pulls
@@ -50,7 +50,7 @@ export function useInboxUnreadCount(wsId: string | null | undefined): number {
 /**
  * Total unread assistant *messages* across chat sessions (IM-style), the
  * same number web/desktop's sidebar Chat badge shows. Was a session count
- * before MUL-4286; that matched the (since removed) web ChatFab badge and
+ * before ZOPN-4286; that matched the (since removed) web ChatFab badge and
  * disagreed with the sidebar.
  *
  * No excludeSessionId here: the chat tab renders the active conversation

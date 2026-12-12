@@ -3,7 +3,7 @@
 /**
  * AttachmentCard — shared file-card row UI (icon + filename + Eye + Download),
  * and AttachmentFileCard — the compact card a list of standalone attachments
- * lays out in a grid (MUL-7649).
+ * lays out in a grid (ZOPN-7649).
  *
  * Subcomponents of the unified `<Attachment>` dispatcher (see attachment.tsx).
  * Rendered for every attachment kind except images, which render inline.

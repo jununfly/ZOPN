@@ -101,7 +101,7 @@ func TestInboxListFiltersAndEnrichesRows(t *testing.T) {
 			if ids := r.URL.Query().Get("ids"); ids != inboxIssue1 {
 				t.Errorf("issue lookup ids = %q, want only the listed issue", ids)
 			}
-			_, _ = w.Write([]byte(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"MUL-1","title":"X"}]}`))
+			_, _ = w.Write([]byte(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"ZOPN-1","title":"X"}]}`))
 		},
 		"GET /api/workspaces/ws-1/members": reply(`[{"user_id":"` + inboxMember + `","name":"Jiayuan"}]`),
 	})
@@ -118,7 +118,7 @@ func TestInboxListFiltersAndEnrichesRows(t *testing.T) {
 		t.Fatalf("filters kept %v, want only the recent unread row on the issue", rows)
 	}
 	row := rows[0]
-	if row["issue_identifier"] != "MUL-1" || row["actor"] != "member:Jiayuan" || row["summary"] != "Looks good, ship it" || row["comment_id"] != "c1" {
+	if row["issue_identifier"] != "ZOPN-1" || row["actor"] != "member:Jiayuan" || row["summary"] != "Looks good, ship it" || row["comment_id"] != "c1" {
 		t.Fatalf("row not enriched: %v", row)
 	}
 	if _, ok := row["body"]; ok {
@@ -180,7 +180,7 @@ func TestInboxListArchivedSendsFiltersToServer(t *testing.T) {
 			query = r.URL.Query()
 			_, _ = w.Write([]byte(`{"items":[{"id":"` + inboxItemA + `","type":"new_comment","title":"Old","issue_id":"` + inboxIssue1 + `","issue_project_id":"` + inboxProject + `","read":false,"created_at":"` + time.Now().UTC().Format(time.RFC3339) + `"}],"next_cursor":null,"has_more":false}`))
 		},
-		"GET /api/issues": reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"MUL-1","title":"X"}]}`),
+		"GET /api/issues": reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"ZOPN-1","title":"X"}]}`),
 	})
 	out, err := runInboxCommand(t, registerInboxListFlags, func(cmd *cobra.Command, _ []string) error { return runInboxList(cmd, nil) }, nil,
 		map[string]string{"archived": "true", "issue": inboxIssue1, "project": inboxProject, "unread": "true", "since": "1d", "type": "new_comment", "output": "json"})
@@ -205,7 +205,7 @@ func TestInboxListArchivedTypeFindsOlderNotification(t *testing.T) {
 			}
 			fmt.Fprintf(w, `{"items":[{"id":"%s","type":"%s","title":"T","issue_id":"%s","read":true,"created_at":"2026-11-01T00:00:00Z"}],"next_cursor":null,"has_more":false}`, id, kind, inboxIssue1)
 		},
-		"GET /api/issues": reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"MUL-1","title":"X"}]}`),
+		"GET /api/issues": reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"ZOPN-1","title":"X"}]}`),
 	})
 	out, err := runInboxCommand(t, registerInboxListFlags, func(cmd *cobra.Command, _ []string) error { return runInboxList(cmd, nil) }, nil,
 		map[string]string{"archived": "true", "type": "mentioned", "issue": inboxIssue1, "output": "json"})
@@ -224,7 +224,7 @@ func TestInboxListArchivedTypeFindsOlderNotification(t *testing.T) {
 func TestInboxListSnoozed(t *testing.T) {
 	requests := fakeInboxServer(t, map[string]func(http.ResponseWriter, *http.Request){
 		"GET /api/inbox/snoozed": reply(`[{"issue_id":"` + inboxIssue1 + `","item_id":"` + inboxItemB + `","snoozed_until":"2026-12-01T09:00:00Z","snoozed_at":"2026-11-18T00:00:00Z","updates":2}]`),
-		"GET /api/issues":        reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"MUL-1","title":"X"}]}`),
+		"GET /api/issues":        reply(`{"issues":[{"id":"` + inboxIssue1 + `","identifier":"ZOPN-1","title":"X"}]}`),
 	})
 	list := func(cmd *cobra.Command, _ []string) error { return runInboxList(cmd, nil) }
 
@@ -236,7 +236,7 @@ func TestInboxListSnoozed(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &snoozed); err != nil {
 		t.Fatal(err)
 	}
-	if len(snoozed) != 1 || snoozed[0]["id"] != inboxItemB || snoozed[0]["issue_identifier"] != "MUL-1" || snoozed[0]["title"] != "X" || snoozed[0]["updates"] != float64(2) {
+	if len(snoozed) != 1 || snoozed[0]["id"] != inboxItemB || snoozed[0]["issue_identifier"] != "ZOPN-1" || snoozed[0]["title"] != "X" || snoozed[0]["updates"] != float64(2) {
 		t.Fatalf("snoozed row = %v", snoozed)
 	}
 
@@ -373,7 +373,7 @@ func TestInboxSnoozeSendsUntil(t *testing.T) {
 
 func TestInboxReadIssueAndBulkModes(t *testing.T) {
 	requests := fakeInboxServer(t, map[string]func(http.ResponseWriter, *http.Request){
-		"GET /api/issues/MUL-1":                           reply(`{"id":"` + inboxIssue1 + `","identifier":"MUL-1"}`),
+		"GET /api/issues/ZOPN-1":                           reply(`{"id":"` + inboxIssue1 + `","identifier":"ZOPN-1"}`),
 		"POST /api/inbox/issues/" + inboxIssue1 + "/read": reply(`{"count":4}`),
 		"POST /api/inbox/mark-all-read":                   reply(`{"count":35}`),
 		"POST /api/inbox/archive-all":                     reply(`{"count":7}`),
@@ -389,7 +389,7 @@ func TestInboxReadIssueAndBulkModes(t *testing.T) {
 		return result.Count
 	}
 
-	out, err := runInboxCommand(t, registerInboxReadFlags, runInboxRead, nil, map[string]string{"issue": "MUL-1", "output": "json"})
+	out, err := runInboxCommand(t, registerInboxReadFlags, runInboxRead, nil, map[string]string{"issue": "ZOPN-1", "output": "json"})
 	if err != nil || count(out) != 4 {
 		t.Fatalf("read --issue: %s %v", out, err)
 	}
@@ -440,7 +440,7 @@ func TestInboxReadIssueAndBulkModes(t *testing.T) {
 	}{
 		{registerInboxReadFlags, runInboxRead, nil, nil},
 		{registerInboxReadFlags, runInboxRead, []string{inboxItemA}, map[string]string{"all": "true", "yes": "true"}},
-		{registerInboxReadFlags, runInboxRead, nil, map[string]string{"issue": "MUL-1", "all": "true"}},
+		{registerInboxReadFlags, runInboxRead, nil, map[string]string{"issue": "ZOPN-1", "all": "true"}},
 		{registerInboxArchiveFlags, runInboxArchive, nil, map[string]string{"read": "true", "completed": "true", "yes": "true"}},
 	} {
 		if _, err := runInboxCommand(t, tc.register, tc.run, tc.args, tc.flags); err == nil {

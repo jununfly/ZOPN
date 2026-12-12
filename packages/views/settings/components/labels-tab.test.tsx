@@ -48,7 +48,7 @@ describe("Label catalogs", () => {
     nav.replace.mockReset();
   });
 
-  // Agent labels were removed from the product (MUL-5600) even though the
+  // Agent labels were removed from the product (ZOPN-5600) even though the
   // backend still models the `agent` resource type.
   it("switches between the issue and skill catalogs, never agent labels", async () => {
     const user = userEvent.setup();

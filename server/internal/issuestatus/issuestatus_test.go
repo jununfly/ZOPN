@@ -125,7 +125,7 @@ func custom(key, category string) db.IssueStatus {
 }
 
 // TestEffectiveIsIdentityOnBuiltInsWithoutQuerying is the load-bearing
-// guarantee of MUL-6243: every pre-existing status check keeps its exact
+// guarantee of ZOPN-6243: every pre-existing status check keeps its exact
 // meaning, and no existing code path gains a database round trip.
 func TestEffectiveIsIdentityOnBuiltInsWithoutQuerying(t *testing.T) {
 	q := newFakeQuerier()
@@ -246,7 +246,7 @@ func TestCategoriesCollapseBuiltInsIntoFourLifecycleGroups(t *testing.T) {
 	}
 }
 
-// `triage` is an ordinary custom status key (MUL-7400). The name was reserved
+// `triage` is an ordinary custom status key (ZOPN-7400). The name was reserved
 // while the server read `status = 'triage'` as "in Triage"; since Triage moved
 // to issue.triage_state nothing reads it that way, so nothing here may treat
 // the key as platform-owned — a workspace that names a status Triage keeps the
@@ -345,7 +345,7 @@ func takenSet(keys ...string) map[string]bool {
 
 // TestDeriveKeyKeepsTheSlugForSluggableNames pins the behavior an English
 // workspace already had: the key stays a readable slug of the name, and the
-// fallback introduced for MUL-6749 must not reach names that never needed it.
+// fallback introduced for ZOPN-6749 must not reach names that never needed it.
 func TestDeriveKeyKeepsTheSlugForSluggableNames(t *testing.T) {
 	cases := map[string]string{
 		"Human Review":   "human_review",
@@ -366,7 +366,7 @@ func TestDeriveKeyKeepsTheSlugForSluggableNames(t *testing.T) {
 }
 
 // TestDeriveKeyFallsBackToCategoryForNonLatinNames is the bug this package was
-// changed for (MUL-6749 / GitHub #7627): a display name written entirely in a
+// changed for (ZOPN-6749 / GitHub #7627): a display name written entirely in a
 // non-Latin script has nothing to slug, and used to be REFUSED outright — with
 // no field in the settings form to supply a key instead, that made the status
 // impossible to create at all.

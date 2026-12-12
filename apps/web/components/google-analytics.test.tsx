@@ -67,7 +67,7 @@ const pageTitles = () =>
 
 it("pins page_title to route labels instead of the workspace document title", () => {
   document.title = "Fix the secret launch · Zopn";
-  start("/acme/issues/MUL-1");
+  start("/acme/issues/ZOPN-1");
   window.history.pushState(null, "", "/acme/projects");
   window.history.replaceState(null, "", "/changelog");
   window.history.pushState(null, "", "/acme/inbox");

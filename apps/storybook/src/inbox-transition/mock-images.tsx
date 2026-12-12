@@ -78,7 +78,7 @@ const IMAGE_DATA_URI: Record<MockImageKind, string> = {
     <rect width="640" height="320" rx="12" fill="#111827"/>
     <text x="26" y="34" fill="#f9fafb" font-family="system-ui,sans-serif" font-size="13" font-weight="600">Network &amp; Render Waterfall — Auto-Advance Transition</text>
     <g font-family="ui-monospace,monospace" font-size="11" fill="#9ca3af">
-      <text x="26" y="74">GET /issues/MUL-9806</text>
+      <text x="26" y="74">GET /issues/ZOPN-9806</text>
       <text x="26" y="114">GET /issues/.../timeline</text>
       <text x="26" y="154">GET /issues/.../tasks</text>
       <text x="26" y="194">IMG screenshot-1.png</text>

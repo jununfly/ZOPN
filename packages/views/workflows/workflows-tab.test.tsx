@@ -77,7 +77,7 @@ afterEach(() => {
   workflows.length = 0;
 });
 
-describe("WorkflowsTab list (MUL-8377)", () => {
+describe("WorkflowsTab list (ZOPN-8377)", () => {
   it("summarises a long project list in one line and lists it on demand", async () => {
     const projects = Array.from({ length: 25 }, (_, i) => project(`p${i}`, i === 7 ? "数据透明化" : `Sprint ${i}`));
     workflows.push(workflow({ id: "wf-default", name: "Default", is_default: true }));

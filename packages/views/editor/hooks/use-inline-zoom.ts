@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Zoom for the inline Mermaid preview (MUL-7766).
+ * Zoom for the inline Mermaid preview (ZOPN-7766).
  *
  * The preview opens fitted — the whole diagram inside the column's width and
  * at most `maxHeight` tall — so a reader browsing a thread sees every diagram

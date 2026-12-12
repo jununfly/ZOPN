@@ -161,7 +161,7 @@ export function resolveIssueSlashSkills(
 
 /**
  * Supplies the comment composer's `/` menu with this workspace's quick actions
- * and the enabled skills bound to its current Issue target agents (MUL-5465).
+ * and the enabled skills bound to its current Issue target agents (ZOPN-5465).
  *
  * Picking one INSERTS the cached body rather than running it — the composer
  * path exists precisely for the "this time is different" case, so the user
@@ -191,7 +191,7 @@ export function useQuickActionMenu(
   const queryClient = useQueryClient();
   const workspace = useCurrentWorkspace();
   const wsId = workspace?.id ?? "";
-  // Quick actions run agents, which a guest (MUL-9420) cannot.
+  // Quick actions run agents, which a guest (ZOPN-9420) cannot.
   const guest = useIsGuest(wsId);
   const hasIssueContext = enabled && wsId !== "" && !!issueId && !guest;
   const { data } = useQuery({

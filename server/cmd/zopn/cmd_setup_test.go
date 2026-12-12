@@ -46,7 +46,7 @@ func TestSelfHostSetupHealthResponses(t *testing.T) {
 				ServerURL:   "https://api.old.example",
 				AppURL:      "https://old.example",
 				WorkspaceID: "ws-1",
-				Token:       "mul_existing_token",
+				Token:       "zopn_existing_token",
 				DeviceName:  "existing-device",
 				RuntimeName: "existing-runtime",
 			}
@@ -124,7 +124,7 @@ func TestSetupSelfHostProbeFailure(t *testing.T) {
 			redirectTestHome(t, t.TempDir())
 			if tc.existing {
 				if err := cli.SaveCLIConfig(cli.CLIConfig{
-					ServerURL: "https://api.old.example", Token: "mul_existing_token", DeviceName: "existing-device",
+					ServerURL: "https://api.old.example", Token: "zopn_existing_token", DeviceName: "existing-device",
 				}); err != nil {
 					t.Fatal(err)
 				}
@@ -196,7 +196,7 @@ func TestPersistSelfHostConfigIfReachable(t *testing.T) {
 			ServerURL:   "https://api.old.example",
 			AppURL:      "https://old.example",
 			WorkspaceID: "ws-1",
-			Token:       "mul_existing_token",
+			Token:       "zopn_existing_token",
 		}
 		if err := cli.SaveCLIConfig(existing); err != nil {
 			t.Fatalf("seed config: %v", err)
@@ -217,7 +217,7 @@ func TestPersistSelfHostConfigIfReachable(t *testing.T) {
 		if err != nil {
 			t.Fatalf("load config: %v", err)
 		}
-		if got.Token != "mul_existing_token" {
+		if got.Token != "zopn_existing_token" {
 			t.Fatalf("token: want preserved, got %q", got.Token)
 		}
 		if got.ServerURL != "https://api.old.example" {
@@ -586,7 +586,7 @@ func TestSetupCommandsFailClosedInTaskContext(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(ownerPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"mul_owner_sentinel\"\n}\n")
+	ownerBytes := []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"token\": \"zopn_owner_sentinel\"\n}\n")
 	if err := os.WriteFile(ownerPath, ownerBytes, 0o600); err != nil {
 		t.Fatal(err)
 	}

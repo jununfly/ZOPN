@@ -19,7 +19,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/redact"
 )
 
-// DocCommentContextType marks a run started from a doc discussion (MUL-9933).
+// DocCommentContextType marks a run started from a doc discussion (ZOPN-9933).
 const DocCommentContextType = "doc_comment"
 
 // DocCommentContext is the task context of a doc discussion run. The doc and

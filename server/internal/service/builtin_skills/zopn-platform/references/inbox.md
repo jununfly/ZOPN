@@ -24,13 +24,13 @@ from agent credentials. Archive instead; it is reversible.
 ```bash
 zopn inbox count --output json                  # unread in this run's workspace only
 zopn inbox list --unread --output json          # active notifications
-zopn inbox list --since 1d --issue MUL-123 --output json
+zopn inbox list --since 1d --issue ZOPN-123 --output json
 zopn inbox list --archived --output json        # archived instead
 zopn inbox list --snoozed --output json         # snoozed issues instead
 ```
 
 Each row has the notification `id` (the handle every write takes), `type`,
-`title`, `issue_id`, `issue_identifier` (MUL-123), `actor` (`member:Name` or
+`title`, `issue_id`, `issue_identifier` (ZOPN-123), `actor` (`member:Name` or
 `agent:Name`), `summary` (the comment or change, shortened), `comment_id`
 when it points at a comment, `read` and `created_at`. Listing never changes
 read state. `issue_identifier` and `actor` stay empty when their lookup fails;
@@ -45,7 +45,7 @@ still found by `--issue`.
 
 ```bash
 zopn inbox read <id>...                  # and the rest of each issue
-zopn inbox read --issue MUL-123          # every notification on one issue, unless it is snoozed
+zopn inbox read --issue ZOPN-123          # every notification on one issue, unless it is snoozed
 zopn inbox unread <id>...                # only that notification
 zopn inbox archive <id>...               # and the rest of each issue
 zopn inbox unarchive <id>...

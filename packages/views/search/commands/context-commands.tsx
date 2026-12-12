@@ -61,7 +61,7 @@ export function useProjectCommandGroup(
     const { project } = context;
     const pinned = pins.some((pin) => pin.item_type === "project" && pin.item_id === project.id);
     const commands: PaletteCommand[] = [
-      // A guest (MUL-9420) cannot change the project or create issues.
+      // A guest (ZOPN-9420) cannot change the project or create issues.
       ...(guest
         ? []
         : [

@@ -16,7 +16,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/dbid"
 )
 
-// Owner recovery for private projects (MUL-9284).
+// Owner recovery for private projects (ZOPN-9284).
 //
 // A private project is visible to its members only, so one whose members have
 // all left would be lost to the workspace. The workspace owner is the way back

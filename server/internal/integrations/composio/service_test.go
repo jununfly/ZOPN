@@ -347,7 +347,7 @@ func TestBeginConnect_PrefersCustomAuthConfig(t *testing.T) {
 }
 
 // TestListToolkits_FiltersToConnectable: only toolkits with an enabled auth
-// config are returned (MUL-4009); the rest are dropped from the catalog, and
+// config are returned (ZOPN-4009); the rest are dropped from the catalog, and
 // every surfaced entry is Connectable by construction.
 func TestListToolkits_FiltersToConnectable(t *testing.T) {
 	t.Parallel()
@@ -453,7 +453,7 @@ func TestListToolkits_CachesTheUpstreamList(t *testing.T) {
 
 // TestListToolkits_ResolverErrorReturnsError: an /auth_configs failure is
 // surfaced as an error rather than silently degrading to an empty catalog
-// (MUL-4009). With filtering in place, masking the error would render as a
+// (ZOPN-4009). With filtering in place, masking the error would render as a
 // misleading "no apps configured" empty state, so the handler must be able to
 // return a 502 instead.
 func TestListToolkits_ResolverErrorReturnsError(t *testing.T) {
@@ -766,7 +766,7 @@ func TestCallbackRedirect(t *testing.T) {
 	if got := svc.CallbackRedirect(CallbackResult{ToolkitSlug: "notion"}, false); got != "https://zopn.ai/settings?error=composio_connect_failed&tab=apps" {
 		t.Errorf("failure redirect = %q", got)
 	}
-	if got := svc.CallbackRedirect(CallbackResult{ToolkitSlug: "notion", ReturnTo: "/acme/issues/MUL-1?tab=x"}, true); got != "https://zopn.ai/acme/issues/MUL-1?app_connected=notion&tab=x" {
+	if got := svc.CallbackRedirect(CallbackResult{ToolkitSlug: "notion", ReturnTo: "/acme/issues/ZOPN-1?tab=x"}, true); got != "https://zopn.ai/acme/issues/ZOPN-1?app_connected=notion&tab=x" {
 		t.Errorf("return redirect = %q", got)
 	}
 	if got := svc.CallbackRedirect(CallbackResult{ToolkitSlug: "notion", ReturnTo: "//evil.example/x"}, false); got != "https://zopn.ai/settings?error=composio_connect_failed&tab=apps" {
@@ -779,7 +779,7 @@ func TestCallbackRedirect(t *testing.T) {
 	if got := svc.CallbackRedirectFailure(CallbackResult{ToolkitSlug: "notion", WorkspaceID: "w"}, CallbackFeatureLockedReason); got != "https://zopn.ai/settings?error=composio_connect_failed&reason=feature_locked&scope=team&tab=apps" {
 		t.Errorf("refused team redirect = %q", got)
 	}
-	if got := svc.CallbackRedirectFailure(CallbackResult{ToolkitSlug: "notion", ReturnTo: "/acme/issues/MUL-1"}, CallbackFeatureLockedReason); got != "https://zopn.ai/acme/issues/MUL-1?app_connect_error=notion&app_connect_error_reason=feature_locked" {
+	if got := svc.CallbackRedirectFailure(CallbackResult{ToolkitSlug: "notion", ReturnTo: "/acme/issues/ZOPN-1"}, CallbackFeatureLockedReason); got != "https://zopn.ai/acme/issues/ZOPN-1?app_connect_error=notion&app_connect_error_reason=feature_locked" {
 		t.Errorf("refused return redirect = %q", got)
 	}
 }
@@ -798,7 +798,7 @@ func seedActive(store *fakeStore, userID pgtype.UUID, slug, caID string) db.User
 
 func TestSafeReturnPath(t *testing.T) {
 	for path, want := range map[string]bool{
-		"/acme/issues/MUL-1":      true,
+		"/acme/issues/ZOPN-1":      true,
 		"/acme/chat?session=1":    true,
 		"":                        false,
 		"acme/issues":             false,

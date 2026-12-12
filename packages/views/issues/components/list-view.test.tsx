@@ -171,7 +171,7 @@ vi.mock("react-virtuoso", () => ({
 const ISSUES: Issue[] = [
   {
     id: "issue-1",
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "First todo issue",
     status: "todo",
     priority: "none",
@@ -182,7 +182,7 @@ const ISSUES: Issue[] = [
   } as Issue,
   {
     id: "issue-2",
-    identifier: "MUL-2",
+    identifier: "ZOPN-2",
     title: "Second todo issue",
     status: "todo",
     priority: "none",
@@ -266,7 +266,7 @@ describe("ListView status header collapse", () => {
     styles.textContent = `[class~="group/row"] { height: ${height}px; }`;
     document.head.append(styles);
     const issues = Array.from({ length: 100 }, (_, index) => ({
-      ...ISSUES[0]!, id: `issue-${index}`, identifier: `MUL-${index}`, position: index,
+      ...ISSUES[0]!, id: `issue-${index}`, identifier: `ZOPN-${index}`, position: index,
     }));
     let seedRows = 0;
     let spacerHeight: string | undefined;
@@ -324,7 +324,7 @@ describe("ListView status header collapse", () => {
     // that starts on a row: the drag activates past the 5px threshold, then
     // the browser takes the gesture over and fires pointercancel. A cancel
     // that leaves the drag lock engaged makes the header's collapse toggle a
-    // permanent no-op (MUL-6240).
+    // permanent no-op (ZOPN-6240).
     expect(lastOnDragCancel).toBeTypeOf("function");
     act(() => {
       lastOnDragStart({ active: { id: "issue-1" } });
@@ -376,7 +376,7 @@ describe("ListView custom statuses", () => {
     const custom = {
       ...ISSUES[0]!,
       id: "issue-custom",
-      identifier: "MUL-3",
+      identifier: "ZOPN-3",
       title: "Waiting on the reporter",
       status: "awaiting_response",
       status_category: "started",

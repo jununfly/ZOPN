@@ -11,7 +11,7 @@ import { indexTargetKey, type IndexTarget, type TabMessage, type WorkerMessage }
 import { deleteAllSearchIndexDatabases, deleteSearchIndexDatabases } from "./store";
 
 /**
- * Tab-side handle on the local search index worker (MUL-7754). Everything here
+ * Tab-side handle on the local search index worker (ZOPN-7754). Everything here
  * degrades to "not available": a platform without workers, a worker that
  * failed to load, a workspace that is still syncing, or a search that takes
  * too long all make `searchIssues` resolve to null, and callers use server

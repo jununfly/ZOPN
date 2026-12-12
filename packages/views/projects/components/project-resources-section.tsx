@@ -746,7 +746,7 @@ function LocalFolderRow({
 }) {
   const { t } = useT("projects");
   // The name is the folder's own (or whatever a label update stored); there is
-  // deliberately no rename. A folder is identified by its path (MUL-7525).
+  // deliberately no rename. A folder is identified by its path (ZOPN-7525).
   const display = localDirectoryLabel(resource);
   const path = resource.resource_ref.local_path;
   const MachineIcon = current ? Laptop : Monitor;

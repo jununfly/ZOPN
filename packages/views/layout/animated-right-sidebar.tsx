@@ -142,7 +142,7 @@ export function AnimatedRightSidebar({
       // Without it they resolve against an ancestor outside the scroller:
       // they escape its clip and stretch the enclosing panel's scroll height,
       // so wheeling past the end of the comments scrolled the whole issue
-      // detail up and left a blank band at the bottom (MUL-8100).
+      // detail up and left a blank band at the bottom (ZOPN-8100).
       className={cn(
         "relative h-full overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable] border-l",
         !open && "pointer-events-none",

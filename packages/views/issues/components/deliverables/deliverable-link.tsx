@@ -21,7 +21,7 @@ import { useOpenAttachment } from "./use-open-attachment";
  * file. Never a link to one upload, so a link shared once keeps showing the
  * file as it is revised.
  *
- * `issueRef` is the issue identifier (`MUL-123`) or, before it is known, the
+ * `issueRef` is the issue identifier (`ZOPN-123`) or, before it is known, the
  * UUID. Returns undefined without one, so callers render no button.
  */
 export function useCopyDeliverableLink(

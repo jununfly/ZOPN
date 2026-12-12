@@ -6,7 +6,7 @@ import type { AutopilotTrigger } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 
 // The detail page's trigger row: what a schedule row says about itself, and
-// the edit entry it grew in MUL-7478.
+// the edit entry it grew in ZOPN-7478.
 
 vi.mock("@zopn/core/hooks", () => ({ useWorkspaceId: () => "ws-test" }));
 vi.mock("@zopn/core/paths", () => ({

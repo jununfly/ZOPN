@@ -256,7 +256,7 @@ func TestResolveOriginatorFromTriggerComment_AgentAuthoredInheritsFromParent(t *
 }
 
 // TestAttributionForIssueTask_SystemCommentFallsThroughToIssueProvenance covers
-// the Stage-completion cascade (MUL-4302; raised by Bohan). Closing the last
+// the Stage-completion cascade (ZOPN-4302; raised by Bohan). Closing the last
 // sub-issue in a Stage wakes the parent's assignee agent through a SYSTEM-authored
 // child-done comment that threads no actor. That system comment carries no human,
 // so attribution must NOT stop at it (which would degrade to owner_fallback, the
@@ -291,7 +291,7 @@ func TestAttributionForIssueTask_SystemCommentFallsThroughToIssueProvenance(t *t
 
 	svc := &TaskService{Queries: db.New(pool)}
 	// Parent issue created by an agent on behalf of userID (agent_create origin).
-	// WorkspaceID is set so the workspace-scoped trigger-comment lookup (MUL-4252)
+	// WorkspaceID is set so the workspace-scoped trigger-comment lookup (ZOPN-4252)
 	// finds the system comment and classifies it (author_type=system) before the
 	// fall-through to issue provenance.
 	issue := db.Issue{
@@ -351,7 +351,7 @@ func TestResolveOriginatorForIssueTask_QuickCreateIssueInheritsParentTask(t *tes
 	}
 }
 
-// TestOriginatorForIssueTask_MatchesResolverForAgentCreate covers the MUL-4305
+// TestOriginatorForIssueTask_MatchesResolverForAgentCreate covers the ZOPN-4305
 // fix. An agent that creates an issue through the ordinary `issue create` path
 // gets origin_type='agent_create' + origin_id=<acting task>. The issue creator
 // is the agent, but the top-of-chain human lives on that acting task and must be

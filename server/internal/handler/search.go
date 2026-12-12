@@ -23,9 +23,9 @@ import (
 // global GIN/hashed-subplan work at the cost of giving up content-index
 // selectivity. Missing extensions or an unexpectedly large workspace can
 // therefore still make either path slow enough that the frontend appears to
-// hang ("搜索卡死没有任何反应", MUL-4059).
+// hang ("搜索卡死没有任何反应", ZOPN-4059).
 //
-// The 8 s cap adds three seconds of headroom above the MUL-7146 requests that
+// The 8 s cap adds three seconds of headroom above the ZOPN-7146 requests that
 // reached the previous 5 s database fuse, while remaining bounded well below
 // the mobile API client's 30 s request timeout. Interactive web callers cancel
 // superseded searches, limiting how long abandoned work can occupy a pooled

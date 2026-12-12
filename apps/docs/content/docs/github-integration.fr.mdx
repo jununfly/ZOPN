@@ -60,14 +60,14 @@ La section **Pull requests et tâches** de **Paramètres → Code** comporte ces
 
 ## Associer une PR à une tâche
 
-Le plus simple est de mettre l'identifiant de la tâche dans le nom de branche ou le titre de la PR. Par exemple, pour la tâche `MUL-123` :
+Le plus simple est de mettre l'identifiant de la tâche dans le nom de branche ou le titre de la PR. Par exemple, pour la tâche `ZOPN-123` :
 
 ```text
-mul-123-fix-login-redirect
+zopn-123-fix-login-redirect
 ```
 
 ```text
-MUL-123 Fix the redirect after login
+ZOPN-123 Fix the redirect after login
 ```
 
 Zopn ignore la casse et ne reconnaît que le préfixe de tâche de l'espace de travail courant. Une même PR peut être associée à plusieurs tâches.
@@ -75,12 +75,12 @@ Zopn ignore la casse et ne reconnaît que le préfixe de tâche de l'espace de t
 Si l'identifiant n'apparaît que dans la description de la PR, placez-le juste après un mot-clé de clôture :
 
 ```text
-Closes MUL-123
-Fixes MUL-123
-Resolves MUL-123
+Closes ZOPN-123
+Fixes ZOPN-123
+Resolves ZOPN-123
 ```
 
-Une simple mention dans la description, comme `Related to MUL-123`, n'associe pas du tout la PR à cette tâche. Les messages de commit et les commentaires de PR ne déclenchent pas non plus l'association.
+Une simple mention dans la description, comme `Related to ZOPN-123`, n'associe pas du tout la PR à cette tâche. Les messages de commit et les commentaires de PR ne déclenchent pas non plus l'association.
 
 Vous pouvez aussi associer une PR à la main : dans le bloc **Pull requests** de la tâche, cliquez sur **+** et collez l'URL de la PR. Tant que la tâche n'a aucune PR, le bloc est masqué : utilisez plutôt la ligne **Ajouter …** en bas de la barre latérale, par exemple **Ajouter une pull request** ou **Ajouter un réveil ou une pull request**. Pour retirer une PR d'une tâche, ouvrez le menu **⋯** de sa ligne et choisissez **Retirer de la tâche** ; Zopn ne la réassociera plus à partir de son titre ou de sa branche.
 
@@ -111,7 +111,7 @@ Une tâche passe au statut choisi lorsque toutes les conditions suivantes sont r
 
 <PrLinkDemo />
 
-La façon dont une PR a été associée ne change rien : le titre, le nom de branche et un `Closes MUL-123` dans la description ne font que l'associer. Quand une PR ne livre qu'une partie de la tâche, ou qu'une mise en production ou une vérification doit suivre la fusion, gardez le statut de cette tâche depuis son menu **Pull requests**.
+La façon dont une PR a été associée ne change rien : le titre, le nom de branche et un `Closes ZOPN-123` dans la description ne font que l'associer. Quand une PR ne livre qu'une partie de la tâche, ou qu'une mise en production ou une vérification doit suivre la fusion, gardez le statut de cette tâche depuis son menu **Pull requests**.
 
 La vérification a lieu lorsqu'un événement de PR touche la tâche : une PR associée est fusionnée, une PR est associée, ou une association est retirée. Rouvrir une tâche ne la fait pas repasser au statut cible ; c'est la prochaine PR associée fusionnée qui le fait. Modifier le réglage ne change pas les tâches dont les PR ont été fusionnées auparavant.
 
@@ -121,7 +121,7 @@ Le changement de statut est inscrit dans la chronologie comme une action systèm
 
 Une même installation de la GitHub App peut être connectée à plusieurs espaces de travail Zopn. Les événements GitHub parviennent à chaque espace de travail séparément et sont comparés au préfixe de tâche propre à chacun.
 
-Par exemple, une PR qui référence à la fois `MUL-1` et `ENG-2` peut être associée dans deux espaces de travail aux préfixes différents. Les espaces de travail ne voient jamais les tâches les uns des autres.
+Par exemple, une PR qui référence à la fois `ZOPN-1` et `ENG-2` peut être associée dans deux espaces de travail aux préfixes différents. Les espaces de travail ne voient jamais les tâches les uns des autres.
 
 Si un même identifiant correspond à une tâche dans plusieurs des espaces de travail connectés (possible lorsqu'ils partagent un préfixe), Zopn ne l'associe automatiquement dans aucun d'eux, afin que la fusion de la PR ne termine pas une tâche sans rapport. Associez la PR à la main dans le bon espace de travail.
 
@@ -218,7 +218,7 @@ Redémarrez le serveur API, puis effectuez la connexion dans **Paramètres → C
 - **Bouton de connexion désactivé** : vérifiez les six variables GitHub ci-dessus, la première Callback URL et **Request user authorization (OAuth) during installation**.
 - **Le webhook renvoie 401** : vérifiez que la GitHub App et l'API utilisent le même secret de webhook, puis relancez la livraison depuis **Recent Deliveries** sur GitHub.
 - **PR non associée** : vérifiez que le dépôt fait partie du périmètre autorisé de l'App, que l'association automatique est activée, que l'identifiant appartient à l'espace de travail courant et que personne n'a retiré la PR de la tâche.
-- **Identifiant dans la description, mais PR non associée** : placez-le juste après un mot-clé de clôture (`Closes MUL-123`), ou dans le nom de branche ou le titre de la PR, ou associez la PR à la main.
+- **Identifiant dans la description, mais PR non associée** : placez-le juste après un mot-clé de clôture (`Closes ZOPN-123`), ou dans le nom de branche ou le titre de la PR, ou associez la PR à la main.
 - **Aucun statut CI** : vérifiez que `GITHUB_APP_ID` et `GITHUB_APP_PRIVATE_KEY` sont configurées, et que l'App dispose des permissions Pull requests, Checks et Commit statuses en lecture seule, avec les événements correspondants souscrits. La permission Contents n'est pas nécessaire. Après l'ajout de permissions à une App déjà installée, le propriétaire de chaque installation doit les approuver sur GitHub pour qu'elles prennent effet.
 - **Statut de la tâche inchangé après la fusion de la PR** : lisez la ligne sous la liste **Pull requests** de la tâche. Elle nomme les PR encore ouvertes ou fermées sans fusion, ou indique que la tâche garde son statut à la fusion des PR. Si aucune ligne n'apparaît, le réglage de l'espace de travail est **Ne pas changer**, ou la tâche a déjà le statut cible.
 

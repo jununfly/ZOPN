@@ -105,10 +105,10 @@ type LocalWorktreeParams struct {
 	// ConversationKey names the work line this task belongs to — its issue, or
 	// its chat session. Tasks sharing a key share one branch, so the second
 	// turn of a conversation continues the first turn's work instead of
-	// forking from HEAD again (MUL-6881). Empty for a task with no durable
+	// forking from HEAD again (ZOPN-6881). Empty for a task with no durable
 	// conversation behind it; those keep the task-scoped branch.
 	//
-	// It is a DISPLAY key: `mul-6881` is what the user recognises in
+	// It is a DISPLAY key: `zopn-6881` is what the user recognises in
 	// `git branch`, and two workspaces can produce the same one. Continuing a
 	// branch is therefore never decided by the name — see WorkspaceID /
 	// AgentID / ConversationID, which are what a branch's recorded owner is
@@ -130,11 +130,11 @@ func (p LocalWorktreeParams) owner() branchOwner {
 }
 
 // localWorktreeConversation names the work line a worktree task belongs to, so
-// every turn of it delivers onto one branch (MUL-6881).
+// every turn of it delivers onto one branch (ZOPN-6881).
 //
 // Two values, because they answer different questions. The key is what the
 // branch is CALLED — the issue identifier is preferred there because it is what
-// the user recognises in `git branch`, agent/j/mul-6881 rather than a uuid
+// the user recognises in `git branch`, agent/j/zopn-6881 rather than a uuid
 // tail. The id is what the branch BELONGS to, and only it decides whether a
 // later task may continue that branch: identifiers are per-workspace and
 // human-chosen, so two workspaces can mint the same one for different issues.
@@ -183,7 +183,7 @@ type LocalWorktree struct {
 	// delivered branch since, and this turn's own baseline sits later still.
 	// Measuring against the older commit let a run reset away everything this
 	// turn replayed and still be recorded as having delivered it, which is how
-	// the user's edits went missing from the turn after (MUL-6881 review).
+	// the user's edits went missing from the turn after (ZOPN-6881 review).
 	BaseCommit string
 	// DirtyBaseCaptured records that the user had uncommitted tracked edits
 	// which were replayed into the worktree.
@@ -1298,7 +1298,7 @@ func snapshotExcludes() []string {
 // branch's snapshot and compared before any later task continues it: the branch
 // NAME carries a human-readable issue key, which the user can also type and
 // which two workspaces can mint identically, so the name alone can never
-// establish that a branch is ours to append to (MUL-6881 review).
+// establish that a branch is ours to append to (ZOPN-6881 review).
 type branchOwner struct {
 	WorkspaceID    string
 	AgentID        string
@@ -1331,7 +1331,7 @@ const (
 // about its name. Owner alone proved only that Zopn once wrote a branch
 // called this, and that stayed true after the user deleted it and created their
 // own under the same name — the next task then continued into their work
-// (MUL-6881 review). Requiring the checkpoint to still be an ancestor of the
+// (ZOPN-6881 review). Requiring the checkpoint to still be an ancestor of the
 // tip is the continuity proof: a branch deleted and recreated, force-moved onto
 // unrelated history, or rebased no longer contains the commit recorded here.
 type branchRecord struct {
@@ -1449,7 +1449,7 @@ type taskBranchPlan struct {
 func (p taskBranchPlan) altName(taskID string) string {
 	if p.conversational {
 		// Task-scoped, and readable next to the conversation branch it forked
-		// from: agent/j/mul-6881-<task>.
+		// from: agent/j/zopn-6881-<task>.
 		return p.name + "-" + taskKey(taskID)
 	}
 	// Already task-scoped, so only a re-run of the same task can collide here.
@@ -1463,16 +1463,16 @@ func (p taskBranchPlan) altName(taskID string) string {
 // "now also fix the caller" and expects the agent to be standing on what it
 // wrote a minute ago. Keying the branch to the task instead gave every turn its
 // own branch forked from HEAD, so turn two started in a tree that did not
-// contain turn one's work and nothing said so (MUL-6881). Per-task env roots
+// contain turn one's work and nothing said so (ZOPN-6881). Per-task env roots
 // stay as they are — sibling tasks still run concurrently, they just deliver
 // onto the branch their conversation owns.
 //
 // Continuing a branch is decided by its recorded OWNER, never by its name.
-// `agent/j/mul-6881` is a name the user can type, another agent of the same
+// `agent/j/zopn-6881` is a name the user can type, another agent of the same
 // display name can produce, and a second workspace can mint for a different
 // issue; appending to any of those would silently mix two lines of work. So a
 // same-named branch we cannot prove is ours pushes this task onto
-// `agent/j/mul-6881-<fingerprint>` — stable for this exact conversation, so its
+// `agent/j/zopn-6881-<fingerprint>` — stable for this exact conversation, so its
 // own follow-ups continue it — and, if that is somehow taken too, onto a
 // task-scoped branch that continues nothing.
 func resolveTaskBranch(gitRoot string, params LocalWorktreeParams, headSHA string, logger *slog.Logger) taskBranchPlan {
@@ -1913,7 +1913,7 @@ func quotedPaths(paths []string) string {
 // second is the one that matters, twice over: recording a plain user commit as
 // the checkpoint is what makes a branch they later recreate there look like
 // ours, and a tip without this turn's starting point no longer carries the
-// snapshot about to be recorded as delivered (MUL-6881 review).
+// snapshot about to be recorded as delivered (ZOPN-6881 review).
 func (w *LocalWorktree) verifyDeliveryPoint(tip string) error {
 	if !w.tracksState {
 		// Nothing will be recorded for this branch, so there is nothing to prove.
@@ -2029,7 +2029,7 @@ func (p *DeliveryProblem) RepairSteps() [][]string {
 //
 // A tip that is an ancestor of BaseCommit is deliberately NOT offered for
 // repair. That is the run resetting back to where the turn started or earlier
-// — the MUL-6881 case, where the user's replayed edits were thrown away — and
+// — the ZOPN-6881 case, where the user's replayed edits were thrown away — and
 // the guard exists to stop exactly that being recorded. Asking the agent to
 // re-commit such a tree on top of the baseline would turn a refused discard
 // into a delivered revert of the user's edits. Repair is only for a tip that
@@ -2106,7 +2106,7 @@ func (w *LocalWorktree) CheckDelivery() *DeliveryProblem {
 // baseline) and wrong for work done on a line that never saw the baseline's
 // content: a detached checkout of the user's HEAD, say, when the baseline holds
 // their uncommitted edits. Delivered on top of the baseline, those files are a
-// silent revert of the edits — the loss MUL-6881 guards against.
+// silent revert of the edits — the loss ZOPN-6881 guards against.
 //
 // So the repair is offered only when the agent's files provably already contain
 // every change BaseCommit made relative to its common ancestor with tip
@@ -2119,7 +2119,7 @@ func (w *LocalWorktree) CheckDelivery() *DeliveryProblem {
 //     theirs = BaseCommit's) must be clean AND leave the agent's file
 //     unchanged — i.e. BaseCommit's change is already in it, and the agent
 //     only added to it. A merge that would change the agent's file means the
-//     change is missing; repairing would deliver its revert (MUL-8139 review).
+//     change is missing; repairing would deliver its revert (ZOPN-8139 review).
 //
 // The agent's side is read from the tree RepairSteps actually commits: Tip's
 // own tree when committedOnly, otherwise the tree `git add -A` would stage.

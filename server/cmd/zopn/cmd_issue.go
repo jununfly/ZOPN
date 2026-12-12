@@ -98,7 +98,7 @@ func resolveTextFlag(cmd *cobra.Command, flagName string) (string, bool, error) 
 // outside the current working directory, unless --allow-external-file is set.
 //
 // Agent task workdirs are isolated per profile and per task; machine-shared
-// scratch paths like /tmp are not. MUL-4252 traced a cross-environment context
+// scratch paths like /tmp are not. ZOPN-4252 traced a cross-environment context
 // leak to exactly this gap: a quick-create run wrote its description to a fixed
 // /tmp/desc.md, the write silently failed because a *different* environment's
 // run had left a stale file there minutes earlier, and --description-file then
@@ -319,8 +319,8 @@ var issueEditDescriptionCmd = &cobra.Command{
 		"The edit lands wherever that text is, even while people are editing the description live; " +
 		"it fails, with nothing written, only when the quoted text is gone or, without --replace-all, appears more than once. " +
 		"Prefer this over `issue update --description*` for changing part of a description.",
-	Example: `  zopn issue edit-description MUL-123 --old "Status: draft" --new "Status: ready"
-  zopn issue edit-description MUL-123 --old-file old.md --new-file new.md`,
+	Example: `  zopn issue edit-description ZOPN-123 --old "Status: draft" --new "Status: ready"
+  zopn issue edit-description ZOPN-123 --old-file old.md --new-file new.md`,
 	Args: exactArgs(1),
 	RunE: runIssueEditDescription,
 }
@@ -570,7 +570,7 @@ var issueSearchCmd = &cobra.Command{
 }
 
 // validIssueStatuses are the 7 BUILT-IN status keys, present in every
-// workspace. Since MUL-6243 a workspace may define additional custom statuses,
+// workspace. Since ZOPN-6243 a workspace may define additional custom statuses,
 // so this is the list shown in help text and error messages, not the set of
 // accepted values — see validateIssueStatus.
 var validIssueStatuses = []string{
@@ -630,7 +630,7 @@ var directionalIssueSortColumns = func() []string {
 
 // validateIssueStatus checks the shape of a status key, not its membership.
 //
-// Since MUL-6243 a workspace can define custom statuses, so the CLI cannot know
+// Since ZOPN-6243 a workspace can define custom statuses, so the CLI cannot know
 // the valid set without a round trip. It validates the format locally — that
 // still catches the common typo classes instantly and offline — and lets the
 // server reject an unknown key, which it does with a 400 listing that
@@ -741,7 +741,7 @@ func init() {
 	issueCreateCmd.Flags().String("description", "", "Issue description (preserves literal text. Use --description-stdin or --description-file for multi-line input)")
 	issueCreateCmd.Flags().Bool("description-stdin", false, "Read issue description from stdin (preserves multi-line content verbatim)")
 	issueCreateCmd.Flags().String("description-file", "", "Read issue description from a UTF-8 file (preserves multi-line content verbatim; use this on Windows when stdin piping mangles non-ASCII bytes). The path must be inside the current working directory unless --allow-external-file is set.")
-	issueCreateCmd.Flags().Bool("allow-external-file", false, "Allow --description-file / --attachment to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (MUL-4252).")
+	issueCreateCmd.Flags().Bool("allow-external-file", false, "Allow --description-file / --attachment to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (ZOPN-4252).")
 	issueCreateCmd.Flags().String("status", "", "Issue status")
 	issueCreateCmd.Flags().String("priority", "", "Issue priority")
 	issueCreateCmd.Flags().String("pr-auto-complete", "", "Change status when linked PRs merge: on or off (saved atomically on supported servers)")
@@ -766,7 +766,7 @@ func init() {
 	issueUpdateCmd.Flags().Bool("description-stdin", false, "Read new description from stdin (preserves multi-line content verbatim)")
 	issueUpdateCmd.Flags().String("description-file", "", "Read new description from a UTF-8 file (preserves multi-line content verbatim; use this on Windows when stdin piping mangles non-ASCII bytes). The path must be inside the current working directory unless --allow-external-file is set.")
 	issueUpdateCmd.Flags().Int64("description-base-revision", 0, "The description_revision `N` from zopn issue get that your new description was written from. Changes made since then are merged in when live description editing is on and the update changes nothing else (no other field flags or --attachment), and the update is refused only where both changed the same paragraphs; otherwise the update is refused if the description changed at all. Without it the description is replaced as given.")
-	issueUpdateCmd.Flags().Bool("allow-external-file", false, "Allow --description-file / --attachment to read a path outside the current working directory. Off by default so a stale temp file from another run/environment can't be picked up (MUL-4252).")
+	issueUpdateCmd.Flags().Bool("allow-external-file", false, "Allow --description-file / --attachment to read a path outside the current working directory. Off by default so a stale temp file from another run/environment can't be picked up (ZOPN-4252).")
 	issueUpdateCmd.Flags().StringArray("attachment", nil, "Local file path to attach (one literal path per flag; repeat --attachment for multiple files); references are appended to the end of the description, except where the description already links the same path (e.g. ![shot](./a.png)), which is rewritten to the uploaded file in place")
 	issueUpdateCmd.Flags().String("status", "", "New status")
 	issueUpdateCmd.Flags().String("priority", "", "New priority")
@@ -782,7 +782,7 @@ func init() {
 	issueUpdateCmd.Flags().Int("stage", 0, "Stage ordinal (>=1) for this sub-issue; see `issue create --stage`")
 	issueUpdateCmd.Flags().Float64("position", 0, "Ordering position within the board column (lower sorts first); prefer `issue reorder` for relative moves")
 	issueUpdateCmd.Flags().Bool("no-start", false, "Apply the update without starting an agent run")
-	issueUpdateCmd.Flags().String("duplicate-of", "", "Mark the issue as a duplicate of this original issue (key like MUL-123, or full UUID) and cancel it; --status, if given, must be cancelled, and description/attachment changes must go in a separate update")
+	issueUpdateCmd.Flags().String("duplicate-of", "", "Mark the issue as a duplicate of this original issue (key like ZOPN-123, or full UUID) and cancel it; --status, if given, must be cancelled, and description/attachment changes must go in a separate update")
 	issueUpdateCmd.Flags().String("output", "json", "Output format: table or json")
 
 	// issue edit-description
@@ -795,7 +795,7 @@ func init() {
 
 	// issue status
 	issueStatusCmd.Flags().Bool("no-start", false, "Change status without starting an agent run")
-	issueStatusCmd.Flags().String("duplicate-of", "", "Mark the issue as a duplicate of this original issue (key like MUL-123, or full UUID); the status must be cancelled")
+	issueStatusCmd.Flags().String("duplicate-of", "", "Mark the issue as a duplicate of this original issue (key like ZOPN-123, or full UUID); the status must be cancelled")
 	issueStatusCmd.Flags().String("output", "table", "Output format: table or json")
 
 	// issue delete
@@ -853,7 +853,7 @@ func init() {
 	issueCommentAddCmd.Flags().String("content", "", "Comment content (preserves literal text. Use --content-stdin or --content-file for multi-line input)")
 	issueCommentAddCmd.Flags().Bool("content-stdin", false, "Read comment content from stdin (preserves multi-line content verbatim)")
 	issueCommentAddCmd.Flags().String("content-file", "", "Read comment content from a UTF-8 file (preserves multi-line content verbatim; use this on Windows when stdin piping mangles non-ASCII bytes). The path must be inside the current working directory unless --allow-external-file is set.")
-	issueCommentAddCmd.Flags().Bool("allow-external-file", false, "Allow --content-file / --attachment to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (MUL-4252).")
+	issueCommentAddCmd.Flags().Bool("allow-external-file", false, "Allow --content-file / --attachment to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (ZOPN-4252).")
 	issueCommentAddCmd.Flags().String("parent", "", "Parent comment ID to reply under. A comment-triggered agent run must reply under its trigger comment; omitting --parent to post a top-level comment is rejected")
 	issueCommentAddCmd.Flags().StringArray("attachment", nil, "File path to attach (one literal path per flag; repeat --attachment for multiple files). To show an image at a specific spot, reference the same path in the content (e.g. ![shot](./a.png)); that link is rewritten to the uploaded file before posting. Non-image files, HTML included, show as file cards that open in the viewer; to render a chart inside the comment, put a ```html or ```mermaid block in the content instead")
 	issueCommentAddCmd.Flags().StringSlice("steer", nil, "Run ID (full UUID or short prefix) whose in-progress turn should receive this comment instead of a follow-up run (repeatable)")
@@ -865,7 +865,7 @@ func init() {
 	issueCommentUpdateCmd.Flags().String("content", "", "New comment content (preserves literal text. Use --content-stdin or --content-file for multi-line input)")
 	issueCommentUpdateCmd.Flags().Bool("content-stdin", false, "Read new comment content from stdin (preserves multi-line content verbatim)")
 	issueCommentUpdateCmd.Flags().String("content-file", "", "Read new comment content from a UTF-8 file (preserves multi-line content verbatim; use this on Windows when stdin piping mangles non-ASCII bytes). The path must be inside the current working directory unless --allow-external-file is set.")
-	issueCommentUpdateCmd.Flags().Bool("allow-external-file", false, "Allow --content-file to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (MUL-4252).")
+	issueCommentUpdateCmd.Flags().Bool("allow-external-file", false, "Allow --content-file to read a path outside the current working directory. Off by default so a stale file from another run/environment can't be picked up (ZOPN-4252).")
 	issueCommentUpdateCmd.Flags().Int64("expected-revision", 0, "Current positive comment revision from issue comment list <issue-id> --thread <comment-id> --full --output json (required; prevents overwriting a concurrent edit)")
 	issueCommentUpdateCmd.Flags().String("output", "json", "Output format: table or json")
 
@@ -1613,7 +1613,7 @@ func runIssueChildren(cmd *cobra.Command, args []string) error {
 // workspace can define its own statuses, and one in the `done` category must
 // count as done here or an agent reads the wrong progress. Falls back to the
 // raw status when the field is absent, so an older backend still reports the
-// built-in statuses correctly. (MUL-6243)
+// built-in statuses correctly. (ZOPN-6243)
 func isTerminalChildIssue(c map[string]any) bool {
 	status := strVal(c, "status_category")
 	if status == "" {
@@ -1632,7 +1632,7 @@ func isHTTPURL(path string) bool {
 }
 
 // ensureAttachmentWithinWorkdir applies the same workdir containment guard as
-// --description-file / --content-file (MUL-4252) to a local --attachment path.
+// --description-file / --content-file (ZOPN-4252) to a local --attachment path.
 // An agent that writes a chart/report to a machine-shared path like /tmp and
 // then attaches it could otherwise pick up another run's — possibly another
 // workspace's — stale file (the image version of the /tmp/desc.md leak). URL
@@ -1673,7 +1673,7 @@ type pendingAttachment struct {
 
 // collectLocalAttachments validates and reads ALL local --attachment paths up
 // front, before any upload. URL-shaped values are warned and skipped (the API
-// only accepts local paths). Each remaining path is run through the MUL-4252
+// only accepts local paths). Each remaining path is run through the ZOPN-4252
 // workdir guard and read into memory; the first invalid or unreadable path
 // returns an error with nothing uploaded. Both `issue create` and
 // `comment add` share this so an invalid attachment can never leave an earlier
@@ -1970,7 +1970,7 @@ func runIssueCreate(cmd *cobra.Command, _ []string) error {
 	// the description editor bind exactly what the body references). Uploading
 	// after the create, as this used to, stored the file with an `issue_id` and
 	// left the description untouched, so it rendered nowhere on web, desktop or
-	// mobile (MUL-7600 / #8692). Uploading first also removes the old
+	// mobile (ZOPN-7600 / #8692). Uploading first also removes the old
 	// partial-success state: a failure here means no issue was created, so the
 	// retry is safe and cannot duplicate.
 	uploaded := make([]cli.AttachmentResponse, 0, len(pending))
@@ -2547,7 +2547,7 @@ func runIssueStatus(cmd *cobra.Command, args []string) error {
 
 // duplicateOfFlag returns the --duplicate-of reference, or "" when the flag is
 // unset. A duplicate is a cancelled issue that remembers its original
-// (MUL-7349): the server cancels the issue along with the mark and rejects
+// (ZOPN-7349): the server cancels the issue along with the mark and rejects
 // any other status, so that combination fails here before any request.
 func duplicateOfFlag(cmd *cobra.Command, status string, statusSet bool) (string, error) {
 	if !cmd.Flags().Changed("duplicate-of") {
@@ -2556,7 +2556,7 @@ func duplicateOfFlag(cmd *cobra.Command, status string, statusSet bool) (string,
 	ref, _ := cmd.Flags().GetString("duplicate-of")
 	ref = strings.TrimSpace(ref)
 	if ref == "" {
-		return "", fmt.Errorf("--duplicate-of requires the original issue's key (e.g. MUL-123) or full UUID")
+		return "", fmt.Errorf("--duplicate-of requires the original issue's key (e.g. ZOPN-123) or full UUID")
 	}
 	if statusSet && status != "cancelled" {
 		return "", fmt.Errorf("--duplicate-of cancels the issue, so the status must be cancelled, not %q", status)
@@ -3122,7 +3122,7 @@ func runIssueCommentAdd(cmd *cobra.Command, args []string) error {
 	// everything up front means a later invalid path (external / symlink escape
 	// caught by the workdir guard) aborts the call with ZERO uploads, instead
 	// of leaving an earlier file uploaded as an orphaned issue attachment while
-	// the comment is never posted (which would duplicate on retry — MUL-4252).
+	// the comment is never posted (which would duplicate on retry — ZOPN-4252).
 	pending, err := collectLocalAttachments(cmd, attachments)
 	if err != nil {
 		return err
@@ -3975,7 +3975,7 @@ type assigneeMatch struct {
 // (`memberOrAgentKinds`) — the DB CHECK on `project.lead_type` and the
 // `isWorkspaceEntity` switch in the subscriber handler both reject `squad`,
 // so resolving to (squad, ...) for those callers would surface as a 500 /
-// 403 instead of a clean CLI-side resolution error (MUL-2165 follow-up).
+// 403 instead of a clean CLI-side resolution error (ZOPN-2165 follow-up).
 type assigneeKinds struct {
 	member, agent, squad bool
 }
@@ -3983,7 +3983,7 @@ type assigneeKinds struct {
 var (
 	issueAssigneeKinds = assigneeKinds{member: true, agent: true, squad: true}
 	memberOrAgentKinds = assigneeKinds{member: true, agent: true}
-	// Actor property values are members only (MUL-6286).
+	// Actor property values are members only (ZOPN-6286).
 	memberOnlyKinds = assigneeKinds{member: true}
 )
 
@@ -4112,7 +4112,7 @@ func resolveAssignee(ctx context.Context, client *cli.APIClient, name string, ki
 	// (the leader agent then coordinates delegation), so squad names must
 	// resolve here too for issue-assignee callers — otherwise a user saying
 	// "assign to <SquadName>" silently falls through and the autopilot
-	// prompt emits "Unrecognized assignee: <SquadName>" (MUL-2165). Callers
+	// prompt emits "Unrecognized assignee: <SquadName>" (ZOPN-2165). Callers
 	// whose target schema is member-or-agent only (project lead, subscriber)
 	// must opt out via `kinds.squad = false`.
 	if kinds.squad {
@@ -4380,7 +4380,7 @@ func truncateID(id string) string {
 // prescribes are dominated by exactly this metadata (56% of a
 // --roots-only --summary scan, 21% of a --thread --tail read, measured on
 // a production issue), and it compounds through the prompt-cache prefix
-// (#5999 follow-up, MUL-5442).
+// (#5999 follow-up, ZOPN-5442).
 func compactComments(comments []map[string]any) {
 	for _, c := range comments {
 		delete(c, "issue_id")

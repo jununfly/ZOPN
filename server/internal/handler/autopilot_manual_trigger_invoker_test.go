@@ -13,7 +13,7 @@ import (
 // the CLI running inside a task, or an A2A call — that human is the agent's run
 // ORIGINATOR, not the runtime owner whose token authenticated the request.
 //
-// The regression these tests exist for (#8078): MUL-6951 replaced the
+// The regression these tests exist for (#8078): ZOPN-6951 replaced the
 // trigger-independent creator gate with one that resolves the FIRING TRIGGER's
 // creator whenever the actor is not a member. A manual trigger supplies no
 // trigger by construction, so every agent-initiated "run now" resolved no

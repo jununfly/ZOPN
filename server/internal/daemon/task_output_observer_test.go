@@ -26,7 +26,7 @@ func TestShouldRetireSilentResume(t *testing.T) {
 		wasSilent bool
 		want      bool
 	}{
-		// MUL-8188: resumed, cancelled by hand after minutes of nothing.
+		// ZOPN-8188: resumed, cancelled by hand after minutes of nothing.
 		{"cancelled silent resume", "cancelled", "ses_broken", long, true, true},
 		{"aborted silent resume", "aborted", "ses_broken", long, true, true},
 		// An ordinary early cancel keeps the conversation.
@@ -115,7 +115,7 @@ func TestTaskOutputObserver(t *testing.T) {
 // asked for: a resume starts, the host sleeps for an hour (wall time passes,
 // awake time does not), the user wakes it and cancels within a minute. That
 // run was silent for one awake minute, not 61, and must not retire a healthy
-// session. Mirrors the idle-watchdog fix (MUL-7851 / #9201).
+// session. Mirrors the idle-watchdog fix (ZOPN-7851 / #9201).
 func TestTaskOutputObserverIgnoresHostSleep(t *testing.T) {
 	t.Parallel()
 
@@ -147,7 +147,7 @@ func TestTaskOutputObserverDefaultsToAwakeClock(t *testing.T) {
 }
 
 // TestHandleTask_CancelAckCarriesRetiredSession pins the delivery half of
-// MUL-8188: the session runTask retired must reach the server on the
+// ZOPN-8188: the session runTask retired must reach the server on the
 // poll-cancelled path, the only terminal channel a cancelled task has.
 func TestHandleTask_CancelAckCarriesRetiredSession(t *testing.T) {
 	t.Parallel()

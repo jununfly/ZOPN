@@ -9,7 +9,7 @@ import (
 
 // Delivery is how much of an issue one member's subscription to it delivers.
 // The notification fanout narrows by it, and the subscriber list reports it so
-// clients show the tier without re-deriving these rules (MUL-9360).
+// clients show the tier without re-deriving these rules (ZOPN-9360).
 type Delivery string
 
 const (
@@ -25,7 +25,7 @@ const (
 
 // OthersIssuesPref is the preference key for how much of SOMEONE ELSE'S issue
 // reaches a member who is only passively subscribed to it. Absent or
-// "key_updates" applies the bystander tier; "all" turns it off (MUL-9343).
+// "key_updates" applies the bystander tier; "all" turns it off (ZOPN-9343).
 const OthersIssuesPref = "others_issues"
 
 // bystanderReasons are the subscription reasons a member picks up as a side

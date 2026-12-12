@@ -50,7 +50,7 @@ describe("schema-only extensions", () => {
     const markdown = [
       "# Title",
       "",
-      "Some **bold** and ==highlight== with [@Ada](mention://member/u1) and [MUL-1](mention://issue/i1).",
+      "Some **bold** and ==highlight== with [@Ada](mention://member/u1) and [ZOPN-1](mention://issue/i1).",
       "",
       "- [ ] task",
       "- [x] done",

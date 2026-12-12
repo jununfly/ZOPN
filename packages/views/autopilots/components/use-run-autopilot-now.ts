@@ -20,7 +20,7 @@ export function useRunAutopilotNow() {
       try {
         const run = await triggerAutopilot.mutateAsync(autopilotId);
         // Manual "run now" returns 200 even when admission blocks the run, so the
-        // toast is driven by the run's domain status, not the HTTP 2xx (MUL-4525).
+        // toast is driven by the run's domain status, not the HTTP 2xx (ZOPN-4525).
         // Success is a whitelist (issue_created/running) — a skipped run warns, a
         // failed or unknown/future status errors — never a false "triggered".
         const kind = runNowToastKind(run?.status);
@@ -43,7 +43,7 @@ export function useRunAutopilotNow() {
           return;
         }
         // Only a 4xx message is written for the user; a 5xx one is internal
-        // server detail (MUL-6472), so an unclassified dispatch failure shows the
+        // server detail (ZOPN-6472), so an unclassified dispatch failure shows the
         // localized generic sentence instead of the raw body.
         toast.error(clientErrorMessage(e) || t(($) => $.detail.toast_trigger_failed));
       }

@@ -1,6 +1,6 @@
 /**
  * Why someone is subscribed to an issue. `delegated` means an agent created
- * the issue on this member's behalf (MUL-5483) — they never touched it
+ * the issue on this member's behalf (ZOPN-5483) — they never touched it
  * themselves, so the UI has to explain the subscription, and delivery for it
  * is narrower than for the direct reasons.
  *
@@ -25,8 +25,8 @@ export type IssueSubscriberReason =
 /**
  * How much of the issue a member subscription actually delivers, as the
  * server's notification fanout decides it. `key_updates` is the bystander
- * tier on someone else's issue (MUL-9343); `delegated` is the tier of an issue
- * an agent created on the member's behalf (MUL-5483).
+ * tier on someone else's issue (ZOPN-9343); `delegated` is the tier of an issue
+ * an agent created on the member's behalf (ZOPN-5483).
  */
 export type IssueSubscriberDelivery = "all" | "key_updates" | "delegated";
 

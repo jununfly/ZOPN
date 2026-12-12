@@ -23,7 +23,7 @@ export type UpgradeBadgeFeature = Extract<
 >;
 
 /**
- * The "Business" badge beside a locked paid option (MUL-9416). It is its own
+ * The "Business" badge beside a locked paid option (ZOPN-9416). It is its own
  * focusable button, never part of the option's label, and opens a card that
  * says what the feature is and how to get it: owners and admins go to
  * Billing, other members are told to ask an admin.

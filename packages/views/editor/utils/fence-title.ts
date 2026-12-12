@@ -1,7 +1,7 @@
 /**
  * The `title` attribute of a fence info string — ```html title="Weekly p95"
- * (MUL-7649). The read-only renderers read it; the editable block's title bar
- * reads and writes it (MUL-9760).
+ * (ZOPN-7649). The read-only renderers read it; the editable block's title bar
+ * reads and writes it (ZOPN-9760).
  */
 
 const TITLE_RE = /(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|(\S+))/;

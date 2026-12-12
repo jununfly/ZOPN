@@ -59,7 +59,7 @@ function renderPicker(
   return { ...utils, onChange };
 }
 
-describe("AccessPicker owner-only editing (MUL-3963)", () => {
+describe("AccessPicker owner-only editing (ZOPN-3963)", () => {
   beforeEach(() => cleanup());
   afterEach(() => cleanup());
 
@@ -212,7 +212,7 @@ describe("AccessPicker owner-only editing (MUL-3963)", () => {
   });
 });
 
-describe("AccessPicker on a plan without member access (MUL-9491)", () => {
+describe("AccessPicker on a plan without member access (ZOPN-9491)", () => {
   beforeEach(() => cleanup());
   afterEach(() => cleanup());
 
@@ -264,7 +264,7 @@ describe("AccessPicker on a plan without member access (MUL-9491)", () => {
   });
 });
 
-describe("AccessPicker with a locked member pool (bulk edit, MUL-9491)", () => {
+describe("AccessPicker with a locked member pool (bulk edit, ZOPN-9491)", () => {
   afterEach(() => cleanup());
 
   it("offers only the pool's people while adding is locked", () => {

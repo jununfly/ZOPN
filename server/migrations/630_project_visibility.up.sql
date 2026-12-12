@@ -1,4 +1,4 @@
--- MUL-8472: private projects. 'workspace' keeps today's behavior (every
+-- ZOPN-8472: private projects. 'workspace' keeps today's behavior (every
 -- workspace member sees the project and its issues); 'private' limits it to
 -- project_member rows plus workspace owners/admins.
 --

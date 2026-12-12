@@ -54,7 +54,7 @@ func wantProblem(t *testing.T, err error, problem string) {
 	}
 }
 
-// The two shapes that hid MUL-9920's bugs.
+// The two shapes that hid ZOPN-9920's bugs.
 func TestCheckRejectsFieldsComposioDoesNotReturn(t *testing.T) {
 	listed := composiotest.Example(t, "GET /toolkits", nil)
 	listed["items"].([]any)[0].(map[string]any)["categories"] = []any{"Developer Tools"}

@@ -1,4 +1,4 @@
--- Live co-editing of issue descriptions (MUL-9778).
+-- Live co-editing of issue descriptions (ZOPN-9778).
 --
 -- description_revision counts changes to the description alone. Live saves
 -- and merges are checked against it instead of the issue-wide revision, which

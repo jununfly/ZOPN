@@ -139,7 +139,7 @@ export function createAuthStore(options: AuthStoreOptions) {
      * exactly the state a cold boot with a dead token lands in, so the shell
      * unmounts and the app shows the login page instead of staying up while
      * every request fails with an auth error the user cannot act on
-     * (MUL-7028).
+     * (ZOPN-7028).
      *
      * No server round-trip: the credential is already dead, and `/auth/logout`
      * would be one more request to answer a 401 with. Idempotent, because a

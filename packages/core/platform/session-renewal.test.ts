@@ -308,7 +308,7 @@ describe("createSessionRenewal", () => {
     vi.mocked(Date.now).mockRestore();
   });
 
-  // MUL-7028 made session teardown clear every client-side store — drafts,
+  // ZOPN-7028 made session teardown clear every client-side store — drafts,
   // tab layout, the Query cache. A renewal that treats a network blip as the
   // end of the session would fire all of that on a flaky connection.
   it.each([
@@ -408,7 +408,7 @@ describe("createSessionRenewal", () => {
   // otherwise fail on every launch and every backoff retry, and each failure
   // shows up as an error in the Next.js dev overlay.
   it.each([
-    ["personal access token", `mul_${"a".repeat(40)}`],
+    ["personal access token", `zopn_${"a".repeat(40)}`],
     ["agent task token", `mat_${"b".repeat(40)}`],
     ["cloud-node PAT", `mcn_${"c".repeat(40)}`],
   ])("never asks to renew a %s", async (_name, token) => {
@@ -428,7 +428,7 @@ describe("createSessionRenewal", () => {
   // The decision is made per attempt, not once: signing in with a real session
   // after a PAT was in play must start renewing it.
   it("renews once the stored credential becomes a session", async () => {
-    const h = makeHarness(`mul_${"a".repeat(40)}`);
+    const h = makeHarness(`zopn_${"a".repeat(40)}`);
     h.api.refreshSession.mockResolvedValue(renewedResponse(SESSION_V2));
     const renewal = renewalFor(h);
 
@@ -467,7 +467,7 @@ describe("isRenewableSessionToken", () => {
   });
 
   it.each([
-    ["a personal access token", `mul_${"a".repeat(40)}`],
+    ["a personal access token", `zopn_${"a".repeat(40)}`],
     ["an agent task token", `mat_${"b".repeat(40)}`],
     ["a cloud-node PAT", `mcn_${"c".repeat(40)}`],
     ["an empty string", ""],

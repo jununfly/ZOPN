@@ -33,7 +33,7 @@ function readThemeSignature(): string {
  * dialog's scroll lock writes `overflow` into that `style` on every open and
  * close, and taking it for a theme switch re-rendered every diagram on the
  * page — on close, a long task that stalled the dialog's exit and made the
- * page flash (MUL-7760).
+ * page flash (ZOPN-7760).
  */
 export function useThemeVersion(): number {
   const [themeVersion, setThemeVersion] = useState(0);

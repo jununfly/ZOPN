@@ -7,7 +7,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// An autopilot bound to a private project (MUL-8472) must not run for a human
+// An autopilot bound to a private project (ZOPN-8472) must not run for a human
 // who cannot see the project: create_issue used to file the issue into it and
 // only then have the enqueue refuse, and run_only handed the project's context
 // to a run with no check at all.

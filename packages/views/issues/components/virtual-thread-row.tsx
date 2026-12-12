@@ -17,7 +17,7 @@ const VIRTUALIZE_MIN_ROWS = 30;
  * Thread Markdown, in characters, past which a shorter thread virtualizes too.
  * The timeline's Virtuoso treats a whole thread as one item, so a few dozen
  * long agent replies mount in one synchronous commit as soon as the thread
- * nears the viewport. MUL-9409: 28 rows / ~59k characters / ~48k px stayed
+ * nears the viewport. ZOPN-9409: 28 rows / ~59k characters / ~48k px stayed
  * blank for ~0.7s on scroll-up. Rendered replies run roughly 0.8px per
  * character, so 12k characters is ~10k px — several viewports of content.
  */

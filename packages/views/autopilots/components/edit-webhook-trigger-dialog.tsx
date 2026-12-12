@@ -89,7 +89,7 @@ function EditWebhookTriggerDialogBody({
     try {
       // Only the fields that moved. A changed filter list or enabled flag is a
       // substantive edit server-side (rule version + accountability move to the
-      // saver, MUL-4302), so a rename must not carry them along. The list is
+      // saver, ZOPN-4302), so a rename must not carry them along. The list is
       // sent whole: an empty array clears the filters and accepts every event.
       await updateTrigger.mutateAsync({
         autopilotId,

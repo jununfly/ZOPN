@@ -190,7 +190,7 @@ func requireWorktreeCapableDaemon(w http.ResponseWriter, r *http.Request, q *db.
 	// Same signal the claim gate uses: what the daemon advertised, recorded on
 	// its runtime row at registration. Version numbers cannot answer this — a
 	// dev-built daemon reports a git-describe string that the version floor
-	// deliberately exempts (MUL-5707).
+	// deliberately exempts (ZOPN-5707).
 	if daemonAdvertisesWorktree(runtimes, ref.DaemonID) {
 		return true
 	}
@@ -1000,7 +1000,7 @@ func (c claimProjectContext) applyTo(resp *AgentTaskResponse) {
 //     preserve the task for redelivery; collapsing it into the workspace-repo
 //     fallback is what lets a transient DB error silently run an agent against
 //     the wrong repository (the same rule the chat-input load follows,
-//     MUL-4351).
+//     ZOPN-4351).
 //   - A project that resolves to no row IS "no project": the reference is stale,
 //     deleted, or points outside this workspace, and the claim degrades to
 //     workspace context.

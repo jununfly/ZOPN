@@ -14,7 +14,7 @@ import (
 // actually invoke is the directory slug writeSkillFiles lays down —
 // sanitizeSkillName of the same field. A workspace skill's Name is its human
 // display name ("PR review"), so listing it verbatim hands the model an
-// identifier that does not resolve (MUL-5529).
+// identifier that does not resolve (ZOPN-5529).
 //
 // Slugs come from resolveSkillSlugs over the *unfiltered* batch, because
 // writeSkillFiles lays down every skill — including the ones hidden here — and

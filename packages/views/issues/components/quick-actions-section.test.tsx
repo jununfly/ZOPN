@@ -4,7 +4,7 @@ import type { QuickAction } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 import { QuickActionsMenu, QuickActionsSection } from "./quick-actions-section";
 
-// The section's contract (MUL-5465) is mostly about being HONEST with the
+// The section's contract (ZOPN-5465) is mostly about being HONEST with the
 // user, so these tests target exactly that: what gets offered, and what the
 // result claims happened.
 //

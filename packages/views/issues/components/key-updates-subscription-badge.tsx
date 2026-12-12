@@ -17,7 +17,7 @@ import { useNavigation } from "../../navigation";
 
 /**
  * Says that this issue reaches the viewer as key updates only — someone
- * else's issue they follow passively (MUL-9343) — and offers the way back to
+ * else's issue they follow passively (ZOPN-9343) — and offers the way back to
  * every event for this one issue. The tier is the server's `delivery` for the
  * viewer's subscription; without one it renders nothing.
  */

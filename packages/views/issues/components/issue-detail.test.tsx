@@ -789,7 +789,7 @@ function renderIssueDetail(issueId = "issue-1") {
  * statuses resolve to their real name, category and color. Seeding the query
  * (rather than stubbing the hook) keeps the shipped resolvers in the path; the
  * generous staleTime on the catalog query means it is never refetched. Every
- * other test runs without it — the cold-catalog case. (MUL-6243)
+ * other test runs without it — the cold-catalog case. (ZOPN-6243)
  */
 function renderIssueDetailWithStatusCatalog(
   entries: IssueStatusEntry[],
@@ -850,7 +850,7 @@ function hasHighlightedCommentBackground(root: ParentNode | null): boolean {
 // ---------------------------------------------------------------------------
 
 
-// Timeline thread rows render inside a stable wrapper (MUL-9409), so row order
+// Timeline thread rows render inside a stable wrapper (ZOPN-9409), so row order
 // and adjacency are compared at the wrapper level.
 function threadRow(el: Element): Element {
   return el.closest("[data-thread-row]") ?? el;
@@ -910,7 +910,7 @@ describe("IssueDetail (shared)", () => {
     }));
   });
 
-  it("counts comment files as deliverables, a re-upload once as v2, never the description's (MUL-7649)", async () => {
+  it("counts comment files as deliverables, a re-upload once as v2, never the description's (ZOPN-7649)", async () => {
     const file = (id: string, over: Partial<Attachment>): Attachment => ({
       id,
       workspace_id: "ws-1",
@@ -1019,7 +1019,7 @@ describe("IssueDetail (shared)", () => {
     await waitFor(() => expect(scrollIntoViewIndexSpy.mock.calls.length).toBeGreaterThan(jumps));
   });
 
-  it("finds text in comments the timeline has not mounted, without mounting the history (MUL-9538)", async () => {
+  it("finds text in comments the timeline has not mounted, without mounting the history (ZOPN-9538)", async () => {
     mockVirtualWindow.enabled = true;
     const history = Array.from({ length: 40 }, (_, index) => ({
       ...mockTimeline[0]!, id: `history-${index}`, parent_id: null, source_task_id: undefined,
@@ -1303,7 +1303,7 @@ describe("IssueDetail (shared)", () => {
     // ContentEditor drops pending debounced updates on unmount by default
     // (so cancelled comment drafts aren't resurrected), and only this
     // explicit opt-in keeps a paste-then-close from losing the image
-    // markdown and its attachment_ids bind (MUL-3254). The flush behavior
+    // markdown and its attachment_ids bind (ZOPN-3254). The flush behavior
     // itself is covered in content-editor.test.tsx; this pins the wiring.
     renderIssueDetail();
 
@@ -2162,7 +2162,7 @@ describe("IssueDetail (shared)", () => {
     expect(container.querySelector(`#comment-${root.id}`)?.querySelector(`[data-run-id="${second.id}"]`)).not.toBeNull();
   });
 
-  // MUL-7628: Elon was asked first but replied last; his review used to render
+  // ZOPN-7628: Elon was asked first but replied last; his review used to render
   // under the request, above the rest of the thread.
   it("orders thread replies by send time and quotes the request a late reply answers", async () => {
     const root = mockTimeline[0]!;
@@ -2242,7 +2242,7 @@ describe("IssueDetail (shared)", () => {
     await waitFor(() => expect(block.className).toContain(highlightedCommentBackgroundClass));
   });
 
-  describe("jumping from a pinned row (MUL-10636)", () => {
+  describe("jumping from a pinned row (ZOPN-10636)", () => {
     const pin = { pinned_at: "2026-01-19T00:00:00Z", pinned_by_type: "member", pinned_by_id: "user-1" } as const;
 
     it("unfolds a resolved reply of a run that had no input", async () => {
@@ -2285,7 +2285,7 @@ describe("IssueDetail (shared)", () => {
     });
   });
 
-  describe("a run's failure notice (MUL-7692)", () => {
+  describe("a run's failure notice (ZOPN-7692)", () => {
     const failedRun = (overrides: Partial<AgentTask> = {}): AgentTask => ({
       id: "4a2e8d1c-7f9b-4e2a-9c1d-123456789abc", agent_id: "agent-1", runtime_id: "runtime-1", issue_id: "issue-1",
       status: "failed", failure_reason: "cancelled", error: "task cancelled by server", priority: 0,
@@ -2348,7 +2348,7 @@ describe("IssueDetail (shared)", () => {
       expectStatedOnce(container.querySelector("#comment-failure-notice") as HTMLElement);
     });
 
-    // A task_failed notification names the task (MUL-9340); the run renders
+    // A task_failed notification names the task (ZOPN-9340); the run renders
     // under its notice's id when it left one, and under the task id otherwise.
     describe("lands a failed run's notification", () => {
       const taskId = failedRun().id;
@@ -2558,7 +2558,7 @@ describe("IssueDetail (shared)", () => {
         id: "comment-child-done",
         actor_type: "system",
         actor_id: "00000000-0000-0000-0000-000000000000",
-        content: "Sub-issue MUL-123 is done.",
+        content: "Sub-issue ZOPN-123 is done.",
         parent_id: null,
         created_at: "2026-01-18T00:00:00Z",
         updated_at: "2026-01-18T00:00:00Z",
@@ -2568,7 +2568,7 @@ describe("IssueDetail (shared)", () => {
 
     renderIssueDetail();
 
-    await screen.findByText("Sub-issue MUL-123 is done.");
+    await screen.findByText("Sub-issue ZOPN-123 is done.");
     expect(screen.queryByRole("button", { name: "Retry run" })).not.toBeInTheDocument();
   });
 
@@ -2784,7 +2784,7 @@ describe("IssueDetail (shared)", () => {
   it("keeps a non-trailing 3+ block collapsed even when it holds a squad handoff", async () => {
     // A handoff is posted as a comment that names the next owner, and the
     // header shows who holds the issue now, so an older 3+ block with a handoff
-    // folds like any other (#11908, MUL-10723).
+    // folds like any other (#11908, ZOPN-10723).
     mockApiObj.listTimeline.mockResolvedValue([
       {
         type: "activity",
@@ -2850,7 +2850,7 @@ describe("IssueDetail (shared)", () => {
     });
   });
 
-  // Duplicate marks (MUL-7349) name another issue; the identifier is a link
+  // Duplicate marks (ZOPN-7349) name another issue; the identifier is a link
   // to it, and a mark removed because its original was deleted is plain text.
   it("links a duplicate mark to the issue it names", async () => {
     mockApiObj.listTimeline.mockResolvedValue([
@@ -2860,7 +2860,7 @@ describe("IssueDetail (shared)", () => {
         actor_type: "member",
         actor_id: "user-1",
         action: "duplicate_marked",
-        details: { original_id: "issue-9", original_identifier: "MUL-9" },
+        details: { original_id: "issue-9", original_identifier: "ZOPN-9" },
         created_at: "2026-01-16T00:00:00Z",
       },
       {
@@ -2869,7 +2869,7 @@ describe("IssueDetail (shared)", () => {
         actor_type: "member",
         actor_id: "user-1",
         action: "duplicate_unmarked",
-        details: { original_id: "issue-8", original_identifier: "MUL-8", reason: "original_deleted" },
+        details: { original_id: "issue-8", original_identifier: "ZOPN-8", reason: "original_deleted" },
         created_at: "2026-01-16T00:00:30Z",
       },
       {
@@ -2878,23 +2878,23 @@ describe("IssueDetail (shared)", () => {
         actor_type: "member",
         actor_id: "user-1",
         action: "duplicate_unmarked",
-        details: { original_id: "issue-9", original_identifier: "MUL-9", to: "todo" },
+        details: { original_id: "issue-9", original_identifier: "ZOPN-9", to: "todo" },
         created_at: "2026-01-16T00:01:00Z",
       },
     ]);
     renderIssueDetail();
 
-    const links = await screen.findAllByRole("link", { name: "MUL-9" });
+    const links = await screen.findAllByRole("link", { name: "ZOPN-9" });
     expect(links[0]?.getAttribute("href")).toBe("/test/issues/issue-9");
     expect(screen.getByText(/^marked this issue as a duplicate of/i)).toBeInTheDocument();
-    expect(screen.getByText(/removed the duplicate mark \(MUL-8 was deleted\)/i)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "MUL-8" })).not.toBeInTheDocument();
+    expect(screen.getByText(/removed the duplicate mark \(ZOPN-8 was deleted\)/i)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "ZOPN-8" })).not.toBeInTheDocument();
     // Reopening replaces the status row, so the unmarked row says where it went.
     expect(screen.getByText(/and moved it to Todo/i)).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "MUL-9" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "ZOPN-9" })).toHaveLength(2);
   });
 
-  // MUL-7429: an automatic status change says why, and the per-issue switch
+  // ZOPN-7429: an automatic status change says why, and the per-issue switch
   // shows on the timeline.
   it("explains PR merge automation activity", async () => {
     mockApiObj.listTimeline.mockResolvedValue([
@@ -2926,7 +2926,7 @@ describe("IssueDetail (shared)", () => {
     expect(screen.getByText(/set this issue to keep its status when PRs merge/i)).toBeInTheDocument();
   });
 
-  // MUL-7680: the child-done system rule's comment is the woken agent's
+  // ZOPN-7680: the child-done system rule's comment is the woken agent's
   // instruction; people read one timeline line that can reveal it.
   it("renders activity rows with unknown status values without crashing", async () => {
     mockApiObj.listTimeline.mockResolvedValue([
@@ -2949,7 +2949,7 @@ describe("IssueDetail (shared)", () => {
   });
 
   // -------------------------------------------------------------------------
-  // MUL-6413 — the activity glyph is per CATEGORY, so a move into a custom
+  // ZOPN-6413 — the activity glyph is per CATEGORY, so a move into a custom
   // status drew the icon of the built-in it sits beside: "In Review → Awaiting
   // Response" repainted identically and read as though nothing had moved.
   // Colour is what carries a custom status's own identity.
@@ -3275,7 +3275,7 @@ describe("IssueDetail (shared)", () => {
         expect(hasHighlightedCommentBackground(document.getElementById("comment-comment-2"))).toBe(false);
       });
 
-      // MUL-9492: a Work panel click on another page cannot clear the issue
+      // ZOPN-9492: a Work panel click on another page cannot clear the issue
       // route's record before it navigates there.
       it("lands a pending request anyway and reports it", async () => {
         const onHighlightLanded = vi.fn();
@@ -3285,7 +3285,7 @@ describe("IssueDetail (shared)", () => {
       });
     });
 
-    // MUL-9959: the reading position is the comment at the viewport's centre,
+    // ZOPN-9959: the reading position is the comment at the viewport's centre,
     // found as its nearest `[id^="comment-"]` ancestor. The root comment's
     // body sat in between with id `comment-body-<id>`, so a reader in the
     // middle of a comment's text saved "body-<id>", which matches no comment,
@@ -3328,7 +3328,7 @@ describe("IssueDetail (shared)", () => {
       }
     });
 
-    // MUL-9959: the timeline's Virtuoso took the page's saved offset as its
+    // ZOPN-9959: the timeline's Virtuoso took the page's saved offset as its
     // `initialScrollTop`, which it counts from the list's top, so a reader in
     // the description came back a description's height further down.
     it("returns to the saved offset of a page scrolled in the description", async () => {
@@ -3662,7 +3662,7 @@ describe("IssueDetail (shared)", () => {
       });
     });
 
-    it("holds the composer back until a landing on cached data puts its target on screen (MUL-9538)", async () => {
+    it("holds the composer back until a landing on cached data puts its target on screen (ZOPN-9538)", async () => {
       const queryClient = createTestQueryClient();
       queryClient.setQueryData(issueKeys.detail("ws-1", "issue-1"), mockIssue);
       queryClient.setQueryData(issueKeys.timeline("issue-1"), mockTimeline);
@@ -3685,7 +3685,7 @@ describe("IssueDetail (shared)", () => {
       expect(await screen.findByTestId("comment-composer-shell")).toBeInTheDocument();
     });
 
-    it("holds the composer for an Inbox landing whose comment arrives a render later (MUL-9538)", async () => {
+    it("holds the composer for an Inbox landing whose comment arrives a render later (ZOPN-9538)", async () => {
       const queryClient = createTestQueryClient();
       queryClient.setQueryData(issueKeys.detail("ws-1", "issue-1"), mockIssue);
       queryClient.setQueryData(issueKeys.timeline("issue-1"), mockTimeline);
@@ -3873,7 +3873,7 @@ describe("IssueDetail (shared)", () => {
     });
 
     // "Show in comments" for a file shares the rail's path, so a file posted
-    // in a reply is reachable whatever hides that reply (MUL-7649).
+    // in a reply is reachable whatever hides that reply (ZOPN-7649).
     it("reopens a collapsed thread when a file's reply is located from the overview", async () => {
       useCommentCollapseStore.setState({ collapsedByIssue: { "issue-1": ["comment-1"] } });
       const csv: Attachment = {
@@ -4018,7 +4018,7 @@ describe("IssueDetail (shared)", () => {
     });
   });
 
-  // Descriptions are last-write-wins (MUL-6971). The baseline still ships as
+  // Descriptions are last-write-wins (ZOPN-6971). The baseline still ships as
   // channel-media merge metadata, but a rejected save no longer opens a compare
   // panel — that panel fired on the editor's own autosave and wedged the
   // session, and the title/comment editors keep the compare flow they can
@@ -4465,7 +4465,7 @@ describe("IssueDetail (shared)", () => {
   });
 
   // Deliberately drives the real Base UI DropdownMenu rather than a stub: the
-  // bug these tests pin (MUL-5710) was a handler wired to `onSelect`, which
+  // bug these tests pin (ZOPN-5710) was a handler wired to `onSelect`, which
   // typechecks because Menu.Item's props extend the whole div attribute set,
   // then lands on the DOM as the native text-selection event and never fires.
   // Only the real menu reproduces that; any hand-rolled mock hides it.
@@ -4484,7 +4484,7 @@ describe("IssueDetail (shared)", () => {
       mockApiObj.listIssueSubscribers.mockResolvedValue(subscribedAsMember);
       // The menu only exists when there is a sub-tree for its second item to
       // act on. A childless issue renders a direct button instead — covered
-      // by the "no sub-issues" tests below (MUL-5714).
+      // by the "no sub-issues" tests below (ZOPN-5714).
       mockApiObj.listChildIssues.mockResolvedValue({
         issues: [{ ...mockIssue, id: "child-1", parent_issue_id: "issue-1" }],
       });
@@ -4553,7 +4553,7 @@ describe("IssueDetail (shared)", () => {
 
   // The reported bug: on an issue with no sub-issues the only way to leave was
   // a menu whose second item pointed at a sub-tree that does not exist
-  // (MUL-5714).
+  // (ZOPN-5714).
   describe("unsubscribe without sub-issues", () => {
     const subscribedAsMember = [
       {
@@ -4632,7 +4632,7 @@ describe("IssueDetail (shared)", () => {
       // reaches an enabled button — the in-flight guard is what stops it. Two
       // overlapping toggles is the one case the mutation's whole-list snapshot
       // cannot survive: the second snapshots the first one's optimistic patch
-      // and rolls back to it (MUL-5714).
+      // and rolls back to it (ZOPN-5714).
       fireEvent.click(button);
       fireEvent.click(button);
 
@@ -4681,7 +4681,7 @@ describe("IssueDetail (shared)", () => {
   // which reads as "not subscribed" for everyone. Rendering that default
   // showed a Subscribe button to people who were already subscribed, and a
   // click landing in that window sent a subscribe instead of the unsubscribe
-  // they meant (MUL-5714).
+  // they meant (ZOPN-5714).
   describe("subscription inherited from the project", () => {
     beforeEach(() => {
       mockApiObj.listIssueSubscribers.mockResolvedValue([
@@ -4753,7 +4753,7 @@ describe("IssueDetail (shared)", () => {
   // Clicking one of those rows sends an explicit subscribe, which rewrites the
   // target's reason to 'manual' and clears any opt-out scope
   // (server/pkg/db/queries/subscriber.sql), discarding a delegated
-  // subscription or a deliberate opt-out (MUL-5714).
+  // subscription or a deliberate opt-out (ZOPN-5714).
   describe("subscriber picker before the query resolves", () => {
     // The picker sits next to the subscribe control in the Activity header.
     // Anchor on the heading, not on that control — the whole point of these
@@ -4830,7 +4830,7 @@ describe("IssueDetail (shared)", () => {
     });
   });
 
-  // A guest changes only its own subscription (MUL-9869): it sees who follows
+  // A guest changes only its own subscription (ZOPN-9869): it sees who follows
   // the issue, but gets no picker that would subscribe someone else.
   it("shows a guest the subscribers without the picker", async () => {
     mockApiObj.listMembers.mockResolvedValue([
@@ -4854,7 +4854,7 @@ describe("IssueDetail (shared)", () => {
     document.body.innerHTML = "";
   });
 
-  it("keeps the initial assignment block before a later mention and its run (MUL-7632)", async () => {
+  it("keeps the initial assignment block before a later mention and its run (ZOPN-7632)", async () => {
     const assignment: AgentTask = {
       id: "initial-assignment", agent_id: "agent-1", runtime_id: "rt-1", issue_id: "issue-1",
       kind: "direct", status: "running", priority: 0,
@@ -4895,7 +4895,7 @@ describe("IssueDetail (shared)", () => {
     expect(mentionBlock.querySelector('[data-run-id="mentioned-run"]')).not.toBeNull();
   });
 
-  // MUL-7211 regression: a standalone run's published reply belongs at the
+  // ZOPN-7211 regression: a standalone run's published reply belongs at the
   // reply's own time. It used to render in the run's ENQUEUE slot while the
   // card showed the reply time, pushing it above every comment written while
   // the run worked. Ordering matrix lives in comment-runs.test.ts.
@@ -4928,11 +4928,11 @@ describe("IssueDetail (shared)", () => {
     expect(rendered.indexOf("comment-midway")).toBeLessThan(rendered.indexOf("comment-run-reply"));
   });
 
-  // MUL-7548 regression: a comment-triggered run that posts several comments
+  // ZOPN-7548 regression: a comment-triggered run that posts several comments
   // used to render its latest one first — the run slot after the trigger held
   // only the latest, and the earlier ones followed it (or stayed top-level).
   // Each comment reads at its own time, so a reply written between two of the
-  // run's comments stays between them (MUL-7628).
+  // run's comments stays between them (ZOPN-7628).
   it.each([
     { placement: "top-level", parentId: null },
     { placement: "in the trigger's thread", parentId: "confirm" },
@@ -4972,7 +4972,7 @@ describe("IssueDetail (shared)", () => {
     expect(rendered).toEqual(["comment-confirm", "comment-step2", "comment-aside", "comment-step3"]);
   });
 
-  // MUL-10549: a babysitter's scheduled checks that leave no comment fold
+  // ZOPN-10549: a babysitter's scheduled checks that leave no comment fold
   // into one line instead of a card each.
   it("folds consecutive runs that left no comment into one line", async () => {
     mockApiObj.listTimeline.mockResolvedValue([
@@ -5000,7 +5000,7 @@ describe("IssueDetail (shared)", () => {
     await waitFor(() => expect(container.querySelectorAll("[data-run-slot-id^='check-']")).toHaveLength(3));
   });
 
-  it("folds only older non-focus long comments when auto-fold preference is enabled (MUL-10733)", async () => {
+  it("folds only older non-focus long comments when auto-fold preference is enabled (ZOPN-10733)", async () => {
     const longMarkdown = (title: string) =>
       `## ${title}\n\n` + `${title} detailed analysis content. `.repeat(120);
     const entries: TimelineEntry[] = [
@@ -5051,7 +5051,7 @@ describe("IssueDetail (shared)", () => {
     }
   });
 
-  // MUL-10723: a single quiet run merges into adjacent activities as an inline
+  // ZOPN-10723: a single quiet run merges into adjacent activities as an inline
   // row instead of splitting the timeline with a standalone run card, and the
   // header filter toggles All / Comments / Activity cleanly.
   it("merges a single quiet run into the process track and filters comments vs activity", async () => {
@@ -5197,7 +5197,7 @@ describe("IssueDetail (shared)", () => {
     await waitFor(() => expect(container.querySelector(`[data-run-slot-id="${activeTask.id}"]`)).not.toBeNull());
   });
 
-  // MUL-10723 follow-up: switching to Activity flattens comment-separated
+  // ZOPN-10723 follow-up: switching to Activity flattens comment-separated
   // process blocks onto one continuous stream with zero secondary folding,
   // while still aggregating 2+ consecutive quiet-only runs.
   it("flattens comment-split process events in Activity filter without secondary folding and preserves quiet-run stretch aggregation", async () => {

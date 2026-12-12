@@ -119,7 +119,7 @@ describe("useMarkInboxRead", () => {
     } as unknown as ApiClient);
   });
 
-  // MUL-8618: the server reads the issue's other unread active rows with the
+  // ZOPN-8618: the server reads the issue's other unread active rows with the
   // one the row shows, so an assignment under a later comment does not stay
   // unread out of sight. The optimistic patch covers the same rows.
   it("reads the item and every other active item on its issue", async () => {
@@ -404,7 +404,7 @@ describe("useUnarchiveInbox", () => {
 /**
  * The badge reads the server's cross-workspace summary. Rows stay optimistic;
  * the badge deliberately does NOT, so there is exactly one writer for it
- * (MUL-6967). These pin the property that replaces the old local recompute:
+ * (ZOPN-6967). These pin the property that replaces the old local recompute:
  * whatever races, the badge converges on the server's value.
  */
 describe("unread summary is server-owned", () => {

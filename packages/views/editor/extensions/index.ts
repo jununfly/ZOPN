@@ -148,7 +148,7 @@ export interface EditorExtensionsOptions {
   quickActionMenu?: BuiltinCommandSuggestionOptions;
   /**
    * Resolver for Linear-style bare issue-identifier autolinking. When present
-   * (and mentions are enabled), typing a boundary after `MUL-123` or pasting
+   * (and mentions are enabled), typing a boundary after `ZOPN-123` or pasting
    * text with identifiers resolves them and swaps in real issue mentions. A
    * ref so the editor is created once while the resolver reads live workspace
    * context; the setup layer owns React Query + workspace access.
@@ -230,7 +230,7 @@ export function createEditorExtensions(
     createMarkdownCopyExtension(),
     FileCardExtension,
     // Must precede the mention and slash pickers: it supplies the "the user
-    // typed this trigger" signal their `shouldShow` reads (MUL-5429).
+    // typed this trigger" signal their `shouldShow` reads (ZOPN-5429).
     SuggestionTriggerArmingExtension,
     BaseMentionExtension.configure({
       HTMLAttributes: { class: "mention" },

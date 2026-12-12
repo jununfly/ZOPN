@@ -1,4 +1,4 @@
--- Intentionally empty (MUL-7400).
+-- Intentionally empty (ZOPN-7400).
 --
 -- This file reserved the `triage` status key: a CHECK that no issue_status row
 -- may be keyed `triage`, so the server could read `status = 'triage'` as "in

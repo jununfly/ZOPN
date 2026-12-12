@@ -25,7 +25,7 @@ type CreateDaemonTokenParams struct {
 	OwnerID     pgtype.UUID        `json:"owner_id"`
 }
 
-// owner_id binds the token to the runtime owner it was issued for (MUL-8154);
+// owner_id binds the token to the runtime owner it was issued for (ZOPN-8154);
 // NULL only for Qoder-managed tokens.
 func (q *Queries) CreateDaemonToken(ctx context.Context, arg CreateDaemonTokenParams) (DaemonToken, error) {
 	row := q.db.QueryRow(ctx, createDaemonToken,

@@ -371,7 +371,7 @@ func TestFetchWorkspacesExplainsPortOnlyFailClosedContext(t *testing.T) {
 	t.Setenv("ZOPN_DAEMON_PORT", "20032")
 	t.Setenv("ZOPN_SERVER_URL", "https://api.example.test")
 	t.Setenv("ZOPN_TOKEN", "")
-	if err := cli.SaveCLIConfig(cli.CLIConfig{Token: "mul_owner_pat"}); err != nil {
+	if err := cli.SaveCLIConfig(cli.CLIConfig{Token: "zopn_owner_pat"}); err != nil {
 		t.Fatalf("seed config: %v", err)
 	}
 

@@ -25,7 +25,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Live co-editing of issue descriptions (MUL-9778) runs on the same
+// Live co-editing of issue descriptions (ZOPN-9778) runs on the same
 // collaboration service as docs (doc_collab.go), under the document name
 // "issue:<id>". The description stays an ordinary issue field: every live
 // save goes through UpdateIssue, so activity, mention notifications and

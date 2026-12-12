@@ -11,7 +11,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// The queue door for Triage (MUL-7189 §2.3).
+// The queue door for Triage (ZOPN-7189 §2.3).
 //
 // The rule is narrower than "an issue in Triage runs nothing": Triage has no
 // EXECUTOR. Nothing may derive one from the issue — the assignee, a prefilled
@@ -106,7 +106,7 @@ func guardIssueNotInTriage(ctx context.Context, q *db.Queries, issueID pgtype.UU
 }
 
 // TriageContextType marks a task as a Triage run in its context JSONB
-// (MUL-7189 §3.6). Triage runs carry no retry budget and no resumable session:
+// (ZOPN-7189 §3.6). Triage runs carry no retry budget and no resumable session:
 // a fresh triage of the current entry is always the right recovery, and a later
 // execution run on the accepted issue must not inherit the triage conversation.
 const TriageContextType = "triage"

@@ -488,7 +488,7 @@ function BillingTabContent() {
   });
   const refetchSummary = summaryQuery.refetch;
   // Checkout charges a seat for every pending member or admin invitation
-  // (MUL-10573), so the confirmation has to count them. Only people who can
+  // (ZOPN-10573), so the confirmation has to count them. Only people who can
   // check out read the list; it is admin-only on the server.
   const canCheckout = summaryQuery.data?.availableActions.checkout === true;
   const invitationsQuery = useQuery({
@@ -859,7 +859,7 @@ function BillingTabContent() {
       setHeldInvite(held);
       openCheckoutConfirm("pro");
     } else if (upgradeRequest === "business" && !held && resolvePlanChangeTarget(summary) === "business") {
-      // A full workspace's storage notice (MUL-9489): Pro moves up to Business.
+      // A full workspace's storage notice (ZOPN-9489): Pro moves up to Business.
       handlePlanChangeOpenChange(true, "business");
     } else if (upgradeRequest === "business" && !held && summary.availableActions.checkout === true) {
       openCheckoutConfirm("business");

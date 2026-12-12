@@ -57,7 +57,7 @@ func TestFinalizeKeepsLeftoversOffTheBranchWhenTheAgentCommitted(t *testing.T) {
 	writeFile(t, filepath.Join(repo, ".gitignore"), "build/\n")
 	gitRun(t, repo, "add", ".gitignore")
 	gitRun(t, repo, "commit", "-m", "ignore build output")
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.WorkDir, "doc.md"), "intended\n")
 	gitRun(t, wt.Path, "add", "doc.md")
@@ -131,7 +131,7 @@ func TestFinalizeDoesNotCommitLeftoversPastAPreCommitHook(t *testing.T) {
 	if err := os.Chmod(hook, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(wt.WorkDir, "doc.md"), "intended\n")
 	gitRun(t, wt.Path, "add", "doc.md")
 	gitRun(t, wt.Path, "commit", "-m", "docs: intended change")
@@ -149,7 +149,7 @@ func TestFinalizeDoesNotCommitLeftoversPastAPreCommitHook(t *testing.T) {
 func TestFinalizeStillAutoCommitsWhenTheAgentMadeNoCommit(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "uncommitted work\n")
 
 	outcome := finalizeOK(t, wt)
@@ -168,7 +168,7 @@ func TestFinalizeStillAutoCommitsWhenTheAgentMadeNoCommit(t *testing.T) {
 func TestFinalizeSavesNoLeftoversForACleanCommittedTurn(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "work\n")
 	gitRun(t, wt.Path, "add", "-A")
 	gitRun(t, wt.Path, "commit", "-m", "work")
@@ -188,11 +188,11 @@ func TestFinalizeSavesNoLeftoversForACleanCommittedTurn(t *testing.T) {
 func TestFinalizeKeepsLeftoversOffAContinuedBranch(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	first := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	first := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(first.WorkDir, "one.txt"), "turn one\n")
 	finalizeOK(t, first)
 
-	second := prepareTurn(t, repo, "MUL-9788", turnTwoTask)
+	second := prepareTurn(t, repo, "ZOPN-9788", turnTwoTask)
 	if !second.Continued {
 		t.Fatal("second turn did not continue the branch")
 	}
@@ -206,7 +206,7 @@ func TestFinalizeKeepsLeftoversOffAContinuedBranch(t *testing.T) {
 		t.Errorf("leftover ref %s is not named after the second turn", outcome.LeftoverRef)
 	}
 
-	third := prepareTurn(t, repo, "MUL-9788", turnThreeTask)
+	third := prepareTurn(t, repo, "ZOPN-9788", turnThreeTask)
 	if _, err := os.Stat(filepath.Join(third.WorkDir, "scratch.log")); !os.IsNotExist(err) {
 		t.Errorf("the previous turn's leftover reappeared in the next turn: %v", err)
 	}
@@ -226,13 +226,13 @@ func TestFinalizeCommitsEverythingOnATurnThatStartedMidMerge(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user A\n")
-	first := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	first := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(first.WorkDir, "tracked.txt"), "agent B\n")
 	finalizeOK(t, first)
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user C\n")
 	writeFile(t, filepath.Join(repo, "notes.txt"), "user's other edit\n")
 
-	second := prepareTurn(t, repo, "MUL-9788", turnTwoTask)
+	second := prepareTurn(t, repo, "ZOPN-9788", turnTwoTask)
 	if len(second.ReplayConflicts) != 1 {
 		t.Fatalf("expected a replay conflict, got %v", second.ReplayConflicts)
 	}
@@ -267,7 +267,7 @@ func TestFinalizeCommitsEverythingOnATurnThatStartedMidMerge(t *testing.T) {
 func TestFinalizeKeepsTheWorktreeWhenLeftoversCannotBeSaved(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "work\n")
 	gitRun(t, wt.Path, "add", "-A")
 	gitRun(t, wt.Path, "commit", "-m", "work")
@@ -299,7 +299,7 @@ func TestFinalizeKeepsTheWorktreeWhenLeftoversCannotBeSaved(t *testing.T) {
 func TestSaveLeftoversNeverOverwritesAnEarlierSave(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9788", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9788", turnOneTask)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "work\n")
 	gitRun(t, wt.Path, "add", "-A")
 	gitRun(t, wt.Path, "commit", "-m", "work")
@@ -345,7 +345,7 @@ func TestLeftoverRefsAreDroppedWithTheirBranch(t *testing.T) {
 	t.Run("dropBranch", func(t *testing.T) {
 		t.Parallel()
 		repo := newTestRepo(t)
-		branch := committedTurnWithLeftovers(t, repo, "MUL-9788")
+		branch := committedTurnWithLeftovers(t, repo, "ZOPN-9788")
 		dropBranch(repo, branch, worktreeTestLogger())
 		if refs := leftoverRefs(t, repo, branch); len(refs) != 0 {
 			t.Errorf("leftover refs survived dropBranch: %v", refs)
@@ -355,11 +355,11 @@ func TestLeftoverRefsAreDroppedWithTheirBranch(t *testing.T) {
 	t.Run("pruned after the user deletes the branch", func(t *testing.T) {
 		t.Parallel()
 		repo := newTestRepo(t)
-		branch := committedTurnWithLeftovers(t, repo, "MUL-9788")
-		kept := committedTurnWithLeftovers(t, repo, "MUL-1")
+		branch := committedTurnWithLeftovers(t, repo, "ZOPN-9788")
+		kept := committedTurnWithLeftovers(t, repo, "ZOPN-1")
 		gitRun(t, repo, "branch", "-D", branch)
 
-		next := prepareTurn(t, repo, "MUL-2", turnTwoTask)
+		next := prepareTurn(t, repo, "ZOPN-2", turnTwoTask)
 		if refs := leftoverRefs(t, repo, branch); len(refs) != 0 {
 			t.Errorf("leftover refs of a deleted branch survived the next prepare: %v", refs)
 		}

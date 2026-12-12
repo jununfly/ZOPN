@@ -658,7 +658,7 @@ function SwimLaneViewImpl({
   const statusCatalog = useIssueStatuses(wsId);
   const { categoryOf, entryOf } = statusCatalog;
   // Board order for `sort=status`, archived included: an issue can still sit
-  // on an archived status and has to rank with the rest (MUL-7379).
+  // on an archived status and has to rank with the rest (ZOPN-7379).
   const statusSortOrder = useMemo(() => statusColumnKeys(statusCatalog, true), [statusCatalog]);
 
   const activeFilters = useMemo(() => ({
@@ -996,7 +996,7 @@ function SwimLaneViewImpl({
   // The outer scroll box is the customScrollParent for the lane Virtuoso.
   const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
   const laneListRef = useRef<HTMLDivElement>(null);
-  // Pull-based scroll restoration (MUL-4741): same wiring as board/list/
+  // Pull-based scroll restoration (ZOPN-4741): same wiring as board/list/
   // issue-detail — ref-attach assigns the saved offset pre-paint, and the
   // lane Virtuoso starts at it via an initial item offset. Unlike
   // initialScrollTop, this also restores a single tall lane.
@@ -1451,7 +1451,7 @@ function SwimLaneViewImpl({
   // An aborted drag (pointercancel, window resize, tab hide, Escape) fires
   // onDragCancel instead of onDragEnd. Releasing the drag lock here keeps
   // localCells resyncing with the cache afterwards — see the same handler in
-  // list-view for the touch path that makes this routine (MUL-6240).
+  // list-view for the touch path that makes this routine (ZOPN-6240).
   const handleDragCancel = useCallback(() => {
     skipDropAnimationRef.current = true;
     isDraggingRef.current = false;
@@ -1595,7 +1595,7 @@ function SwimLaneViewImpl({
           {/* Seed a bounded slice of real lanes while the scroll ref hasn't
               settled after a remount, so the lane area never paints blank; once
               it's set, mount the Virtuoso with a matching `initialItemCount` to
-              survive the measurement frame (MUL-4750). */}
+              survive the measurement frame (ZOPN-4750). */}
           <div ref={laneListRef}>
             {scrollEl ? (
               <Virtuoso

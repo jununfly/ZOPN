@@ -38,7 +38,7 @@ func TestBuildQuickCreatePromptRules(t *testing.T) {
 		// hard rules
 		"never invent requirements",
 		"never reduce multi-sentence input",
-		// attachment boundary (MUL-5696): the ban is scoped to URLs, and file
+		// attachment boundary (ZOPN-5696): the ban is scoped to URLs, and file
 		// delivery defers to the quick-create ## Output section — a blanket
 		// "do NOT pass --attachment" contradicted it (it names --attachment
 		// on the create call as this surface's only file-delivery channel).
@@ -52,7 +52,7 @@ func TestBuildQuickCreatePromptRules(t *testing.T) {
 	}
 
 	if strings.Contains(out, "do NOT pass `--attachment`") {
-		t.Errorf("buildQuickCreatePrompt carries the unconditional --attachment ban that conflicts with the quick-create ## Output delivery channel (MUL-5696)\n--- output ---\n%s", out)
+		t.Errorf("buildQuickCreatePrompt carries the unconditional --attachment ban that conflicts with the quick-create ## Output delivery channel (ZOPN-5696)\n--- output ---\n%s", out)
 	}
 
 	// How to run the create, what to print, and how to pass a long
@@ -61,7 +61,7 @@ func TestBuildQuickCreatePromptRules(t *testing.T) {
 	// in the brief (execenv.TestQuickCreateBriefOwnsRunAndOutputRules and
 	// TestSlimQuickCreateAvailableCommands pin them there). This function
 	// renders the modal's field VALUES; restating the rules alongside them
-	// put two hand-maintained copies in one context window (MUL-6984).
+	// put two hand-maintained copies in one context window (ZOPN-6984).
 	for _, moved := range []string{
 		"Output format:",
 		"Run exactly one `zopn issue create --output json` invocation",
@@ -119,7 +119,7 @@ func TestIssuePromptsKeepSourceContextRuleOutOfPerTurnMessage(t *testing.T) {
 	}
 }
 
-// TestBuildQuickCreatePromptAssigneeIncludesSquads locks in the MUL-2165
+// TestBuildQuickCreatePromptAssigneeIncludesSquads locks in the ZOPN-2165
 // fix: the assignee-resolution rules must tell the agent to consult the
 // squad list alongside members and agents. Before this, a quick-create
 // input like "assign to <SquadName>" silently fell through to
@@ -207,7 +207,7 @@ func TestBuildQuickCreatePromptExplicitPriorityAndDueDate(t *testing.T) {
 func TestBuildQuickCreatePromptParentPinning(t *testing.T) {
 	const (
 		parentID         = "33333333-2222-1111-4444-555555555555"
-		parentIdentifier = "MUL-2534"
+		parentIdentifier = "ZOPN-2534"
 	)
 	out := buildQuickCreatePrompt(Task{
 		QuickCreatePrompt:     "fix the login button color",
@@ -245,13 +245,13 @@ func TestBuildQuickCreatePromptParentPinning(t *testing.T) {
 	}
 }
 
-// TestBuildPromptSquadLeaderReplyCarveOutIgnoresTriggerAuthor is the MUL-2168
+// TestBuildPromptSquadLeaderReplyCarveOutIgnoresTriggerAuthor is the ZOPN-2168
 // regression, retargeted at the surface that still branches on leadership.
 //
 // The bug was a leader posting "LGTM is a pure acknowledgment — no reply
 // needed. Exiting silently." — noise it produced because the per-turn
 // no_action rule only fired for AGENT-triggered comments, so a member's
-// comment bypassed it. That per-turn copy is gone (MUL-6984): the rule itself
+// comment bypassed it. That per-turn copy is gone (ZOPN-6984): the rule itself
 // now lives once, in the Squad Operating Protocol the server appends to
 // Instructions, and handler.TestSquadOperatingProtocolOwnsNoActionRule pins
 // its wording. What the per-turn message still owns is the reply imperative,
@@ -309,7 +309,7 @@ func TestBuildPromptSquadLeaderReplyCarveOutIgnoresTriggerAuthor(t *testing.T) {
 // it).
 //
 // Two regressions live in this table. The "current" instructions-only row is
-// MUL-5811 itself: the previous implementation grepped Instructions for the
+// ZOPN-5811 itself: the previous implementation grepped Instructions for the
 // briefing heading, so any agent whose own instructions used that heading was
 // promoted to squad leader. The "legacy" rows are the inverse — reading the
 // fields unconditionally would demote a real leader on an un-upgraded server
@@ -390,7 +390,7 @@ func TestTaskIsSquadLeaderReadsProtocolFields(t *testing.T) {
 }
 
 // TestBuildPromptProtocolHeadingInInstructionsIsNotALeader is the end-to-end
-// negative regression for MUL-5811: on a current server, a plain agent that
+// negative regression for ZOPN-5811: on a current server, a plain agent that
 // happens to document a "## Squad Operating Protocol" section in its own
 // instructions must get the ordinary comment prompt — no squad activity
 // obligation, no silent-exit licence, and the unconditional reply imperative
@@ -539,7 +539,7 @@ func TestBuildChatPromptChannelAwareness(t *testing.T) {
 	}
 }
 
-// TestBuildChatPromptDoesNotRestrictIssueAccess guards MUL-10272. The IM chat
+// TestBuildChatPromptDoesNotRestrictIssueAccess guards ZOPN-10272. The IM chat
 // prompt used to say "Never look in Zopn issues or comments for this
 // conversation"; agents read "for this conversation" as the rule's scope and
 // refused every issue or comment lookup asked from the IM chat. The per-channel
@@ -558,7 +558,7 @@ func TestBuildChatPromptDoesNotRestrictIssueAccess(t *testing.T) {
 			out := buildChatPrompt(Task{
 				ChatSessionID:   "sess-1",
 				ChatChannelType: channelType,
-				ChatMessage:     "帮我查一下 MUL-123 的进展",
+				ChatMessage:     "帮我查一下 ZOPN-123 的进展",
 			})
 			lower := strings.ToLower(out)
 			for _, banned := range []string{"never look in", "issues or comments"} {
@@ -575,7 +575,7 @@ func TestBuildChatPromptDoesNotRestrictIssueAccess(t *testing.T) {
 // all", like the upload axis and unlike the Slack/Feishu history axis.
 //
 // Regression guard for GH #6006. #4776 introduced the rule for every channel;
-// the MUL-4899 split moved it into the Slack branch along with the read commands
+// the ZOPN-4899 split moved it into the Slack branch along with the read commands
 // its wording happened to mention, so Feishu/Lark replies silently went back to
 // carrying interim narration. The two-layer matrix below could not catch that —
 // it only ever asserted the rule on the Slack case.
@@ -624,7 +624,7 @@ func TestBuildChatPromptNoNarrationOnEveryChannel(t *testing.T) {
 }
 
 // TestBuildChatPromptTwoLayerChannelPolicy pins the two INDEPENDENT axes of the
-// chat channel policy (MUL-4899). Collapsing them into one condition is exactly
+// chat channel policy (ZOPN-4899). Collapsing them into one condition is exactly
 // the bug this matrix exists to catch:
 //
 //   - delivery: `attachment upload` guidance is injected iff something actually
@@ -992,11 +992,11 @@ func TestBuildPromptDefaultScansRootsFirst(t *testing.T) {
 	if want := "zopn issue comment list issue-default-1 --roots-only --summary --compact --output json"; !strings.Contains(out, want) {
 		t.Errorf("default BuildPrompt missing %q\n--- output ---\n%s", want, out)
 	}
-	// MUL-5372: the per-turn prompt names only the reads it wants run. Flag
+	// ZOPN-5372: the per-turn prompt names only the reads it wants run. Flag
 	// mechanics — --since polling, cursors, the --recent saturation trap —
 	// live once in the runtime workflow file's `## Available Commands`, so
 	// restating them here would put the same reference text on every turn
-	// (MUL-10559).
+	// (ZOPN-10559).
 	for _, s := range []string{"--recent", "--since"} {
 		if strings.Contains(out, s) {
 			t.Errorf("default BuildPrompt should not restate the %s surface\n--- output ---\n%s", s, out)
@@ -1005,7 +1005,7 @@ func TestBuildPromptDefaultScansRootsFirst(t *testing.T) {
 	if strings.Contains(out, "Next thread cursor:") {
 		t.Errorf("default BuildPrompt should not restate pagination mechanics\n--- output ---\n%s", out)
 	}
-	// MUL-5372: the generic `--thread <id>` drill-down lives in workflow step 2.
+	// ZOPN-5372: the generic `--thread <id>` drill-down lives in workflow step 2.
 	// What must never appear here is a CONCRETE anchor — the default path has
 	// no trigger comment to derive one from, and an interpolated id would send
 	// the agent after a thread that does not exist.
@@ -1025,10 +1025,10 @@ func TestBuildPromptDefaultScansRootsFirst(t *testing.T) {
 	}
 }
 
-// TestBuildPromptOpeningReadsShareATurn pins MUL-10028: the per-turn issue
+// TestBuildPromptOpeningReadsShareATurn pins ZOPN-10028: the per-turn issue
 // read on the assignment, comment and wakeup paths asks for the issue read in
 // the same turn as the comment reads instead of ordering it before them, which
-// is what the brief's batched-read rule requires (MUL-9919).
+// is what the brief's batched-read rule requires (ZOPN-9919).
 func TestBuildPromptOpeningReadsShareATurn(t *testing.T) {
 	cases := map[string]struct {
 		task Task
@@ -1062,7 +1062,7 @@ func TestBuildPromptOpeningReadsShareATurn(t *testing.T) {
 	}
 }
 
-// TestBuildPromptThreadExpansionIsCompact pins MUL-10559: every per-turn
+// TestBuildPromptThreadExpansionIsCompact pins ZOPN-10559: every per-turn
 // thread expansion carries --compact, matching workflow step 2's
 // `--thread <id> --tail 30 --compact`. The only bare `--tail 30` allowed is the
 // flag-swap phrase "in place of `--thread ... --tail 30`".
@@ -1112,7 +1112,7 @@ func TestBuildPromptNonSquadLeaderNoRule(t *testing.T) {
 // new-comment count, the triggering (parent) thread's delta as the first read,
 // and the scan handed over as the wide read step 2 requires. The session is
 // part of the fixture on purpose: the hint is selected by resume first
-// (MUL-6984) — see TestBuildPromptDroppedResumeWithNewCommentsTakesFreshPath
+// (ZOPN-6984) — see TestBuildPromptDroppedResumeWithNewCommentsTakesFreshPath
 // for the same delta without a session.
 func TestBuildPromptNewCommentsHint(t *testing.T) {
 	const (
@@ -1135,13 +1135,13 @@ func TestBuildPromptNewCommentsHint(t *testing.T) {
 	if !strings.Contains(out, "3 new comment(s) on this issue since your last run") {
 		t.Errorf("hint must report the issue-wide new-comment count, got:\n%s", out)
 	}
-	// The hint carries facts and commands, no modality (MUL-6984): the scan is
+	// The hint carries facts and commands, no modality (ZOPN-6984): the scan is
 	// handed over as the wide read step 2 requires, never as an option.
 	if !strings.Contains(out, "across all threads") {
 		t.Errorf("hint must state the count is issue-wide, got:\n%s", out)
 	}
 	// ONE read, and it is the issue-wide delta the server already computed
-	// (MUL-7344): `--since` without `--thread` returns every comment created
+	// (ZOPN-7344): `--since` without `--thread` returns every comment created
 	// after the anchor in every thread, so it IS the scan's answer.
 	if !strings.Contains(out, "zopn issue comment list "+issueID+" --since "+since+" --compact --output json") {
 		t.Errorf("hint must point at the issue-wide --since delta read, got:\n%s", out)
@@ -1194,23 +1194,23 @@ func TestBuildPromptColdStartThreadRead(t *testing.T) {
 	if !strings.Contains(out, "zopn issue comment list "+issueID+" --thread thread-root-1 --tail 30 --compact --output json") {
 		t.Errorf("cold start must point at the triggering thread read, got:\n%s", out)
 	}
-	// MUL-5372: cross-thread background is a cheap roots scan. The hint names
+	// ZOPN-5372: cross-thread background is a cheap roots scan. The hint names
 	// only the reads it wants run — `--recent` and its saturation trap are
 	// documented once in the brief's `## Available Commands`, so restating the
 	// flag surface here would put reference text on every cold turn. The scan
 	// is phrased as a flag swap on the thread command, not a second full
-	// command restating the UUID (MUL-5721 OPT-1).
+	// command restating the UUID (ZOPN-5721 OPT-1).
 	if !strings.Contains(out, "`--roots-only --summary` in place of `--thread ... --tail 30`") {
 		t.Errorf("cold start must hand over the roots scan as the wide read, got:\n%s", out)
 	}
 	if !strings.Contains(out, "The scan that workflow step 2 requires is the same command") {
-		t.Errorf("cold hint lost its scan lead-in (MUL-10028), got:\n%s", out)
+		t.Errorf("cold hint lost its scan lead-in (ZOPN-10028), got:\n%s", out)
 	}
 	if strings.Contains(out, "Need cross-thread background") {
-		t.Errorf("cold hint must not make the scan optional (MUL-6984), got:\n%s", out)
+		t.Errorf("cold hint must not make the scan optional (ZOPN-6984), got:\n%s", out)
 	}
 	if strings.Contains(out, "zopn issue comment list "+issueID+" --roots-only --summary --output json") {
-		t.Errorf("cold hint must not render a second full command for the roots scan (MUL-5721 OPT-1), got:\n%s", out)
+		t.Errorf("cold hint must not render a second full command for the roots scan (ZOPN-5721 OPT-1), got:\n%s", out)
 	}
 	if strings.Contains(out, "--recent") {
 		t.Errorf("cold start hint should not restate the --recent surface, got:\n%s", out)
@@ -1252,7 +1252,7 @@ func TestBuildPromptResumedNoDeltaDoesNotForceThreadRead(t *testing.T) {
 			t.Errorf("resumed/no-delta prompt missing %q\n--- output ---\n%s", want, out)
 		}
 	}
-	// The anchor-restating sentence is gone (MUL-5721 OPT-1): the read command
+	// The anchor-restating sentence is gone (ZOPN-5721 OPT-1): the read command
 	// carries the thread anchor and the reply cookbook carries the trigger id.
 	if strings.Contains(out, "active thread anchor") {
 		t.Errorf("resumed/no-delta prompt must not restate anchors outside the commands, got:\n%s", out)
@@ -1267,7 +1267,7 @@ func TestBuildPromptResumedNoDeltaDoesNotForceThreadRead(t *testing.T) {
 	}
 }
 
-// TestBuildPromptDroppedResumeWithNewCommentsTakesFreshPath pins MUL-6984: the
+// TestBuildPromptDroppedResumeWithNewCommentsTakesFreshPath pins ZOPN-6984: the
 // hint is selected by whether the session RESUMES, then by the delta. A run
 // whose resume the daemon dropped still carries a since-anchor and a positive
 // count, but its memory is fresh — the delta hint would frame the triggering
@@ -1310,7 +1310,7 @@ func TestBuildPromptDroppedResumeWithNewCommentsTakesFreshPath(t *testing.T) {
 // dropped-resume contract, and the half a PriorSessionID != "" check cannot
 // see.
 //
-// MUL-5305 lets the server withhold a more recent Codex session whose rollout
+// ZOPN-5305 lets the server withhold a more recent Codex session whose rollout
 // is missing and hand back an OLDER session instead: PriorSessionResumeUnavailable
 // is true AND PriorSessionID is non-empty. The older session may resume
 // perfectly well — it is simply not the turn this run continues from. Treating
@@ -1425,7 +1425,7 @@ func TestBuildPromptResumedDeltaUnavailableStillRequiresScan(t *testing.T) {
 	})
 }
 
-// TestBuildCommentPromptCoalescedCrossThread pins MUL-4195 review should-fix #3:
+// TestBuildCommentPromptCoalescedCrossThread pins ZOPN-4195 review should-fix #3:
 // when a run coalesces comments that span MULTIPLE threads, the prompt must
 // embed each folded comment's content with its OWN thread id instead of
 // claiming they all live in the triggering thread. The earlier version told the
@@ -1492,7 +1492,7 @@ func TestBuildCommentPromptLabelsDelegatedFailureSignalAsPlatform(t *testing.T) 
 // TestBuildCommentPromptCoalescedIDsOnlyFallback pins the old-server fallback:
 // when only coalesced ids are shipped (no embedded detail), the prompt must
 // still NOT assume a shared thread, and must reach the ids through a BOUNDED
-// read rather than an issue-wide bulk pull (MUL-5442).
+// read rather than an issue-wide bulk pull (ZOPN-5442).
 //
 // The bulk pull is the regression this guards: `--recent N` caps threads, not
 // comments, so on a small issue it returns the whole history — and the brief's
@@ -1542,7 +1542,7 @@ func TestBuildCommentPromptCoalescedIDsOnlyFallback(t *testing.T) {
 			t.Errorf("anchorless fallback must not emit a --since read, got:\n%s", out)
 		}
 		// No heuristics: the agent must not be asked to guess which threads look
-		// recent enough to hold the ids (MUL-5442 review).
+		// recent enough to hold the ids (ZOPN-5442 review).
 		if strings.Contains(out, "last_activity_at") {
 			t.Errorf("anchorless fallback must not rely on a recency heuristic, got:\n%s", out)
 		}
@@ -1559,7 +1559,7 @@ func assertBoundedIDOnlyFallback(t *testing.T, out string) {
 		t.Errorf("id-only fallback must not assume a shared thread, got:\n%s", out)
 	}
 	if strings.Contains(out, "--recent") {
-		t.Errorf("id-only fallback must not send the agent at an issue-wide --recent pull (MUL-5442), got:\n%s", out)
+		t.Errorf("id-only fallback must not send the agent at an issue-wide --recent pull (ZOPN-5442), got:\n%s", out)
 	}
 	// The deterministic per-id lookup. `--thread` resolves ANY comment id, so an
 	// id is reachable without knowing its thread; paging keeps it reachable even
@@ -1583,7 +1583,7 @@ func assertBoundedIDOnlyFallback(t *testing.T, out string) {
 }
 
 // TestCommentReplyThreadsGrouping pins the server-side grouping that drives
-// per-thread reply routing (MUL-4348). The invariants:
+// per-thread reply routing (ZOPN-4348). The invariants:
 //   - three distinct root threads → three targets, each replying to its own
 //     thread (the trigger's thread replies under the trigger comment itself).
 //   - multiple coalesced follow-ups in the SAME thread → a single group, so the
@@ -1722,18 +1722,18 @@ func TestBuildCommentPromptCrossThreadFansOutReplies(t *testing.T) {
 	if strings.Contains(out, "always use the trigger comment ID below") {
 		t.Errorf("cross-thread prompt must not emit the single-parent reply cookbook, got:\n%s", out)
 	}
-	// MUL-5825: the fan-out block points at the brief's `## Comment
+	// ZOPN-5825: the fan-out block points at the brief's `## Comment
 	// Formatting` for the posting mechanism instead of restating it, so the
 	// assembled cross-thread prompt carries no `comment add` example commands
 	// at all — the `--parent` targets plus the pointer are the whole recipe.
 	if strings.Contains(out, "zopn issue comment add") {
-		t.Errorf("cross-thread prompt re-grew embedded comment-add commands (mechanism lives in ## Comment Formatting — MUL-5825), got:\n%s", out)
+		t.Errorf("cross-thread prompt re-grew embedded comment-add commands (mechanism lives in ## Comment Formatting — ZOPN-5825), got:\n%s", out)
 	}
 	if !strings.Contains(out, "`## Comment Formatting`") {
 		t.Errorf("cross-thread prompt must point at the brief's Comment Formatting mechanism, got:\n%s", out)
 	}
 
-	// Chronological ordering (MUL-4348 test-round-2 problem #1): replies must be
+	// Chronological ordering (ZOPN-4348 test-round-2 problem #1): replies must be
 	// posted oldest thread first, the newest (triggering) thread last — so the
 	// coalesced comments c1 (oldest) and c2 come before the trigger c3.
 	if !strings.Contains(out, "OLDEST thread first") {
@@ -1777,7 +1777,7 @@ func TestBuildCommentPromptSameThreadKeepsSingleReply(t *testing.T) {
 }
 
 // TestPerTurnContextBlocksCarryMovedBriefSections is the other half of
-// MUL-5377: the per-run context that was removed from the runtime brief must
+// ZOPN-5377: the per-run context that was removed from the runtime brief must
 // still reach the agent, now via the per-turn user message. Losing it silently
 // would be a worse regression than the cache cost it fixes.
 func TestPerTurnContextBlocksCarryMovedBriefSections(t *testing.T) {
@@ -1802,7 +1802,7 @@ func TestPerTurnContextBlocksCarryMovedBriefSections(t *testing.T) {
 	prompt := BuildPrompt(task, "claude")
 	for _, want := range []string{
 		"## Session Continuity Notice",
-		// Issue wording: this task has an IssueID, and since MUL-5722 the two
+		// Issue wording: this task has an IssueID, and since ZOPN-5722 the two
 		// surfaces word the notice differently (the chat variant is the one
 		// that says "could NOT be restored" and asks the agent to announce it).
 		// What this test cares about is that the section reaches the per-turn
@@ -1899,7 +1899,7 @@ func TestTaskDecodesAndRendersOnBehalfOf(t *testing.T) {
 	}
 }
 
-// TestTurnModeMarkersRetired pins MUL-6417: the Reply/Ownership turn-mode
+// TestTurnModeMarkersRetired pins ZOPN-6417: the Reply/Ownership turn-mode
 // split is gone, so no task kind may emit a `Turn mode:` marker. The brief no
 // longer carries a router to consume one, and a stray marker would read as an
 // instruction the brief never defines. The empty-content comment case is kept
@@ -1924,7 +1924,7 @@ func TestTurnModeMarkersRetired(t *testing.T) {
 			t.Parallel()
 			prompt := BuildPrompt(tc.task, "claude")
 			if strings.Contains(prompt, "Turn mode") {
-				t.Errorf("%s prompt must not carry a turn-mode marker (MUL-6417)\n---\n%s", tc.name, prompt)
+				t.Errorf("%s prompt must not carry a turn-mode marker (ZOPN-6417)\n---\n%s", tc.name, prompt)
 			}
 		})
 	}
@@ -1942,7 +1942,7 @@ func TestBriefCarriesNoModeRouter(t *testing.T) {
 	}
 	for _, banned := range []string{"Turn mode", "Ownership mode", "Reply mode", "mode block"} {
 		if strings.Contains(brief, banned) {
-			t.Errorf("brief still references the retired turn-mode split via %q (MUL-6417)\n---\n%s", banned, brief)
+			t.Errorf("brief still references the retired turn-mode split via %q (ZOPN-6417)\n---\n%s", banned, brief)
 		}
 	}
 	if !strings.Contains(brief, "**Issue status — write the state the issue is in, whenever it changes**") {
@@ -2042,7 +2042,7 @@ func TestSharedLocalDirectoryBlock(t *testing.T) {
 
 	t.Run("appended after the cacheable prefix", func(t *testing.T) {
 		// Run-scoped blocks go at the end so a resumed session's cached prefix
-		// is unchanged by them (MUL-5377).
+		// is unchanged by them (ZOPN-5377).
 		out := BuildPrompt(chat, "claude", WithSharedLocalDirectory())
 		body := buildChatPrompt(chat)
 		if !strings.HasPrefix(out, body) {
@@ -2054,11 +2054,11 @@ func TestSharedLocalDirectoryBlock(t *testing.T) {
 // TestWorktreeReplayConflictBlock covers the one thing a conflicted worktree
 // cannot tell the agent by itself: where the two sides came from. `git status`
 // shows the unmerged paths; only the prompt can say that "theirs" is the user's
-// newer edit to their own directory (MUL-6881).
+// newer edit to their own directory (ZOPN-6881).
 func TestWorktreeReplayConflictBlock(t *testing.T) {
 	t.Parallel()
 
-	task := Task{IssueID: "issue-1", IssueIdentifier: "MUL-6881"}
+	task := Task{IssueID: "issue-1", IssueIdentifier: "ZOPN-6881"}
 
 	t.Run("absent when the replay was clean", func(t *testing.T) {
 		out := BuildPrompt(task, "claude")
@@ -2183,7 +2183,7 @@ func issueStateTask(issueID string) Task {
 	}
 }
 
-// TestBuildPromptIssueUnchangedDropsTheIssueRead pins MUL-7344's acceptance
+// TestBuildPromptIssueUnchangedDropsTheIssueRead pins ZOPN-7344's acceptance
 // case: a resumed follow-up whose issue did not move is no longer told to run
 // `zopn issue get` before doing anything. The comparison is reported as
 // workflow step 1's answer, with the read left as a conditional fallback.
@@ -2298,7 +2298,7 @@ func TestPromptCarriesJoinedWakeups(t *testing.T) {
 	}
 }
 
-// A sub-issue's run is pointed at its parent whatever started it (MUL-8441).
+// A sub-issue's run is pointed at its parent whatever started it (ZOPN-8441).
 // The claim JSON decodes into the block, a resumed session gets the short form
 // that still names the commands, and a run without a parent is unchanged.
 func TestPromptPointsSubIssueRunsAtTheirParent(t *testing.T) {
@@ -2307,13 +2307,13 @@ func TestPromptPointsSubIssueRunsAtTheirParent(t *testing.T) {
 	var decoded Task
 	if err := json.Unmarshal([]byte(`{
 		"issue_id":"issue-1",
-		"parent_issue":{"id":"parent-uuid","identifier":"MUL-9","title":"Merge PRs from Zopn","status":"in_progress"}
+		"parent_issue":{"id":"parent-uuid","identifier":"ZOPN-9","title":"Merge PRs from Zopn","status":"in_progress"}
 	}`), &decoded); err != nil {
 		t.Fatal(err)
 	}
 	parent := decoded.ParentIssue
 
-	header := "[Parent issue]\nThis issue is a sub-issue of MUL-9 \"Merge PRs from Zopn\" (status: in_progress)."
+	header := "[Parent issue]\nThis issue is a sub-issue of ZOPN-9 \"Merge PRs from Zopn\" (status: in_progress)."
 	readCmds := []string{
 		"`zopn issue get parent-uuid --output json`",
 		"`zopn issue comment list parent-uuid --roots-only --summary --compact --output json`",
@@ -2344,7 +2344,7 @@ func TestPromptPointsSubIssueRunsAtTheirParent(t *testing.T) {
 			t.Errorf("resumed prompt lacks %q:\n%s", want, resumed)
 		}
 	}
-	// MUL-10028: neither form may order the parent reads one after another.
+	// ZOPN-10028: neither form may order the parent reads one after another.
 	for name, out := range map[string]string{"full": BuildPrompt(decoded, "claude"), "resumed": resumed} {
 		if strings.Contains(out, "then scan its threads") || strings.Contains(out, "--output json`, then `zopn issue comment list parent-uuid") {
 			t.Errorf("%s parent block orders the parent reads:\n%s", name, out)

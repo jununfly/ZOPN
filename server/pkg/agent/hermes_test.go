@@ -95,7 +95,7 @@ func TestACPModelIDsEquivalent(t *testing.T) {
 		{
 			// The regression this helper exists for: agent.model is stored
 			// bare, Hermes reports the provider-encoded form. A raw string
-			// compare missed, so the MUL-5029 skip-gate never fired and every
+			// compare missed, so the ZOPN-5029 skip-gate never fired and every
 			// turn re-sent set_model — rebuilding the runtime-side agent and
 			// re-running the provider auto-detection the gate exists to avoid.
 			name:       "bare configured vs provider-encoded current",
@@ -4111,7 +4111,7 @@ func TestHermesSetModelPreservesCustomModelIDWithColon(t *testing.T) {
 	}
 }
 
-// TestHermesSkipsRedundantSetModelWhenAlreadyCurrent pins the MUL-5029 fix:
+// TestHermesSkipsRedundantSetModelWhenAlreadyCurrent pins the ZOPN-5029 fix:
 // when session/new already reports the requested model as current, we must
 // NOT replay session/set_model. Hermes' set_model re-runs provider
 // auto-detection and can mis-route a `provider:model` id (e.g.
@@ -4205,7 +4205,7 @@ func TestHermesSendsSetModelWhenModelDiffersFromCurrent(t *testing.T) {
 // TestHermesSkipsRedundantSetModelForBareConfiguredModel pins the defect this
 // change exists for, at the level it actually lives at. agent.model is stored
 // bare (the spelling the CLI documents) while the session reports the
-// provider-encoded form, so the raw == in the MUL-5029 gate missed and
+// provider-encoded form, so the raw == in the ZOPN-5029 gate missed and
 // set_model went out every turn. Asserting on acpModelIDsEquivalent alone
 // would not have caught that the gate never fired.
 func TestHermesSkipsRedundantSetModelForBareConfiguredModel(t *testing.T) {

@@ -42,7 +42,7 @@ interface FileGroup {
 }
 
 /**
- * Every deliverable of the issue on one dark stage (MUL-7649), opened from
+ * Every deliverable of the issue on one dark stage (ZOPN-7649), opened from
  * the sidebar's "view all" and from the viewer's grid button (`G`).
  *
  * Files grouped by the comment that posted them, in page order, each group

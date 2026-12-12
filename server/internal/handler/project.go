@@ -46,7 +46,7 @@ type ProjectResponse struct {
 	LastActivityAt string `json:"last_activity_at"`
 	IssueCount     int64  `json:"issue_count"`
 	// DoneCount counts every terminal issue, cancelled included. Progress is
-	// the figure to show as completion. (MUL-8879)
+	// the figure to show as completion. (ZOPN-8879)
 	DoneCount int64           `json:"done_count"`
 	Progress  ProjectProgress `json:"progress"`
 	// ResourceCount is a breadcrumb pointing at the sub-collection at
@@ -55,14 +55,14 @@ type ProjectResponse struct {
 	// that need the list call ListProjectResources directly.
 	ResourceCount int64 `json:"resource_count"`
 	// WorkflowID is the workflow this project uses; null means the workspace
-	// Default workflow. (MUL-7420)
+	// Default workflow. (ZOPN-7420)
 	WorkflowID *string `json:"workflow_id"`
 	// Visibility is "workspace" (every member) or "private" (project members
-	// only, whatever their workspace role). (MUL-8472, MUL-9284)
+	// only, whatever their workspace role). (ZOPN-8472, ZOPN-9284)
 	Visibility string `json:"visibility"`
 	// ArchivedAt is non-null while the project is archived: hidden from
 	// default lists and pickers, closed to new issues, otherwise intact.
-	// Orthogonal to Status. (MUL-8861)
+	// Orthogonal to Status. (ZOPN-8861)
 	ArchivedAt     *string `json:"archived_at"`
 	ArchivedByType *string `json:"archived_by_type"`
 	ArchivedByID   *string `json:"archived_by_id"`
@@ -108,7 +108,7 @@ func projectVisibilityOrDefault(v string) string {
 
 // ProjectProgress is a project's completion, counted in issues. Cancelled
 // (closed-category) issues leave the scope instead of counting as done, and
-// started issues are reported but do not add to Percent. (MUL-8879)
+// started issues are reported but do not add to Percent. (ZOPN-8879)
 type ProjectProgress struct {
 	// Unit is what the counts measure; "issues" until estimates exist.
 	Unit      string `json:"unit"`
@@ -243,13 +243,13 @@ type CreateProjectRequest struct {
 	StartDate   *string                               `json:"start_date"`
 	DueDate     *string                               `json:"due_date"`
 	Resources   []CreateProjectResourceRequestPayload `json:"resources,omitempty"`
-	// Visibility "private" creates a private project (MUL-8472). MemberIDs seeds its member list; the creator is
+	// Visibility "private" creates a private project (ZOPN-8472). MemberIDs seeds its member list; the creator is
 	// always added.
 	Visibility *string  `json:"visibility,omitempty"`
 	MemberIDs  []string `json:"member_ids,omitempty"`
 	// WorkflowID picks the project's workflow at creation; omitted or null
 	// uses the workspace Default workflow. A new project has no issues, so no
-	// status mapping is involved. (MUL-7420)
+	// status mapping is involved. (ZOPN-7420)
 	WorkflowID *string `json:"workflow_id,omitempty"`
 }
 
@@ -273,7 +273,7 @@ type UpdateProjectRequest struct {
 	LeadID      *string `json:"lead_id"`
 	StartDate   *string `json:"start_date"`
 	DueDate     *string `json:"due_date"`
-	// Visibility switches between "workspace" and "private" (MUL-8472).
+	// Visibility switches between "workspace" and "private" (ZOPN-8472).
 	// MemberIDs adds project members to a project that is or becomes
 	// "private"; see prepareProjectAccessUpdate.
 	Visibility *string  `json:"visibility"`
@@ -542,7 +542,7 @@ func (h *Handler) CreateProject(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// MUL-8472: a private project is created with its member list in the same
+	// ZOPN-8472: a private project is created with its member list in the same
 	// transaction, so it is never briefly visible to the whole workspace.
 	private := false
 	var privateMemberIDs []pgtype.UUID
@@ -575,7 +575,7 @@ func (h *Handler) CreateProject(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	// A new project shared with a guest is a guest addition (MUL-9420).
+	// A new project shared with a guest is a guest addition (ZOPN-9420).
 	guestAdmission, ok := h.requireGuestProjectAddition(w, r, wsUUID, pgtype.UUID{}, privateMemberIDs)
 	if !ok {
 		return
@@ -859,7 +859,7 @@ func (h *Handler) UpdateProject(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	// Adding a guest to the member list (or naming one lead of a private
-	// project) shares the project with it (MUL-9420).
+	// project) shares the project with it (ZOPN-9420).
 	guestAdmission, ok := h.requireGuestProjectAddition(w, r, prevProject.WorkspaceID, prevProject.ID, access.addIDs)
 	if !ok {
 		return

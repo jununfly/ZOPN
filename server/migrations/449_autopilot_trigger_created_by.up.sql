@@ -1,13 +1,13 @@
--- MUL-6951: give autopilot_trigger an IMMUTABLE creator, distinct from
+-- ZOPN-6951: give autopilot_trigger an IMMUTABLE creator, distinct from
 -- published_by.
 --
--- Since MUL-6951 a schedule/webhook run acts as a human, so the column naming
+-- Since ZOPN-6951 a schedule/webhook run acts as a human, so the column naming
 -- that human is an authorization input, not an audit label. published_by cannot
 -- serve that role: it means "who is currently responsible for this trigger's
 -- effective config" and TRANSFERS to whoever last substantively edits the
--- trigger (MUL-4302). Using it would mean a collaborator adjusting a cron
+-- trigger (ZOPN-4302). Using it would mean a collaborator adjusting a cron
 -- expression silently hands the automation their own invoke rights — a change
--- nothing in the UI expresses. Bohan's ruling on the MUL-6951 thread is that the
+-- nothing in the UI expresses. Bohan's ruling on the ZOPN-6951 thread is that the
 -- run always acts as the trigger's CREATOR.
 --
 -- created_by_* is written once at creation and never rewritten by the edit
@@ -19,8 +19,8 @@
 -- creator — not necessarily the historical creator, which the schema never
 -- recorded and which is therefore unrecoverable.
 --
--- This IS a widening, and is accepted as a compatibility tradeoff (MUL-6951, Elon
--- review). Before MUL-6951 an automatic run carried no originator at all, only a
+-- This IS a widening, and is accepted as a compatibility tradeoff (ZOPN-6951, Elon
+-- review). Before ZOPN-6951 an automatic run carried no originator at all, only a
 -- set of narrowly-scoped borrow paths; after it, a backfilled editor becomes the
 -- run's full originator and it acts with that member's own rights. The
 -- alternative — backfilling nothing — stops every existing autopilot, which is
@@ -55,13 +55,13 @@ WHERE created_by_id IS NULL
 -- model to every reader. 189 is already released and must not be edited; override
 -- the comments here instead.
 COMMENT ON COLUMN autopilot_trigger.published_by_type IS
-    'Actor type of the trigger''s current responsible publisher: member | agent. Set to the creator at creation and re-stamped to the editor on any substantive edit governing this trigger. CONFIG audit only — since MUL-6951 it decides nothing about the runs this trigger fires. NULL on triggers predating MUL-4302.';
+    'Actor type of the trigger''s current responsible publisher: member | agent. Set to the creator at creation and re-stamped to the editor on any substantive edit governing this trigger. CONFIG audit only — since ZOPN-6951 it decides nothing about the runs this trigger fires. NULL on triggers predating ZOPN-4302.';
 
 COMMENT ON COLUMN autopilot_trigger.published_by_id IS
-    'The member/agent currently responsible for this trigger''s effective config (creator, then last substantive editor). CONFIG audit only: since MUL-6951 the runs this trigger fires act as, and are accountable to, created_by_id instead, so an edit recorded here never moves a run''s authority. No FK, app-layer integrity (MUL-4302).';
+    'The member/agent currently responsible for this trigger''s effective config (creator, then last substantive editor). CONFIG audit only: since ZOPN-6951 the runs this trigger fires act as, and are accountable to, created_by_id instead, so an edit recorded here never moves a run''s authority. No FK, app-layer integrity (ZOPN-4302).';
 
 COMMENT ON COLUMN autopilot_trigger.created_by_type IS
-    'Actor type of the trigger''s immutable creator: member | agent. Only ''member'' yields a run principal. NULL for triggers created before MUL-6951 that had no published_by to backfill from.';
+    'Actor type of the trigger''s immutable creator: member | agent. Only ''member'' yields a run principal. NULL for triggers created before ZOPN-6951 that had no published_by to backfill from.';
 
 COMMENT ON COLUMN autopilot_trigger.created_by_id IS
-    'The member a schedule/webhook run fires AS: dispatch admission, the task''s originator/accountable, and every delegated run all resolve to this one human (MUL-6951). Written once at creation and never re-stamped, so editing the trigger cannot re-authorize its runs as the editor. NULL means no provable principal and the dispatch fails closed. No FK; workspace membership is re-validated on every dispatch.';
+    'The member a schedule/webhook run fires AS: dispatch admission, the task''s originator/accountable, and every delegated run all resolve to this one human (ZOPN-6951). Written once at creation and never re-stamped, so editing the trigger cannot re-authorize its runs as the editor. NULL means no provable principal and the dispatch fails closed. No FK; workspace membership is re-validated on every dispatch.';

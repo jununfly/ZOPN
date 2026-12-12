@@ -52,7 +52,7 @@ type ProjectActivityResponse struct {
 }
 
 // ListProjectActivity returns the newest activity across a project's issues,
-// newest first. (MUL-8879)
+// newest first. (ZOPN-8879)
 func (h *Handler) ListProjectActivity(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	workspaceID := h.resolveWorkspaceID(r)

@@ -60,14 +60,14 @@ The **Pull requests & issues** section of **Settings → Code** has these settin
 
 ## Link a PR to an issue
 
-The simplest approach is to put the issue identifier in the branch name or PR title. For example, for issue `MUL-123`:
+The simplest approach is to put the issue identifier in the branch name or PR title. For example, for issue `ZOPN-123`:
 
 ```text
-mul-123-fix-login-redirect
+zopn-123-fix-login-redirect
 ```
 
 ```text
-MUL-123 Fix the redirect after login
+ZOPN-123 Fix the redirect after login
 ```
 
 Zopn ignores case and only matches the current workspace's issue prefix. One PR can link to multiple issues.
@@ -75,12 +75,12 @@ Zopn ignores case and only matches the current workspace's issue prefix. One PR 
 If the identifier appears only in the PR body, put it right after a closing keyword:
 
 ```text
-Closes MUL-123
-Fixes MUL-123
-Resolves MUL-123
+Closes ZOPN-123
+Fixes ZOPN-123
+Resolves ZOPN-123
 ```
 
-A bare mention in the body, such as `Related to MUL-123`, doesn't link the PR at all. Commit messages and PR comments don't trigger linking either.
+A bare mention in the body, such as `Related to ZOPN-123`, doesn't link the PR at all. Commit messages and PR comments don't trigger linking either.
 
 You can also link a PR by hand: in the issue's **Pull requests** block, click **+** and paste the PR URL. While the issue has no PRs, the block is hidden: use the **Add …** row at the bottom of the sidebar instead, such as **Add pull request** or **Add wakeup or pull request**. To take a PR off an issue, open the **⋯** menu on its row and choose **Remove from issue**; Zopn won't link it again from its title or branch.
 
@@ -111,7 +111,7 @@ An issue moves to the chosen status when all of the following hold:
 
 <PrLinkDemo />
 
-How a PR was linked doesn't matter: the title, the branch name, and a `Closes MUL-123` in the body only link it. When a PR delivers only part of the issue, or a release or a check has to follow the merge, keep that issue's status from its **Pull requests** menu.
+How a PR was linked doesn't matter: the title, the branch name, and a `Closes ZOPN-123` in the body only link it. When a PR delivers only part of the issue, or a release or a check has to follow the merge, keep that issue's status from its **Pull requests** menu.
 
 The check runs when a PR event touches the issue: a linked PR merges, a PR is linked, or a link is removed. Reopening an issue doesn't move it back; the next linked PR that merges does. Changing the setting doesn't move issues whose PRs merged earlier.
 
@@ -121,7 +121,7 @@ The status change is written to the timeline as a system action naming the PRs, 
 
 The same GitHub App installation can be connected to multiple Zopn workspaces. GitHub events flow into each workspace separately and are matched against each workspace's own issue prefix.
 
-For example, a PR that references both `MUL-1` and `ENG-2` can link in two workspaces with different prefixes. Workspaces never see each other's issues.
+For example, a PR that references both `ZOPN-1` and `ENG-2` can link in two workspaces with different prefixes. Workspaces never see each other's issues.
 
 If one identifier matches an issue in more than one of the connected workspaces (possible when they share a prefix), Zopn doesn't link it automatically in any of them, so merging the PR can't complete an unrelated issue. Link the PR by hand in the right workspace.
 
@@ -218,7 +218,7 @@ Restart the API server, then complete the connection in **Settings → Code**.
 - **Connect button disabled**: check all six GitHub variables above, the first Callback URL, and **Request user authorization (OAuth) during installation**.
 - **Webhook returns 401**: confirm the GitHub App and the API use the same webhook secret, then redeliver from GitHub's **Recent Deliveries**.
 - **PR not linked**: check that the repository is in the App's authorized scope, auto-linking is on, the identifier belongs to the current workspace, and nobody removed the PR from the issue.
-- **Identifier in the body but not linked**: put it right after a closing keyword (`Closes MUL-123`), or in the branch name or PR title, or link the PR by hand.
+- **Identifier in the body but not linked**: put it right after a closing keyword (`Closes ZOPN-123`), or in the branch name or PR title, or link the PR by hand.
 - **No CI status**: confirm `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` are configured, and that the App has read-only Pull requests, Checks, and Commit statuses permissions with the matching events subscribed. Contents access is not required. If permissions were added to an installed App, each installation owner must approve them on GitHub before they take effect.
 - **Issue didn't move after the PR merged**: read the line under the issue's **Pull requests** list. It names any PR still open or closed without merging, or says the issue keeps its status when PRs merge. No line means the workspace setting is **Don't change**, or the issue already has the target status.
 

@@ -20,7 +20,7 @@ function makeIssue(id: string): Issue {
     id,
     workspace_id: "ws-1",
     number: id === "issue-1" ? 1 : 2,
-    identifier: id === "issue-1" ? "MUL-1" : "MUL-2",
+    identifier: id === "issue-1" ? "ZOPN-1" : "ZOPN-2",
     title: id,
     description: null,
     status: "todo",
@@ -82,7 +82,7 @@ describe("useIssueStatusBranches", () => {
     setApiInstance({
       listIssueTableRows,
       // The hook pages by category, so it reads the catalog. Empty is the real
-      // shape for a workspace with no custom statuses. (MUL-6243)
+      // shape for a workspace with no custom statuses. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
     } as unknown as ApiClient);
     // Mirror the production client (createQueryClient): row pages stay fresh

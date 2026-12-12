@@ -160,7 +160,7 @@ export function InlineCommentRun({ run, className, viewState, showIdentity = fal
   const status = useStatusLabel(task.status);
   const ended = task.status === "failed" || task.status === "cancelled";
   const cancelled = isCancelledOutcome(task);
-  // One label says how the run ended (MUL-7692). The raw error stays
+  // One label says how the run ended (ZOPN-7692). The raw error stays
   // reachable: on hover, or in view when someone has to fix a setting.
   const statusText = (ended ? runOutcomeLabel(task, tAgents) : null) ?? status;
   const rawError = ended && task.error?.trim() ? redactSecrets(task.error.trim()) : "";

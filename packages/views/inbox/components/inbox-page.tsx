@@ -250,7 +250,7 @@ export function InboxPage() {
   // without adding it to the cursor chain or mistaking a page miss for a 404.
   // It asks with the view's filters, so the server answers with the group's
   // newest MATCHING notification — the row the list showed — rather than its
-  // newest one. Unread is left out: the open row is exempt from it (MUL-8073).
+  // newest one. Unread is left out: the open row is exempt from it (ZOPN-8073).
   const lookupFilters = useMemo(() => ({ ...archiveFilters, unreadOnly: false }), [archiveFilters]);
   const lookupFiltered = inboxFilterCount(lookupFilters) > 0;
   const lookupEnabled = isArchivedView && !!selectedKey && !selectedOnPage && !archivedLoading && !archivedError;
@@ -359,7 +359,7 @@ export function InboxPage() {
   // Mounting `IssueDetail` is the expensive half of switching rows, and driven
   // straight off `selectedKey` it ran as an urgent update: the main thread
   // blocked from the click until the new detail was ready, which is the
-  // "click, freeze, jump" the desktop shell showed (MUL-6404). Deferred, the
+  // "click, freeze, jump" the desktop shell showed (ZOPN-6404). Deferred, the
   // click commits the row highlight and the URL right away, React renders the
   // new detail at transition priority — interruptible, so the shell keeps
   // painting — and the previous issue stays on screen until it is ready.
@@ -1068,7 +1068,7 @@ export function InboxPage() {
   // slot is the nav trigger, as on every other page. The nav sheet holds the
   // Work panel's Inbox section with the open row lit, so that is the way to
   // the next notification; a "back to the list" control in its place left the
-  // sheet unreachable from the detail (MUL-10233). `IssueDetail` brings its
+  // sheet unreachable from the detail (ZOPN-10233). `IssueDetail` brings its
   // own header; the states drawn here (a notification with no issue, and a
   // crashed detail) need this one or they strand the reader with no nav.
   const compactHeader = isCompact ? (

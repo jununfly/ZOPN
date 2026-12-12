@@ -29,7 +29,7 @@ import (
 // meant every description autosave broadcast TWO full copies of the description
 // (the new one inside `issue`, plus prev_description) to every connection in the
 // workspace, including users who did not have the issue open. The DB write is
-// O(1); the fanout was O(workspace connections × description size) (MUL-5492).
+// O(1); the fanout was O(workspace connections × description size) (ZOPN-5492).
 //
 // This is a table rather than an `if` on one event type because the bug was
 // structural, not a typo: the next large field added to a published payload
@@ -104,9 +104,9 @@ var memberPrivateEvents = map[string]bool{
 // interface (not *realtime.Hub) so that this layer can later be swapped out
 // for a Redis-backed relay or a feature-flagged dual-write implementation
 // without touching any of the event listeners below. This is Phase 0 of the
-// horizontal-scaling plan tracked in MUL-1138.
+// horizontal-scaling plan tracked in ZOPN-1138.
 //
-// audience, when given, narrows events about private projects (MUL-8472) to
+// audience, when given, narrows events about private projects (ZOPN-8472) to
 // their members; see privateProjectAudience.
 func registerListeners(bus *events.Bus, b realtime.Broadcaster, audience ...privateProjectAudience) {
 	var projectAudience privateProjectAudience
@@ -395,7 +395,7 @@ func registerListeners(bus *events.Bus, b realtime.Broadcaster, audience ...priv
 			}
 		}
 
-		// Phase 1 (MUL-1138): the per-resource scope routing for high-frequency
+		// Phase 1 (ZOPN-1138): the per-resource scope routing for high-frequency
 		// task/chat events is intentionally NOT enabled yet. The server-side
 		// pieces — Hub.subscribe/unsubscribe protocol, ScopeAuthorizer, Redis
 		// Streams relay — have all landed, but the client (WSClient + the

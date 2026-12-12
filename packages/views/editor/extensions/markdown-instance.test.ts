@@ -8,7 +8,7 @@ import { createEditorExtensions } from ".";
  * editor's tokenizers on the global `marked` and never removes them. Every
  * editor that ever mounted then stayed reachable from that global, with its
  * React refs and DOM, and every parse ran all of their tokenizers: switching
- * issues in the Inbox grew memory by ~200 MB a minute (MUL-9634).
+ * issues in the Inbox grew memory by ~200 MB a minute (ZOPN-9634).
  */
 
 /** Two syntaxes parsed by tokenizers the editor registers: highlight and display math. */

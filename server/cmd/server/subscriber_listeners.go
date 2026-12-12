@@ -63,7 +63,7 @@ func registerSubscriberListeners(bus *events.Bus, pool *pgxpool.Pool) {
 		// above keys on ACTOR identity, so when an agent creates an issue and
 		// assigns it to an agent, every subscriber is an agent — and
 		// notifyIssueSubscribers only delivers to members. The result is a full
-		// subscriber list with zero recipients (MUL-5483).
+		// subscriber list with zero recipients (ZOPN-5483).
 		subscribeDelegatedHuman(bus, pool, queries, e.WorkspaceID, issue.ID)
 	})
 
@@ -123,7 +123,7 @@ func registerSubscriberListeners(bus *events.Bus, pool *pgxpool.Pool) {
 			return
 		}
 
-		// Platform-authored system comments (MUL-2538 child-done parent notify)
+		// Platform-authored system comments (ZOPN-2538 child-done parent notify)
 		// have author_type='system' and a zero UUID author. They must NOT
 		// add a subscriber row: issue_subscriber.user_type is constrained to
 		// ('member','agent'), and a "system" subscriber has no inbox to read
@@ -139,7 +139,7 @@ func registerSubscriberListeners(bus *events.Bus, pool *pgxpool.Pool) {
 
 // subscribeDelegatedHuman auto-subscribes the accountable human behind an
 // agent-created issue, so a delegated chain keeps the visibility its
-// attribution already records (MUL-5483).
+// attribution already records (ZOPN-5483).
 //
 // The facts are read here and classified by the pure
 // attribution.DelegatedSubscriber rule, which is the SAME origin waterfall
@@ -147,11 +147,11 @@ func registerSubscriberListeners(bus *events.Bus, pool *pgxpool.Pool) {
 // rule is the point: the defect being fixed is attribution and notification
 // disagreeing about whose behalf an issue exists on.
 //
-// Attribution answers "whose authority does this run carry", which since MUL-6951
+// Attribution answers "whose authority does this run carry", which since ZOPN-6951
 // is a broader population than "who asked for this work" — an armed autopilot
 // trigger carries its creator's. Visibility follows the narrower one, so the read
 // also walks the chain back to the run that resolved the human and hands the rule
-// that root's label (MUL-7051).
+// that root's label (ZOPN-7051).
 //
 // Everything is best-effort and logged, never fatal — the issue is already
 // committed and a subscription hiccup must not look like a creation failure.
@@ -172,7 +172,7 @@ func subscribeDelegatedHuman(bus *events.Bus, pool *pgxpool.Pool, queries *db.Qu
 
 	// The origin run's human, plus how the chain it belongs to acquired that
 	// human — one walk, workspace-scoped at every hop so a foreign origin id can
-	// never resolve someone from another tenant (the MUL-4252 guard the comment
+	// never resolve someone from another tenant (the ZOPN-4252 guard the comment
 	// chain already applies).
 	facts, err := queries.GetDelegatedSubscriptionFacts(ctx, db.GetDelegatedSubscriptionFactsParams{
 		OriginTaskID: issue.OriginID,
@@ -211,7 +211,7 @@ func subscribeDelegatedHuman(bus *events.Bus, pool *pgxpool.Pool, queries *db.Qu
 	// take. Checking in one round trip and writing in another cannot be made
 	// correct here: the losing interleaving subscribes an issue that did not
 	// exist when the opt-out was written, so there is no row for a row lock to
-	// protect (MUL-5483 review round 7).
+	// protect (ZOPN-5483 review round 7).
 	tx, err := pool.Begin(ctx)
 	if err != nil {
 		slog.Error("delegated subscribe: begin failed", "issue_id", issueID, "error", err)

@@ -32,7 +32,7 @@ export function useCurrentMember(wsId: string): {
 }
 
 /**
- * Whether the current user is a guest of the workspace (MUL-9420). A guest
+ * Whether the current user is a guest of the workspace (ZOPN-9420). A guest
  * reaches only its shared projects, so the shell hides everything else and
  * skips the queries the server would refuse. False while the member list
  * loads.

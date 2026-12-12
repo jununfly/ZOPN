@@ -344,7 +344,7 @@ var errGuestProjectNotVisible = errors.New("guest project not visible to the ope
 
 // guestProjectsToKeep is what an operator setting a guest's projects to ids
 // leaves the guest a member of. An operator manages a guest's grants only on
-// the projects it can see itself, owners and admins included (MUL-9284): a
+// the projects it can see itself, owners and admins included (ZOPN-9284): a
 // project in ids it cannot see is refused, and the guest keeps its grants on
 // every private project hidden from the operator. Run it in the transaction
 // that writes the grants, so both read the same project memberships.
@@ -362,7 +362,7 @@ func guestProjectsToKeep(ctx context.Context, q *db.Queries, workspaceID, operat
 }
 
 // markSearchAccessChanged records, in the caller's transaction, that what
-// userID can see changed without the content changing (MUL-9420). Local
+// userID can see changed without the content changing (ZOPN-9420). Local
 // search copies built before the transaction then rebuild under the new
 // access; see ListSearchIndexChanges.
 func markSearchAccessChanged(ctx context.Context, q *db.Queries, workspaceID, userID pgtype.UUID) error {

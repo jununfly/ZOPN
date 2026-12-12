@@ -21,7 +21,7 @@ import (
 
 // An agent places a screenshot under the paragraph it illustrates by writing
 // `![](./a.png)` in the body and passing `--attachment ./a.png` in the same
-// call (MUL-9028). That relative path means nothing to any reader, so before
+// call (ZOPN-9028). That relative path means nothing to any reader, so before
 // the body is published every link/image destination naming one of this
 // call's attachments is replaced with that attachment's durable URL — the
 // first published revision is already the correct one.

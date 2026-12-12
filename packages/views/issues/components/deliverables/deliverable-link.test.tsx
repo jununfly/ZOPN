@@ -66,7 +66,7 @@ function navigation(): NavigationAdapter {
     push: vi.fn(),
     replace: vi.fn(),
     back: vi.fn(),
-    pathname: "/acme/issues/MUL-1",
+    pathname: "/acme/issues/ZOPN-1",
     searchParams: new URLSearchParams(),
     hash: "",
     getShareableUrl: (p: string) => `https://app.example.test${p}`,
@@ -162,19 +162,19 @@ describe("OpenDeliverableOnLoad", () => {
 
 describe("useCopyDeliverableLink", () => {
   it("copies the latest-version link, not a link to one upload", async () => {
-    const { result } = renderHook(() => useCopyDeliverableLink("MUL-1" as IssueRouteRef), {
+    const { result } = renderHook(() => useCopyDeliverableLink("ZOPN-1" as IssueRouteRef), {
       wrapper: ({ children }) => withNav(children),
     });
     result.current?.("调研 报告.html");
     await waitFor(() => expect(toastMock.success).toHaveBeenCalled());
     expect(copyTextMock).toHaveBeenCalledWith(
-      "https://app.example.test/acme/issues/MUL-1/deliverables/%E8%B0%83%E7%A0%94%20%E6%8A%A5%E5%91%8A.html",
+      "https://app.example.test/acme/issues/ZOPN-1/deliverables/%E8%B0%83%E7%A0%94%20%E6%8A%A5%E5%91%8A.html",
     );
   });
 
   it("reports a failed copy", async () => {
     copyTextMock.mockResolvedValueOnce(false);
-    const { result } = renderHook(() => useCopyDeliverableLink("MUL-1" as IssueRouteRef), {
+    const { result } = renderHook(() => useCopyDeliverableLink("ZOPN-1" as IssueRouteRef), {
       wrapper: ({ children }) => withNav(children),
     });
     result.current?.("report.html");

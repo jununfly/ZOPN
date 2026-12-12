@@ -208,7 +208,7 @@ describe("FeedbackModal", () => {
     });
   });
 
-  // MUL-6784: rebuilding the URL from pathname + search alone downgraded a
+  // ZOPN-6784: rebuilding the URL from pathname + search alone downgraded a
   // `#comment-…` deep link to the whole issue, so a report sent from one
   // comment no longer said which one. Desktop cannot fall back to
   // `window.location` for the fragment — its renderer is a MemoryRouter over a
@@ -265,7 +265,7 @@ describe("FeedbackModal", () => {
     });
   });
 
-  // MUL-4808 — Feedback refused to submit mid-upload inside the handler, but
+  // ZOPN-4808 — Feedback refused to submit mid-upload inside the handler, but
   // the Send button stayed enabled, so the only signal was a toast fired after
   // a click that looked like it should have worked.
   describe("upload submit gate", () => {

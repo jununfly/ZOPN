@@ -1,5 +1,5 @@
 // backfill_departed_members applies the member-removal asset rules
-// (service.RetireMemberAssets, MUL-10284) to users removed from a workspace
+// (service.RetireMemberAssets, ZOPN-10284) to users removed from a workspace
 // before those rules existed: their agents are archived, their product agents
 // are handed to the workspace's longest-standing owner, their tasks are
 // cancelled, their autopilots are paused, and their wakeups are stopped.

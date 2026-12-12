@@ -115,7 +115,7 @@ function ReplyInput({
   const previewParentId = annotations.length === 0 ? annotationComposer?.pending.sourceCommentId ?? parentId : parentId;
   const previewContent = !targetMissing && (canSend || annotationComposer?.pending.note.trim()) ? composedContent : "";
   const triggerPreview = useCommentTriggerPreview({ issueId, parentId: previewParentId, content: previewContent });
-  // Uploads for this reply session (MUL-5181) — owned by the coordinator. With
+  // Uploads for this reply session (ZOPN-5181) — owned by the coordinator. With
   // a draftKey they persist in the draft store so scroll-out/close no longer
   // drops an in-flight upload; without one (no persistence context) they fall
   // back to session-local state inside the hook.

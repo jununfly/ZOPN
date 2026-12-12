@@ -24,7 +24,7 @@ import (
 )
 
 // Regression tests for the guest boundaries found in review of #10766
-// (MUL-9420). Each test fails on the code before the fix.
+// (ZOPN-9420). Each test fails on the code before the fix.
 
 // --- Plugins ---------------------------------------------------------------
 

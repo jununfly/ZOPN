@@ -17,7 +17,7 @@ import (
 )
 
 // A page resolves the originals its duplicates point at in one read, the way
-// it loads their labels (MUL-7349). Per-row reads made a page of N duplicates
+// it loads their labels (ZOPN-7349). Per-row reads made a page of N duplicates
 // of N different issues cost N extra round trips.
 
 const (
@@ -179,7 +179,7 @@ func TestDuplicateOriginalResolvesWithoutPriming(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetIssue: %v", err)
 	}
-	resp := issueToResponse(row, "MUL")
+	resp := issueToResponse(row, "ZOPN")
 	testHandler.newStatusCategoryFiller(context.Background(), row.WorkspaceID, projectaccess.Hidden{}, nil)(&resp)
 	if resp.DuplicateOf == nil || resp.DuplicateOf.ID != original {
 		t.Fatalf("duplicate_of = %+v, want %s", resp.DuplicateOf, original)

@@ -505,7 +505,7 @@ describe("InboxPage", () => {
     expect(screen.queryByTestId("issue-detail")).toBeNull();
   });
 
-  // A list that never loaded is not an empty Inbox (MUL-9635).
+  // A list that never loaded is not an empty Inbox (ZOPN-9635).
   it.each([
     ["a phone", PHONE],
     ["desktop", DESKTOP],
@@ -880,7 +880,7 @@ describe("InboxPage", () => {
 
   it("keeps its own detail pane from reading the inbox, so a row marked unread stays unread", () => {
     // The detail reads an issue's notifications when it is opened anywhere
-    // else (MUL-8588). Here the page reads the row it selected itself, and a
+    // else (ZOPN-8588). Here the page reads the row it selected itself, and a
     // row the reader marks unread while it is open must not be read again.
     reset();
     layout.width = DESKTOP;
@@ -926,7 +926,7 @@ describe("InboxPage", () => {
     listData.active = [item()];
     const { unmount } = render(<InboxPage />);
     // The loading and not-found states draw only this slot, so it carries the
-    // nav, never a way back that would lock the nav sheet out (MUL-10233).
+    // nav, never a way back that would lock the nav sheet out (ZOPN-10233).
     expect((issueDetailProps.at(-1)?.leadingAction as ReactElement).type).toBe(CollapsedNavTrigger);
     unmount();
 

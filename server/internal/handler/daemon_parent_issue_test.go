@@ -30,7 +30,7 @@ func claimParentIssueTask(t *testing.T, runtimeID string) claimParentIssueResp {
 }
 
 // A run on a sub-issue is handed its parent so the daemon can point the agent
-// at the discussion that produced the sub-issue (MUL-8441).
+// at the discussion that produced the sub-issue (ZOPN-8441).
 func TestClaimTaskByRuntime_SubIssueCarriesParent(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")

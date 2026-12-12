@@ -21,7 +21,7 @@ func pruneParams(root, taskID string) RootDirParams {
 		WorkspaceID:     pruneWorkspaceID,
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	}
 }
 

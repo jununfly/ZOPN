@@ -1,5 +1,5 @@
 -- Monthly app tool call usage per workspace, for the app_tool_calls
--- entitlement gate (MUL-10047). One row per workspace and Cloud-defined
+-- entitlement gate (ZOPN-10047). One row per workspace and Cloud-defined
 -- period; admission increments used_count in a single conditional UPDATE, so
 -- the gateway never counts app_tool_call rows on the hot path. Limits and
 -- period boundaries come from Cloud at runtime; nothing commercial lives here.

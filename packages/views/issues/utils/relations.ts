@@ -16,7 +16,7 @@ export interface IssueRelations {
 }
 
 /**
- * What the sidebar's Relations section lists (MUL-10050). Finished issues
+ * What the sidebar's Relations section lists (ZOPN-10050). Finished issues
  * drop out of both blocker groups: they no longer hold anything up, and the
  * ended count keeps the progress. The section renders nothing when empty, and
  * the sidebar's add row offers relations instead.

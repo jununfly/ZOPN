@@ -151,7 +151,7 @@ describe("IssueViewHeader new issue button", () => {
     expect(screen.getByRole("button", { name: "New issue" })).toBeInTheDocument();
   });
 
-  it("hides the new-issue button from a guest (MUL-9420)", () => {
+  it("hides the new-issue button from a guest (ZOPN-9420)", () => {
     viewer.guest = true;
     renderHeader("my", "header-new-issue-guest", adapterFor("/acme/my-issues"));
     expect(screen.queryByRole("button", { name: "New issue" })).toBeNull();

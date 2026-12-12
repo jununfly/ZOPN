@@ -195,7 +195,7 @@ describe("mention picker boundary", () => {
     });
 
     it("over an @ the user did not type", () => {
-      // MUL-5429: provenance still comes from the arming extension, so widening
+      // ZOPN-5429: provenance still comes from the arming extension, so widening
       // the boundary rule does not re-open the picker over pasted text.
       const { editor, config } = makeEditor();
       editor.commands.focus("end");

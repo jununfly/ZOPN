@@ -37,7 +37,7 @@ function cachedInboxIssueId(qc: QueryClient, wsId: string, id: string): string |
 
 /**
  * Read an inbox item. The server also reads every other unread active item on
- * its issue (MUL-8618): selecting a row opens the whole issue, so an
+ * its issue (ZOPN-8618): selecting a row opens the whole issue, so an
  * assignment under a later comment is read with it instead of staying unread
  * out of sight. The optimistic patch mirrors that set.
  */
@@ -75,7 +75,7 @@ export function useMarkInboxRead() {
 
 /**
  * Read every unread notification on one issue: what viewing the issue outside
- * the inbox does (MUL-8588). The caller passes the workspace id it already
+ * the inbox does (ZOPN-8588). The caller passes the workspace id it already
  * holds.
  *
  * Not optimistic. Outside the inbox the list is usually not loaded, and only
@@ -407,7 +407,7 @@ export interface SnoozeInboxInput {
 }
 
 /**
- * Snooze an issue in the inbox until a time (MUL-9333). Optimistic: the
+ * Snooze an issue in the inbox until a time (ZOPN-9333). Optimistic: the
  * issue's rows carry the time at once, which takes the issue out of the list
  * (`deduplicateInboxItems`), and the Snoozed view gains or moves the entry.
  */

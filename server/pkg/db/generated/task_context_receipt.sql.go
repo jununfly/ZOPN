@@ -53,7 +53,7 @@ type UpsertTaskContextReceiptParams struct {
 	Receipt     []byte      `json:"receipt"`
 }
 
-// One receipt per task (MUL-9013). A re-report for the same task — the
+// One receipt per task (ZOPN-9013). A re-report for the same task — the
 // fresh-session retry after a rejected resume — replaces the first.
 func (q *Queries) UpsertTaskContextReceipt(ctx context.Context, arg UpsertTaskContextReceiptParams) error {
 	_, err := q.db.Exec(ctx, upsertTaskContextReceipt,

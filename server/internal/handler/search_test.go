@@ -190,7 +190,7 @@ func assertSQLBefore(t *testing.T, query, earlier, later string) {
 }
 
 func TestBuildSearchQuery_WithNumber(t *testing.T) {
-	query, args := buildSearchQuery("MUL-42", []string{"MUL-42"}, 42, true, false, []string{"done", "cancelled"}, pgtype.UUID{})
+	query, args := buildSearchQuery("ZOPN-42", []string{"ZOPN-42"}, 42, true, false, []string{"done", "cancelled"}, pgtype.UUID{})
 
 	_ = args
 	// Number match should be in WHERE.
@@ -387,7 +387,7 @@ func TestBuildSearchQuery_SingleTermNoAllTermTiers(t *testing.T) {
 }
 
 // TestBuildSearchQuery_CommentSubqueryWorkspaceScope regressions the
-// MUL-4059 fix: the single comment scan and the final point hydration MUST
+// ZOPN-4059 fix: the single comment scan and the final point hydration MUST
 // both filter by c.workspace_id = $wsParam. Without this, Postgres can read
 // matching comments from every workspace — on prd this was 536k rows / 32.3 s
 // for '%search%'.
@@ -448,7 +448,7 @@ func TestBuildSearchQuery_HydratesOnlyTheSelectedPage(t *testing.T) {
 	}
 }
 
-// --- MUL-5824: cancelled work must not outrank live work ---
+// --- ZOPN-5824: cancelled work must not outrank live work ---
 
 // orderByClause returns everything after the final ORDER BY, so ranking-order
 // assertions cannot be satisfied by an expression that merely appears in the
@@ -501,9 +501,9 @@ func TestBuildSearchQuery_CancelledDirectHitExempt(t *testing.T) {
 		t.Errorf("non-numeric query should not reference i.number in the demotion:\n%s", textOnly)
 	}
 
-	withNumber := buildSearchQueryForTest(t, "MUL-42", []string{"MUL-42"}, 42, true, true)
+	withNumber := buildSearchQueryForTest(t, "ZOPN-42", []string{"ZOPN-42"}, 42, true, true)
 	if !strings.Contains(withNumber, "NOT (im.title_exact OR im.number_exact)") {
-		t.Errorf("identifier lookup is not exempt from the cancelled demotion, so MUL-42 sinks below every fuzzy match:\n%s", withNumber)
+		t.Errorf("identifier lookup is not exempt from the cancelled demotion, so ZOPN-42 sinks below every fuzzy match:\n%s", withNumber)
 	}
 }
 
@@ -545,7 +545,7 @@ func TestBuildProjectSearchQuery_CancelledDemotedAheadOfRelevance(t *testing.T) 
 }
 
 // Archived projects are hidden from search unless asked for, and when asked
-// for they sink below cancelled ones (MUL-8861).
+// for they sink below cancelled ones (ZOPN-8861).
 func TestBuildProjectSearchQuery_Archived(t *testing.T) {
 	query, _ := buildProjectSearchQuery("platform", []string{"platform"}, true, false)
 	if !strings.Contains(query, "p.archived_at IS NULL") {
@@ -608,8 +608,8 @@ func TestBuildSearchQuery_ProjectFilter(t *testing.T) {
 		},
 		{
 			name:           "multi term with number and closed included",
-			phrase:         "MUL-42 deploy",
-			terms:          []string{"MUL-42", "deploy"},
+			phrase:         "ZOPN-42 deploy",
+			terms:          []string{"ZOPN-42", "deploy"},
 			queryNum:       42,
 			hasNum:         true,
 			includeClosed:  true,

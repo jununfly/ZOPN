@@ -292,7 +292,7 @@ Quando injetados diretamente no ambiente do processo (incluindo perfis de runtim
 
 ### Gerenciadores de segredos no comando de inicialização [#secrets-managers]
 
-Algumas equipes iniciam o agente por meio de um gerenciador de segredos, com um comando como `doppler run -- claude`. O gerenciador de segredos inicia depois do daemon e reconstrói o ambiente do agente a partir do seu projeto de segredos. Se esse projeto também armazenar um `ZOPN_TOKEN`, frequentemente um token pessoal `mul_` guardado para scripts, ele substitui o token da execução, e toda chamada da CLI do Zopn dentro da execução falha com `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. Quando a CLI detecta um token `mul_` junto de `ZOPN_TASK_ID`, o erro aponta para esta seção.
+Algumas equipes iniciam o agente por meio de um gerenciador de segredos, com um comando como `doppler run -- claude`. O gerenciador de segredos inicia depois do daemon e reconstrói o ambiente do agente a partir do seu projeto de segredos. Se esse projeto também armazenar um `ZOPN_TOKEN`, frequentemente um token pessoal `zopn_` guardado para scripts, ele substitui o token da execução, e toda chamada da CLI do Zopn dentro da execução falha com `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. Quando a CLI detecta um token `zopn_` junto de `ZOPN_TASK_ID`, o erro aponta para esta seção.
 
 Deixe os valores do daemon vencerem:
 

@@ -21,7 +21,7 @@ function formatResetAt(value: string | null, locale: string): string | null {
 }
 
 /**
- * Billing's row for the monthly app call limit (MUL-10047): this month's
+ * Billing's row for the monthly app call limit (ZOPN-10047): this month's
  * calls against the workspace's limit and, for owners and admins, who made
  * them.
  */

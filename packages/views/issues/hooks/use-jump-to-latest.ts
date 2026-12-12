@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Drives the issue timeline's "Jump to latest" affordance (MUL-8324, MUL-8951,
- * MUL-9303).
+ * Drives the issue timeline's "Jump to latest" affordance (ZOPN-8324, ZOPN-8951,
+ * ZOPN-9303).
  *
  * `away` is on while the newest entry is more than one screen away, and stays
  * on until the reader is within half a screen of the bottom, so the button
@@ -76,7 +76,7 @@ export function useJumpToLatest(
     // Follow the bottom for a fixed window rather than until it looks stable:
     // a tail image or code block can resolve after the list has already held
     // still for several frames, and quitting early lands the reader short of
-    // the newest entry (MUL-8324 review). The reader taking over ends it.
+    // the newest entry (ZOPN-8324 review). The reader taking over ends it.
     const deadline = performance.now() + JUMP_FOLLOW_MS;
     let frame = 0;
     let cancelled = false;

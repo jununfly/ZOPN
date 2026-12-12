@@ -13,7 +13,7 @@
 -- made a busy issue's timeline appear to stop at some point in the past with no
 -- indication anything was missing. Activity is machine-paced (description
 -- autosave, every agent run, status/assignee changes), so this was reachable in
--- normal use, not only on pathological issues (MUL-5492).
+-- normal use, not only on pathological issues (ZOPN-5492).
 SELECT * FROM (
     SELECT * FROM activity_log
     WHERE issue_id = $1
@@ -42,7 +42,7 @@ SELECT EXISTS (
 
 -- name: GetLastIssueStatusChange :one
 -- Who last changed an issue's status, and to what: names the mover when an
--- agent's status change is refused because the issue left its step (MUL-7420).
+-- agent's status change is refused because the issue left its step (ZOPN-7420).
 SELECT actor_type, actor_id FROM activity_log
 WHERE issue_id = @issue_id AND action = 'status_changed'
 ORDER BY created_at DESC, id DESC

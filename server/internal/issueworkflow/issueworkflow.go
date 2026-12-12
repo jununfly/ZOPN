@@ -1,4 +1,4 @@
-// Package issueworkflow owns project workflows (MUL-7420).
+// Package issueworkflow owns project workflows (ZOPN-7420).
 //
 // A workflow is a whole pipeline: it selects and orders statuses from the
 // workspace's shared issue_status catalog, and says who each column hands an
@@ -15,7 +15,7 @@
 // A project without a workflow uses the workspace Default workflow. Default
 // is a stored row once created; before that it is the built-in statuses.
 // Once stored, Default limits status writes like any workflow, on its
-// projects and on issues outside any project alike (MUL-8250). Issues already
+// projects and on issues outside any project alike (ZOPN-8250). Issues already
 // on statuses Default does not list keep them until someone moves them.
 package issueworkflow
 
@@ -306,7 +306,7 @@ func (d Definition) NextStatus(key string) string {
 // nextStatus is NextStatus that also passes over closed statuses on the
 // board: custom statuses sit before blocked / done / cancelled, so a custom
 // closed one such as wont_fix would otherwise be where finished work goes
-// (MUL-9913). effective resolves a key to its canonical behavior; nil leaves
+// (ZOPN-9913). effective resolves a key to its canonical behavior; nil leaves
 // every key as itself. A step's own choice is kept as configured.
 func (d Definition) nextStatus(key string, effective func(string) string) string {
 	step, ok := d.Step(key)
@@ -577,7 +577,7 @@ func ForProject(ctx context.Context, q Querier, workspaceID, projectID pgtype.UU
 // OutsideProject loads the workflow that limits the statuses of an issue
 // outside any project: the workspace's stored Default, or nil before the
 // workspace stores one. Nothing hands off outside a project, so it is only
-// for checking statuses; ForProject stays nil there. (MUL-8250)
+// for checking statuses; ForProject stays nil there. (ZOPN-8250)
 func OutsideProject(ctx context.Context, q Querier, workspaceID pgtype.UUID) (*Definition, error) {
 	row, err := q.GetDefaultIssueWorkflow(ctx, workspaceID)
 	if err != nil {
@@ -769,13 +769,13 @@ type BriefInput struct {
 	// replaces them, rules out the built-in moves, and carries the exit check.
 	// A current daemon drops those rules and states the exit check itself, so
 	// the zero value — also what the editor and timeline show — leaves these
-	// lines out rather than forbid what nothing asks for (MUL-8145).
+	// lines out rather than forbid what nothing asks for (ZOPN-8145).
 	LegacyRuntimeRules bool
 	// StepCommands renders the per-step command list — Step done, Needs
 	// changes — for a daemon whose runtime brief still points at those
 	// commands (one without protocol.DaemonCapabilityWorkflowStatusMapV1).
 	// The zero value renders the status map, whose rules the runtime brief
-	// states (MUL-9913). LegacyRuntimeRules implies the command list.
+	// states (ZOPN-9913). LegacyRuntimeRules implies the command list.
 	StepCommands bool
 }
 
@@ -799,7 +799,7 @@ func Brief(in BriefInput) string {
 	stepMoved := in.BoundStep != "" && in.BoundStep != in.StatusKey
 	terminal := in.atTerminal()
 	// Nothing on the board follows a terminal status, so its only moves are
-	// the ones its author configured (MUL-9746).
+	// the ones its author configured (ZOPN-9746).
 	terminalMoves := terminal && (step.NextStatusKey != "" || step.BackStatusKey != "")
 	name := in.statusName
 	var b strings.Builder
@@ -832,7 +832,7 @@ func Brief(in BriefInput) string {
 	} else if span.ok {
 		// A step without a handler is a progress marker, not a stage: naming
 		// it "the step you handle" made agents split one task across columns
-		// and stop after the first half (MUL-8231).
+		// and stop after the first half (ZOPN-8231).
 		fmt.Fprintf(&b, "You are handling %s. Its %q step has no handler, so the work the issue asks for is yours ", in.IssueIdentifier, name(in.StatusKey))
 		if target, ok := in.Workflow.Step(span.until); ok && target.HandsOff() {
 			fmt.Fprintf(&b, "until it reaches the %q step%s.\n", name(span.until), handsOffTo(span.until))

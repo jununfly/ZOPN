@@ -54,7 +54,7 @@ function AuthInitializer({ children }: { children: React.ReactNode }) {
         })();
       },
     });
-    // Launch check for the sliding session (MUL-7436). Runs after the token
+    // Launch check for the sliding session (ZOPN-7436). Runs after the token
     // is restored and the identity probe has settled, so it never races the
     // first getMe(); a no-op when there is no session to extend.
     void initialize().then(() => maybeRenewSession());

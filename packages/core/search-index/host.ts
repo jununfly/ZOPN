@@ -4,7 +4,7 @@ import type { IndexStore, SearchIndexDatabaseOwner } from "./store";
 import { IndexFetchError, WorkspaceIndex, type IndexFetcher, type WorkspaceIndexOptions } from "./sync";
 
 /**
- * Runs inside the search index worker (MUL-7754). A SharedWorker hosts every
+ * Runs inside the search index worker (ZOPN-7754). A SharedWorker hosts every
  * tab of the origin; a dedicated worker hosts one. Tabs attach to the
  * workspace they show, and the host keeps one WorkspaceIndex per attached
  * (user, workspace), released a minute after its last tab leaves.

@@ -54,7 +54,7 @@ var cursorOpenProcess = windows.OpenProcess
 // this is the authoritative record of what belongs to the launch — unlike the
 // machine-wide parent-PID snapshot, which keeps a child's recorded parent after
 // that parent exits and lets a reused PID point at a process owned by someone
-// else (MUL-7417).
+// else (ZOPN-7417).
 //
 // The kernel writes as many PIDs as fit and reports the full count separately;
 // a short list can come back with ERROR_MORE_DATA or with success, and either

@@ -89,7 +89,7 @@ Após o primeiro despacho, o líder é acordado automaticamente pela **maioria d
 | Um agente não líder menciona apenas membros ou `@all` | Sim | O resultado do agente executor ainda chega ao líder; as pessoas recebem notificações normalmente. Com **Membros passam diretamente**, um membro do squad que menciona uma pessoa não acorda o líder |
 | Qualquer pessoa menciona explicitamente um agente ou squad | Somente se citado | Apenas os agentes ou líderes de squad citados executam; não há fallback adicional para o líder |
 | Comentário do próprio líder | Não | Protegido para que o líder não dispare a si mesmo |
-| Um comentário contendo apenas uma referência cruzada de tarefa (`[MUL-123](mention://issue/...)`) | Sim | Referências a tarefas não fazem roteamento |
+| Um comentário contendo apenas uma referência cruzada de tarefa (`[ZOPN-123](mention://issue/...)`) | Sim | Referências a tarefas não fazem roteamento |
 
 A deduplicação se aplica acima dessas regras: se o líder já tiver uma execução em estado `queued` ou `dispatched` nessa tarefa, um novo gatilho não enfileira uma duplicata.
 

@@ -16,7 +16,7 @@ import (
 // issue and authors an @mention delegation comment whose source_task_id points
 // back at that leader task.
 //
-// Since MUL-6951 that leader task carries a real ORIGINATOR — the human
+// Since ZOPN-6951 that leader task carries a real ORIGINATOR — the human
 // responsible for the firing trigger — exactly as a live schedule/webhook run
 // does. So the invoke gate judges these comments by that human's own rights, with
 // no autopilot-specific borrow path involved. The fields stay exposed so tests can
@@ -51,7 +51,7 @@ func newAutopilotDelegationFixture(t *testing.T, targetAgentID, autopilotCreator
 	var autopilotID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO autopilot (workspace_id, title, assignee_id, execution_mode, created_by_type, created_by_id)
-		VALUES ($1, 'MUL-4857 delegation', $2, 'create_issue', 'member', $3) RETURNING id
+		VALUES ($1, 'ZOPN-4857 delegation', $2, 'create_issue', 'member', $3) RETURNING id
 	`, testWorkspaceID, targetAgentID, autopilotCreatorUserID).Scan(&autopilotID); err != nil {
 		t.Fatalf("create autopilot: %v", err)
 	}
@@ -79,7 +79,7 @@ func newAutopilotDelegationFixture(t *testing.T, targetAgentID, autopilotCreator
 	var issueID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO issue (workspace_id, creator_type, creator_id, title, assignee_type, assignee_id, number, origin_type, origin_id)
-		VALUES ($1, 'agent', $2, 'MUL-4857 delegation issue', 'agent', $2, $3, $4, $5)
+		VALUES ($1, 'agent', $2, 'ZOPN-4857 delegation issue', 'agent', $2, $3, $4, $5)
 		RETURNING id
 	`, testWorkspaceID, leaderID, number, originTypeArg, originIDArg).Scan(&issueID); err != nil {
 		t.Fatalf("create issue: %v", err)
@@ -92,7 +92,7 @@ func newAutopilotDelegationFixture(t *testing.T, targetAgentID, autopilotCreator
 
 	// The leader's dispatch task, running ON this issue. In create_issue mode the
 	// leader task is enqueued through the ordinary issue-assignment path, so it
-	// carries NO autopilot_run_id. Since MUL-6951 it DOES carry the trigger owner
+	// carries NO autopilot_run_id. Since ZOPN-6951 it DOES carry the trigger owner
 	// as originator (accountable mirrors it — migrations 190/197 require the pair
 	// to match), which is what the invoke gate now keys on.
 	var leaderTaskID string
@@ -150,7 +150,7 @@ func setCommentSourceTask(t *testing.T, fx *autopilotDelegationFixture, sourceTa
 
 // seedTaskOnIssue inserts a running task for the given agent on the given issue
 // and returns its id. Pass originatorUserID to give the run a human (what an
-// autopilot chain carries since MUL-6951); omit it to build the no-human case the
+// autopilot chain carries since ZOPN-6951); omit it to build the no-human case the
 // gate must fail closed on.
 func seedTaskOnIssue(t *testing.T, agentID, issueID, runtimeID string, originatorUserID ...string) string {
 	t.Helper()
@@ -170,7 +170,7 @@ func seedTaskOnIssue(t *testing.T, agentID, issueID, runtimeID string, originato
 	return taskID
 }
 
-// TestAutopilotCommentAuthority_KeysOnRunOriginator pins the post-MUL-6951 rule
+// TestAutopilotCommentAuthority_KeysOnRunOriginator pins the post-ZOPN-6951 rule
 // for an autopilot run delegating mid-chain: the invoke gate keys on the run's own
 // originator — the human who armed the trigger — and nothing else. There is no
 // autopilot-shaped borrow path left, so the issue's provenance, the autopilot's
@@ -233,7 +233,7 @@ func TestAutopilotCommentAuthority_KeysOnRunOriginator(t *testing.T) {
 	})
 }
 
-// TestCreateComment_AutopilotLeaderMentionEnqueuesPrivateWorker is the MUL-4857
+// TestCreateComment_AutopilotLeaderMentionEnqueuesPrivateWorker is the ZOPN-4857
 // end-to-end: the autopilot-dispatched leader posts an @mention delegation on the
 // autopilot-created issue through the real HTTP CreateComment surface (X-Agent-ID
 // + X-Task-ID), and the mentioned DEFAULT-private worker is actually enqueued —
@@ -276,7 +276,7 @@ func TestCreateComment_AutopilotLeaderMentionEnqueuesPrivateWorker(t *testing.T)
 		t.Fatalf("expected the private worker to be enqueued once via autopilot-creator authority, got %d queued tasks", workerTasks)
 	}
 
-	// MUL-6951 consequence: the delegated run INHERITS the trigger owner as its
+	// ZOPN-6951 consequence: the delegated run INHERITS the trigger owner as its
 	// originator (attribution's delegation rule copies the parent's human), so the
 	// authorization travels down the chain exactly as it does under a manual "run
 	// now". Under the previous design the parent had no originator to copy, so this
@@ -315,7 +315,7 @@ func seedBareIssue(t *testing.T, creatorAgentID string) string {
 	var issueID string
 	if err := testPool.QueryRow(context.Background(), `
 		INSERT INTO issue (workspace_id, creator_type, creator_id, title, number)
-		VALUES ($1, 'agent', $2, 'MUL-4857 unrelated issue', $3) RETURNING id
+		VALUES ($1, 'agent', $2, 'ZOPN-4857 unrelated issue', $3) RETURNING id
 	`, testWorkspaceID, creatorAgentID, nextWorkspaceIssueNumber(t)).Scan(&issueID); err != nil {
 		t.Fatalf("seed bare issue: %v", err)
 	}
@@ -359,7 +359,7 @@ func seedLeaderPlainComment(t *testing.T, issueID, leaderID, sourceTaskID string
 }
 
 // TestReconcileCommentsOnCompletion_AutopilotDelegationRestoresAuthority is the
-// MUL-4857 must-fix #1 (review round 2): when the mentioned target was BUSY at
+// ZOPN-4857 must-fix #1 (review round 2): when the mentioned target was BUSY at
 // delegation time, the delegation is deferred to the target's completion
 // reconcile. That replay must restore the SAME autopilot-creator authority from
 // the comment's source_task_id — otherwise the unattributed autopilot chain's
@@ -419,14 +419,14 @@ func TestReconcileCommentsOnCompletion_AutopilotDelegationRestoresAuthority(t *t
 	})
 }
 
-// TestUpdateComment_AutopilotAuthorityReStampedToEditingTask is the MUL-4857
+// TestUpdateComment_AutopilotAuthorityReStampedToEditingTask is the ZOPN-4857
 // must-fix #2 (review round 2): an edit is a NEW action, so it must judge (and
 // persist) authority by the CURRENT editing task, not the comment's original
 // authoring task. A same-issue edit keeps the autopilot-creator authority; a
 // cross-issue edit re-stamps source_task_id to the EDITING task and still fails
-// closed (preview and save agree). Since MUL-6490 the lineage itself is always
+// closed (preview and save agree). Since ZOPN-6490 the lineage itself is always
 // persisted; what denies the cross-issue edit here is simply that the EDITING run
-// carries no human originator, so the gate has nobody to admit (MUL-6951).
+// carries no human originator, so the gate has nobody to admit (ZOPN-6951).
 func TestUpdateComment_AutopilotAuthorityReStampedToEditingTask(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")
@@ -482,7 +482,7 @@ func TestUpdateComment_AutopilotAuthorityReStampedToEditingTask(t *testing.T) {
 		if got := countQueued(t, issueID); got != 0 {
 			t.Fatalf("an edit made by a run with no human must not reach the private worker; got %d queued", got)
 		}
-		// MUL-6490: the lineage now records the EDITING run (that is what "which
+		// ZOPN-6490: the lineage now records the EDITING run (that is what "which
 		// run wrote this" means, and it is how a human originator survives a
 		// cross-issue hop). The old authoring task must NOT survive the edit —
 		// that is the value the autopilot authority would have accepted.
@@ -521,7 +521,7 @@ func TestCreateComment_AutopilotWorkerResultWakesSquadLeader(t *testing.T) {
 	var autopilotID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO autopilot (workspace_id, title, assignee_id, execution_mode, created_by_type, created_by_id)
-		VALUES ($1, 'MUL-4857 squad', $2, 'create_issue', 'member', $3) RETURNING id
+		VALUES ($1, 'ZOPN-4857 squad', $2, 'create_issue', 'member', $3) RETURNING id
 	`, testWorkspaceID, leaderID, ownerID).Scan(&autopilotID); err != nil {
 		t.Fatalf("create autopilot: %v", err)
 	}
@@ -530,7 +530,7 @@ func TestCreateComment_AutopilotWorkerResultWakesSquadLeader(t *testing.T) {
 	var squadID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO squad (workspace_id, name, description, leader_id, creator_id)
-		VALUES ($1, 'MUL-4857 Squad', '', $2, $3) RETURNING id
+		VALUES ($1, 'ZOPN-4857 Squad', '', $2, $3) RETURNING id
 	`, testWorkspaceID, leaderID, ownerID).Scan(&squadID); err != nil {
 		t.Fatalf("create squad: %v", err)
 	}
@@ -539,7 +539,7 @@ func TestCreateComment_AutopilotWorkerResultWakesSquadLeader(t *testing.T) {
 	var issueID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO issue (workspace_id, creator_type, creator_id, title, assignee_type, assignee_id, number, origin_type, origin_id)
-		VALUES ($1, 'agent', $2, 'MUL-4857 squad issue', 'squad', $3, $4, 'autopilot', $5) RETURNING id
+		VALUES ($1, 'agent', $2, 'ZOPN-4857 squad issue', 'squad', $3, $4, 'autopilot', $5) RETURNING id
 	`, testWorkspaceID, leaderID, squadID, nextWorkspaceIssueNumber(t), autopilotID).Scan(&issueID); err != nil {
 		t.Fatalf("create squad issue: %v", err)
 	}
@@ -550,7 +550,7 @@ func TestCreateComment_AutopilotWorkerResultWakesSquadLeader(t *testing.T) {
 	})
 
 	// The worker runs on this autopilot issue carrying the chain's human, which is
-	// what a delegated run inherits since MUL-6951.
+	// what a delegated run inherits since ZOPN-6951.
 	workerTaskID := seedTaskOnIssue(t, workerID, issueID, runtimeID, ownerID)
 
 	// The worker posts a PLAIN result comment (no @mention) via HTTP.
@@ -578,7 +578,7 @@ func TestCreateComment_AutopilotWorkerResultWakesSquadLeader(t *testing.T) {
 	}
 }
 
-// TestUpdateComment_AdminEditOfAgentCommentClearsStaleLineage is the MUL-4857
+// TestUpdateComment_AdminEditOfAgentCommentClearsStaleLineage is the ZOPN-4857
 // must-fix (review round 3): a workspace admin may EDIT another author's comment,
 // but that manage right is NOT an invoke right over the author's private agents
 // (canInvokeAgent is deny-by-default for private agents — no admin bypass). When an
@@ -609,7 +609,7 @@ func TestUpdateComment_AdminEditOfAgentCommentClearsStaleLineage(t *testing.T) {
 	commentID := seedLeaderPlainComment(t, issueID, fx.LeaderAgentID, fx.LeaderTaskID)
 
 	// A workspace admin who is NEITHER the worker owner nor the comment author.
-	adminID := createPermissionTestAdmin(t, "mul4857-edit-admin@zopn.test")
+	adminID := createPermissionTestAdmin(t, "zopn4857-edit-admin@zopn.test")
 
 	countQueued := func() int {
 		var n int

@@ -22,7 +22,7 @@ describe("useChatOpenReveal", () => {
     expect(result.current.contentReady).toBe(true);
   });
 
-  // MUL-8417: readiness belongs to one open. Carrying it over would let the
+  // ZOPN-8417: readiness belongs to one open. Carrying it over would let the
   // next open fade in around a list that has not landed yet.
   it("waits again on every open", () => {
     const { result, rerender } = renderReveal(true);

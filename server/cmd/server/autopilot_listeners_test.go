@@ -15,7 +15,7 @@ import (
 )
 
 // seedAutopilotScheduleTrigger gives an autopilot a schedule trigger recording its
-// creator. Since MUL-6951 an automatic dispatch resolves the human it acts as from
+// creator. Since ZOPN-6951 an automatic dispatch resolves the human it acts as from
 // this row — and admits the assignee agent as that human — so a dispatch with no
 // trigger has no principal and fails closed.
 func seedAutopilotScheduleTrigger(t *testing.T, queries *db.Queries, ap db.Autopilot) pgtype.UUID {
@@ -363,7 +363,7 @@ func requireRunStatus(t *testing.T, f linkedIssueAutopilotFixture, want string) 
 
 // TestAutopilotCreateIssueTaskCompletionCompletesRun: the first agent task on
 // the linked issue finishing cleanly is run success, and a later blocked
-// status on the issue must not flip it to failed. (MUL-8200)
+// status on the issue must not flip it to failed. (ZOPN-8200)
 func TestAutopilotCreateIssueTaskCompletionCompletesRun(t *testing.T) {
 	ctx := context.Background()
 	f := dispatchCreateIssueAutopilot(t, "Create-issue completion listener")
@@ -380,9 +380,9 @@ func TestAutopilotCreateIssueTaskCompletionCompletesRun(t *testing.T) {
 	requireRunStatus(t, f, "completed")
 }
 
-// TestAutopilotCreateIssueBlockedIssueKeepsRunOpen is the MUL-8198 shape: a
+// TestAutopilotCreateIssueBlockedIssueKeepsRunOpen is the ZOPN-8198 shape: a
 // reviewer blocks the issue while the autopilot's task is still running. The
-// run must stay open and complete once the task finishes. (MUL-8200)
+// run must stay open and complete once the task finishes. (ZOPN-8200)
 func TestAutopilotCreateIssueBlockedIssueKeepsRunOpen(t *testing.T) {
 	ctx := context.Background()
 	f := dispatchCreateIssueAutopilot(t, "Create-issue blocked listener")
@@ -398,7 +398,7 @@ func TestAutopilotCreateIssueBlockedIssueKeepsRunOpen(t *testing.T) {
 }
 
 // TestAutopilotCreateIssueCancelledBeforeTaskFailsRun: cancelling the issue
-// before any task finishes still fails the run, so it does not hang. (MUL-8200)
+// before any task finishes still fails the run, so it does not hang. (ZOPN-8200)
 func TestAutopilotCreateIssueCancelledBeforeTaskFailsRun(t *testing.T) {
 	f := dispatchCreateIssueAutopilot(t, "Create-issue cancelled listener")
 
@@ -411,7 +411,7 @@ func TestAutopilotCreateIssueCancelledBeforeTaskFailsRun(t *testing.T) {
 
 // TestAutopilotCreateIssueEarlyDeliveryWaitsForTaskOutcome: an issue moved to
 // in_review/done while the dispatch task still runs must not complete the run;
-// the task's failure decides it. (MUL-8200 review)
+// the task's failure decides it. (ZOPN-8200 review)
 func TestAutopilotCreateIssueEarlyDeliveryWaitsForTaskOutcome(t *testing.T) {
 	for _, status := range []string{"in_review", "done"} {
 		t.Run(status, func(t *testing.T) {
@@ -436,7 +436,7 @@ func TestAutopilotCreateIssueEarlyDeliveryWaitsForTaskOutcome(t *testing.T) {
 
 // TestAutopilotCreateIssueUnrelatedMentionDoesNotSettleRun: a mention task on
 // the same issue completing must not stand in for the autopilot's own
-// dispatch. (MUL-8200 review)
+// dispatch. (ZOPN-8200 review)
 func TestAutopilotCreateIssueUnrelatedMentionDoesNotSettleRun(t *testing.T) {
 	ctx := context.Background()
 	f := dispatchCreateIssueAutopilot(t, "Create-issue unrelated mention")
@@ -499,7 +499,7 @@ func TestAutopilotCreateIssueRetryCompletionCompletesRun(t *testing.T) {
 
 // TestAutopilotCreateIssueDeliveryAfterCommittedFailureFailsRun: the dispatch
 // failure is committed but task:failed not yet processed when the issue moves
-// to in_review; the committed failure must win. (MUL-8200 re-review)
+// to in_review; the committed failure must win. (ZOPN-8200 re-review)
 func TestAutopilotCreateIssueDeliveryAfterCommittedFailureFailsRun(t *testing.T) {
 	ctx := context.Background()
 	f := dispatchCreateIssueAutopilot(t, "Delivery racing failure notification")
@@ -529,7 +529,7 @@ func TestAutopilotCreateIssueDeliveryAfterCommittedFailureFailsRun(t *testing.T)
 
 // TestAutopilotCreateIssueMentionEnqueuedBeforeDispatch: a mention task
 // enqueued between issue:created and the dispatch enqueue is older than the
-// real dispatch and must still not settle the run. (MUL-8200 re-review)
+// real dispatch and must still not settle the run. (ZOPN-8200 re-review)
 func TestAutopilotCreateIssueMentionEnqueuedBeforeDispatch(t *testing.T) {
 	ctx := context.Background()
 	fixture := dbfx.New(testPool, testWorkspaceID, testUserID)
@@ -597,7 +597,7 @@ func TestAutopilotCreateIssueMentionEnqueuedBeforeDispatch(t *testing.T) {
 
 // TestAutopilotCreateIssueDeliveryBetweenEnqueueAndLink: in_review lands after
 // the dispatch task is queued but before its link is written; the task's
-// failure must still fail the run. (MUL-8200 third review)
+// failure must still fail the run. (ZOPN-8200 third review)
 func TestAutopilotCreateIssueDeliveryBetweenEnqueueAndLink(t *testing.T) {
 	ctx := context.Background()
 	fixture := dbfx.New(testPool, testWorkspaceID, testUserID)
@@ -655,7 +655,7 @@ func TestAutopilotCreateIssueDeliveryBetweenEnqueueAndLink(t *testing.T) {
 
 // TestAutopilotCreateIssueWebhookRecoveryLinksDispatch: a webhook-recovered
 // dispatch (crash before enqueue or before link) still settles the run from
-// its task outcome. (MUL-8200 third review)
+// its task outcome. (ZOPN-8200 third review)
 func TestAutopilotCreateIssueWebhookRecoveryLinksDispatch(t *testing.T) {
 	for _, taskWasEnqueued := range []bool{false, true} {
 		name := "before_enqueue"
@@ -697,7 +697,7 @@ func TestAutopilotCreateIssueWebhookRecoveryLinksDispatch(t *testing.T) {
 
 // TestAutopilotCreateIssuePreUpgradeRunObservesTaskFailure: an active run
 // dispatched before task_id was recorded still fails from its dispatch task.
-// (MUL-8200 third review)
+// (ZOPN-8200 third review)
 func TestAutopilotCreateIssuePreUpgradeRunObservesTaskFailure(t *testing.T) {
 	ctx := context.Background()
 	f := dispatchCreateIssueAutopilot(t, "Pre-upgrade running autopilot")
@@ -712,7 +712,7 @@ func TestAutopilotCreateIssuePreUpgradeRunObservesTaskFailure(t *testing.T) {
 
 // TestAutopilotCreateIssueDeliveryWithoutDispatchTask: with no dispatch task
 // yet, in_review waits while the issue is agent-assigned (enqueue pending) and
-// completes the run once the issue belongs to a member. (MUL-8200)
+// completes the run once the issue belongs to a member. (ZOPN-8200)
 func TestAutopilotCreateIssueDeliveryWithoutDispatchTask(t *testing.T) {
 	f := dispatchCreateIssueAutopilot(t, "Create-issue delivery without dispatch task")
 	fixture := dbfx.New(testPool, testWorkspaceID, testUserID)
@@ -727,7 +727,7 @@ func TestAutopilotCreateIssueDeliveryWithoutDispatchTask(t *testing.T) {
 	requireRunStatus(t, f, "completed")
 }
 
-// TestAutopilotDispatchSkipsWhenRuntimeOffline locks in the MUL-1899
+// TestAutopilotDispatchSkipsWhenRuntimeOffline locks in the ZOPN-1899
 // admission gate: when the assignee agent's runtime is not online we must
 // record a `skipped` autopilot_run with a failure_reason and NOT enqueue an
 // agent_task_queue row. This is the fix for "活跃 schedule 持续给离线 local
@@ -746,7 +746,7 @@ func TestAutopilotDispatchSkipsWhenRuntimeOffline(t *testing.T) {
 		INSERT INTO agent_runtime (
 			workspace_id, daemon_id, name, runtime_mode, provider, status, device_info, metadata, last_seen_at
 		)
-		VALUES ($1, NULL, 'Offline runtime', 'local', 'mul1899_offline_runtime', 'offline', '{}'::jsonb, '{}'::jsonb, now())
+		VALUES ($1, NULL, 'Offline runtime', 'local', 'zopn1899_offline_runtime', 'offline', '{}'::jsonb, '{}'::jsonb, now())
 		RETURNING id::text
 	`, parseUUID(testWorkspaceID)).Scan(&runtimeID); err != nil {
 		t.Fatalf("create offline runtime: %v", err)
@@ -760,7 +760,7 @@ func TestAutopilotDispatchSkipsWhenRuntimeOffline(t *testing.T) {
 			workspace_id, name, description, runtime_mode, runtime_config,
 			runtime_id, visibility, max_concurrent_tasks, owner_id
 		)
-		VALUES ($1, 'mul1899-offline-agent', '', 'local', '{}'::jsonb, $2, 'workspace', 1, $3)
+		VALUES ($1, 'zopn1899-offline-agent', '', 'local', '{}'::jsonb, $2, 'workspace', 1, $3)
 		RETURNING id::text
 	`, parseUUID(testWorkspaceID), runtimeID, parseUUID(testUserID)).Scan(&agentID); err != nil {
 		t.Fatalf("create offline agent: %v", err)
@@ -772,7 +772,7 @@ func TestAutopilotDispatchSkipsWhenRuntimeOffline(t *testing.T) {
 	ap, err := queries.CreateAutopilot(ctx, db.CreateAutopilotParams{
 		WorkspaceID:        parseUUID(testWorkspaceID),
 		Title:              "Offline-runtime autopilot",
-		Description:        pgtype.Text{String: "MUL-1899 admission test", Valid: true},
+		Description:        pgtype.Text{String: "ZOPN-1899 admission test", Valid: true},
 		AssigneeType:       "agent",
 		AssigneeID:         parseUUID(agentID),
 		Status:             "active",
@@ -947,7 +947,7 @@ func TestManualTriggerDoesNotErrorOnPostAdmissionSkip(t *testing.T) {
 		INSERT INTO agent_runtime (
 			workspace_id, daemon_id, name, runtime_mode, provider, status, device_info, metadata, last_seen_at
 		)
-		VALUES ($1, NULL, 'Manual-trigger skip runtime', 'local', 'mul2429_manual_skip_runtime', 'offline', '{}'::jsonb, '{}'::jsonb, now())
+		VALUES ($1, NULL, 'Manual-trigger skip runtime', 'local', 'zopn2429_manual_skip_runtime', 'offline', '{}'::jsonb, '{}'::jsonb, now())
 		RETURNING id::text
 	`, parseUUID(testWorkspaceID)).Scan(&runtimeID); err != nil {
 		t.Fatalf("create runtime: %v", err)
@@ -961,7 +961,7 @@ func TestManualTriggerDoesNotErrorOnPostAdmissionSkip(t *testing.T) {
 			workspace_id, name, description, runtime_mode, runtime_config,
 			runtime_id, visibility, max_concurrent_tasks, owner_id
 		)
-		VALUES ($1, 'mul2429-manual-skip-agent', '', 'local', '{}'::jsonb, $2, 'workspace', 1, $3)
+		VALUES ($1, 'zopn2429-manual-skip-agent', '', 'local', '{}'::jsonb, $2, 'workspace', 1, $3)
 		RETURNING id::text
 	`, parseUUID(testWorkspaceID), runtimeID, parseUUID(testUserID)).Scan(&agentID); err != nil {
 		t.Fatalf("create agent: %v", err)

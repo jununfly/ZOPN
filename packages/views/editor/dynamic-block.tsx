@@ -2,13 +2,13 @@
 
 /**
  * DynamicBlock — the frame shared by every fence that renders in place
- * (MUL-7649): ```html previews and ```mermaid diagrams.
+ * (ZOPN-7649): ```html previews and ```mermaid diagrams.
  *
  * A dynamic block is part of the message body. That is what separates it from
  * an attachment, which is a file and shows as a card that opens the viewer. So
  * the frame reads as content, not as a file: an always-visible title bar (kind
  * icon, title, kind chip; the Preview | Source, fullscreen and copy actions
- * fade in on hover or focus, MUL-7733) over a body that takes its content's
+ * fade in on hover or focus, ZOPN-7733) over a body that takes its content's
  * height, collapsed past DYNAMIC_BLOCK_COLLAPSE_AT_PX behind a fade and
  * "Show all". Loading and error states live inside the same frame, so a block
  * that fails never breaks the comment around it.
@@ -16,7 +16,7 @@
  * The kinds supply only the preview; the frame owns the chrome, the source
  * view and the error panel.
  *
- * The editor draws the same frame (MUL-9760); see DynamicBlockEditing for what
+ * The editor draws the same frame (ZOPN-9760); see DynamicBlockEditing for what
  * differs there.
  */
 
@@ -266,7 +266,7 @@ export function DynamicBlock({
         )}
         <span className="flex-1" />
         {/* The title identifies the block and always shows; the actions fade
-            in while the block is hovered or holds focus (MUL-7733). Opacity,
+            in while the block is hovered or holds focus (ZOPN-7733). Opacity,
             not display, so they keep their place in the bar and in the tab
             order. Touch has no hover to reveal them, so there they always
             show. */}

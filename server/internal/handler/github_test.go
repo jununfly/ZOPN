@@ -37,8 +37,8 @@ func TestExtractIdentifiers(t *testing.T) {
 	}{
 		{
 			name: "branch_name",
-			in:   []string{"", "", "mul-1510/fix-login"},
-			want: []string{"MUL-1510"},
+			in:   []string{"", "", "zopn-1510/fix-login"},
+			want: []string{"ZOPN-1510"},
 		},
 		{
 			name: "single_character_prefix",
@@ -47,13 +47,13 @@ func TestExtractIdentifiers(t *testing.T) {
 		},
 		{
 			name: "title_and_body",
-			in:   []string{"Fix MUL-82", "Closes MUL-1510 and ABC-7", ""},
-			want: []string{"MUL-82", "MUL-1510", "ABC-7"},
+			in:   []string{"Fix ZOPN-82", "Closes ZOPN-1510 and ABC-7", ""},
+			want: []string{"ZOPN-82", "ZOPN-1510", "ABC-7"},
 		},
 		{
 			name: "dedupe_across_fields",
-			in:   []string{"MUL-1", "MUL-1 again", "mul-1/branch"},
-			want: []string{"MUL-1"},
+			in:   []string{"ZOPN-1", "ZOPN-1 again", "zopn-1/branch"},
+			want: []string{"ZOPN-1"},
 		},
 		{
 			name: "ignore_email_and_versions",
@@ -90,8 +90,8 @@ func TestExtractClosingIdentifiers(t *testing.T) {
 	}{
 		{
 			name: "single_closes",
-			in:   []string{"", "Closes MUL-1"},
-			want: []string{"MUL-1"},
+			in:   []string{"", "Closes ZOPN-1"},
+			want: []string{"ZOPN-1"},
 		},
 		{
 			name: "single_character_prefix",
@@ -102,14 +102,14 @@ func TestExtractClosingIdentifiers(t *testing.T) {
 			name: "all_keyword_inflections",
 			in: []string{
 				"",
-				"close MUL-1\nclosed MUL-2\ncloses MUL-3\nfix MUL-4\nfixes MUL-5\nfixed MUL-6\nresolve MUL-7\nresolves MUL-8\nresolved MUL-9",
+				"close ZOPN-1\nclosed ZOPN-2\ncloses ZOPN-3\nfix ZOPN-4\nfixes ZOPN-5\nfixed ZOPN-6\nresolve ZOPN-7\nresolves ZOPN-8\nresolved ZOPN-9",
 			},
-			want: []string{"MUL-1", "MUL-2", "MUL-3", "MUL-4", "MUL-5", "MUL-6", "MUL-7", "MUL-8", "MUL-9"},
+			want: []string{"ZOPN-1", "ZOPN-2", "ZOPN-3", "ZOPN-4", "ZOPN-5", "ZOPN-6", "ZOPN-7", "ZOPN-8", "ZOPN-9"},
 		},
 		{
 			name: "case_insensitive_and_colon",
-			in:   []string{"CLOSES: MUL-1", "Fixes:MUL-2 resolves   MUL-3"},
-			want: []string{"MUL-1", "MUL-2", "MUL-3"},
+			in:   []string{"CLOSES: ZOPN-1", "Fixes:ZOPN-2 resolves   ZOPN-3"},
+			want: []string{"ZOPN-1", "ZOPN-2", "ZOPN-3"},
 		},
 		{
 			name: "bare_reference_does_not_close",
@@ -121,22 +121,22 @@ func TestExtractClosingIdentifiers(t *testing.T) {
 		},
 		{
 			name: "keyword_not_adjacent_does_not_close",
-			// "Fix login MUL-1" — keyword present but the identifier is
+			// "Fix login ZOPN-1" — keyword present but the identifier is
 			// not adjacent. Consistent with GitHub's closing-keyword
 			// grammar; matches via extractIdentifiers for linking only.
-			in:   []string{"Fix login MUL-1", ""},
+			in:   []string{"Fix login ZOPN-1", ""},
 			want: []string{},
 		},
 		{
 			name: "dedupe_across_fields",
-			in:   []string{"Closes MUL-1", "fixes mul-1"},
-			want: []string{"MUL-1"},
+			in:   []string{"Closes ZOPN-1", "fixes zopn-1"},
+			want: []string{"ZOPN-1"},
 		},
 		{
 			name: "no_match_on_disclosed_or_foreclose",
 			// Word-boundary guards against keyword fragments embedded
-			// in larger words ("Disclosed MUL-1", "Foreclose MUL-1").
-			in:   []string{"Disclosed MUL-1 in foreclose MUL-2", ""},
+			// in larger words ("Disclosed ZOPN-1", "Foreclose ZOPN-1").
+			in:   []string{"Disclosed ZOPN-1 in foreclose ZOPN-2", ""},
 			want: []string{},
 		},
 	}
@@ -803,7 +803,7 @@ func firePullRequestWebhook(t *testing.T, secret, identifier string, installatio
 	}
 }
 
-// TestWebhook_ClosedSiblingAfterMerge pins the MUL-7429 rule for a sibling
+// TestWebhook_ClosedSiblingAfterMerge pins the ZOPN-7429 rule for a sibling
 // that closes without merging: "all linked PRs merged" is the only completion
 // condition, so the issue waits and shows the unmerged PR. Removing that PR
 // from the issue is a PR event and completes it.
@@ -975,7 +975,7 @@ func fireBareWebhook(t *testing.T, secret string, installationID int64, prNumber
 	}
 }
 
-// ── PR auto-complete (MUL-7429) ────────────────────────────────────────────
+// ── PR auto-complete (ZOPN-7429) ────────────────────────────────────────────
 //
 // The rule these tests pin: a PR links to an issue when its title or branch
 // carries the identifier (or a member links it by hand); when every linked PR
@@ -1104,7 +1104,7 @@ func githubPRIDForTest(t *testing.T, repo string, number int32) string {
 }
 
 // TestWebhook_EveryLinkedIssueMovesOnMerge is the repro from #3264 under the
-// MUL-7726 rule: a title identifier and a body "Closes" both link, so the
+// ZOPN-7726 rule: a title identifier and a body "Closes" both link, so the
 // merge moves both issues, while a passing body mention ("Follow up in") links
 // nothing and moves nothing.
 func TestWebhook_EveryLinkedIssueMovesOnMerge(t *testing.T) {
@@ -1661,7 +1661,7 @@ func TestPRMergeStatusSetting(t *testing.T) {
 		{`{"pr_merge_status": "none"}`, "none"},
 		{`{"pr_merge_status": " In_Review "}`, "in_review"},
 		{`{"pr_merge_status": ""}`, "none"},
-		// Written only by a client or pod from before MUL-7726.
+		// Written only by a client or pod from before ZOPN-7726.
 		{`{"pr_auto_complete_enabled": false}`, "none"},
 		{`{"pr_auto_complete_enabled": "off"}`, "none"},
 		{`{"pr_auto_complete_enabled": false, "pr_merge_status": "in_review"}`, "in_review"},
@@ -1673,7 +1673,7 @@ func TestPRMergeStatusSetting(t *testing.T) {
 	}
 }
 
-// TestReconcilePRMergeSettings: a desktop client from before MUL-7726 flips
+// TestReconcilePRMergeSettings: a desktop client from before ZOPN-7726 flips
 // only the retired switch and echoes the rest of its settings. The flip becomes
 // a choice, an echo changes nothing, and the switch always mirrors the choice.
 func TestReconcilePRMergeSettings(t *testing.T) {
@@ -1712,7 +1712,7 @@ func TestReconcilePRMergeSettings(t *testing.T) {
 }
 
 // TestUpdateWorkspace_RetiredPRSwitch: turning the old switch off from a
-// desktop client that predates MUL-7726 must stop merges from moving issues,
+// desktop client that predates ZOPN-7726 must stop merges from moving issues,
 // not just save a key the server no longer reads (PR #8862 review).
 func TestUpdateWorkspace_RetiredPRSwitch(t *testing.T) {
 	if testHandler == nil {
@@ -1962,7 +1962,7 @@ func TestWebhook_PullRequest_MetadataPreservesMergeable(t *testing.T) {
 }
 
 // TestListGitHubInstallations_RoleGating covers the read-only relaxation
-// in MUL-2413: the endpoint is now reachable by any workspace member, but
+// in ZOPN-2413: the endpoint is now reachable by any workspace member, but
 // the handler strips the numeric installation_id and reports `can_manage`
 // based on the caller's role. Admins / owners still receive the full row.
 func TestListGitHubInstallations_RoleGating(t *testing.T) {
@@ -2125,7 +2125,7 @@ func TestGitHubInstallationConnectedByIsWorkspaceScoped(t *testing.T) {
 }
 
 // TestGitHubRoutes_RoleGating exercises the router-level middleware split
-// introduced in MUL-2413: GET installations runs under
+// introduced in ZOPN-2413: GET installations runs under
 // RequireWorkspaceMemberFromURL while connect / delete remain behind
 // RequireWorkspaceRoleFromURL(owner, admin). The handler-level tests above
 // inject a member into context directly and so do not cover the middleware
@@ -2319,7 +2319,7 @@ func TestGitHubInstallationBroadcastRedaction(t *testing.T) {
 	}
 }
 
-// TestWebhook_MergedPR_ChildWithParent_NotifiesParent guards the MUL-2538
+// TestWebhook_MergedPR_ChildWithParent_NotifiesParent guards the ZOPN-2538
 // must-fix: a merged PR is the dominant path by which a sub-issue actually
 // reaches `done`, and that path goes through maybeAutoCompleteIssue — not the
 // HTTP UpdateIssue / BatchUpdateIssues handlers that originally wired up
@@ -2677,7 +2677,7 @@ func TestGitHubWebhook_UnconfiguredDeploymentReturns404(t *testing.T) {
 // verifies that fetchInstallationAccount, when fully configured,
 // (a) sends a Bearer JWT, (b) parses the JSON response, and (c) returns
 // the real account login instead of the "unknown" placeholder. This is
-// the assertion that nails down the bug fix for MUL-3078.
+// the assertion that nails down the bug fix for ZOPN-3078.
 func TestFetchInstallationAccount_AuthenticatedPopulatesRow(t *testing.T) {
 	pemBytes, key := generateTestRSAKeyPEM(t)
 	t.Setenv("GITHUB_APP_ID", "11111")
@@ -2792,7 +2792,7 @@ func TestFetchInstallationAccount_EmptyAccountKeepsPlaceholder(t *testing.T) {
 }
 
 // TestWebhook_InstallationCreatedRefreshesUnknownLogin guards the fix for
-// MUL-3078: when the setup callback persists a row with the "unknown"
+// ZOPN-3078: when the setup callback persists a row with the "unknown"
 // placeholder (because the operator hasn't configured App JWT auth, or
 // the API call failed), the subsequent `installation.created` webhook
 // must (a) overwrite account_login with the real value from the payload
@@ -3012,7 +3012,7 @@ func TestSetupCallback_ConsumesPendingInstallationCreated(t *testing.T) {
 	}
 }
 
-// TestWebhook_PullRequest_FansOutToBoundWorkspaces is the MUL-4343 change: one
+// TestWebhook_PullRequest_FansOutToBoundWorkspaces is the ZOPN-4343 change: one
 // GitHub App installation bound to several workspaces must deliver a repo's PR
 // events to EVERY bound workspace. Each workspace mirrors the PR and auto-links
 // it against its own issues (its own prefix), replacing the old single-workspace
@@ -3103,7 +3103,7 @@ func TestWebhook_PullRequest_FansOutToBoundWorkspaces(t *testing.T) {
 }
 
 // TestWebhook_PullRequest_AmbiguousCloseAcrossWorkspaces is the #6804
-// regression under MUL-7429. Two workspaces bound to the same installation share
+// regression under ZOPN-7429. Two workspaces bound to the same installation share
 // an issue prefix (permitted by #2797) and both own a real issue at the same
 // number, so a PR titled "Fix AMB-<n>" resolves in BOTH after the #5183
 // fan-out. A link now means "this PR delivers the issue" and a merged link set

@@ -32,7 +32,7 @@ const baseWorkflow = {
   updated_at: "2026-09-24T00:00:00Z",
 };
 
-describe("workflow schemas (MUL-7420)", () => {
+describe("workflow schemas (ZOPN-7420)", () => {
   it("parses a workflow list", () => {
     const parsed = ListIssueWorkflowsResponseSchema.parse({ workflows: [baseWorkflow], total: 1 });
     expect(parsed.workflows[0]?.steps[1]?.handler).toEqual({ type: "agent", id: "agent-1" });

@@ -1464,7 +1464,7 @@ func TestOpenclawProcessOutputStdoutFixture(t *testing.T) {
 	}
 }
 
-// ── Version gate tests (MUL-1803) ──
+// ── Version gate tests (ZOPN-1803) ──
 
 func TestParseOpenclawVersion(t *testing.T) {
 	t.Parallel()

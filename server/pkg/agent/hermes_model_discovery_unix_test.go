@@ -111,7 +111,7 @@ done
 }
 
 // TestDiscoverHermesModelsSurfacesSessionNewFailure is the regression this file
-// exists for (MUL-6606). Hermes ships no static catalog, so swallowing a
+// exists for (ZOPN-6606). Hermes ships no static catalog, so swallowing a
 // session/new failure into an empty list reports "discovery succeeded and found
 // nothing" — which the picker renders as an authoritative empty dropdown with
 // no error, no reason, and no prompt to type a model in by hand. The failure

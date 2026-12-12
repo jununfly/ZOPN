@@ -40,7 +40,7 @@ LEFT JOIN LATERAL (
 ) run_comment ON true
 WHERE u.workspace_id = sqlc.arg(workspace_id)
   AND u.user_id = sqlc.arg(user_id)
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND (sqlc.narg('hidden_project_ids')::uuid[] IS NULL OR NOT EXISTS (
     SELECT 1 FROM issue hidden_issue
     WHERE hidden_issue.id = u.issue_id

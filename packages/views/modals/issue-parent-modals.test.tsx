@@ -41,7 +41,7 @@ vi.mock("./issue-picker-modal", () => ({
     <button
       type="button"
       onClick={() => {
-        onSelect({ id: "selected-1", identifier: "MUL-2", revision: 5 });
+        onSelect({ id: "selected-1", identifier: "ZOPN-2", revision: 5 });
         onOpenChange(false);
       }}
     >
@@ -103,21 +103,21 @@ describe.each([
     Component: AddChildIssueModal,
     data: { issueId: "issue-1" },
     expectedMutation: { id: "selected-1", parent_issue_id: "issue-1" },
-    success: "Added MUL-2",
+    success: "Added ZOPN-2",
   },
   {
     name: "SetParentIssueModal",
     Component: SetParentIssueModal,
     data: { issueId: "issue-1" },
     expectedMutation: { id: "issue-1", parent_issue_id: "selected-1" },
-    success: "Set MUL-2",
+    success: "Set ZOPN-2",
   },
   {
     name: "AddProjectIssueModal",
     Component: AddProjectIssueModal,
     data: { projectId: "project-1" },
     expectedMutation: { id: "selected-1", project_id: "project-1" },
-    success: "Moved MUL-2",
+    success: "Moved ZOPN-2",
   },
 ])("$name", ({ Component, data, expectedMutation, success }) => {
   beforeEach(() => {

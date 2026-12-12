@@ -7,7 +7,7 @@ import {
 import { workspaceKeys } from "@zopn/core/workspace/queries";
 import { useEffect } from "react";
 
-// MUL-4741: the adapter mutates tab sessions in the REAL store (no router,
+// ZOPN-4741: the adapter mutates tab sessions in the REAL store (no router,
 // no mocks needed for it anymore) — the Coordinator, not tested here, is
 // what projects sessions into the single router. Overlay and auth stay
 // mocked so we can spy on their entry points.
@@ -318,16 +318,16 @@ describe("canGoBack", () => {
   });
 });
 
-// MUL-6784: the tab URL is the only place the fragment survives on desktop —
+// ZOPN-6784: the tab URL is the only place the fragment survives on desktop —
 // the renderer's own `window.location` is the packaged file:// page — so a
 // share or feedback link built from this adapter depends on `hash` being here.
 describe("current location", () => {
   it("splits the active tab URL into pathname, search and fragment", () => {
     const getAdapter = renderProvider();
 
-    act(() => getAdapter().push("/acme/issues/MUL-1?tab=activity#comment-c1"));
+    act(() => getAdapter().push("/acme/issues/ZOPN-1?tab=activity#comment-c1"));
 
-    expect(getAdapter().pathname).toBe("/acme/issues/MUL-1");
+    expect(getAdapter().pathname).toBe("/acme/issues/ZOPN-1");
     expect(getAdapter().searchParams.get("tab")).toBe("activity");
     expect(getAdapter().hash).toBe("#comment-c1");
   });
@@ -335,7 +335,7 @@ describe("current location", () => {
   it('reports "" for a tab URL that carries no fragment', () => {
     const getAdapter = renderProvider();
 
-    act(() => getAdapter().push("/acme/issues/MUL-1?tab=activity"));
+    act(() => getAdapter().push("/acme/issues/ZOPN-1?tab=activity"));
 
     expect(getAdapter().hash).toBe("");
   });
@@ -343,21 +343,21 @@ describe("current location", () => {
   it("rebuilds the current page as a web URL that keeps the fragment", () => {
     const getAdapter = renderProvider();
 
-    act(() => getAdapter().push("/acme/issues/MUL-1#comment-c1"));
+    act(() => getAdapter().push("/acme/issues/ZOPN-1#comment-c1"));
 
     const adapter = getAdapter();
     expect(adapter.getShareableUrl(currentPath(adapter))).toBe(
-      "https://app.example/acme/issues/MUL-1#comment-c1",
+      "https://app.example/acme/issues/ZOPN-1#comment-c1",
     );
   });
 });
 
-describe("routeContentLinkPath (links inside content — MUL-5208)", () => {
+describe("routeContentLinkPath (links inside content — ZOPN-5208)", () => {
   it("opens a same-workspace path in a foreground tab of its own", () => {
-    routeContentLinkPath("/acme/issues/MUL-1");
+    routeContentLinkPath("/acme/issues/ZOPN-1");
 
     const group = useTabStore.getState().byWorkspace.acme;
-    const opened = group.tabs.find((t) => t.url === "/acme/issues/MUL-1")!;
+    const opened = group.tabs.find((t) => t.url === "/acme/issues/ZOPN-1")!;
     expect(opened).toBeDefined();
     expect(group.activeTabId).toBe(opened.id);
   });
@@ -395,9 +395,9 @@ describe("existing reserved workspace navigation", () => {
   it("does not send a known invite workspace entity route to the invite overlay", () => {
     withWorkspaces(["invite"]);
     const adapter = renderProvider();
-    act(() => adapter().push("/invite/issues/MUL-123"));
+    act(() => adapter().push("/invite/issues/ZOPN-123"));
     expect(overlay.open).not.toHaveBeenCalled();
-    expect(getActiveTab(useTabStore.getState())?.url).toBe("/invite/issues/MUL-123");
+    expect(getActiveTab(useTabStore.getState())?.url).toBe("/invite/issues/ZOPN-123");
   });
 });
 

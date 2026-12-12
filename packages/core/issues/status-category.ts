@@ -34,7 +34,7 @@ export function issueStatusCategory(
  * Exact for the seven built-ins and the four categories. A custom key returns
  * `unstarted` so presentation lookups always resolve to something renderable;
  * surfaces that must show the real status use the catalog
- * (`useIssueStatuses`) instead. (MUL-6243)
+ * (`useIssueStatuses`) instead. (ZOPN-6243)
  */
 export function statusCategoryOfKey(statusKey: string): IssueStatusCategory {
   if (isBuiltInIssueStatus(statusKey)) return BUILT_IN_STATUS_CATEGORY[statusKey];
@@ -51,7 +51,7 @@ export function issueColumnCategory(
 
 /**
  * Rewrites a patch's `status_category` to match its `status`, before the patch
- * reaches any cache (MUL-6243).
+ * reaches any cache (ZOPN-6243).
  *
  * The server now sends a category on every issue, so a cached entity looks like
  * `{status: "todo", status_category: "unstarted"}`. An optimistic patch carries only
@@ -79,7 +79,7 @@ export function normalizeStatusPatch(patch: Partial<Issue>): Partial<Issue> {
 }
 
 /**
- * How an exact status-key filter resolves to board/list COLUMNS (MUL-6243).
+ * How an exact status-key filter resolves to board/list COLUMNS (ZOPN-6243).
  *
  * Three states, not two. Built-in keys resolve with no catalog at all. A CUSTOM
  * key does not — and `categoryOf` answers `unstarted` for anything it has not
@@ -169,7 +169,7 @@ export function visibleStatusKeys(
 }
 
 /**
- * Whether an issue belongs to a given lifecycle category (MUL-6243).
+ * Whether an issue belongs to a given lifecycle category (ZOPN-6243).
  *
  * Comparing `issue.status` to a built-in key answers lifecycle questions only
  * for a workspace with no custom statuses: a custom status in `done` is

@@ -9,7 +9,7 @@ const MAX_TIMER_MS = 24 * 60 * 60 * 1000;
 const WAKE_SLACK_MS = 1500;
 
 /**
- * Brings a snoozed issue back when its time comes (MUL-9333). Nothing on the
+ * Brings a snoozed issue back when its time comes (ZOPN-9333). Nothing on the
  * server announces it, so this refreshes the inbox lists and the unread
  * summary at the earliest snooze time, and again when the page is shown after
  * that time passed unseen (a sleeping laptop holds timers back).

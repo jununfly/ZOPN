@@ -33,7 +33,7 @@ function pickMarkdownLink(att: Attachment): string {
 
 // Adapt a completed server `Attachment` into the editor's `UploadResult` (the
 // two URL fields the editor writes into markdown / persists). Exported so the
-// coordinated-upload path (MUL-5181), which runs the request through the
+// coordinated-upload path (ZOPN-5181), which runs the request through the
 // module-level upload coordinator rather than this hook, can hand the editor
 // the exact same shape for its inline preview swap.
 export function toUploadResult(att: Attachment): UploadResult {
@@ -46,7 +46,7 @@ export function useFileUpload(
   // the failure toast. `uploadWithToast` swallows the rejection after this
   // fires, so a host that passes nothing reports nothing — the upload
   // placeholder still disappears, which on its own reads as "my file
-  // silently vanished" (MUL-4808).
+  // silently vanished" (ZOPN-4808).
   onError?: (error: Error, file: File) => void,
 ) {
   // In-flight counter, NOT a single boolean. Callers fire multiple uploads
@@ -56,7 +56,7 @@ export function useFileUpload(
   // (the quick-create submit gate, the editor's "Uploading…" button label)
   // would then unblock submit while uploads are still in flight, causing
   // `stripBlobUrls` to erase the still-pending images from the markdown and
-  // their attachment ids never to be bound (MUL-3339).
+  // their attachment ids never to be bound (ZOPN-3339).
   //
   // The exposed `uploading: boolean` keeps the existing call-site contract
   // (`{ uploading } = useFileUpload(api)` everywhere); only the internal

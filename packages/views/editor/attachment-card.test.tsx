@@ -141,7 +141,7 @@ describe("AttachmentCard — Eye / Download buttons", () => {
   });
 });
 
-describe("AttachmentFileCard — a file in a grid of cards (MUL-7649)", () => {
+describe("AttachmentFileCard — a file in a grid of cards (ZOPN-7649)", () => {
   it("shows the name, its badge and TYPE · size", () => {
     render(
       <AttachmentFileCard

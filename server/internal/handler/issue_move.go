@@ -24,7 +24,7 @@ var issueMoveFields = map[string]struct{}{
 	"after_id":          {},
 	"expected_revision": {},
 	// A drag onto a workflow handoff step can stop the previous agent's run,
-	// exactly as the same status change through UpdateIssue can. (MUL-7420)
+	// exactly as the same status change through UpdateIssue can. (ZOPN-7420)
 	"stop_previous_assignee_runs": {},
 }
 

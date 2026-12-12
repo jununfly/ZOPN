@@ -201,7 +201,7 @@ export function unreadCountForWorkspace(
  * is one small server-computed row per workspace and the sidebar already
  * fetches it for the workspace-switcher dot, so the badge costs no request of
  * its own; deriving it from `listInbox()` instead downloaded the entire
- * unbounded inbox on every app start just to render a number (MUL-6967).
+ * unbounded inbox on every app start just to render a number (ZOPN-6967).
  *
  * The summary endpoint applies the same newest-per-issue rule
  * `deduplicateInboxItems` applies client-side, so this number matches the

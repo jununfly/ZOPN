@@ -108,7 +108,7 @@ func (c RegistrationServiceConfig) withDefaults() RegistrationServiceConfig {
 // (Redis in multi-replica deploys), NOT in this process. It used to be
 // in-process only, which meant GET /lark/install/{id}/status could be
 // answered solely by the process that served begin — any other replica
-// 404'd and the dialog gave up ~5s in with "session lost" (MUL-7340).
+// 404'd and the dialog gave up ~5s in with "session lost" (ZOPN-7340).
 // The in-process map below now holds only what the polling goroutine
 // needs to talk to Lark; the device_code never leaves it.
 type RegistrationService struct {
@@ -844,7 +844,7 @@ func botNamePreset(agentName string) string {
 // SetInstallSessionStore swaps the in-flight session store. The router
 // calls this with the Redis implementation when the deployment has Redis;
 // without it the service keeps its in-process default, which is correct
-// for local development and a single replica but reproduces MUL-7340 on a
+// for local development and a single replica but reproduces ZOPN-7340 on a
 // multi-replica deployment.
 func (s *RegistrationService) SetInstallSessionStore(store InstallSessionStore) {
 	if store == nil {

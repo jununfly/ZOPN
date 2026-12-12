@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// Regression tests for the task-critical half of MUL-5467. prepareOpenclawConfig
+// Regression tests for the task-critical half of ZOPN-5467. prepareOpenclawConfig
 // shells out to `openclaw config file` / `openclaw config get ...` while
 // preparing a task's execution environment, so both OpenClaw misbehaviours land
 // on the path between "task claimed" and "agent started":

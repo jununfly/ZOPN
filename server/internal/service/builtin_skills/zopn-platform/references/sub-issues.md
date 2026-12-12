@@ -121,10 +121,10 @@ Splitting one feature:
 
 ```text
 # incorrect — sliced by layer; no piece can be verified alone
-MUL-10 Backend: merge API          MUL-11 Frontend: merge button
+ZOPN-10 Backend: merge API          ZOPN-11 Frontend: merge button
 
 # correct — one issue, one PR, reviewable commits
-MUL-9: merge PRs from Zopn      (api, then UI, then docs as separate commits)
+ZOPN-9: merge PRs from Zopn      (api, then UI, then docs as separate commits)
 ```
 
 Serial / phased sub-issues (don't start the whole chain at once):

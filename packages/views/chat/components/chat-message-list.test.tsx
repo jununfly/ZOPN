@@ -11,7 +11,7 @@ import enChat from "../../locales/en/chat.json";
 import zhHansAgents from "../../locales/zh-Hans/agents.json";
 import zhHansChat from "../../locales/zh-Hans/chat.json";
 
-// The live timeline is a real list row rather than Virtuoso chrome (MUL-4922),
+// The live timeline is a real list row rather than Virtuoso chrome (ZOPN-4922),
 // so it shares one identity with the persisted assistant row and keeps its
 // Mermaid/HTML blocks mounted across task completion. Real react-virtuoso
 // renders its Footer but NO data rows under jsdom's zero-height viewport, so
@@ -157,7 +157,7 @@ describe("ChatMessageList live follow (#6697)", () => {
   });
 });
 
-describe("ChatMessageList live timeline (MUL-3960 regression)", () => {
+describe("ChatMessageList live timeline (ZOPN-3960 regression)", () => {
   // The live footer is passed to Virtuoso through `components`. If that prop
   // is rebuilt inline on render, every streamed task:message unmounts and
   // remounts the whole footer subtree — re-parsing all Markdown and rebuilding
@@ -1142,8 +1142,8 @@ describe("ChatMessageList channel quote presentation", () => {
   });
 });
 
-describe("ChatMessageList failure copy (MUL-5370 regression)", () => {
-  // The backend moved to the refined taxonomy (agent_error.*) in MUL-2946 but
+describe("ChatMessageList failure copy (ZOPN-5370 regression)", () => {
+  // The backend moved to the refined taxonomy (agent_error.*) in ZOPN-2946 but
   // the copy map stayed on the six coarse values, so an exact-key lookup
   // missed every refined reason and fell through to the generic fallback.
   // A user whose skill bundle download stalled was told only "Something went
@@ -1203,7 +1203,7 @@ describe("ChatMessageList failure copy (MUL-5370 regression)", () => {
   });
 
   it("tells the reader to restore or relink a deleted project folder", async () => {
-    // MUL-9665. The reason has no agent_error family to degrade into, so
+    // ZOPN-9665. The reason has no agent_error family to degrade into, so
     // without an entry it would land on the generic fallback, which cannot
     // say the folder is gone or where to fix it.
     renderFailure("local_directory_missing");

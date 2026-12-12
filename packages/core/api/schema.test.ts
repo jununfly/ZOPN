@@ -264,7 +264,7 @@ describe("ApiClient schema fallback", () => {
       id: "issue-1",
       workspace_id: "ws-1",
       number: 1,
-      identifier: "MUL-1",
+      identifier: "ZOPN-1",
       title: "Existing",
       description: null,
       status: "todo",
@@ -285,7 +285,7 @@ describe("ApiClient schema fallback", () => {
     it("resolves a well-formed issue, defaulting the fields older servers omit", async () => {
       stubFetchJson({ ...validIssue, unknown_field: "kept" });
       const client = new ApiClient("https://api.example.test");
-      const issue = await client.getIssue("MUL-1");
+      const issue = await client.getIssue("ZOPN-1");
       expect(issue.id).toBe("issue-1");
       expect(issue.stage).toBeNull();
       expect(issue.metadata).toEqual({});
@@ -295,19 +295,19 @@ describe("ApiClient schema fallback", () => {
     it("rejects a 200 body that is not a usable issue (no truthy issue with an undefined id)", async () => {
       stubFetchJson({ not: "an issue" });
       const client = new ApiClient("https://api.example.test");
-      await expect(client.getIssue("MUL-1")).rejects.toThrow();
+      await expect(client.getIssue("ZOPN-1")).rejects.toThrow();
     });
 
     it("rejects a 200 body whose required field drifted type", async () => {
       stubFetchJson({ ...validIssue, number: "1" });
       const client = new ApiClient("https://api.example.test");
-      await expect(client.getIssue("MUL-1")).rejects.toThrow();
+      await expect(client.getIssue("ZOPN-1")).rejects.toThrow();
     });
 
     it("does not disguise a malformed body as a 404", async () => {
       stubFetchJson({ id: "issue-1" });
       const client = new ApiClient("https://api.example.test");
-      await expect(client.getIssue("MUL-1")).rejects.not.toBeInstanceOf(
+      await expect(client.getIssue("ZOPN-1")).rejects.not.toBeInstanceOf(
         ApiError,
       );
     });
@@ -332,7 +332,7 @@ describe("ApiClient schema fallback", () => {
       id: "issue-1",
       workspace_id: "ws-1",
       number: 1,
-      identifier: "MUL-1",
+      identifier: "ZOPN-1",
       title: "Created",
       description: null,
       status: "todo",
@@ -479,7 +479,7 @@ describe("ApiClient schema fallback", () => {
 
       await expect(
         client.createIssue({ title: "Created", properties: { "property-1": "value" } }),
-      ).rejects.toThrow("Issue MUL-1 was created");
+      ).rejects.toThrow("Issue ZOPN-1 was created");
     });
   });
 
@@ -489,7 +489,7 @@ describe("ApiClient schema fallback", () => {
         id: "issue-2",
         workspace_id: "ws-1",
         number: 2,
-        identifier: "MUL-2",
+        identifier: "ZOPN-2",
         title: "Child",
         description: null,
         status: "todo",
@@ -683,7 +683,7 @@ describe("ApiClient schema fallback", () => {
     });
 
     it("accepts an old-server row without assignee_type or derived fields", async () => {
-      // Pre-MUL-2429 servers omit assignee_type; servers older than the
+      // Pre-ZOPN-2429 servers omit assignee_type; servers older than the
       // list-derived-fields change omit trigger_kinds/next_run_at/
       // last_run_status. Both must parse, not fall back.
       stubFetchJson({ autopilots: [baseAutopilot], total: 1 });
@@ -1630,7 +1630,7 @@ describe("workspace subscription contract", () => {
     expect(summary?.trial).toBeNull();
   });
 
-  it("reads the storage limit when Cloud sends one, and nothing when it is missing or malformed (MUL-9489)", async () => {
+  it("reads the storage limit when Cloud sends one, and nothing when it is missing or malformed (ZOPN-9489)", async () => {
     const client = new ApiClient("https://api.example.test");
     const read = async (storage: unknown) => {
       stubFetchJson({
@@ -2367,7 +2367,7 @@ describe("workspace subscription contract", () => {
   });
 });
 
-describe("dashboard history limit (MUL-9490)", () => {
+describe("dashboard history limit (ZOPN-9490)", () => {
   const planPrices = (monthAmount: number, yearAmount: number) => ({
     month: { currency: "usd", unit_amount: monthAmount, interval: "month", interval_count: 1 },
     year: { currency: "usd", unit_amount: yearAmount, interval: "year", interval_count: 1 },

@@ -82,7 +82,7 @@ export function AppBottomBar() {
   const { pathname } = useNavigation();
   const chatPath = useWorkspacePaths().chat();
   // Chat and team status are about agents, and the trial about billing, none
-  // of which a guest (MUL-9420) has access to.
+  // of which a guest (ZOPN-9420) has access to.
   const guest = useIsGuest(wsId);
 
   if (!wsId || isMobile) return null;

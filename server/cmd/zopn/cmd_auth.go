@@ -25,7 +25,7 @@ import (
 // loginTokenPrefixes are the token prefixes `zopn login --token` accepts.
 // Keep this list in sync with the prefix branches in
 // server/internal/middleware/auth.go.
-var loginTokenPrefixes = []string{"mul_"}
+var loginTokenPrefixes = []string{"zopn_"}
 
 // validateLoginTokenPrefix returns nil if token starts with one of the
 // CLI-recognised PAT prefixes, or an error describing the accepted set.
@@ -126,7 +126,7 @@ func runAuthLogin(cmd *cobra.Command, args []string) error {
 	}
 	if cmd.Flags().Changed("token") {
 		tokenFlag, _ := cmd.Flags().GetString("token")
-		// `--token mul_xxx` (space form) is what users actually type — that's
+		// `--token zopn_xxx` (space form) is what users actually type — that's
 		// the form from the docs and from #1994. NoOptDefVal prevents pflag
 		// from consuming the next arg as the flag value, so it lands here as
 		// a positional. Promote it to the token value.

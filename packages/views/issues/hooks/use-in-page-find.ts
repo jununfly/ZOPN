@@ -9,7 +9,7 @@ import { isImeComposing } from "@zopn/core/utils";
 // Native browser find only sees the comments the virtualized timeline has
 // mounted. This hook searches the rest of the page's DOM directly and, for the
 // timeline, the text of every comment from data (`virtual` below), so opening
-// find never mounts the whole history (MUL-9538). Stepping to a match in an
+// find never mounts the whole history (ZOPN-9538). Stepping to a match in an
 // unmounted comment asks the host to mount just that comment, then paints it.
 // Matches are painted with the CSS Custom Highlight API — ranges only, never
 // DOM mutation, so it works over React-rendered markdown AND the

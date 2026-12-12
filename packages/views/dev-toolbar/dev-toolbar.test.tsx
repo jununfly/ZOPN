@@ -185,7 +185,7 @@ describe("DevToolbar", () => {
     const { queryClient } = renderToolbar();
     const { client, emit } = connectSocket();
     client.on("issue:updated", () => queryClient.setQueryData(["issues", "ws-1", "detail", "issue-1"], { id: "issue-1" }));
-    emit({ type: "issue:updated", payload: { issue: { id: "issue-1", identifier: "MUL-1" } } });
+    emit({ type: "issue:updated", payload: { issue: { id: "issue-1", identifier: "ZOPN-1" } } });
 
     await waitFor(() => expect(screen.getByTestId("dev-toolbar-events")).toHaveTextContent("Events1/m"));
     fireEvent.click(screen.getByTestId("dev-toolbar-events"));
@@ -198,13 +198,13 @@ describe("DevToolbar", () => {
   it("finds events that carry only an issue ID when searching by its key", async () => {
     renderToolbar();
     const { emit } = connectSocket();
-    emit({ type: "issue:updated", payload: { issue: { id: "issue-1", identifier: "MUL-1" } } });
+    emit({ type: "issue:updated", payload: { issue: { id: "issue-1", identifier: "ZOPN-1" } } });
     emit({ type: "comment:created", payload: { comment: { id: "c1", issue_id: "issue-1" } } });
     emit({ type: "comment:created", payload: { comment: { id: "c2", issue_id: "issue-2" } } });
 
     await waitFor(() => expect(screen.getByTestId("dev-toolbar-events")).toHaveTextContent("Events3/m"));
     fireEvent.click(screen.getByTestId("dev-toolbar-events"));
-    fireEvent.change(await screen.findByLabelText("Search events"), { target: { value: "mul-1" } });
+    fireEvent.change(await screen.findByLabelText("Search events"), { target: { value: "zopn-1" } });
     expect(screen.getAllByText(/^(issue:updated|comment:created)$/)).toHaveLength(2);
 
     fireEvent.change(screen.getByLabelText("Event type"), { target: { value: "comment:created" } });

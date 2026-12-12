@@ -78,7 +78,7 @@ func TestDaemonTokenReadCancellation(t *testing.T) {
 			slog.SetDefault(slog.New(slog.NewTextHandler(&logs, nil)))
 			t.Cleanup(func() { slog.SetDefault(previous) })
 			req := httptest.NewRequest(http.MethodGet, "/api/daemon/workspaces", nil)
-			req.Header.Set("Authorization", "Bearer mul_test_lookup")
+			req.Header.Set("Authorization", "Bearer zopn_test_lookup")
 			ctx, cancel := context.WithCancel(req.Context())
 			defer cancel()
 			lookup := requestCancellationDB{DBTX: testPool, query: "GetPersonalAccessTokenByHash", err: tc.err}

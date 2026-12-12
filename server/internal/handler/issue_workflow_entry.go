@@ -16,7 +16,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Project workflows on the issue write paths (MUL-7420).
+// Project workflows on the issue write paths (ZOPN-7420).
 //
 // Two rules apply to an issue in a project:
 //   - when the project uses a named workflow, its status must be one the

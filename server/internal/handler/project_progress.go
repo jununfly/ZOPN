@@ -303,7 +303,7 @@ func summarizeProjectProgressByLabel(issues []progressIssue, categoryOf func(str
 }
 
 // GetProjectProgress returns a project's progress with its breakdown by
-// assignee and label, weekly history and forecast completion date. (MUL-8879)
+// assignee and label, weekly history and forecast completion date. (ZOPN-8879)
 func (h *Handler) GetProjectProgress(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	workspaceID := h.resolveWorkspaceID(r)

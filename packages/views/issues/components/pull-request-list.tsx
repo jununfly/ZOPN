@@ -64,7 +64,7 @@ export function PullRequestList({
   identifier = "",
 }: {
   issueId: string;
-  /** The issue's identifier, for the "linked by MUL-1 in the title" label. */
+  /** The issue's identifier, for the "linked by ZOPN-1 in the title" label. */
   identifier?: string;
 }) {
   const { t } = useT("issues");

@@ -371,7 +371,7 @@ func (r *Router) processClaimed(ctx context.Context, set ResolverSet, msg channe
 	}
 
 	// 4. Identity check: map the platform sender to a Zopn user and
-	//    re-verify workspace membership (no binding->member FK; MUL-3515 §4).
+	//    re-verify workspace membership (no binding->member FK; ZOPN-3515 §4).
 	identity, err := set.Identity.ResolveSender(ctx, inst, msg)
 	if err != nil {
 		switch {
@@ -400,7 +400,7 @@ func (r *Router) processClaimed(ctx context.Context, set ResolverSet, msg channe
 		return Result{}, finalizeRelease, fmt.Errorf("check user access: %w", err)
 	}
 
-	// 4b. Invoke permission (MUL-3963): the same verdict the web chat applies
+	// 4b. Invoke permission (ZOPN-3963): the same verdict the web chat applies
 	//     before it opens a session. It judges the SENDER, never the installer
 	//     who owns a group's route, and it runs before anything is stored — so
 	//     a refused turn reaches no Chat, no /issue, and no later run's context.
@@ -693,7 +693,7 @@ func (r *Router) processClaimed(ctx context.Context, set ResolverSet, msg channe
 	//    with no TaskID — the task row is created at flush. identity.UserID is
 	//    THIS message's sender (the task initiator), deliberately not the
 	//    session creator (group sessions are creator=installer). Latest sender
-	//    in a window wins (MUL-2645).
+	//    in a window wins (ZOPN-2645).
 	//
 	//    SkipAgentRun lets an adapter opt this message out of the agent turn —
 	//    used by wecom for standalone /issue commands where the engine has
@@ -1210,7 +1210,7 @@ func (r *Router) createIssue(ctx context.Context, inst ResolvedInstallation, ori
 		BroadcastPayload: func(issue db.Issue, _ []db.Attachment, _ []db.IssueLabel) map[string]any {
 			// Plain IssueToMap is authoritative here: this path always creates
 			// with the built-in "todo" above, and a built-in status IS its own
-			// category, so no catalog read is possible or needed. (MUL-6243)
+			// category, so no catalog read is possible or needed. (ZOPN-6243)
 			return map[string]any{"issue": service.IssueToMap(issue, issuePrefix)}
 		},
 	}

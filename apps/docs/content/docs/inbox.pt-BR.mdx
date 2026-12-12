@@ -68,7 +68,7 @@ Use seu login existente da CLI para ler e lidar com suas notificações. Listar 
 ```sh
 zopn inbox count
 zopn inbox list --unread --since 1d --output json
-zopn inbox list --issue MUL-123
+zopn inbox list --issue ZOPN-123
 zopn inbox list --archived     # ou --snoozed
 ```
 
@@ -78,7 +78,7 @@ Trate as notificações pelos IDs exibidos na lista:
 
 ```sh
 zopn inbox read <id>...                      # unread <id>... desfaz
-zopn inbox read --issue MUL-123              # todas as notificações de uma tarefa
+zopn inbox read --issue ZOPN-123              # todas as notificações de uma tarefa
 zopn inbox archive <id>...                   # unarchive <id>... restaura
 zopn inbox snooze <id>... --until tomorrow   # RFC 3339, 30m, 3h, 1d, 1w; unsnooze <id>... encerra
 ```

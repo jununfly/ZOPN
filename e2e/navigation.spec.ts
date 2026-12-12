@@ -14,7 +14,7 @@ test.describe("Navigation", () => {
     await rail.getByRole("link", { name: "Team" }).click();
     await expect(page).toHaveURL(/\/agents/, { timeout: ROUTE_CHANGE_TIMEOUT });
     await waitForPageText(page, "Agents");
-    // Each destination renames the browser tab after itself (MUL-6222).
+    // Each destination renames the browser tab after itself (ZOPN-6222).
     await expect(page).toHaveTitle("Agents | Zopn");
 
     await rail.getByRole("link", { name: "Chat" }).click();

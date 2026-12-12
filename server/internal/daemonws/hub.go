@@ -25,11 +25,11 @@ type ClientIdentity struct {
 	// DaemonTokenHash is the hash of the mdt_ token that authenticated the
 	// connection (empty for user credentials). RPCs replay requests without
 	// an Authorization header, so credential-specific checks such as Qoder
-	// revocation re-validate this hash on every call (MUL-8154).
+	// revocation re-validate this hash on every call (ZOPN-8154).
 	DaemonTokenHash string
 	// DaemonTokenOwnerID is the runtime owner that token is bound to (empty
 	// for Qoder-managed tokens and user credentials), replayed into every RPC
-	// so the per-runtime owner binding holds over WS as well (MUL-8154).
+	// so the per-runtime owner binding holds over WS as well (ZOPN-8154).
 	DaemonTokenOwnerID string
 	UserID             string
 	// WorkspaceID is the legacy single-workspace scope used by older callers
@@ -322,7 +322,7 @@ func (h *Hub) forgetRuntimeGoneSeen(eventID string) {
 // the ack and is logged at debug level.
 type HeartbeatHandler func(ctx context.Context, identity ClientIdentity, runtimeID string, req protocol.DaemonHeartbeatRequestPayload) (*protocol.DaemonHeartbeatAckPayload, error)
 
-// RPCHandler processes a generic daemon:rpc_request (MUL-4257). It dispatches
+// RPCHandler processes a generic daemon:rpc_request (ZOPN-4257). It dispatches
 // on method (e.g. "tasks.claim"), scoping work to identity (DaemonID +
 // authenticated RuntimeIDs), and returns an HTTP-style status plus a response
 // body OR an error. A returned error is surfaced to the daemon as a non-2xx
@@ -406,7 +406,7 @@ func (h *Hub) heartbeatHandler() HeartbeatHandler {
 }
 
 // SetRPCHandler installs the callback used for daemon:rpc_request frames
-// (MUL-4257). Like SetHeartbeatHandler it is wired after handler construction.
+// (ZOPN-4257). Like SetHeartbeatHandler it is wired after handler construction.
 // A nil handler disables WS RPC — daemons fall back to the HTTP claim endpoint.
 func (h *Hub) SetRPCHandler(fn RPCHandler) {
 	if h == nil {
@@ -503,7 +503,7 @@ func (h *Hub) NotifyWorkspacesChanged(userID string) {
 
 // NotifyPendingWork tells daemons watching runtimeID that a heartbeat-carried
 // request is queued, so they can heartbeat now instead of waiting for the next
-// scheduled tick (MUL-5444). Best-effort like every other hub notification: the
+// scheduled tick (ZOPN-5444). Best-effort like every other hub notification: the
 // daemon's own heartbeat schedule remains the correctness path.
 func (h *Hub) NotifyPendingWork(runtimeID, kind string) {
 	h.notifyPendingWork(runtimeID, kind, "")
@@ -982,7 +982,7 @@ func (c *client) readPump() {
 	}()
 
 	// Read limit sized for daemon:rpc_request frames carrying a machine's full
-	// runtime_id set (MUL-4257), well above the tiny heartbeat/wakeup frames.
+	// runtime_id set (ZOPN-4257), well above the tiny heartbeat/wakeup frames.
 	c.conn.SetReadLimit(64 * 1024)
 	c.conn.SetReadDeadline(time.Now().Add(pongWait))
 	c.conn.SetPongHandler(func(string) error {
@@ -1029,7 +1029,7 @@ func (c *client) handleFrame(raw []byte) {
 	}
 }
 
-// handleRPCFrame processes a generic daemon:rpc_request (MUL-4257): it runs the
+// handleRPCFrame processes a generic daemon:rpc_request (ZOPN-4257): it runs the
 // registered RPC handler in its own goroutine (so a DB-bound claim does not
 // stall the read pump or the next heartbeat) and writes back a
 // daemon:rpc_response echoing the request id. A missing handler or a full
@@ -1062,7 +1062,7 @@ func (c *client) handleRPCFrame(raw json.RawMessage) {
 		// Bound server-side execution by the caller's requested budget (in
 		// addition to the connection ctx), so a slow RPC is cancelled — and its
 		// work rolled back — rather than committing after the daemon has already
-		// timed out and fallen back to HTTP (MUL-4257). The daemon waits a grace
+		// timed out and fallen back to HTTP (ZOPN-4257). The daemon waits a grace
 		// period beyond this budget, so a claim that DID commit before the
 		// deadline still reports back in time.
 		hctx := c.ctx

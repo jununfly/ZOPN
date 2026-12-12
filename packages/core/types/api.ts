@@ -80,19 +80,19 @@ export interface UpdateIssueRequest {
    *  surface in `issueAttachments` and keep their preview Eye on refresh. */
   attachment_ids?: string[];
   /** Skip starting the agent run this write would trigger ("暂时不启动",
-   *  MUL-3375). The assignee/status change still applies. Control field —
+   *  ZOPN-3375). The assignee/status change still applies. Control field —
    *  strip from optimistic cache patches; never written onto the Issue. */
   suppress_run?: boolean;
   /** When a status change hands the issue off to a workflow step's handler,
-   *  also stop the active runs of the agent it was taken from (MUL-7420).
+   *  also stop the active runs of the agent it was taken from (ZOPN-7420).
    *  Control field — strip from optimistic cache patches. */
   stop_previous_assignee_runs?: boolean;
   /** With a project move: enter the destination workflow's column the issue
-   *  lands on, handing it off like a status change (MUL-7420). Without it a
+   *  lands on, handing it off like a status change (ZOPN-7420). Without it a
    *  project move is administrative. Control field — strip from optimistic
    *  cache patches. */
   enter_workflow_step?: boolean;
-  /** Marks this issue as a duplicate of another issue (MUL-7349). The server
+  /** Marks this issue as a duplicate of another issue (ZOPN-7349). The server
    *  also sets status to cancelled; any later status change away from
    *  cancelled removes the mark. Write-only — read it back through
    *  `listIssueDuplicates`. Control field: strip from optimistic patches. */
@@ -139,7 +139,7 @@ export interface BatchUpdateIssuesResponse {
   unconfirmed?: boolean;
 }
 
-/** Both sides of an issue's duplicate relation (MUL-7349). */
+/** Both sides of an issue's duplicate relation (ZOPN-7349). */
 export interface IssueDuplicates {
   /** The original this issue duplicates, when it is marked as a duplicate. */
   duplicate_of: Issue | null;
@@ -408,7 +408,7 @@ export type IssueTableGroupSpec =
    * what distinguishes category buckets from concrete statuses. By default
    * buckets use the seven-value wire enum; category_format=lifecycle opts into
    * unstarted/started/done/closed.
-   * (MUL-6243)
+   * (ZOPN-6243)
    */
   | { kind: "status_category"; category_format?: "lifecycle" }
   | { kind: "assignee" }
@@ -569,7 +569,7 @@ export interface IssueStatusBucket {
  * functions in `issues/queries.ts`.
  */
 export interface ListIssuesCache {
-  /** Bucketed by status CATEGORY — see PAGINATED_CATEGORIES. (MUL-6243) */
+  /** Bucketed by status CATEGORY — see PAGINATED_CATEGORIES. (ZOPN-6243) */
   byStatus: Partial<Record<IssueStatusCategory, IssueStatusBucket>>;
 }
 
@@ -593,7 +593,7 @@ export interface SearchProjectsResponse {
   projects: SearchProjectResult[];
 }
 
-// Local search index sync (MUL-7754): GET /api/search-index/manifest,
+// Local search index sync (ZOPN-7754): GET /api/search-index/manifest,
 // GET /api/search-index/snapshot, POST /api/search-index/changes.
 
 /** Issue as the local search index stores it: a search row without match fields. */

@@ -9,7 +9,7 @@ import (
 // Stable across releases — do not rename without a migration.
 const JobNameAccountDeletionCleanup = "account_deletion_cleanup"
 
-// AccountDeletionCleanupJob finishes account deletions (MUL-10578). The
+// AccountDeletionCleanupJob finishes account deletions (ZOPN-10578). The
 // deletion request starts the cleanup itself; this tick picks up whatever
 // that pass did not finish, after a crash, a failed step or a restart. run
 // claims due deletions and returns how many it handled. Each deletion carries

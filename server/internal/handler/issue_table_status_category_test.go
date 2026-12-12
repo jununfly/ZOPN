@@ -330,7 +330,7 @@ type countingCatalogQuerier struct {
 	categoryReads int
 	// keyReads counts point lookups. A caller resolving many statuses should
 	// read the catalog ONCE (entryReads) rather than once per key — the
-	// difference between the two is the N+1. (MUL-6243)
+	// difference between the two is the N+1. (ZOPN-6243)
 	keyReads int
 }
 

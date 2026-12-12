@@ -12,7 +12,7 @@ import { AppLink } from "../navigation";
 import { BOTTOM_BAR_ITEM_CLASS } from "../layout/bottom-bar-styles";
 
 /**
- * The trial's place in the status bar (MUL-9485): a countdown while the
+ * The trial's place in the status bar (ZOPN-9485): a countdown while the
  * Business trial runs, a warning for its last three days, and an upgrade
  * entry for a week after it ends. Members, admins and owners see it and it
  * opens Billing; only owners and admins, who can upgrade, are asked to. Guests

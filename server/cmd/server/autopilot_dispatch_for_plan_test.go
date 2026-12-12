@@ -13,7 +13,7 @@ import (
 )
 
 // TestDispatchAutopilotForPlanIsIdempotent locks in the
-// occurrence-level idempotency contract (MUL-3551):
+// occurrence-level idempotency contract (ZOPN-3551):
 //
 //   - A second DispatchAutopilotForPlan with the same (trigger_id,
 //     planned_at) MUST return the SAME run row that the first call
@@ -69,7 +69,7 @@ func TestDispatchAutopilotForPlanIsIdempotent(t *testing.T) {
 		Enabled:        true,
 		CronExpression: pgtype.Text{String: "*/5 * * * *", Valid: true},
 		Timezone:       pgtype.Text{String: "UTC", Valid: true},
-		// MUL-6951: the trigger's creator is the human its runs act as, and
+		// ZOPN-6951: the trigger's creator is the human its runs act as, and
 		// dispatch fails closed without one.
 		CreatedByType: pgtype.Text{String: "member", Valid: true},
 		CreatedByID:   ap.CreatedByID,
@@ -321,7 +321,7 @@ func TestDispatchAutopilotForPlanRecoversPartialRun(t *testing.T) {
 				Enabled:        true,
 				CronExpression: pgtype.Text{String: "*/5 * * * *", Valid: true},
 				Timezone:       pgtype.Text{String: "UTC", Valid: true},
-				// MUL-6951: see the sibling fixture above.
+				// ZOPN-6951: see the sibling fixture above.
 				CreatedByType: pgtype.Text{String: "member", Valid: true},
 				CreatedByID:   ap.CreatedByID,
 			})

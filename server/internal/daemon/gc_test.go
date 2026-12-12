@@ -92,7 +92,7 @@ func TestRunGC_StrandedTaskRootRecordsFollowTaskStatus(t *testing.T) {
 	params := func(taskID string) execenv.RootDirParams {
 		return execenv.RootDirParams{
 			WorkspacesRoot: root, WorkspaceID: workspaceID,
-			WorkspaceSlug: "Asset Feed", TaskID: taskID, IssueIdentifier: "MUL-6063",
+			WorkspaceSlug: "Asset Feed", TaskID: taskID, IssueIdentifier: "ZOPN-6063",
 		}
 	}
 	const (
@@ -200,7 +200,7 @@ func TestRunGC_MixedLayoutsUseMetadataWorkspaceIdentity(t *testing.T) {
 		Kind: execenv.GCKindIssue, IssueID: legacyIssueID, WorkspaceID: workspaceID,
 		CompletedAt: time.Now().Add(-10 * 24 * time.Hour),
 	})
-	readableDir := createTaskDir(t, d.cfg.WorkspacesRoot, "asset-feed-a548b2390cb2", "mul-6063-b659c34a1dc3", &execenv.GCMeta{
+	readableDir := createTaskDir(t, d.cfg.WorkspacesRoot, "asset-feed-a548b2390cb2", "zopn-6063-b659c34a1dc3", &execenv.GCMeta{
 		Kind: execenv.GCKindIssue, IssueID: readableIssueID, WorkspaceID: workspaceID,
 		TaskID: "22222222-ee7a-4603-a72d-b659c34a1dc3", CompletedAt: time.Now().Add(-10 * 24 * time.Hour),
 	})
@@ -680,7 +680,7 @@ func TestCleanTaskDir_RemovesStableRootRecord(t *testing.T) {
 		WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          "5c57b65b-ee7a-4603-a72d-b659c34a1dc3",
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 		AgentName:       "GC Identity",
 	}
 	env, err := execenv.Prepare(params, slog.Default())
@@ -1063,14 +1063,14 @@ func TestShouldCleanTaskDir_CompletedTaskTTLUnknownIssueStatusFailsClosed(t *tes
 	}
 }
 
-// MUL-7240 collapsed issue_status.category to four values and stopped
+// ZOPN-7240 collapsed issue_status.category to four values and stopped
 // projecting nonterminal custom statuses onto a built-in key, so the gc-check
 // response started carrying keys this binary has never heard of. The full
 // cleanup path required a status it recognized, which silently turned that path
 // off for any workspace using a custom status — environment skeletons pile up
 // for as long as the parent issue sits there. Deciding on the lifecycle
 // category instead keeps it alive without teaching the daemon about custom
-// keys. (MUL-7364)
+// keys. (ZOPN-7364)
 func TestShouldCleanTaskDir_CompletedTaskTTLAcceptsCustomStatusByCategory(t *testing.T) {
 	t.Parallel()
 	issueID := "88888888-8888-8888-8888-88888888886a"
@@ -1101,7 +1101,7 @@ func TestShouldCleanTaskDir_CompletedTaskTTLAcceptsCustomStatusByCategory(t *tes
 
 // A category the daemon does not recognize is not an answer. It falls back to
 // the legacy status enum, which fails closed on a raw custom key — data is kept
-// rather than deleted on a response this binary cannot read. (MUL-7364)
+// rather than deleted on a response this binary cannot read. (ZOPN-7364)
 func TestShouldCleanTaskDir_CompletedTaskTTLUnknownCategoryFallsBackAndFailsClosed(t *testing.T) {
 	t.Parallel()
 	issueID := "88888888-8888-8888-8888-88888888886b"
@@ -1130,7 +1130,7 @@ func TestShouldCleanTaskDir_CompletedTaskTTLUnknownCategoryFallsBackAndFailsClos
 
 // Terminality is a category question too: `closed` covers Cancelled and every
 // custom status a workspace parks cancelled work on, and neither key is
-// something this binary can enumerate. (MUL-7364)
+// something this binary can enumerate. (ZOPN-7364)
 func TestShouldCleanTaskDir_TerminalCategoryReclaimsWorkdir(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct {

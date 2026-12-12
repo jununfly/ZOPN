@@ -75,7 +75,7 @@ function renderSubscribers() {
  * dead button. The 404 case specifically means the backend predates the
  * feature (web/desktop staging deploys on merge, backend by hand), which the
  * user can only wait out, so it must not read as a generic error
- * (MUL-5483 review round 7).
+ * (ZOPN-5483 review round 7).
  */
 describe("useIssueSubscribers subtree unsubscribe failures", () => {
   afterEach(() => {
@@ -140,7 +140,7 @@ describe("useIssueSubscribers subtree unsubscribe failures", () => {
   // Unlike the direct toggle, this mutation is not optimistic — no label or
   // avatar flips to confirm the click landed, and the descendants it retired
   // are not on screen at all. Silence here is indistinguishable from a dead
-  // button, which is the MUL-5710 complaint (MUL-5714).
+  // button, which is the ZOPN-5710 complaint (ZOPN-5714).
   it("confirms a successful subtree unsubscribe", async () => {
     setApiInstance({
       listIssueSubscribers: async () => [],
@@ -173,7 +173,7 @@ const SUBSCRIBED_AS_MEMBER = [
  * useToggleIssueSubscriber patches the cache optimistically and rolls that
  * patch back when the request fails, which restores the exact row the user
  * started from. Without a message that is pixel-identical to a button that
- * never fired — the same symptom MUL-5710 was reported as (MUL-5714).
+ * never fired — the same symptom ZOPN-5710 was reported as (ZOPN-5714).
  */
 describe("useIssueSubscribers direct toggle feedback", () => {
   afterEach(() => {
@@ -241,7 +241,7 @@ describe("useIssueSubscribers direct toggle feedback", () => {
 /**
  * `isSubscribed` is derived from `data ?? []`, so it reads false for everyone
  * until the query resolves. `subscriptionKnown` is what lets the UI tell that
- * default apart from a real answer (MUL-5714).
+ * default apart from a real answer (ZOPN-5714).
  */
 describe("useIssueSubscribers subscriptionKnown", () => {
   afterEach(() => {
@@ -285,7 +285,7 @@ describe("useIssueSubscribers subscriptionKnown", () => {
 /**
  * The delivery tier is the server's: the hook passes it through, and drops it
  * from a row whose reason a realtime event changed locally, so no badge claims
- * a tier the server has not confirmed (MUL-9360).
+ * a tier the server has not confirmed (ZOPN-9360).
  */
 describe("useIssueSubscribers delivery", () => {
   afterEach(() => {

@@ -75,7 +75,7 @@ func TestClassifyPoisonedOutput(t *testing.T) {
 			wantOK: false,
 		},
 		{
-			// Regression guard for the GPT-Boy review on MUL-1630:
+			// Regression guard for the GPT-Boy review on ZOPN-1630:
 			// a real review/analysis that quotes both markers must not
 			// be misclassified. Without the length cap, this entire
 			// PR's review thread would tank as a poisoned failure.
@@ -153,7 +153,7 @@ func TestClassifyPoisonedError(t *testing.T) {
 		wantReason string
 	}{
 		{
-			// MUL-1921 reproducer: a markdown image in the issue
+			// ZOPN-1921 reproducer: a markdown image in the issue
 			// description was downloaded as a 146-byte CDN auth-error
 			// XML, then surfaced to the LLM as a base64 PNG. The API
 			// rejected it and every follow-up task replayed the same
@@ -170,7 +170,7 @@ func TestClassifyPoisonedError(t *testing.T) {
 			wantReason: FailureReasonAPIInvalidRequest,
 		},
 		{
-			// MUL-10116: the Claude backend's refusal marker, as reported for
+			// ZOPN-10116: the Claude backend's refusal marker, as reported for
 			// the captured Claude Code 2.1.280 resume. Every resume of a
 			// refused session is refused again, so it must be retired.
 			name:       "claude safeguards refusal",
@@ -437,7 +437,7 @@ func TestClassifyResumeUnsafeTimeout(t *testing.T) {
 	}
 }
 
-// MUL-10116: the error the Claude backend reports for a refusal has to end in a
+// ZOPN-10116: the error the Claude backend reports for a refusal has to end in a
 // failure reason the server refuses to resume, or the next comment on the
 // issue resumes the refused session and is refused again.
 func TestClaudeRefusalErrorRetiresSession(t *testing.T) {

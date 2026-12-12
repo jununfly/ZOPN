@@ -158,7 +158,7 @@ func (h *Handler) pluginSessionCaller(w http.ResponseWriter, r *http.Request, sc
 	return caller, pluginActor{Type: "member", Member: member}, true
 }
 
-// refusePluginGuest keeps guests (MUL-9420) off the Action API, whichever way
+// refusePluginGuest keeps guests (ZOPN-9420) off the Action API, whichever way
 // the call reached it. A guest is offered no plugin surface or hook, and the
 // API has no notion of its limits: it reads only the projects shared with it
 // and changes no issue field, while plugin endpoints read workspace storage
@@ -279,7 +279,7 @@ func (h *Handler) pluginIssueForUser(w http.ResponseWriter, r *http.Request, cal
 		return db.Issue{}, false
 	}
 	// A call that acts as a person reaches only the projects that person can
-	// see (MUL-8472): an issue in a private project they are not a member of
+	// see (ZOPN-8472): an issue in a private project they are not a member of
 	// is as missing here as on the ordinary endpoint.
 	if actor.isMember() {
 		hidden, err := projectaccess.ForMember(r.Context(), h.Queries, actor.Member)

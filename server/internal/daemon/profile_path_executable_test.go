@@ -8,7 +8,7 @@ import (
 )
 
 // TestResolveAgentExecutablePath_ProfileOverride is the set-path gate
-// regression for MUL-3284 / #7613. appendProfileRuntimes must reuse
+// regression for ZOPN-3284 / #7613. appendProfileRuntimes must reuse
 // resolveAgentExecutablePath (exec.LookPath) so Windows PATHEXT completion
 // and unix exec-bit checks match what agent launch already does — including
 // assigning LookPath's return value, not the raw override.

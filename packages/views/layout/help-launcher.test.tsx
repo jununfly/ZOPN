@@ -53,7 +53,7 @@ vi.mock("../i18n", () => ({
 // The mock deliberately preserves ONE real invariant: DropdownMenuLabel wraps
 // Base UI's Menu.GroupLabel, whose useMenuGroupRootContext() throws when it has
 // no Menu.Group ancestor. A plain-<div> mock silently swallowed that contract,
-// which is exactly how MUL-4819 shipped — a version row rendered outside a
+// which is exactly how ZOPN-4819 shipped — a version row rendered outside a
 // DropdownMenuGroup crashed the whole app (no error boundary above the sidebar)
 // the moment the Help menu opened. Mirroring the throw here keeps the guard.
 // The group context lives inside the factory so it survives vi.mock hoisting.
@@ -121,7 +121,7 @@ describe("HelpLauncher", () => {
     expect(screen.getByText("Server version 1.2.3")).toBeInTheDocument();
   });
 
-  // MUL-6462: after web onboarding the desktop download CTA was unreachable —
+  // ZOPN-6462: after web onboarding the desktop download CTA was unreachable —
   // no entry anywhere in the app, so users had to remember the URL or detour
   // through the marketing site. The Help menu is the persistent home for it.
   it("links to the download page on web", () => {

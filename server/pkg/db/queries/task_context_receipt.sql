@@ -1,5 +1,5 @@
 -- name: UpsertTaskContextReceipt :exec
--- One receipt per task (MUL-9013). A re-report for the same task — the
+-- One receipt per task (ZOPN-9013). A re-report for the same task — the
 -- fresh-session retry after a rejected resume — replaces the first.
 INSERT INTO task_context_receipt (task_id, workspace_id, issue_id, receipt)
 VALUES (@task_id, @workspace_id, sqlc.narg(issue_id), @receipt)

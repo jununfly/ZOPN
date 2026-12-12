@@ -13,7 +13,7 @@ import (
 )
 
 // RuntimeLookup is how production code reads agent_runtime rows by id
-// (MUL-6884) — one row via Get, or many in one query via GetMany. Every read
+// (ZOPN-6884) — one row via Get, or many in one query via GetMany. Every read
 // that resolves a runtime for a product behaviour goes through it, so
 // zopn_agent_runtime_lookup_total can attribute that behaviour.
 //
@@ -24,7 +24,7 @@ import (
 // and it is unclassified rather than counted as some existing source, because
 // folding it into one would make that source's rate stop meaning what its name
 // says. Classifying it is worth doing; it needs its own source constant and is
-// not part of MUL-6788.
+// not part of ZOPN-6788.
 //
 // Point-read callers share one SQL fingerprint, while GetMany uses a separate
 // batch-query fingerprint. pg_stat_statements can show that either query is
@@ -59,7 +59,7 @@ func (l RuntimeLookup) Get(ctx context.Context, id pgtype.UUID) (db.AgentRuntime
 
 // GetMany reads the requested agent_runtime rows in one query and keeps the
 // per-source attribution GetAgentRuntime callers get, without issuing N point
-// reads (MUL-6788). It returns the rows keyed by their canonical UUID string
+// reads (ZOPN-6788). It returns the rows keyed by their canonical UUID string
 // so a differently-cased request id still resolves.
 //
 // Metric accounting mirrors N individual Get calls: a batch read error counts

@@ -8,7 +8,7 @@ import (
 )
 
 // buildDocCommentPrompt is the per-turn prompt of a run started from a doc
-// discussion (MUL-9933). The doc, discussion and reply command are re-emitted
+// discussion (ZOPN-9933). The doc, discussion and reply command are re-emitted
 // on every turn: runs on one doc share a session, so a resumed session must
 // never reply under an earlier discussion's --parent. The rules that hold for
 // every turn (changing the doc, what only people may do, no progress updates)

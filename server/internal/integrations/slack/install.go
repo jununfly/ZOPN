@@ -16,7 +16,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// This file is the Slack install backend (MUL-3666). Slack uses the
+// This file is the Slack install backend (ZOPN-3666). Slack uses the
 // bring-your-own-app (BYO) model: the workspace admin creates their own Slack
 // app, installs it to their Slack workspace, and pastes its bot token (xoxb-) +
 // app-level token (xapp-) into Zopn (the paste path lives in byo_install.go).

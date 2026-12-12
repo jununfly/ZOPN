@@ -678,7 +678,7 @@ func (t *prepareRequestCountingTransport) RoundTrip(req *http.Request) (*http.Re
 // deadline that expires during preparation never reaches the /start the test is
 // about. That preparation costs ~15ms on an idle developer machine but an order
 // of magnitude more on a loaded CI runner under -race, which is why a fixed
-// 150ms budget turned main red (MUL-7244). Rather than pay a worst-case budget
+// 150ms budget turned main red (ZOPN-7244). Rather than pay a worst-case budget
 // on every run, the test starts small and doubles the budget whenever the
 // deadline fired before /start was sent.
 const (

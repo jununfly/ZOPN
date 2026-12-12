@@ -56,7 +56,7 @@ const MinQuickCreateCLIVersion = "0.2.21"
 const MinQuickCreateFieldsCLIVersion = "0.4.3"
 
 // MinLocalWorktreeCLIVersion is the release that first shipped
-// execution_mode=worktree for local_directory resources (MUL-5707).
+// execution_mode=worktree for local_directory resources (ZOPN-5707).
 //
 // NOTHING GATES ON THIS. It is a display value: the number shown in the 422
 // payload and the UI hint so a user knows roughly which release to update to.

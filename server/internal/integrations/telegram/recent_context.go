@@ -7,7 +7,7 @@ import (
 )
 
 // This file holds the Telegram counterpart of Lark's <recent_context>
-// prefetch (lark/inbound_enricher.go, MUL-3084): when a member addresses the
+// prefetch (lark/inbound_enricher.go, ZOPN-3084): when a member addresses the
 // bot in a group (@-mention or a reply to one of its messages), the
 // surrounding conversation is inlined ahead of their instruction so the agent
 // sees more than the single addressed line.
@@ -22,7 +22,7 @@ import (
 // of the database.
 //
 // Retention contract: a non-addressed group message never creates a session
-// or a turn on its own (MUL-2671). It is held in this in-memory ring, and once
+// or a turn on its own (ZOPN-2671). It is held in this in-memory ring, and once
 // an addressed turn pulls it into its <recent_context> block it is persisted
 // with that turn — the rewritten Text becomes the turn's
 // chat_message.content, exactly as Lark's enricher documents for its own

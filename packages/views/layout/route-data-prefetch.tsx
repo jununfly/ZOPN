@@ -87,7 +87,7 @@ type RouteKey = keyof typeof ROUTES;
 const ISSUE_FETCH_INTENT_MS = 40;
 const ISSUE_HOVER_INTENT_MS = 80;
 
-// A guest (MUL-9420) only reaches these pages.
+// A guest (ZOPN-9420) only reaches these pages.
 const GUEST_ROUTES: RouteKey[] = ["projects", "inbox"];
 
 // Small, workspace-scoped lists worth fetching before anyone asks, so the
@@ -158,7 +158,7 @@ export function RouteDataPrefetch({
         const warm = () => {
           const issue = fetchIssueByRef(qc, wsId, ref);
           issue.catch(() => undefined);
-          // A guest's issue page reads the issue alone (MUL-9420).
+          // A guest's issue page reads the issue alone (ZOPN-9420).
           if (guest) return;
           later(
             () => issue.then((loaded) => prefetchIssuePage(qc, wsId, loaded.id)).catch(() => undefined),

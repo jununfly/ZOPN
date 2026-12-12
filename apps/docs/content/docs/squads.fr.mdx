@@ -89,7 +89,7 @@ Après la première répartition, le chef est automatiquement réveillé par **l
 | Un agent autre que le chef mentionne uniquement des membres ou `@all` | Oui | Le résultat du worker revient au chef ; les personnes reçoivent leurs notifications habituelles. Avec **Les membres se passent la main**, un membre du squad qui mentionne une personne ne réveille pas le chef |
 | Quelqu'un mentionne explicitement un agent ou un squad | Seulement s'il est nommé | Seuls les agents ou chefs de squad nommés sont exécutés ; aucun repli supplémentaire vers le chef |
 | Le propre commentaire du chef | Non | Bloqué pour que le chef ne se déclenche pas lui-même |
-| Un commentaire ne contenant qu'une référence croisée à une tâche (`[MUL-123](mention://issue/...)`) | Oui | Les références à des tâches ne constituent pas un routage |
+| Un commentaire ne contenant qu'une référence croisée à une tâche (`[ZOPN-123](mention://issue/...)`) | Oui | Les références à des tâches ne constituent pas un routage |
 
 La déduplication s'ajoute à ces règles : si le chef a déjà une exécution `queued` ou `dispatched` sur cette tâche, un nouveau déclencheur ne met pas de doublon en file.
 

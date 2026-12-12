@@ -19,7 +19,7 @@ import (
 // The session_id and matching runtime_id are load-bearing, not decoration: a
 // claim reports a delta only when it actually hands a resumed session back, and
 // that session has to come from THIS run for the delta to describe the context
-// the agent will continue from (MUL-7344). A prior run with no resumable
+// the agent will continue from (ZOPN-7344). A prior run with no resumable
 // session is a cold start, and a cold start has no delta to report.
 func seedPriorRunWithSnapshot(t *testing.T, agentID, runtimeID, issueID, snapshot string) {
 	t.Helper()

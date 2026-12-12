@@ -8,7 +8,7 @@ import { renderWithI18n } from "../../test/i18n";
 import { NavigationProvider, type NavigationAdapter } from "../../navigation";
 import { AgentsPage } from "./agents-page";
 
-// These tests pin the `listReady` render gate (MUL-4511): the Agents list must
+// These tests pin the `listReady` render gate (ZOPN-4511): the Agents list must
 // not paint real rows until the auxiliary queries the active sort field /
 // filter depends on have landed, or it sorts on placeholder values
 // (lastActiveDays null→Infinity, runCount 0) and visibly re-orders when each
@@ -337,7 +337,7 @@ describe("AgentsPage listReady gate", () => {
 
   it("keeps the header tools above the skeleton while the agent list loads", () => {
     // Tools that only mount once rows land shift the page mid-navigation
-    // (MUL-8337).
+    // (ZOPN-8337).
     mocks.agents = [];
     mocks.agentsLoading = true;
 
@@ -430,7 +430,7 @@ describe("AgentsPage header", () => {
   });
 });
 
-describe("AgentsPage search (MUL-8490)", () => {
+describe("AgentsPage search (ZOPN-8490)", () => {
   it("opens the search from an icon beside the filter and writes the query to the store", () => {
     renderPage();
     const header = screen.getByRole("banner");

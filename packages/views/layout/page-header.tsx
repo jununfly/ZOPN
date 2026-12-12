@@ -34,7 +34,7 @@ export const PAGE_GUTTER = "px-[var(--page-padding-x,var(--space-md,1rem))]";
  * the page — header, tab bar, banners, each panel — has to read this same
  * constant, because the bug it fixes is chrome sitting on the rail while the
  * content under it does not: below ~1730px they agree, and above it the tabs
- * walk away from what they label (MUL-7107).
+ * walk away from what they label (ZOPN-7107).
  *
  * Full-width borders and backgrounds stay on the outer element; the rail goes
  * on the child that holds the content.
@@ -58,7 +58,7 @@ export const PAGE_RAIL = "mx-auto w-full max-w-[1440px]";
  * reopen), and under a shell that declares `hasExternalTrigger` — the desktop
  * window toolbar's trigger never scrolls away or hides, so a second copy in
  * every page header stacked two identical icons 50px apart, and a third
- * whenever a detail pane brought its own header along (MUL-6218).
+ * whenever a detail pane brought its own header along (ZOPN-6218).
  */
 export function CollapsedNavTrigger() {
   const sidebar = useSidebarSafe();
@@ -123,7 +123,7 @@ interface PageHeaderProps {
    * Replacing it takes the nav away from a phone on this screen, so only a
    * surface whose own chrome still reaches the nav should. A drill-in detail
    * is not one: a "back to the list" here locks the reader out of the nav
-   * sheet, which is where the Inbox's list lives (MUL-10233).
+   * sheet, which is where the Inbox's list lives (ZOPN-10233).
    */
   leading?: React.ReactNode;
   className?: string;

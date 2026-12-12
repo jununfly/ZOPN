@@ -463,7 +463,7 @@ func TestStartDshProfileProvision_KicksDiscoveryWhenTheInstallFinishes(t *testin
 // exit status: an install that reports success but writes no profile must not
 // buy a discovery round — the round would re-probe, find the profile still
 // missing, and drop dsh again — and it must withdraw the "installing" claim it
-// left on any runtime it took offline (MUL-6164).
+// left on any runtime it took offline (ZOPN-6164).
 func TestStartDshProfileProvision_SuccessWithoutAProfileWithdrawsTheWait(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("shell fixture")

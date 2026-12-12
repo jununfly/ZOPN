@@ -31,7 +31,7 @@ import { ModelSearchHeader } from "./model-search-header";
 // not be conflated. A failed discovery throws out of resolveRuntimeModels, so
 // modelsQuery.isError renders the discovery-failed notice and keeps the
 // creatable manual-entry input below — which is exactly the fallback a user
-// needs when their runtime could not enumerate anything (MUL-6606).
+// needs when their runtime could not enumerate anything (ZOPN-6606).
 export function ModelDropdown({
   runtimeId,
   workspaceSlug,

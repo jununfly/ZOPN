@@ -50,7 +50,7 @@ export function patchInboxIssueProjection(
  * change during a query's FIRST load is therefore answered by the pre-change
  * response, which resolves successfully and clears `isInvalidated`, with
  * nothing scheduled to ask again. Cancelling first makes a refresh behave the
- * same whether or not the query has loaded yet (MUL-6967).
+ * same whether or not the query has loaded yet (ZOPN-6967).
  *
  * Both inbox caches go through this, not only the badge: the tab badge and the
  * list it counts are separate reads, so a hole in either one surfaces as the
@@ -85,7 +85,7 @@ export async function refreshInboxUnreadSummary(qc: QueryClient) {
 // unread summary rather than this list. `issue:deleted` fires no `inbox:*`
 // event, so nothing else would refresh it and the badge would stay above an
 // empty inbox — hence the refresh lives here, not at the call site.
-// Web does the same in packages/core/inbox/ws-updaters.ts (MUL-6967).
+// Web does the same in packages/core/inbox/ws-updaters.ts (ZOPN-6967).
 export async function dropInboxItemsByIssue(
   qc: QueryClient,
   wsId: string,

@@ -61,7 +61,7 @@ beforeEach(() => {
 
 describe("resolveRuntimeModels", () => {
   // The server answers a warm runtime straight from its catalog cache
-  // (MUL-5444). That response is already terminal, so discovery must resolve on
+  // (ZOPN-5444). That response is already terminal, so discovery must resolve on
   // the POST alone — one round trip, no polling, no spinner.
   it("resolves from a cached completed response without polling", async () => {
     initiateListModels.mockResolvedValue(
@@ -80,7 +80,7 @@ describe("resolveRuntimeModels", () => {
     expect(getListModelsResult).not.toHaveBeenCalled();
   });
 
-  // MUL-6961. This is the single guarantee three separate consumers depend on
+  // ZOPN-6961. This is the single guarantee three separate consumers depend on
   // — the create dropdown, the inspector picker, and the agent builder all read
   // `models` and would each have to be taught otherwise. Models the runtime
   // cannot run stay out of it, so none of them can offer one, and so can no
@@ -147,7 +147,7 @@ describe("resolveRuntimeModels", () => {
     expect(getListModelsResult).toHaveBeenLastCalledWith("rt-1", "req-1", undefined);
   });
 
-  // MUL-6606 review: the client budget has to cover the server's pending AND
+  // ZOPN-6606 review: the client budget has to cover the server's pending AND
   // running windows, which are sequential. A request the daemon claims at ~29s
   // (still inside modelListPendingTimeout) and then spends hermes' ~40s
   // discovery on reports at ~69s — while the server still holds the record

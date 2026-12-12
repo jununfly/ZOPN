@@ -183,7 +183,7 @@ export function DashboardPage() {
   const navigation = useNavigation();
   const locales = i18n.resolvedLanguage ?? i18n.language;
   // What the reader picked. The page reads `days`, the longest range the plan
-  // covers up to that pick (MUL-9490), derived rather than written back so an
+  // covers up to that pick (ZOPN-9490), derived rather than written back so an
   // upgrade restores the pick.
   const [selectedDays, setSelectedDays] = useState<TimeRange>(30);
   const history = useDashboardHistoryLimit(wsId);
@@ -534,7 +534,7 @@ export function DashboardPage() {
   // leftmost trailing week always has data even when the user-selected `days`
   // (e.g. 30D) is shorter than the chart's `weekCount * 7` span. Buckets are
   // pre-zeroed inside the helpers, so sparse weeks render as empty bars
-  // instead of being dropped (MUL-2382 weekly window scoping). Week
+  // instead of being dropped (ZOPN-2382 weekly window scoping). Week
   // boundaries follow the viewer's timezone.
   //
   // Under a plan limit the leftmost week can start before the first day the
@@ -586,9 +586,9 @@ export function DashboardPage() {
   );
 
   // Fold rollup rows for hard-deleted agents into one aggregated "Deleted
-  // agents" row instead of showing them as a bare UUID (MUL-3771) or dropping
+  // agents" row instead of showing them as a bare UUID (ZOPN-3771) or dropping
   // them outright — dropping made the per-agent breakdown stop reconciling
-  // with the top-line Cost/Tokens KPIs, which still count that spend (MUL-3776,
+  // with the top-line Cost/Tokens KPIs, which still count that spend (ZOPN-3776,
   // #4640). Archived agents stay as themselves (the agent list is fetched with
   // archived included); only truly-removed agents collapse into the bucket.
   // Skip bucketing until the agent list has loaded so a slow agents fetch
@@ -620,7 +620,7 @@ export function DashboardPage() {
   // "· N deleted" suffix (the bucket itself is a single row). The server's
   // restricted bucket is not in `knownAgentIds` either but is not a deletion,
   // so it must not inflate this count — that mislabelling is exactly the bug
-  // MUL-5409 came with.
+  // ZOPN-5409 came with.
   const deletedAgentCount = useMemo(
     () =>
       knownAgentIds

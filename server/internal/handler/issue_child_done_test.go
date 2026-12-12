@@ -243,7 +243,7 @@ func TestChildDoneNotificationIsIdempotent(t *testing.T) {
 	}
 }
 
-// done → in_progress → done is a new completion (MUL-2538).
+// done → in_progress → done is a new completion (ZOPN-2538).
 func TestChildReopenAndDoneFiresAgain(t *testing.T) {
 	fx := newChildDoneFixture(t, "in_progress")
 	updateChildStatus(t, fx.child.ID, "done")
@@ -267,7 +267,7 @@ func TestChildDoneSkippedWhenParentClosed(t *testing.T) {
 	}
 }
 
-// A parent parked in backlog is not woken (#4320 / MUL-3497), and nothing is
+// A parent parked in backlog is not woken (#4320 / ZOPN-3497), and nothing is
 // marked as seen: leaving backlog wakes the assignee once for what closed
 // meanwhile, and parking again does not repeat it.
 func TestChildDoneHeldWhileParentInBacklog(t *testing.T) {
@@ -382,7 +382,7 @@ func TestChildDoneWakesSquadLeader(t *testing.T) {
 }
 
 // Waking the parent's assignee is a hand-off between two different issues,
-// never a self-loop, whoever owned the finished child (MUL-2808, MUL-3969).
+// never a self-loop, whoever owned the finished child (ZOPN-2808, ZOPN-3969).
 func TestChildDoneWakesAssigneeWhoeverOwnedTheChild(t *testing.T) {
 	cases := map[string]func(t *testing.T, fx childDoneFixture) string{
 		"same agent owns the child": func(t *testing.T, fx childDoneFixture) string {
@@ -678,7 +678,7 @@ func TestChildDoneRateLimitPausesRule(t *testing.T) {
 }
 
 // TestStageLeaderPrepareTimeoutRetryCanAdvanceNextStage covers the server half
-// of MUL-4923's recovery chain: a stage barrier wakes the squad leader, the
+// of ZOPN-4923's recovery chain: a stage barrier wakes the squad leader, the
 // pre-start attempt fails with the daemon's timeout reason, the atomic retry
 // preserves the leader, squad and wakeup provenance, and that retry can
 // promote the parked next stage as the leader actor.

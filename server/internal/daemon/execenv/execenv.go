@@ -41,7 +41,7 @@ type PrepareParams struct {
 	WorkspaceID     string // workspace UUID — stable identity and path suffix
 	WorkspaceSlug   string // human-readable workspace path prefix
 	TaskID          string // task UUID — stable identity and path suffix
-	IssueIdentifier string // human-readable issue key (e.g. MUL-6063); empty for non-issue tasks
+	IssueIdentifier string // human-readable issue key (e.g. ZOPN-6063); empty for non-issue tasks
 	AgentName       string // for git branch naming only
 	// EnvRootPreclaimed says the CALLER already holds this env root's claim
 	// (see ClaimEnvRoot) and has already reset it. Prepare then skips claiming.
@@ -54,7 +54,7 @@ type PrepareParams struct {
 	EnvRootPreclaimed bool
 	// Profile is the daemon's profile name (empty = default). It namespaces the
 	// per-issue Codex session store so a second profile-daemon sharing the same
-	// ~/.codex cannot see or GC this daemon's stores (MUL-4424).
+	// ~/.codex cannot see or GC this daemon's stores (ZOPN-4424).
 	Profile      string
 	Provider     string // agent provider (determines runtime config and skill injection paths)
 	CodexVersion string // detected Codex CLI version (only used when Provider == "codex")
@@ -86,7 +86,7 @@ type PrepareParams struct {
 	// the user's directory in place. The daemon still creates envRoot for
 	// output/, logs/, and .gc_meta.json; only the workdir slot is
 	// substituted. Used by the local_directory project_resource flow
-	// (MUL-2663). When set, the envRoot/workdir directory is not created.
+	// (ZOPN-2663). When set, the envRoot/workdir directory is not created.
 	LocalWorkDir string
 	// LocalWorktree, when non-nil, is the worktree-mode counterpart of
 	// LocalWorkDir: instead of running in the user's directory, the task gets
@@ -128,7 +128,7 @@ type PrepareParams struct {
 	// CodexCustomArgs are the effective Codex CLI args this task launches with
 	// (daemon defaults + profile-fixed + per-agent custom_args). Only the
 	// Windows sandbox decision reads them, to honor a `-c windows.sandbox=...`
-	// override that never lands in config.toml (MUL-4957).
+	// override that never lands in config.toml (ZOPN-4957).
 	CodexCustomArgs []string
 	Task            TaskContextForEnv // context data for writing files
 }
@@ -139,7 +139,7 @@ type TaskContextForEnv struct {
 	TriggerCommentID string // comment that triggered this task (empty for on_assign)
 	TriggerThreadID  string // root comment ID for the triggering thread; falls back to TriggerCommentID when empty
 	// CommentReplyTargets is set for a comment run that coalesced comments
-	// spanning MORE THAN ONE root thread (MUL-4348). When it has >=2 entries the
+	// spanning MORE THAN ONE root thread (ZOPN-4348). When it has >=2 entries the
 	// workflow's reply step fans out — one reply per thread — instead of the
 	// single --parent=trigger cookbook, keeping this persistent brief in sync
 	// with the per-turn prompt so a cross-thread run cannot get one source
@@ -155,7 +155,7 @@ type TaskContextForEnv struct {
 	// gone, or the Codex rollout was not present in the task CODEX_HOME). The
 	// brief surfaces this so the agent tells the user its previous conversation
 	// context is gone and this run starts fresh — turning a silent context loss
-	// into a user-visible one (MUL-4424). Distinct from an ordinary cold start,
+	// into a user-visible one (ZOPN-4424). Distinct from an ordinary cold start,
 	// which never had a prior session to lose.
 	PriorSessionResumeUnavailable bool
 	AgentID                       string // unique ID of the dispatched agent
@@ -170,11 +170,11 @@ type TaskContextForEnv struct {
 	ProjectArchived               bool                    // project is archived; rendered as a note in the Project Context section
 	ProjectResources              []ProjectResourceForEnv // resources attached to the project
 	ChatSessionID                 string                  // non-empty for chat tasks
-	DocID                         string                  // non-empty for doc discussion tasks (MUL-9933)
+	DocID                         string                  // non-empty for doc discussion tasks (ZOPN-9933)
 	// ChatChannelType is the IM platform behind a chat session ("slack",
 	// "feishu", "wecom"); empty for a web/mobile chat. It names the surface in
 	// the brief's copy; what that surface can DELIVER is the separate field
-	// below (MUL-4899). The orthogonal audience and history policies live in
+	// below (ZOPN-4899). The orthogonal audience and history policies live in
 	// the per-turn chat prompt (daemon/prompt.go) — the server has no history
 	// reader for any other channel.
 	ChatChannelType string
@@ -191,7 +191,7 @@ type TaskContextForEnv struct {
 	// per-turn value: a server upgrade that starts sending it, or object
 	// storage being turned on or off, flips it under a chat session that
 	// resumes across the change, and the brief is the prompt-cache prefix
-	// (MUL-5377). The agent-facing verdict is emitted by the per-turn chat
+	// (ZOPN-5377). The agent-facing verdict is emitted by the per-turn chat
 	// prompt (daemon.buildChatPrompt) instead, and
 	// TestBriefByteIdenticalAcrossRunsForEveryKind is what keeps this field out
 	// of the brief.
@@ -209,14 +209,14 @@ type TaskContextForEnv struct {
 	AutopilotSource         string
 	AutopilotTriggerPayload string
 	QuickCreatePrompt       string // non-empty for quick-create tasks
-	IsSquadLeader           bool   // true when THIS TASK runs the agent in the squad-leader role (may exit silently on no_action); derived from the claim's is_leader_task / squad_id, never sniffed from instructions text (MUL-5811)
+	IsSquadLeader           bool   // true when THIS TASK runs the agent in the squad-leader role (may exit silently on no_action); derived from the claim's is_leader_task / squad_id, never sniffed from instructions text (ZOPN-5811)
 	// WorkspaceContext is the workspace-level system prompt (workspace.context
 	// in the DB). Rendered into the brief as `## Workspace Context` when
 	// non-empty so every agent in the workspace sees the same shared context,
 	// regardless of issue / chat / autopilot / quick-create.
 	WorkspaceContext string
 	// IssueStatuses is the workspace's active CUSTOM status catalog from the
-	// claim payload (MUL-6460), in catalog order. Rendered into the brief's
+	// claim payload (ZOPN-6460), in catalog order. Rendered into the brief's
 	// status-command line so agents can see and use statuses beyond the seven
 	// built-ins. Like WorkspaceContext, this is durable workspace configuration,
 	// not per-turn state: it may legitimately change brief bytes when an admin
@@ -229,13 +229,13 @@ type TaskContextForEnv struct {
 	// instead of presenting a partial catalog as complete.
 	IssueStatusesOmitted int
 	// HasProjectWorkflow is true when the claim carried a project workflow
-	// brief for this issue (MUL-7420). The brief then swaps its built-in
+	// brief for this issue (ZOPN-7420). The brief then swaps its built-in
 	// in_progress / in_review rules for a pointer at that per-turn block, whose
-	// statuses and commands are the issue's real contract (MUL-8145). Servers
+	// statuses and commands are the issue's real contract (ZOPN-8145). Servers
 	// that send no workflow leave it false and the brief unchanged.
 	HasProjectWorkflow bool
 	// ProjectWorkflowStatusMap is true when that block is a status map
-	// rather than per-step commands (MUL-9913): the brief then states the
+	// rather than per-step commands (ZOPN-9913): the brief then states the
 	// rules for choosing from the map. Only meaningful with HasProjectWorkflow.
 	ProjectWorkflowStatusMap bool
 	// ConnectedApps lists per-run external app capabilities mounted through
@@ -261,7 +261,7 @@ type TaskContextForEnv struct {
 
 // SkillContextForEnv represents a skill to be written into the execution environment.
 // IssueStatusForEnv is one active custom workspace status rendered into the
-// brief (MUL-6460). Name and Description are user-authored text and MUST pass
+// brief (ZOPN-6460). Name and Description are user-authored text and MUST pass
 // through the brief sanitizers before rendering; Key is constrained by the
 // storage CHECK to `^[a-z0-9][a-z0-9_]{0,31}$` but is still guarded with
 // sanitizeBriefCodeToken as defense-in-depth.
@@ -626,7 +626,7 @@ func Prepare(params PrepareParams, logger *slog.Logger) (*Environment, error) {
 	// Prepare, and the caller receives no Environment on any failure path, so
 	// none of the teardown defers that normally undo this tree are ever
 	// registered. Without this rollback the files stay on disk with no record
-	// of what to remove (MUL-6132).
+	// of what to remove (ZOPN-6132).
 	//
 	// In place only. Worktree mode discards the whole worktree on failure just
 	// above, and a cloud envRoot is wiped wholesale by the GC — only the
@@ -757,7 +757,7 @@ func Prepare(params PrepareParams, logger *slog.Logger) (*Environment, error) {
 		// In place the manifest is the ONLY record of what we wrote into the
 		// user's own directory, so losing it strands the sidecar tree there
 		// permanently — no crash required, a disk or permission hiccup is
-		// enough (MUL-6132). Fail so the rollback registered above removes the
+		// enough (ZOPN-6132). Fail so the rollback registered above removes the
 		// tree now, while we still hold the in-memory manifest. Elsewhere the
 		// manifest is a convenience the GC can do without, so a warning stays
 		// the right response.
@@ -811,7 +811,7 @@ type ReuseParams struct {
 	// only used while migrating a legacy per-task home whose sessions/ still
 	// symlinks the shared ~/.codex/sessions — the single rollout for this ID is
 	// exposed into the new task-local sessions dir so thread/resume still finds
-	// it. Empty means a fresh thread. See prepareCodexSessionsDir (MUL-4424).
+	// it. Empty means a fresh thread. See prepareCodexSessionsDir (ZOPN-4424).
 	ResumeSessionID string
 	OpenclawBin     string // only used when Provider == "openclaw"; empty = PATH lookup
 	// McpConfig is the agent's saved `mcp_config` JSON. Reused on reuse so a
@@ -830,7 +830,7 @@ type ReuseParams struct {
 	OpenclawGateway OpenclawGatewayPin
 	// Profile is the daemon's profile name (empty = default), mirroring
 	// PrepareParams.Profile so a reused task keys its per-issue Codex session
-	// store into the same profile namespace (MUL-4424).
+	// store into the same profile namespace (ZOPN-4424).
 	Profile string
 	// LocalDirectory is true when the reused WorkDir is a user-supplied
 	// directory (the local_directory flow). The flag is propagated into
@@ -852,7 +852,7 @@ type ReuseParams struct {
 	ReasonixEnv map[string]string
 	// CodexCustomArgs mirrors PrepareParams.CodexCustomArgs on reuse so the
 	// Windows sandbox decision honors a `-c windows.sandbox=...` override here
-	// too (MUL-4957).
+	// too (ZOPN-4957).
 	CodexCustomArgs []string
 	Task            TaskContextForEnv // refreshed context files / skills
 }
@@ -910,7 +910,7 @@ func Reuse(params ReuseParams, logger *slog.Logger) *Environment {
 
 	// Roll back the previous dispatch's sidecar writes before refreshing.
 	// On reuse the workdir still holds the prior run's skill directories (and,
-	// for a workdir prepared before MUL-6984, its issue_context.md); without
+	// for a workdir prepared before ZOPN-6984, its issue_context.md); without
 	// clearing them first, writeSkillFiles sees
 	// its own earlier output occupying the canonical slug and falls back to
 	// a collision-free sibling (issue-review, issue-review-zopn,
@@ -1177,7 +1177,7 @@ const (
 	GCKindAutopilotRun GCMetaKind = "autopilot_run"
 	GCKindQuickCreate  GCMetaKind = "quick_create"
 	// GCKindDoc is a doc discussion run's env, reused by the agent's next run
-	// on the same doc (MUL-9933).
+	// on the same doc (ZOPN-9933).
 	GCKindDoc GCMetaKind = "doc"
 )
 
@@ -1268,7 +1268,7 @@ const ManagedEnvProvenanceManagedBy = "zopn-daemon-managed-env"
 // task-complete handler reconciles the follow-up and wakes the runtime before
 // the prior task's daemon handler writes .gc_meta.json. Keying reuse
 // eligibility off .gc_meta.json therefore raced: the successor read a
-// not-yet-written file and started a fresh session (MUL-4886). This marker is
+// not-yet-written file and started a fresh session (ZOPN-4886). This marker is
 // on disk from the moment the env is created, so the successor can prove reuse
 // safety inside that window. It is written only for non-local managed issue or
 // chat envs, so its presence is itself the "safe to reuse, not a user

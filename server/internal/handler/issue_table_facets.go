@@ -266,7 +266,7 @@ func (h *Handler) issueTableFacetStatement(w http.ResponseWriter, r *http.Reques
 		// precedence, user-authored non-archived agents only), but the issue set
 		// comes from the surface's own compiled scope + filters instead of a
 		// second, independent workspace-wide definition. That is what keeps the
-		// header chip's count equal to the rows clicking it leaves (MUL-5525).
+		// header chip's count equal to the rows clicking it leaves (ZOPN-5525).
 		// Join the unique visible-agent ids as a relation. With a large roster,
 		// ANY(array) can become a per-task linear filter on a global running
 		// scan; a relation also permits a hash join. Materialization bounds the

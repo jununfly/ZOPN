@@ -38,7 +38,7 @@ export function useRecentItems(open: boolean): RecentItem[] {
   const issueQueries = useQueries({
     queries: open ? recentIssues.map((item) => issueDetailOptions(wsId, item.id)) : [],
   });
-  // Visits from before the user became a guest (MUL-9420) can name autopilots,
+  // Visits from before the user became a guest (ZOPN-9420) can name autopilots,
   // which a guest cannot list.
   const guest = useIsGuest(wsId);
   const wants = (type: string) => open && recentVisits.some((v) => v.type === type);

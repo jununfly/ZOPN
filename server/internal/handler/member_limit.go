@@ -14,7 +14,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Member and guest limits (MUL-9488, MUL-10513).
+// Member and guest limits (ZOPN-9488, ZOPN-10513).
 //
 // Cloud caps the members of a workspace through the "members" gate and its
 // guests through the "guest_count" gate. A member and a guest each take a
@@ -53,7 +53,7 @@ var (
 	errGuestLimitReached  = errors.New("workspace has reached its guest limit")
 )
 
-// guestRole takes no member slot (MUL-9420).
+// guestRole takes no member slot (ZOPN-9420).
 const guestRole = "guest"
 
 func roleTakesMemberSlot(role string) bool { return role != guestRole }

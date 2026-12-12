@@ -17,7 +17,7 @@ import { AppLink, resolveClickIntent, rowLinkInteractiveProps, useIntentNavigate
 import { StatusIcon } from "./status-icon";
 import { useT } from "../../i18n";
 
-// Duplicate marks (MUL-7349). A duplicate is a cancelled issue that remembers
+// Duplicate marks (ZOPN-7349). A duplicate is a cancelled issue that remembers
 // its original; the server clears the mark whenever the status leaves
 // cancelled, so every surface below also keys off the status.
 
@@ -127,7 +127,7 @@ export function IssueDuplicatesSection({ issueId }: { issueId: string }) {
 }
 
 /**
- * "→ MUL-123" beside a duplicate in list rows, board cards and table cells,
+ * "→ ZOPN-123" beside a duplicate in list rows, board cards and table cells,
  * so the original is one click away instead of two. The server resolves the
  * original into `issue.duplicate_of`, so this needs no request of its own,
  * and rows that are not duplicates render nothing.

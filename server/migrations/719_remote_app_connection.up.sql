@@ -1,4 +1,4 @@
--- Remote MCP apps (MUL-9792): apps whose own MCP server Zopn connects to
+-- Remote MCP apps (ZOPN-9792): apps whose own MCP server Zopn connects to
 -- over OAuth instead of through Composio. Zopn is the OAuth client; runs
 -- reach the app through the connected-apps gateway and never see a token.
 

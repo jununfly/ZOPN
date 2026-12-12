@@ -944,7 +944,7 @@ assert_slot_identity() (
 )
 slot_url() { printf 'postgres://zopn:zopn@localhost:5432/%s?sslmode=disable' "$1"; }
 assert_slot_identity ok 283 18363 zopn_zopn_283 "$(slot_url zopn_zopn_283)"
-assert_slot_identity ok 790 18870 zopn_mul_8357_team_790 "$(slot_url zopn_mul_8357_team_790)"
+assert_slot_identity ok 790 18870 zopn_zopn_8357_team_790 "$(slot_url zopn_zopn_8357_team_790)"
 assert_slot_identity ok 0 18080 zopn_env_0 "$(slot_url zopn_env_0)"
 assert_slot_identity "outside the slot range" -10000 8080 zopn "$(slot_url zopn)"
 assert_slot_identity "outside the slot range" 1920 20000 zopn_x_1920 "$(slot_url zopn_x_1920)"

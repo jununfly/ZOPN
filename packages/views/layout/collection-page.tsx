@@ -67,7 +67,7 @@ interface CollectionPageHeaderProps {
  * Below this width of the header's left group, an open search cannot share
  * the row with the title: title, filter, field and Reset only fit together
  * from here up. Narrower, as on a phone, the title steps aside while the
- * search is open so every control keeps its own box (MUL-8490). The scope
+ * search is open so every control keeps its own box (ZOPN-8490). The scope
  * stays one tap away in the nav.
  */
 const TITLE_YIELDS_TO_SEARCH =
@@ -309,7 +309,7 @@ export function CollectionSearch({
         // The open field takes the room left after the title, up to 240px.
         // Its size limits live on this flex item, never on a child: a child
         // wider than its slot spills over Reset and the actions instead of
-        // making the title shrink (MUL-8490).
+        // making the title shrink (ZOPN-8490).
         expanded
           ? "min-w-0 max-w-60 flex-1 @min-[22rem]/collection-tools:min-w-32"
           : "shrink-0",

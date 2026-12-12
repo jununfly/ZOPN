@@ -14,7 +14,7 @@ type wakeupHandedToKey struct{}
 
 // withWakeupHandedTo names the agent a write hands the issue to. That agent
 // gets the change as its own run, so the write's issue events skip its event
-// wakeups (migration 558, MUL-7420).
+// wakeups (migration 558, ZOPN-7420).
 func withWakeupHandedTo(ctx context.Context, agentID string) context.Context {
 	if agentID == "" {
 		return ctx

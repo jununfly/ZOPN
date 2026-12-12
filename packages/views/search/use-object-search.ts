@@ -108,7 +108,7 @@ export function useObjectSearch(
   const wsId = useWorkspaceId();
   const directory = useActorDirectory(open);
   const typing = open && query.length > 0;
-  // A guest (MUL-9420) has no autopilots, skills or docs; the server refuses the lists.
+  // A guest (ZOPN-9420) has no autopilots, skills or docs; the server refuses the lists.
   const guest = useIsGuest(wsId);
   const builtinLabel = useBuiltinViewLabel();
   const { data: savedViews = EMPTY_VIEWS } = useQuery({ ...issueViewEverywhereOptions(wsId), enabled: typing && !!wsId });

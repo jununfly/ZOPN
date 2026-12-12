@@ -381,7 +381,7 @@ func TestClaimTaskByRuntime_RuntimeOwnerChangedAfterClaimNeverDelivered(t *testi
 
 	// And the full HTTP claim surface stays an empty successful poll.
 	// The previous owner's credential no longer reaches this runtime
-	// (MUL-8154), so the post-settle poll comes from the new owner.
+	// (ZOPN-8154), so the post-settle poll comes from the new owner.
 	w := testutil.Call(t, testHandler.ClaimTaskByRuntime, func() *http.Request {
 		r := newRequestAs(newOwnerID, http.MethodPost, "/api/daemon/runtimes/"+runtimeID+"/tasks/claim", nil)
 		return testutil.WithURLParams(r, "runtimeId", runtimeID)

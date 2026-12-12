@@ -92,7 +92,7 @@ export function InboxDetailLabel({
   const { getName } = useActorLookup();
   const { t } = useT("inbox");
   // `details.to` is a status KEY and may be a custom one, so its name, colour
-  // and glyph all resolve through the workspace catalog. (MUL-6243)
+  // and glyph all resolve through the workspace catalog. (ZOPN-6243)
   const { categoryOf, colorOf, labelOf, iconOf } = useIssueStatuses();
   const details = item.details ?? {};
 

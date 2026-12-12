@@ -33,11 +33,11 @@ describe("code boundaries in editor and read-only preprocessing", () => {
   });
 
   it("ends an unclosed fence opened on a list continuation line", () => {
-    const source = "- item\n\n  ```\n  code\n\n==outside== MUL-123 ./foo.ts";
+    const source = "- item\n\n  ```\n  code\n\n==outside== ZOPN-123 ./foo.ts";
     expect.soft(preprocessLinks(source)).toContain("[./foo.ts](./foo.ts)");
     expect.soft(highlightToHtml(source)).toContain("<mark>outside</mark>");
     expect
       .soft(preprocessIssueIdentifiers(source))
-      .toContain("[MUL-123](mention://issue/MUL-123)");
+      .toContain("[ZOPN-123](mention://issue/ZOPN-123)");
   });
 });

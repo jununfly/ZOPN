@@ -4,7 +4,7 @@ import type { GuestLimit } from "../types";
 import { workspaceKeys } from "../workspace/queries";
 
 /**
- * Guest limit (MUL-10513).
+ * Guest limit (ZOPN-10513).
  *
  * Each paid seat includes a number of guests. Guests and pending guest
  * invitations both take a guest slot. The server checks every guest

@@ -13,7 +13,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Runtime rate limits (MUL-9427). While a task runs, the daemon forwards the
+// Runtime rate limits (ZOPN-9427). While a task runs, the daemon forwards the
 // subscription rate-limit state the agent CLI reports for its account (Claude
 // Code's 5-hour / weekly windows, Codex's primary / secondary windows) and the
 // server keeps the newest snapshot per runtime. Members who may read the

@@ -4,7 +4,7 @@ import pg from "pg";
 import { SUPPORTED_LOCALES } from "../packages/core/i18n/types";
 import { TestApiClient } from "./fixtures";
 
-// MUL-9930: the Work panel's Inbox section header has been reworked three
+// ZOPN-9930: the Work panel's Inbox section header has been reworked three
 // times in a week (#10614, #11259, #11268), and #11259 shipped with every
 // tab label cut down to its first letter at the panel's default width. At
 // that width, in every language and with any tab open, no tab label may

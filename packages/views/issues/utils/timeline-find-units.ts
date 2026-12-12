@@ -21,7 +21,7 @@ export interface TimelineFindUnit {
 /**
  * Every comment and run output the timeline shows, in reading order, whether
  * or not its row is mounted. In-page find counts these instead of rendering
- * the history (MUL-9538). It mirrors what renders: a folded or collapsed
+ * the history (ZOPN-9538). It mirrors what renders: a folded or collapsed
  * thread contributes only what stays on screen, as the bar's matches always
  * did. Activity lines, names and timestamps are not searched.
  */

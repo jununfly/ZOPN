@@ -4,7 +4,7 @@ import { LocalSearchIndexClient, startSearchIndexWorker } from "./client";
 
 let client: LocalSearchIndexClient | null = null;
 
-/** The tab-wide local search index (MUL-7754). */
+/** The tab-wide local search index (ZOPN-7754). */
 export function getLocalSearchIndex(): LocalSearchIndexClient {
   client ??= new LocalSearchIndexClient(() => api, startSearchIndexWorker);
   return client;

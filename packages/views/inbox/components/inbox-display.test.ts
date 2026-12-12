@@ -53,9 +53,9 @@ describe("inbox display helpers", () => {
       getInboxDisplayTitle(
         item({
           type: "quick_create_done",
-          title: "Created MUL-1: Old",
+          title: "Created ZOPN-1: Old",
           issue_title: "New name",
-          details: { identifier: "MUL-1" },
+          details: { identifier: "ZOPN-1" },
         }),
       ),
     ).toBe("New name");
@@ -66,19 +66,19 @@ describe("inbox display helpers", () => {
       getInboxDisplayTitle(
         item({
           type: "quick_create_done",
-          title: "Created MUL-1: Old",
-          issue_title: "Created MUL-1: migration",
-          details: { identifier: "MUL-1" },
+          title: "Created ZOPN-1: Old",
+          issue_title: "Created ZOPN-1: migration",
+          details: { identifier: "ZOPN-1" },
         }),
       ),
-    ).toBe("Created MUL-1: migration");
+    ).toBe("Created ZOPN-1: migration");
   });
 
   it("removes legacy quick-create created prefixes from list titles", () => {
     expect(
       stripQuickCreatePrefix(
-        "Created MUL-1583: Fix agent list column widths",
-        "MUL-1583",
+        "Created ZOPN-1583: Fix agent list column widths",
+        "ZOPN-1583",
       ),
     ).toBe("Fix agent list column widths");
   });
@@ -86,8 +86,8 @@ describe("inbox display helpers", () => {
   it("cleans quick-create success titles before rendering the inbox row", () => {
     const quickCreateItem = item({
       type: "quick_create_done",
-      title: "Created MUL-1583: Fix agent list column widths",
-      details: { identifier: "MUL-1583" },
+      title: "Created ZOPN-1583: Fix agent list column widths",
+      details: { identifier: "ZOPN-1583" },
     });
 
     expect(getInboxDisplayTitle(quickCreateItem)).toBe(
@@ -207,7 +207,7 @@ describe("inboxRowHref", () => {
   const p = paths.workspace("acme");
 
   it("opens an issue's notification on the Inbox page, keyed by the issue", () => {
-    expect(inboxRowHref(p, item({ issue_identifier: "MUL-7", details: { comment_id: "c-1" } })))
+    expect(inboxRowHref(p, item({ issue_identifier: "ZOPN-7", details: { comment_id: "c-1" } })))
       .toBe("/acme/inbox?issue=issue-1");
   });
 

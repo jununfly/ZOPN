@@ -1,4 +1,4 @@
--- Forward-only category consolidation (MUL-7240). A single DO statement keeps
+-- Forward-only category consolidation (ZOPN-7240). A single DO statement keeps
 -- constraints and the small status catalog rewrite atomic under this runner.
 -- Issue keys/IDs, archived rows, and issue associations are never rewritten.
 -- No issue updates/events are emitted: migration must not start agent runs.

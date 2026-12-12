@@ -21,7 +21,7 @@ interface PendingSwitch {
 }
 
 /**
- * Switching a project's workflow (MUL-7420). Choosing one always confirms
+ * Switching a project's workflow (ZOPN-7420). Choosing one always confirms
  * first: the dialog maps only the statuses the new workflow lacks and lists
  * the ones that stay. Render `dialog` once wherever `choose` is offered.
  */
@@ -143,8 +143,8 @@ export function WorkflowChoiceItems({
 }
 
 /**
- * The project's Workflow property (MUL-7420). It opens the project's flow
- * panel for everyone; switching lives there (MUL-8941).
+ * The project's Workflow property (ZOPN-7420). It opens the project's flow
+ * panel for everyone; switching lives there (ZOPN-8941).
  */
 export function ProjectWorkflowControl({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const { t } = useT("issues");
@@ -166,7 +166,7 @@ export function ProjectWorkflowControl({ project, onOpen }: { project: Project; 
       className="-ml-1 inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md px-1 py-0.5 text-caption transition-colors hover:bg-accent disabled:pointer-events-none"
     >
       <Workflow aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
-      {/* Only the name competes for the narrow sidebar row (MUL-8119):
+      {/* Only the name competes for the narrow sidebar row (ZOPN-8119):
           a sibling summary, however it is weighted, still takes width
           from the name. The handoff count lives in the title and the
           picker items instead. */}

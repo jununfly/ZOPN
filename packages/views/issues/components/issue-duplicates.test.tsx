@@ -67,7 +67,7 @@ import {
 function issue(overrides: Partial<Issue>): Issue {
   return {
     id: "issue",
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "An issue",
     status: "todo",
     creator_type: "member",
@@ -76,14 +76,14 @@ function issue(overrides: Partial<Issue>): Issue {
   } as Issue;
 }
 
-const ORIGINAL = issue({ id: "original", identifier: "MUL-6980", title: "Tap targets are too small", status: "in_progress" });
+const ORIGINAL = issue({ id: "original", identifier: "ZOPN-6980", title: "Tap targets are too small", status: "in_progress" });
 const DUPLICATE = issue({
   id: "duplicate",
-  identifier: "MUL-7412",
+  identifier: "ZOPN-7412",
   title: "Status picker is hard to tap",
   status: "cancelled",
   creator_id: "user-2",
-  duplicate_of: { id: "original", identifier: "MUL-6980", title: "Tap targets are too small", status: "in_progress" },
+  duplicate_of: { id: "original", identifier: "ZOPN-6980", title: "Tap targets are too small", status: "in_progress" },
 });
 
 function renderWithQuery(ui: ReactNode) {
@@ -113,8 +113,8 @@ describe("IssueDuplicateBanner", () => {
     renderWithQuery(<IssueDuplicateBanner issue={DUPLICATE} onUnmark={onUnmark} />);
 
     // The original's identifier and title sit inside the link, after the prefix.
-    const link = await screen.findByRole("link", { name: /Duplicate of MUL-6980 Tap targets are too small/ });
-    expect(link.getAttribute("href")).toBe("/acme/issues/MUL-6980");
+    const link = await screen.findByRole("link", { name: /Duplicate of ZOPN-6980 Tap targets are too small/ });
+    expect(link.getAttribute("href")).toBe("/acme/issues/ZOPN-6980");
     // The unmark control is not nested inside the link.
     const unmark = screen.getByRole("button", { name: "Not a duplicate" });
     expect(link.contains(unmark)).toBe(false);
@@ -138,12 +138,12 @@ describe("IssueDuplicateBanner", () => {
 
 describe("IssueDuplicatesSection", () => {
   it("lists the duplicates with their reporters and a count", async () => {
-    const second = issue({ id: "second", identifier: "MUL-7413", title: "Cannot tap priority", status: "cancelled", creator_id: "user-3" });
+    const second = issue({ id: "second", identifier: "ZOPN-7413", title: "Cannot tap priority", status: "cancelled", creator_id: "user-3" });
     listIssueDuplicates.mockResolvedValue({ duplicate_of: null, duplicates: [DUPLICATE, second] });
     renderWithQuery(<IssueDuplicatesSection issueId="original" />);
 
-    const row = await screen.findByRole("link", { name: /MUL-7412/ });
-    expect(row.getAttribute("href")).toBe("/acme/issues/MUL-7412");
+    const row = await screen.findByRole("link", { name: /ZOPN-7412/ });
+    expect(row.getAttribute("href")).toBe("/acme/issues/ZOPN-7412");
     // Every duplicate is cancelled, so the row shows who reported it instead
     // of a status icon that would be identical on each line.
     expect(screen.getAllByTestId("avatar").map((el) => el.textContent)).toEqual(["user-2", "user-3"]);
@@ -170,10 +170,10 @@ describe("IssueDuplicateOfMarker", () => {
       </div>,
     );
 
-    const marker = screen.getByRole("link", { name: "MUL-6980" });
+    const marker = screen.getByRole("link", { name: "ZOPN-6980" });
     expect(marker.tagName).toBe("A");
-    expect(marker.getAttribute("href")).toBe("/acme/issues/MUL-6980");
-    expect(marker.getAttribute("title")).toBe("Duplicate of MUL-6980 Tap targets are too small");
+    expect(marker.getAttribute("href")).toBe("/acme/issues/ZOPN-6980");
+    expect(marker.getAttribute("title")).toBe("Duplicate of ZOPN-6980 Tap targets are too small");
 
     fireEvent.click(marker);
     expect(rowClick).not.toHaveBeenCalled();
@@ -187,10 +187,10 @@ describe("IssueDuplicateOfMarker", () => {
       </a>,
     );
 
-    const marker = screen.getByRole("link", { name: "MUL-6980" });
+    const marker = screen.getByRole("link", { name: "ZOPN-6980" });
     expect(marker.tagName).toBe("SPAN");
     fireEvent.click(marker);
-    expect(navigate).toHaveBeenCalledWith("/acme/issues/MUL-6980", "push", "MUL-6980");
+    expect(navigate).toHaveBeenCalledWith("/acme/issues/ZOPN-6980", "push", "ZOPN-6980");
     expect(rowClick).not.toHaveBeenCalled();
   });
 

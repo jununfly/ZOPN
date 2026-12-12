@@ -152,13 +152,13 @@ export interface Project {
   resource_count: number;
   /**
    * The workflow this project uses; null for the workspace Default workflow.
-   * Optional because older servers do not send it. (MUL-7420)
+   * Optional because older servers do not send it. (ZOPN-7420)
    */
   workflow_id?: string | null;
   /**
    * Set while the project is archived: hidden from default lists and pickers
    * and closed to new issues, otherwise intact. Orthogonal to `status`.
-   * Optional because older servers do not send it. (MUL-8861)
+   * Optional because older servers do not send it. (ZOPN-8861)
    */
   archived_at?: string | null;
   archived_by_type?: "member" | "agent" | null;

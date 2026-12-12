@@ -21,7 +21,7 @@ describe("validateGitRef", () => {
     ["a short SHA", "a1b2c3d"],
     ["a full SHA", "5e0b1cfa0a7d6a1a0f4b3f2e1d0c9b8a7f6e5d4c"],
     ["a branch with dots inside", "release.2026.09"],
-    ["a branch with a hyphenated tail", "fix/MUL-7504-pin-ref"],
+    ["a branch with a hyphenated tail", "fix/ZOPN-7504-pin-ref"],
   ])("accepts %s", (_label, ref) => {
     expect(validateGitRef(ref)).toEqual({ ok: true });
   });

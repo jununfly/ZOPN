@@ -206,11 +206,11 @@ describe("proxy runtime upstream rewrites", () => {
     const previous = process.env.REMOTE_API_URL;
     process.env.REMOTE_API_URL = "http://backend:8080";
     try {
-      const res = proxy(makeRequest("/v1/issues/MUL-6581?x=1"));
+      const res = proxy(makeRequest("/v1/issues/ZOPN-6581?x=1"));
 
       expect(res.status).toBe(200);
       expect(res.headers.get("x-middleware-rewrite")).toBe(
-        "http://backend:8080/v1/issues/MUL-6581?x=1",
+        "http://backend:8080/v1/issues/ZOPN-6581?x=1",
       );
     } finally {
       restoreEnv("REMOTE_API_URL", previous);

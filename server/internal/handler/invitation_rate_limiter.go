@@ -14,9 +14,9 @@ import (
 )
 
 const (
-	invitationActorLimiterKeyPrefix     = "mul:invitation:actor:"
-	invitationWorkspaceLimiterKeyPrefix = "mul:invitation:workspace:"
-	invitationRecipientLimiterKeyPrefix = "mul:invitation:recipient:"
+	invitationActorLimiterKeyPrefix     = "zopn:invitation:actor:"
+	invitationWorkspaceLimiterKeyPrefix = "zopn:invitation:workspace:"
+	invitationRecipientLimiterKeyPrefix = "zopn:invitation:recipient:"
 )
 
 // InvitationRateLimits configures the independent invitation admission gates.

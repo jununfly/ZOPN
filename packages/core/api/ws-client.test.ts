@@ -133,7 +133,7 @@ describe("WSClient", () => {
   });
 
   it("drops frames without a string type without throwing, and keeps dispatching", () => {
-    // Regression for MUL-3418: a frame whose parsed JSON lacks a string `type`
+    // Regression for ZOPN-3418: a frame whose parsed JSON lacks a string `type`
     // (an out-of-protocol frame, or a bare JSON primitive) used to throw an
     // uncaught TypeError out of onmessage via `msg.type.split(...)` in a
     // downstream onAny handler, flooding `$exception` telemetry.
@@ -502,7 +502,7 @@ describe("WSClient", () => {
 // A socket can be reconnecting hours after the provider built this client —
 // long enough for a sliding session to have been renewed. Sending the token
 // captured at construction would authenticate the new connection with a
-// credential on its way out (MUL-7436).
+// credential on its way out (ZOPN-7436).
 describe("WSClient session renewal", () => {
   beforeEach(() => {
     FakeWebSocket.lastUrl = null;

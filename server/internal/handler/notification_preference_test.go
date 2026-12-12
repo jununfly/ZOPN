@@ -134,7 +134,7 @@ func TestPatchNotificationPreferencesMergesWithoutReplacing(t *testing.T) {
 	}
 }
 
-// Status changes are muted by default (MUL-9449). Responses say so explicitly,
+// Status changes are muted by default (ZOPN-9449). Responses say so explicitly,
 // because installed clients read a missing key as "all" and would show the
 // switch on; storage stays sparse.
 func TestNotificationPreferencesReportStatusChangesMutedByDefault(t *testing.T) {
@@ -201,10 +201,10 @@ func TestNotificationPreferencesReportStatusChangesMutedByDefault(t *testing.T) 
 	}
 }
 
-// A client built before PATCH (MUL-4798) replaces the whole object and leaves
+// A client built before PATCH (ZOPN-4798) replaces the whole object and leaves
 // a group out to mean "on". Its status changes stay on through persistence,
 // read-back and delivery, while an explicit "muted" still turns them off
-// (MUL-9449).
+// (ZOPN-9449).
 func TestLegacyPutKeepsOmittedStatusChangesOn(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")
@@ -293,9 +293,9 @@ func TestLegacyPutKeepsOmittedStatusChangesOn(t *testing.T) {
 }
 
 // TestPatchNotificationPreferencesAcceptsAddedGroups covers groups added after
-// the original set: mentions (#6468), reactions (MUL-9328),
-// auto_archive_completed (MUL-9336) and the per-action auto_archive_on_*
-// keys (MUL-9788).
+// the original set: mentions (#6468), reactions (ZOPN-9328),
+// auto_archive_completed (ZOPN-9336) and the per-action auto_archive_on_*
+// keys (ZOPN-9788).
 // The whitelist rejects unknown keys, so a
 // client shipped ahead of the server would 400 on these keys — the reason the
 // server must deploy first.

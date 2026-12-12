@@ -32,7 +32,7 @@ var inboxListCmd = &cobra.Command{
 	Use:   "list",
 	Short: "List your notifications without changing read status",
 	Long: "List your active notifications without changing read status. --archived lists archived notifications and --snoozed the issues you snoozed instead.\n\n" +
-		"With --archived every page of the archive is read, so --issue finds old issues too. Each row carries its issue key (e.g. MUL-123), who it is from, and a short summary of the comment or change; the table cuts the summary short, JSON has all of it. Issue keys and names are looked up in extra requests and stay empty when that lookup fails.\n\n" +
+		"With --archived every page of the archive is read, so --issue finds old issues too. Each row carries its issue key (e.g. ZOPN-123), who it is from, and a short summary of the comment or change; the table cuts the summary short, JSON has all of it. Issue keys and names are looked up in extra requests and stay empty when that lookup fails.\n\n" +
 		inboxAccessNote,
 	Args: exactArgs(0),
 	RunE: runInboxList,

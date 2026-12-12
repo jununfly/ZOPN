@@ -18,7 +18,7 @@ declare const issueRouteRefBrand: unique symbol;
 
 /**
  * The `{segment}` of an `/{ws}/issues/{segment}` link: the issue's identifier
- * (`MUL-123`), or its UUID only when the identifier is unknown. The issue page
+ * (`ZOPN-123`), or its UUID only when the identifier is unknown. The issue page
  * rewrites a UUID address to the identifier once the issue loads, and on web
  * that rewrite mounts the page and refetches the issue a second time.
  *

@@ -129,14 +129,14 @@ function pickModelEntry(
   // alone advertises `ultra`, which the actually-configured model may not
   // support. Fail closed (no preview): the row hides unless a stale level is
   // persisted, in which case it still renders so the orphan can be cleared.
-  // Mirrors the backend ValidateThinkingLevel. (MUL-4347)
+  // Mirrors the backend ValidateThinkingLevel. (ZOPN-4347)
   //
   // omp is fenced off for the same reason with a different cause: its
   // `omp models --json` catalog marks no default at all and sorts by
   // provider/id, so `models[0]` is arbitrary — and at task time omp resolves
   // its own default role model, then clamps the level to what that model
   // supports. Previewing any entry here would offer a level the real model may
-  // silently lower. (MUL-7412)
+  // silently lower. (ZOPN-7412)
   if (provider === "codex" || provider === "omp") return undefined;
   return models.find((m) => m.default) ?? models[0];
 }

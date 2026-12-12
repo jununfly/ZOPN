@@ -47,7 +47,7 @@ type AutopilotResponse struct {
 	Title       string  `json:"title"`
 	Description *string `json:"description"`
 	ProjectID   *string `json:"project_id"`
-	// AssigneeType is "agent" or "squad". Path A from MUL-2429: when set
+	// AssigneeType is "agent" or "squad". Path A from ZOPN-2429: when set
 	// to "squad", AssigneeID points at squad(id) rather than agent(id) and
 	// dispatch resolves to squad.leader_id at run time.
 	AssigneeType       string  `json:"assignee_type"`
@@ -78,13 +78,13 @@ type AutopilotResponse struct {
 	// managing triggers/webhook secrets (creator, workspace owner/admin, or an
 	// explicit collaborator). Nil on responses built without a caller in
 	// context (older servers omit it; clients must treat absence as "unknown"
-	// and fall back to attempting the action). See MUL-3807.
+	// and fall back to attempting the action). See ZOPN-3807.
 	CanWrite *bool `json:"can_write,omitempty"`
 
 	// CanManageAccess reports whether the caller may manage the collaborator
 	// (access) list — a narrower right held only by the creator and workspace
 	// owners/admins, NOT by granted collaborators (who can write but cannot
-	// re-grant). Nil when built without a caller in context. See MUL-3807.
+	// re-grant). Nil when built without a caller in context. See ZOPN-3807.
 	CanManageAccess *bool `json:"can_manage_access,omitempty"`
 }
 
@@ -194,7 +194,7 @@ type AutopilotRunResponse struct {
 func autopilotToResponse(a db.Autopilot, subscribers []db.AutopilotSubscriber) AutopilotResponse {
 	assigneeType := a.AssigneeType
 	if assigneeType == "" {
-		// Older rows pre-MUL-2429 may surface as "" against an out-of-date
+		// Older rows pre-ZOPN-2429 may surface as "" against an out-of-date
 		// schema view; default to "agent" so the API contract stays
 		// non-null.
 		assigneeType = "agent"
@@ -305,7 +305,7 @@ func redactWebhookSecrets(resp *AutopilotTriggerResponse) {
 // broadcastAgentResponse: autopilot events reach the WHOLE workspace room —
 // every member regardless of grant, agent processes on their own task tokens
 // included — so a non-redacted broadcast hands them the token GetAutopilot just
-// refused them, through a push that never passed a write gate (MUL-7108).
+// refused them, through a push that never passed a write gate (ZOPN-7108).
 // The caller still receives the live value in the HTTP response; only the
 // broadcast copy is redacted.
 //
@@ -370,7 +370,7 @@ type CreateAutopilotRequest struct {
 	Description *string `json:"description"`
 	ProjectID   *string `json:"project_id"`
 	// AssigneeType is optional and defaults to "agent" — preserves backward
-	// compatibility with desktop clients shipped before MUL-2429.
+	// compatibility with desktop clients shipped before ZOPN-2429.
 	AssigneeType       *string           `json:"assignee_type"`
 	AssigneeID         string            `json:"assignee_id"`
 	ExecutionMode      string            `json:"execution_mode"`
@@ -462,7 +462,7 @@ func (h *Handler) ListAutopilots(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Autopilots on private projects the caller cannot see are left out
-	// (MUL-8472), as loadAutopilotInWorkspace answers them like missing ones.
+	// (ZOPN-8472), as loadAutopilotInWorkspace answers them like missing ones.
 	hidden, ok := h.requestHiddenProjects(w, r, workspaceID)
 	if !ok {
 		return
@@ -497,7 +497,7 @@ func (h *Handler) ListAutopilots(w http.ResponseWriter, r *http.Request) {
 	// serializes a nil slice as [] rather than omitting it, so every listed
 	// autopilot claimed to have no subscribers while the detail endpoint
 	// reported the real ones — a silently wrong value is worse than a missing
-	// one (MUL-6680). The batch keys off the primary key's leading column, so
+	// one (ZOPN-6680). The batch keys off the primary key's leading column, so
 	// this costs one indexed query per page, not one per row.
 	subsByAutopilot := map[string][]db.AutopilotSubscriber{}
 	autopilotIDs := make([]pgtype.UUID, 0, len(autopilots))
@@ -569,17 +569,17 @@ func (h *Handler) GetAutopilot(w http.ResponseWriter, r *http.Request) {
 	// the permission system), so only writers — the creator, a workspace
 	// owner/admin, or a granted collaborator — get the live token/URL; every
 	// other member sees the trigger metadata with the secret fields stripped
-	// (MUL-3807).
+	// (ZOPN-3807).
 	//
 	// "Acting" is what makes the write gates worth having: judging the
 	// authenticated user would hand an agent its runtime owner's tokens, and a
-	// token read here is a trigger the write gates never see (MUL-7108).
+	// token read here is a trigger the write gates never see (ZOPN-7108).
 	canWrite := false
 	canManageAccess := false
 	if member, err := h.getWorkspaceMember(r.Context(), h.autopilotActingUserID(r, workspaceID), workspaceID); err == nil {
 		canWrite = h.memberCanWriteAutopilot(r.Context(), autopilot, member)
 		// Managing the access list is narrower than write: collaborators can
-		// write but cannot re-grant (MUL-3807).
+		// write but cannot re-grant (ZOPN-3807).
 		canManageAccess = autopilotWriteByOwnership(autopilot, member)
 	}
 	resp.CanWrite = &canWrite
@@ -635,7 +635,7 @@ func (h *Handler) loadAutopilotInWorkspace(w http.ResponseWriter, r *http.Reques
 		writeError(w, http.StatusNotFound, "autopilot not found")
 		return db.Autopilot{}, false
 	}
-	// An autopilot on a private project (MUL-8472) is part of that project:
+	// An autopilot on a private project (ZOPN-8472) is part of that project:
 	// its prompt, runs and triggers answer like a missing autopilot to anyone
 	// who cannot see the project.
 	if !h.requireProjectVisible(w, r, workspaceID, autopilot.ProjectID, http.StatusNotFound, "autopilot not found") {
@@ -647,7 +647,7 @@ func (h *Handler) loadAutopilotInWorkspace(w http.ResponseWriter, r *http.Reques
 // autopilotWriteByOwnership is the implicit, query-free part of the write
 // predicate: the autopilot's creator and workspace owners/admins always have
 // write access. Explicit collaborator grants (memberCanWriteAutopilot) layer
-// on top of this (MUL-3807).
+// on top of this (ZOPN-3807).
 func autopilotWriteByOwnership(ap db.Autopilot, member db.Member) bool {
 	if roleAllowed(member.Role, "owner", "admin") {
 		return true
@@ -706,7 +706,7 @@ var (
 	// an acting human who is not in this workspace. That is a different fact
 	// from "lacks access to this autopilot" and gets its own code, so the CLI
 	// does not tell someone to ask for a collaborator grant they could not
-	// hold (MUL-7108).
+	// hold (ZOPN-7108).
 	autopilotCreateRefusal = autopilotRefusal{
 		noOriginatorCode: autopilotNoOriginatorCode,
 		noOriginatorMsg:  "no human authorized this autopilot: the calling run records no originator",
@@ -740,11 +740,11 @@ func (h *Handler) autopilotActingUserID(r *http.Request, workspaceID string) str
 // requireAutopilotActingMember resolves the workspace member whose authority an
 // autopilot WRITE spends. Every write gate on this surface, and every identity
 // it stamps into a row, goes through this one seam so the rule cannot drift
-// between endpoints (MUL-7108).
+// between endpoints (ZOPN-7108).
 //
 // A member acts for themselves. An agent — the CLI running inside a task, or an
 // A2A call — acts for its run's ORIGINATOR, the top-of-chain human. That is how
-// every other invoke surface in the codebase judges an agent actor (MUL-3963 /
+// every other invoke surface in the codebase judges an agent actor (ZOPN-3963 /
 // canInvokeAgent), and an autopilot write is an invoke with a delay on it:
 // editing the rule, adding a trigger, rotating a webhook token or granting a
 // collaborator all decide what an agent will be told to do later.
@@ -754,7 +754,7 @@ func (h *Handler) autopilotActingUserID(r *http.Request, workspaceID string) str
 // from rt.OwnerID), which is wrong in both directions. Too broad: it makes every
 // agent a standing proxy for its machine's owner, so anyone who can talk to that
 // agent inherits the owner's autopilot rights without holding any themselves —
-// the escalation MUL-7108 reports. Too narrow, if kept as an ADDITIONAL
+// the escalation ZOPN-7108 reports. Too narrow, if kept as an ADDITIONAL
 // condition: it would refuse a member who may edit this autopilot themselves
 // merely because the agent they asked happens to run on a third party's machine,
 // which is the shape #8099 rejected for the trigger endpoint. Workspace tenancy
@@ -802,7 +802,7 @@ func (h *Handler) requireAutopilotActingMember(w http.ResponseWriter, r *http.Re
 // member caller is not in the workspace, 403 otherwise) and returns ok=false;
 // the caller must return early. On success it returns that member — the identity
 // the handler must also stamp into whatever it writes, so the gate and the row
-// can never name two different people (MUL-7108).
+// can never name two different people (ZOPN-7108).
 func (h *Handler) requireAutopilotWrite(w http.ResponseWriter, r *http.Request, ap db.Autopilot, workspaceID string) (db.Member, bool) {
 	member, ok := h.requireAutopilotActingMember(w, r, workspaceID, autopilotWriteRefusal)
 	if !ok {
@@ -821,7 +821,7 @@ func (h *Handler) requireAutopilotWrite(w http.ResponseWriter, r *http.Request, 
 // keeps its own write/execute rights (edit, trigger, manage triggers/secrets)
 // but cannot manage the access list — this stops a collaborator from
 // re-granting access to others or revoking peers (privilege escalation).
-// See MUL-3807. Like every gate here it judges the acting member, since a grant
+// See ZOPN-3807. Like every gate here it judges the acting member, since a grant
 // is the most durable write on this surface: it outlives the run that made it.
 func (h *Handler) requireAutopilotAccessManagement(w http.ResponseWriter, r *http.Request, ap db.Autopilot, workspaceID string) (db.Member, bool) {
 	member, ok := h.requireAutopilotActingMember(w, r, workspaceID, autopilotAccessRefusal)
@@ -873,7 +873,7 @@ func (h *Handler) CreateAutopilot(w http.ResponseWriter, r *http.Request) {
 	// never the runtime owner whose token authenticated it. created_by is the
 	// autopilot's own write grant, so stamping the wrong human here would hand
 	// that grant to a machine's owner and lock the requesting member out of the
-	// autopilot they just asked for (MUL-7108).
+	// autopilot they just asked for (ZOPN-7108).
 	actor, ok := h.requireAutopilotActingMember(w, r, workspaceID, autopilotCreateRefusal)
 	if !ok {
 		return
@@ -956,7 +956,7 @@ func (h *Handler) CreateAutopilot(w http.ResponseWriter, r *http.Request) {
 
 	// Creating an autopilot IS a substantive publish: append rule-version v1 with
 	// the creating member as publisher, so every autopilot has an accountable
-	// human at dispatch time (MUL-4302 §3.4).
+	// human at dispatch time (ZOPN-4302 §3.4).
 	if err := h.recordAutopilotRuleVersion(r.Context(), qtx, autopilot, "member", actor.UserID); err != nil {
 		writeError(w, http.StatusInternalServerError, "failed to create autopilot")
 		return
@@ -1086,7 +1086,7 @@ func (h *Handler) UpdateAutopilot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// The publisher recorded below is the member the gate just judged, so the
-	// rule version names whoever actually authorized the edit (MUL-7108).
+	// rule version names whoever actually authorized the edit (ZOPN-7108).
 	userID := uuidToString(actor.UserID)
 
 	bodyBytes, err := io.ReadAll(r.Body)
@@ -1281,7 +1281,7 @@ func (h *Handler) UpdateAutopilot(w http.ResponseWriter, r *http.Request) {
 	// A substantive change (target / enabled-state / execution mode) republishes the
 	// rule: append a new version with THIS member as publisher, recording who last
 	// changed what the rule does. Cosmetic edits (title / description / template)
-	// write no version (MUL-4302 §3.4). Since MUL-6951 the rule publisher is an
+	// write no version (ZOPN-4302 §3.4). Since ZOPN-6951 the rule publisher is an
 	// AUDIT value only — it is the coarse fallback a run degrades to when its
 	// trigger has no created_by principal, and such a run carries no authorization.
 	if autopilotRuleSubstantiveChange(prev, autopilot) {
@@ -1291,7 +1291,7 @@ func (h *Handler) UpdateAutopilot(w http.ResponseWriter, r *http.Request) {
 		}
 		// An autopilot-level substantive edit governs every trigger, so CONFIG
 		// responsibility for each one transfers to this editor. A trigger-scoped edit
-		// re-stamps only its own row (see UpdateAutopilotTrigger). Since MUL-6951 this
+		// re-stamps only its own row (see UpdateAutopilotTrigger). Since ZOPN-6951 this
 		// moves published_by alone: the runs each trigger fires keep acting as, and
 		// stay accountable to, that trigger's created_by, which no edit rewrites.
 		if err := qtx.SetAutopilotTriggerPublishersByAutopilot(r.Context(), db.SetAutopilotTriggerPublishersByAutopilotParams{
@@ -1338,7 +1338,7 @@ func (h *Handler) UpdateAutopilot(w http.ResponseWriter, r *http.Request) {
 // autopilotRuleSubstantiveChange reports whether a substantive (publish-worthy)
 // field of the autopilot ROW changed between prev and next — a change that alters
 // WHAT the automation instructs the agent to do, or WHO / WHETHER it runs, and so
-// transfers accountability to the editor (MUL-4302 §3.4; boundary pinned with Elon):
+// transfers accountability to the editor (ZOPN-4302 §3.4; boundary pinned with Elon):
 //
 //   - assignee_type / assignee_id — who (agent / squad leader) executes;
 //   - status — enabled state (active / paused / archived);
@@ -1367,7 +1367,7 @@ func autopilotRuleSubstantiveChange(prev, next db.Autopilot) bool {
 }
 
 // recordAutopilotRuleVersion appends one rule-version snapshot for a substantive
-// publish (MUL-4302 §3.4). Thin handler wrapper over service.RecordAutopilotRuleVersion
+// publish (ZOPN-4302 §3.4). Thin handler wrapper over service.RecordAutopilotRuleVersion
 // (shared with the failure monitor); callers pass their tx-scoped Queries so the
 // version is atomic with the autopilot write.
 func (h *Handler) recordAutopilotRuleVersion(ctx context.Context, q *db.Queries, ap db.Autopilot, publishedByType string, publishedByID pgtype.UUID) error {
@@ -1394,7 +1394,7 @@ func (h *Handler) parseAutopilotProjectID(
 		writeError(w, http.StatusBadRequest, "project_id must reference a project in this workspace")
 		return pgtype.UUID{}, false
 	}
-	// MUL-8472: an autopilot can only file into a private project its author
+	// ZOPN-8472: an autopilot can only file into a private project its author
 	// can see; its runs are then bounded by the rule owner's access.
 	if !h.requireProjectVisible(w, r, uuidToString(workspaceID), projectID, http.StatusBadRequest, "project_id must reference a project in this workspace") {
 		return pgtype.UUID{}, false
@@ -1435,7 +1435,7 @@ func (h *Handler) DeleteAutopilot(w http.ResponseWriter, r *http.Request) {
 	// Product "delete" is archival: stop future triggers and hide the
 	// autopilot from default lists while preserving runs, tasks, webhook
 	// deliveries, subscribers, and collaborators as execution history.
-	// Archiving is a substantive status change (MUL-4302 §3.4), so republish the
+	// Archiving is a substantive status change (ZOPN-4302 §3.4), so republish the
 	// rule version with this member as publisher, atomically with the archive.
 	tx, err := h.TxStarter.Begin(r.Context())
 	if err != nil {
@@ -1485,7 +1485,7 @@ func (h *Handler) writeAutopilotCollaborators(w http.ResponseWriter, r *http.Req
 // AddAutopilotCollaborator grants a workspace member explicit write access to
 // the autopilot. Only the autopilot's creator or a workspace owner/admin can
 // manage the access list; a granted collaborator cannot re-grant to others
-// (privilege escalation). See MUL-3807.
+// (privilege escalation). See ZOPN-3807.
 func (h *Handler) AddAutopilotCollaborator(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "id")
 	workspaceID := h.resolveWorkspaceID(r)
@@ -1515,7 +1515,7 @@ func (h *Handler) AddAutopilotCollaborator(w http.ResponseWriter, r *http.Reques
 
 	// granted_by is the audit record of who widened access. A grant outlives the
 	// run that made it, so it must name the human who authorized it rather than
-	// the owner of the machine the request came from (MUL-7108).
+	// the owner of the machine the request came from (ZOPN-7108).
 	grantedByUUID := actor.UserID
 	grantedBy := uuidToString(grantedByUUID)
 
@@ -1621,16 +1621,16 @@ func (h *Handler) CreateAutopilotTrigger(w http.ResponseWriter, r *http.Request)
 	}
 	// A new trigger changes what / when the rule fires — a substantive publish, so
 	// the acting member republishes the rule version ATOMICALLY with the trigger
-	// create (MUL-4302 §3.4). Resolved here so both the webhook and schedule create
+	// create (ZOPN-4302 §3.4). Resolved here so both the webhook and schedule create
 	// paths can write the version inside the same tx as the INSERT — a failed
 	// version write must roll the trigger back, never leave future dispatches
 	// attributed to the previous publisher.
 	//
 	// This is the most consequential stamp on the surface: the trigger's
 	// created_by is the immutable AUTHORIZATION principal every future firing
-	// acts as (MUL-6951). Taking it from the acting member is what stops an agent
+	// acts as (ZOPN-6951). Taking it from the acting member is what stops an agent
 	// from minting a standing, permanent execution right for its runtime owner
-	// out of a one-off request (MUL-7108).
+	// out of a one-off request (ZOPN-7108).
 	publisherID := actor.UserID
 	userID := uuidToString(publisherID)
 
@@ -1765,13 +1765,13 @@ func (h *Handler) CreateAutopilotTrigger(w http.ResponseWriter, r *http.Request)
 		WebhookToken:   webhookToken,
 		// published_by records who is currently responsible for this trigger's
 		// CONFIG: seeded to the creator, re-stamped to whoever later substantively
-		// edits it (MUL-4302). Since MUL-6951 it no longer decides anything about a
+		// edits it (ZOPN-4302). Since ZOPN-6951 it no longer decides anything about a
 		// run — neither authorization nor the task's accountable human — so an edit
 		// moves this column alone.
 		PublishedByType: pgtype.Text{String: "member", Valid: publisherID.Valid},
 		PublishedByID:   publisherID,
 		// created_by is the AUTHORIZATION principal and is immutable: the run acts
-		// as this member forever, so no edit may move it (MUL-6951).
+		// as this member forever, so no edit may move it (ZOPN-6951).
 		CreatedByType: pgtype.Text{String: "member", Valid: publisherID.Valid},
 		CreatedByID:   publisherID,
 	})
@@ -1804,7 +1804,7 @@ func (h *Handler) CreateAutopilotTrigger(w http.ResponseWriter, r *http.Request)
 //
 // Each attempt runs in its OWN transaction so the trigger INSERT and the
 // rule-version republish (a webhook trigger is a substantive change to what fires,
-// MUL-4302 §3.4, published by publisherID) commit together — a version-write failure
+// ZOPN-4302 §3.4, published by publisherID) commit together — a version-write failure
 // rolls the trigger back rather than leaving future dispatches attributed to the
 // previous publisher. Retries on the unique-index collision case with a fresh token
 // (the collided attempt's tx is already rolled back), so a vanishingly-rare RNG
@@ -1837,12 +1837,12 @@ func (h *Handler) createWebhookTriggerWithMintedToken(
 			Provider:     pgtype.Text{String: provider, Valid: provider != ""},
 			EventFilters: eventFilters,
 			// published_by records CONFIG responsibility only: seeded to the creator,
-			// re-stamped to a later substantive editor (MUL-4302). It has no bearing
-			// on the runs this trigger fires (MUL-6951).
+			// re-stamped to a later substantive editor (ZOPN-4302). It has no bearing
+			// on the runs this trigger fires (ZOPN-6951).
 			PublishedByType: pgtype.Text{String: "member", Valid: publisherID.Valid},
 			PublishedByID:   publisherID,
 			// Immutable authorization principal — see the schedule path above
-			// (MUL-6951).
+			// (ZOPN-6951).
 			CreatedByType: pgtype.Text{String: "member", Valid: publisherID.Valid},
 			CreatedByID:   publisherID,
 		})
@@ -2107,7 +2107,7 @@ func (h *Handler) UpdateAutopilotTrigger(w http.ResponseWriter, r *http.Request)
 	// Only a substantive edit republishes the rule version and transfers this
 	// trigger's accountability to the editor. cron / timezone / enabled / event_filters
 	// change WHAT or WHEN the trigger fires; label is a cosmetic display field, and a
-	// no-op PATCH changes nothing — neither should move responsibility (MUL-4302; the
+	// no-op PATCH changes nothing — neither should move responsibility (ZOPN-4302; the
 	// over-transfer Elon flagged). Comparing the persisted before/after rows captures a
 	// real change and ignores label-only / no-op PATCHes (next_run_at is derived from
 	// cron/timezone, so it is not an independent signal).
@@ -2187,7 +2187,7 @@ func (h *Handler) DeleteAutopilotTrigger(w http.ResponseWriter, r *http.Request)
 
 	userID := uuidToString(actor.UserID)
 
-	// Removing a trigger changes what fires — a substantive publish (MUL-4302 §3.4).
+	// Removing a trigger changes what fires — a substantive publish (ZOPN-4302 §3.4).
 	// Republish the rule version with this member as publisher, atomically with the
 	// delete.
 	tx, err := h.TxStarter.Begin(r.Context())
@@ -2479,7 +2479,7 @@ func (h *Handler) TriggerAutopilot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// A manual "run now" is a direct human action, so the run is attributed
-	// direct_human to the human who authorized it (MUL-4302 §4) — the human this
+	// direct_human to the human who authorized it (ZOPN-4302 §4) — the human this
 	// caller acts for, see requireAutopilotTriggerInvoker, which is this
 	// endpoint's only write gate. Authorization runs before the status check so an
 	// unauthorized caller cannot tell an inactive autopilot from an active one.
@@ -2524,7 +2524,7 @@ func (h *Handler) TriggerAutopilot(w http.ResponseWriter, r *http.Request) {
 		// whose chain carries pgx constraint/table names and internal ids. Any
 		// workspace member can reach "run now", so the detail stays in the log
 		// and the response is the same fixed 5xx string the rest of this file
-		// returns (MUL-6472).
+		// returns (ZOPN-6472).
 		slog.Error("trigger autopilot failed",
 			"error", err,
 			"autopilot_id", uuidToString(autopilot.ID),
@@ -2533,7 +2533,7 @@ func (h *Handler) TriggerAutopilot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Carry the typed admission reason (decided at its source, MUL-4525) straight
+	// Carry the typed admission reason (decided at its source, ZOPN-4525) straight
 	// into the response — no reverse-engineering from failure_reason text. The
 	// UI branches on run status + this code for the "run now" toast.
 	resp := runToResponse(*run)

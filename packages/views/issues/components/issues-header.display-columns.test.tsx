@@ -3,7 +3,7 @@
 /**
  * The Display menu's Columns section: the only place to bring back a hidden
  * status column, now that boards no longer render a hidden-columns panel
- * (MUL-8160).
+ * (ZOPN-8160).
  */
 
 import { afterEach, describe, expect, it, vi } from "vitest";

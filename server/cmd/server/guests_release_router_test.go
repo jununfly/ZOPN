@@ -13,7 +13,7 @@ import (
 )
 
 // TestGuestsFailClosedWhenCloudPlansAreUnavailable assembles the real router
-// with a Cloud URL the plan client rejects (MUL-9420). The server is still a
+// with a Cloud URL the plan client rejects (ZOPN-9420). The server is still a
 // Cloud deployment, so adding guests is refused rather than treated as
 // self-host; with no Cloud URL at all, guests are offered.
 func TestGuestsFailClosedWhenCloudPlansAreUnavailable(t *testing.T) {

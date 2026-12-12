@@ -11,7 +11,7 @@
  *   - others → AttachmentCard (icon + filename + Eye/Download row), or
  *              AttachmentFileCard in the card layout
  *
- * An HTML file is a file like any other (MUL-7649): it shows as a card and
+ * An HTML file is a file like any other (ZOPN-7649): it shows as a card and
  * opens in the viewer. HTML meant to be read in place is written as a
  * ```html block in the body, which renders as a dynamic block.
  *
@@ -197,7 +197,7 @@ function normalize(
     // is the only working media src in that mode. `pickInlineMediaURL`
     // picks the URL with embedded credentials when one exists and
     // falls back to the input URL otherwise so legacy / unresolved
-    // markdown stays on its existing path. See MUL-3130 review.
+    // markdown stays on its existing path. See ZOPN-3130 review.
     //
     // After picking the credential-bearing URL we run the absolutize
     // pass so a site-relative `/api/attachments/...` or `/uploads/...`
@@ -205,7 +205,7 @@ function normalize(
     // document origin doesn't proxy /api or /uploads to the API host
     // (Electron desktop, mobile webview). Web with a same-origin
     // proxy keeps `apiBaseUrl=""` and the helper is a no-op there.
-    // See MUL-3192 — quick-create modal regressed because the freshly-
+    // See ZOPN-3192 — quick-create modal regressed because the freshly-
     // uploaded image URL stayed site-relative and Electron's renderer
     // origin (file://) couldn't load it.
     url: absolutizeMediaURL(
@@ -223,10 +223,10 @@ function normalize(
 // that persisted a site-relative `/api/attachments/<id>/download` or
 // `/uploads/<key>` URL.
 //
-// The current (post-MUL-3192) write path persists an absolute URL chosen
+// The current (post-ZOPN-3192) write path persists an absolute URL chosen
 // server-side by `buildMarkdownURL` (see server/internal/handler/file.go),
 // so new content already loads natively on every client. This helper only
-// matters for content written BEFORE MUL-3192 — those bodies still carry
+// matters for content written BEFORE ZOPN-3192 — those bodies still carry
 // the old relative shape, and rendering them on a surface whose document
 // origin is NOT the API host (Electron desktop, mobile webview) needs the
 // API base URL pinned in at render time.
@@ -406,7 +406,7 @@ export function Attachment({
         // call site's `forceKind`, or from a content-type the modal's
         // URL-only source doesn't carry. Hand that answer over instead of
         // letting the modal re-guess from `filename`, which for a body image
-        // is the markdown caption (MUL-7518).
+        // is the markdown caption (ZOPN-7518).
         forceKind: kind ?? undefined,
       });
     }

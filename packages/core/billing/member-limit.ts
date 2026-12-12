@@ -5,7 +5,7 @@ import type { MemberLimit, MemberRole, StorageAdapter } from "../types";
 import { workspaceKeys } from "../workspace/queries";
 
 /**
- * Member limit (MUL-9488).
+ * Member limit (ZOPN-9488).
  *
  * A Free workspace can have a limited number of members. Members and pending
  * invitations both take a slot; guests take none. The server checks every

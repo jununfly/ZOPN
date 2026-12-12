@@ -403,7 +403,7 @@ func checkOpenclawVersion(ctx context.Context, runtimeCmd Command) error {
 		if !salvageProbeAnswer(runtimeCmd, "--version", parsed, err) {
 			// ExplainExecError by hand: detectCLIVersion applies it on the daemon's
 			// probe path, and this is the other gate that has to name an ENOEXEC
-			// shim rather than report an opaque exec failure (MUL-6164).
+			// shim rather than report an opaque exec failure (ZOPN-6164).
 			return fmt.Errorf("openclaw --version failed: %w", ExplainExecError(err))
 		}
 	}

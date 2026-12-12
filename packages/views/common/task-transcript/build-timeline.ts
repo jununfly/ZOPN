@@ -80,7 +80,7 @@ export function isOutputTruncated(item: TimelineItem): boolean {
  * rule scans every byte of every body. A live run rebuilds its timeline on each
  * 100ms flush window, so that scan was repeating over the entire transcript
  * several times a second while all but its newest messages were byte for byte
- * what they had been on the previous pass (MUL-7227).
+ * what they had been on the previous pass (ZOPN-7227).
  *
  * A message is immutable once it lands — the realtime merge appends unseen seqs
  * and keeps the objects it already holds, replacing one only with a new object

@@ -20,7 +20,7 @@ import (
 //
 // Holding that token fires the autopilot through the public ingress route, so a
 // leak here is a permission bypass that no write gate can see. The leak predates
-// MUL-7108 and is closed with it, since it is the same bypass.
+// ZOPN-7108 and is closed with it, since it is the same bypass.
 func TestAutopilotWebhookTokenIsNotBroadcastToTheWorkspace(t *testing.T) {
 	fx := testutil.New(testPool, testWorkspaceID, testUserID)
 

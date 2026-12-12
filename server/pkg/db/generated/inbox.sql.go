@@ -169,7 +169,7 @@ WHERE id = $1
 RETURNING id, workspace_id, recipient_type, recipient_id, type, severity, issue_id, title, body, read, archived, created_at, actor_type, actor_id, details, section, snoozed_until, snoozed_at, returned_at
 `
 
-// Archiving ends a snooze (MUL-9333), on every archive path below: a row
+// Archiving ends a snooze (ZOPN-9333), on every archive path below: a row
 // restored later must not come back still hidden.
 func (q *Queries) ArchiveInboxItem(ctx context.Context, id pgtype.UUID) (InboxItem, error) {
 	row := q.db.QueryRow(ctx, archiveInboxItem, id)
@@ -327,7 +327,7 @@ WHERE i.workspace_id = $1
   AND i.read = false
   AND i.archived = false
   AND (i.snoozed_until IS NULL OR i.snoozed_until <= now())
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   -- A row without an issue counts as outside any project (see ListInboxItems).
   AND ($4::uuid[] IS NULL OR NOT (COALESCE(
       (SELECT hidden_issue.project_id FROM issue hidden_issue WHERE hidden_issue.id = i.issue_id),
@@ -364,9 +364,9 @@ FROM (
     WHERE i.recipient_type = 'member'
       AND i.recipient_id = $1
       AND i.archived = false
-      -- MUL-9333: a snoozed issue does not count until it comes back.
+      -- ZOPN-9333: a snoozed issue does not count until it comes back.
       AND (i.snoozed_until IS NULL OR i.snoozed_until <= now())
-      -- MUL-8472: issues in private projects the recipient is not a member
+      -- ZOPN-8472: issues in private projects the recipient is not a member
       -- of do not count.
       AND NOT EXISTS (
           SELECT 1 FROM issue private_issue
@@ -378,7 +378,7 @@ FROM (
                 WHERE pm.project_id = private_project.id AND pm.user_id = i.recipient_id
             )
       )
-      -- MUL-9420: a guest counts only issues in its own projects, so nothing
+      -- ZOPN-9420: a guest counts only issues in its own projects, so nothing
       -- outside a project and nothing in a project it is not a member of.
       AND (m.role <> 'guest' OR EXISTS (
           SELECT 1 FROM issue guest_issue
@@ -400,10 +400,10 @@ type CountUnreadInboxByWorkspaceRow struct {
 // inbox UI's deduplicated view: notifications are grouped per issue
 // (Linear-style, one row per issue) and an issue counts as unread only when
 // its NEWEST non-archived item is unread. Opening an issue reads the whole
-// group now (MUL-8618), but rows read before that read only the newest item,
+// group now (ZOPN-8618), but rows read before that read only the newest item,
 // so counting raw unread rows would keep those older siblings alive and light
 // the switcher dot for a workspace whose inbox the user sees as empty
-// (MUL-3695). Items without an issue group on their own id. The
+// (ZOPN-3695). Items without an issue group on their own id. The
 // member join keeps counts scoped to workspaces the user still belongs to,
 // so a stale item left behind in a workspace the user has since left, or holds
 // a role this build does not know in, cannot light the dot.
@@ -482,7 +482,7 @@ type CreateInboxItemParams struct {
 // A missing recipient is a quiet skip (pgx.ErrNoRows), not a delivery failure.
 // Check the insertion snapshot without adding recipient row locks.
 //
-// MUL-9333: a row written on an issue the recipient has snoozed joins the
+// ZOPN-9333: a row written on an issue the recipient has snoozed joins the
 // snooze, so it stays out of the inbox with the rest of the issue.
 // inbox.Deliver ends the snooze instead when the row is one that
 // wakes it. A joining row is the issue's newest, so it carries the issue's
@@ -490,7 +490,7 @@ type CreateInboxItemParams struct {
 // row that held it (HandInboxReturnToRow).
 // A role this build does not know is no membership (see
 // GetMemberByUserAndWorkspace), so it is sent nothing.
-// MUL-8472: a member outside a private project gets no notification about its
+// ZOPN-8472: a member outside a private project gets no notification about its
 // issues, whatever their workspace role. Only project members do.
 func (q *Queries) CreateInboxItem(ctx context.Context, arg CreateInboxItemParams) (InboxItem, error) {
 	row := q.db.QueryRow(ctx, createInboxItem,
@@ -725,7 +725,7 @@ WITH eligible_archived AS MATERIALIZED (
       AND i.recipient_type = $2
       AND i.recipient_id = $3
       AND i.archived = true
-      -- MUL-8472: private projects the caller cannot see.
+      -- ZOPN-8472: private projects the caller cannot see.
       -- A row without an issue counts as outside any project, which a guest's
       -- hidden set holds (projectaccess.NoProject), as ListInboxItems does.
       AND ($4::uuid[] IS NULL OR NOT (COALESCE(
@@ -822,7 +822,7 @@ type ListArchivedInboxItemsRow struct {
 }
 
 // Archived counterpart of ListInboxItems, backing the inbox's "Archived"
-// sub-view (MUL-3736).
+// sub-view (ZOPN-3736).
 //
 // An issue whose group still has an active row is excluded: archiving is
 // issue-level, so a NEW notification on an already-archived issue leaves the
@@ -912,7 +912,7 @@ SELECT i.id, i.workspace_id, i.recipient_type, i.recipient_id, i.type, i.severit
 FROM inbox_item i
 LEFT JOIN issue iss ON iss.id = i.issue_id
 WHERE i.workspace_id = $1 AND i.recipient_type = $2 AND i.recipient_id = $3 AND i.archived = false
-  -- MUL-9333: a snoozed issue stays out of the inbox until its time. A row
+  -- ZOPN-9333: a snoozed issue stays out of the inbox until its time. A row
   -- whose time has passed is listed again and keeps snoozed_until, which is
   -- how the client tells an issue that came back on its own.
   AND (i.snoozed_until IS NULL OR i.snoozed_until <= now())
@@ -1043,7 +1043,7 @@ FROM (
       AND i.archived = false
       AND i.issue_id IS NOT NULL
       AND i.snoozed_until > now()
-      -- MUL-8472: private projects the caller cannot see.
+      -- ZOPN-8472: private projects the caller cannot see.
       AND ($3::uuid[] IS NULL OR NOT EXISTS (
           SELECT 1 FROM issue hidden_issue
           WHERE hidden_issue.id = i.issue_id
@@ -1083,11 +1083,11 @@ type ListSnoozedInboxRow struct {
 	IssueStatus  pgtype.Text        `json:"issue_status"`
 }
 
-// The recipient's snoozed issues, soonest back first (MUL-9333). `updates` is
+// The recipient's snoozed issues, soonest back first (ZOPN-9333). `updates` is
 // how many rows arrived while snoozed; `item_id` is the issue's newest row,
 // the one the snooze endpoints take. `issue_number` builds the identifier the
 // row links to; `issue_title` and `issue_status` let the row render without
-// fetching each issue (MUL-10056).
+// fetching each issue (ZOPN-10056).
 func (q *Queries) ListSnoozedInbox(ctx context.Context, arg ListSnoozedInboxParams) ([]ListSnoozedInboxRow, error) {
 	rows, err := q.db.Query(ctx, listSnoozedInbox, arg.WorkspaceID, arg.RecipientID, arg.HiddenProjectIds)
 	if err != nil {
@@ -1129,7 +1129,7 @@ type MarkAllInboxReadParams struct {
 }
 
 // The batch actions act on what the inbox lists, so they skip snoozed issues
-// (MUL-9333).
+// (ZOPN-9333).
 func (q *Queries) MarkAllInboxRead(ctx context.Context, arg MarkAllInboxReadParams) (int64, error) {
 	result, err := q.db.Exec(ctx, markAllInboxRead, arg.WorkspaceID, arg.RecipientID)
 	if err != nil {
@@ -1165,7 +1165,7 @@ type MarkInboxReadRow struct {
 }
 
 // Opening a row in the inbox opens its issue, so it reads every active unread
-// row on that issue, not just the one shown (MUL-8618). The inbox renders one
+// row on that issue, not just the one shown (ZOPN-8618). The inbox renders one
 // row per issue carrying its newest item; reading only that item left older
 // unread siblings (an assignment under a later comment) unread for good, out of
 // sight. This is the same rule as MarkInboxReadByIssue, which reads an issue
@@ -1216,15 +1216,15 @@ type MarkInboxReadByIssueParams struct {
 
 // Reading an issue outside the inbox (its page, a side peek, the Unread view)
 // reads its notifications too, so the inbox does not ask about the same issue
-// again (MUL-8588). Every unread row in the issue's group, not just the newest,
+// again (ZOPN-8588). Every unread row in the issue's group, not just the newest,
 // whatever its severity: opening the issue shows all of it, so an assignment,
-// review request or mention on it counts as seen (MUL-8618; this replaces the
-// MUL-8596 rule that kept those unread). Opening the row in the inbox does the
+// review request or mention on it counts as seen (ZOPN-8618; this replaces the
+// ZOPN-8596 rule that kept those unread). Opening the row in the inbox does the
 // same through MarkInboxRead. Archived rows are left as they are, as in
 // MarkAllInboxRead, which also keeps the lookup on the partial index
 // idx_inbox_active_by_issue.
 // A snoozed issue is left unread: viewing it elsewhere does not end the
-// snooze, and it comes back as something to look at (MUL-9333).
+// snooze, and it comes back as something to look at (ZOPN-9333).
 func (q *Queries) MarkInboxReadByIssue(ctx context.Context, arg MarkInboxReadByIssueParams) (int64, error) {
 	result, err := q.db.Exec(ctx, markInboxReadByIssue, arg.WorkspaceID, arg.RecipientID, arg.IssueID)
 	if err != nil {
@@ -1372,7 +1372,7 @@ type SnoozeInboxGroupParams struct {
 	ID           pgtype.UUID        `json:"id"`
 }
 
-// Snooze is issue-level, like archive (MUL-9333): every active row the
+// Snooze is issue-level, like archive (ZOPN-9333): every active row the
 // recipient has on the item's issue carries the time it comes back. Changing
 // the time of a running snooze keeps when it started, so the count of what
 // arrived meanwhile carries on. The newest row turns unread, so the issue
@@ -1453,7 +1453,7 @@ RETURNING id, workspace_id, recipient_type, recipient_id, type, severity, issue_
 
 // Deliberately does not touch `read`: unarchiving restores an item to the main
 // inbox in the exact read/unread state it was archived in, so restoring an
-// unread item legitimately raises the unread badge again (MUL-3736).
+// unread item legitimately raises the unread badge again (ZOPN-3736).
 // returned_at ranks the row as just back for the inbox limit, so a restored
 // old notification is not trimmed straight back into the archive. Only the
 // restored row: its issue's older rows, restored by UnarchiveInboxByIssue,

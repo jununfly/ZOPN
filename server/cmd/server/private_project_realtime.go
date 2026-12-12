@@ -21,9 +21,9 @@ import (
 )
 
 // privateProjectAudience narrows realtime fanout for events about a private
-// project (MUL-8472): the project itself, its resources, its issues, their
+// project (ZOPN-8472): the project itself, its resources, its issues, their
 // comments and their runs reach only project members; a workspace role
-// adds nobody (MUL-9284). Every other event keeps workspace fanout, and so does an
+// adds nobody (ZOPN-9284). Every other event keeps workspace fanout, and so does an
 // event whose project cannot be resolved (a deleted issue's id, a
 // workspace-level object): narrowing anything wider is how #9133 silenced
 // realtime for whole workspaces.

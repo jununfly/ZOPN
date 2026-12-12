@@ -10,7 +10,7 @@ import type {
 } from "../types";
 
 /**
- * In-memory search over one workspace's local index (MUL-7754).
+ * In-memory search over one workspace's local index (ZOPN-7754).
  *
  * Matching and ranking mirror the server's `/api/issues/search` and
  * `/api/projects/search` (buildSearchQuery / buildProjectSearchQuery in
@@ -143,7 +143,7 @@ function isTerminal(issue: Pick<SearchIndexIssue, "status" | "status_category">)
   return category === "done" || category === "closed";
 }
 
-/** Server parseQueryNumber: "MUL-123", "V2-12", or a bare "123". */
+/** Server parseQueryNumber: "ZOPN-123", "V2-12", or a bare "123". */
 function parseQueryNumber(query: string): number | null {
   const q = query.trim();
   const match = /^[a-z][a-z0-9]*-(\d+)$/i.exec(q) ?? /^(\d+)$/.exec(q);

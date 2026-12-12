@@ -151,7 +151,7 @@ describe("ProjectResourcesSection — local folders", () => {
   });
 
   // A folder is identified by its path, so a rename only changed the title and
-  // read as a broken edit action beside the other controls (MUL-7525). What
+  // read as a broken edit action beside the other controls (ZOPN-7525). What
   // remains is the one setting that changes how tasks run on the folder.
   it("offers the execution mode and remove actions, and no rename", async () => {
     state.resources = [folder("game-client", "daemon-1")];

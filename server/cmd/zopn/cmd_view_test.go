@@ -42,7 +42,7 @@ func viewTestServer(t *testing.T) *[]url.Values {
 			mu.Unlock()
 			response := map[string]any{
 				"issues": []any{
-					map[string]any{"id": "i1", "identifier": "MUL-1", "title": "First", "status": "todo", "description": "long"},
+					map[string]any{"id": "i1", "identifier": "ZOPN-1", "title": "First", "status": "todo", "description": "long"},
 				},
 				"has_more":    true,
 				"next_cursor": "c2",
@@ -134,7 +134,7 @@ func TestViewIssuesRequestsThePageAndWrapsJSON(t *testing.T) {
 	}
 	issues, _ := got["issues"].([]any)
 	issue, _ := issues[0].(map[string]any)
-	if len(issue) != 2 || issue["identifier"] != "MUL-1" || issue["title"] != "First" {
+	if len(issue) != 2 || issue["identifier"] != "ZOPN-1" || issue["title"] != "First" {
 		t.Fatalf("issue after --fields = %v", issue)
 	}
 }

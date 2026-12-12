@@ -582,7 +582,7 @@ describe("PreviewSequenceProvider", () => {
   });
 });
 
-// What the issue page layers on top of the generic viewer (MUL-7649): an
+// What the issue page layers on top of the generic viewer (ZOPN-7649): an
 // info panel, "show in comments", a way to the overview, a version switcher.
 describe("host details", () => {
   function openFirst() {
@@ -766,7 +766,7 @@ describe("host details", () => {
 // An agent that rewrites an issue body swaps the markdown image URL but does
 // not register the new file as an attachment of that issue, so these images
 // reach the viewer with no server metadata at all — the caption is the only
-// "filename" there is. It is a caption, not a file name (MUL-7518).
+// "filename" there is. It is a caption, not a file name (ZOPN-7518).
 describe("body images with no attachment record", () => {
   function CaptionedBody({ captions }: { captions: string[] }) {
     const urls = captions.map((_, i) => `https://cdn.example.test/chart-${i}.png`);

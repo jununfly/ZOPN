@@ -1,5 +1,5 @@
 /**
- * Retry policy for inbox reads (MUL-9635).
+ * Retry policy for inbox reads (ZOPN-9635).
  *
  * The server bounds inbox reads and answers `503` with `Retry-After` when it
  * is busy (docs/inbox-read-protection.md). One busy answer must not leave the

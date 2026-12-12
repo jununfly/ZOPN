@@ -18,9 +18,9 @@ import (
 // shared storage.
 
 const (
-	updateKeyPrefix          = "mul:" + runtimePendingRedisHashTag + ":update:req:"
-	updatePendingPrefix      = "mul:" + runtimePendingRedisHashTag + ":update:pending:"
-	updateActivePrefix       = "mul:" + runtimePendingRedisHashTag + ":update:active:"
+	updateKeyPrefix          = "zopn:" + runtimePendingRedisHashTag + ":update:req:"
+	updatePendingPrefix      = "zopn:" + runtimePendingRedisHashTag + ":update:pending:"
+	updateActivePrefix       = "zopn:" + runtimePendingRedisHashTag + ":update:active:"
 	updateRedisPopMaxRetries = 5
 	updateRedisCASMaxRetries = 10
 )

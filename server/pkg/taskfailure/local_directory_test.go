@@ -2,7 +2,7 @@ package taskfailure
 
 import "testing"
 
-// TestNormalizeDaemonReasonUpgradesLocalDirectoryMissing covers MUL-9665's
+// TestNormalizeDaemonReasonUpgradesLocalDirectoryMissing covers ZOPN-9665's
 // mixed-version window. A daemon predating ReasonLocalDirectoryMissing reports
 // a deleted project folder as the generic local_directory_error; the error
 // text it has always written identifies the case, so the label is upgraded

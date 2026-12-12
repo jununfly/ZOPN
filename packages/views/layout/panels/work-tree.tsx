@@ -115,7 +115,7 @@ function readsIntoTree(wsId: string, key: readonly unknown[]): boolean {
 
 /**
  * Where the expanded rows list or keep the issue under `ref` — its UUID, or
- * an identifier like `MUL-123` matched case-insensitively as the server does.
+ * an identifier like `ZOPN-123` matched case-insensitively as the server does.
  */
 export function useIssueInTree(wsId: string, ref: string | null): IssueInTree {
   const qc = useQueryClient();
@@ -125,7 +125,7 @@ export function useIssueInTree(wsId: string, ref: string | null): IssueInTree {
       // Only events on the entries the answer reads. Opening an issue mounts
       // hundreds of observers elsewhere in the cache, and rescanning the
       // whole cache for each of them blocked the main thread for seconds,
-      // more the longer the session had filled the cache (MUL-9375).
+      // more the longer the session had filled the cache (ZOPN-9375).
       const unsubscribeCache = cache.subscribe((event) => {
         if (readsIntoTree(wsId, event.query.queryKey)) onChange();
       });

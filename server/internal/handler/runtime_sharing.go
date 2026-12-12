@@ -25,7 +25,7 @@ var errRuntimeFeatureLocked = errors.New("runtime member sharing is not included
 const runtimeSharingOpAddMembers = "add_members"
 
 // runtimeMemberSharingAdds reports whether moving a runtime's access from
-// previous to next adds to the paid feature runtime_member_sharing (MUL-9491):
+// previous to next adds to the paid feature runtime_member_sharing (ZOPN-9491):
 // next shares the private runtime with someone previous did not. Switching
 // from "only me" or public to specific members is an addition; making it
 // public, making it "only me", removing people, and re-saving the same list

@@ -518,7 +518,7 @@ describe("issue draft store — legacy rehydrate", () => {
     expect(stored.state).not.toHaveProperty("lastStageParentIssueId");
   });
 
-  it("migrates a pre-MUL-5181 flat draft into the shared/manual slots", async () => {
+  it("migrates a pre-ZOPN-5181 flat draft into the shared/manual slots", async () => {
     localStorage.setItem(
       "zopn_issue_draft:acme",
       JSON.stringify({

@@ -2,11 +2,11 @@
  * Slim header for the issue detail screen.
  *
  * Linear iOS-inspired layout:
- *   - identifier (MUL-NN) above as a small muted label
+ *   - identifier (ZOPN-NN) above as a small muted label
  *   - title in a large bold treatment
  *   - attribute chip row below (status / priority / assignee / labels /
  *     project / due date) — tappable, opens picker sheets; read-only for a
- *     guest (MUL-9420), who also sees no agent activity
+ *     guest (ZOPN-9420), who also sees no agent activity
  *
  * The native iOS Stack header still renders `issue.identifier` as the
  * navigation title; the body re-renders it more prominently per the

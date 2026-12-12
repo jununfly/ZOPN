@@ -596,14 +596,14 @@ func TestPendingDelegatedFailureSweepSkipsCustomTerminalSourceIssue(t *testing.T
 // recovery_settled_at, so anything that reaches Go stays in the scan forever
 // and spends part of maxPerTick on every tick.
 //
-// MUL-7240 disabled most of it silently. The predicate read
+// ZOPN-7240 disabled most of it silently. The predicate read
 // issue_status.category but compared it against the old seven-value key
 // vocabulary, and once a workspace's catalog is seeded — every production
 // workspace, per migration 469 — COALESCE returns that category: 'cancelled'
 // arrives as 'closed' and 'backlog' as 'unstarted', leaving only 'done' still
 // excluded. An unseeded workspace falls back to the raw key, so both are
 // covered here: the two vocabularies are each only reachable in one of them.
-// (MUL-7364)
+// (ZOPN-7364)
 func TestPendingDelegatedFailureSweepPrefiltersUnresumableSourceIssues(t *testing.T) {
 	ctx := context.Background()
 	for _, catalog := range []struct {
@@ -1295,7 +1295,7 @@ func TestDelegatedFailureRecoveryTaskDoesNotRecursivelyWake(t *testing.T) {
 
 // A worker failure must not wake a coordinator whose issue is in Triage: that
 // coordinator is the issue's own assignee, the derived executor Triage does not
-// have (MUL-7189 §2.3).
+// have (ZOPN-7189 §2.3).
 //
 // Both the pending-recovery query and canDispatchDelegatedFailureRecovery
 // exclude a Triage source, which is why the sweep does not even scan the

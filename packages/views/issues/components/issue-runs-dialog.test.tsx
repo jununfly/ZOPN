@@ -71,7 +71,7 @@ function open(tasks: AgentTask[], locale?: "zh-Hans") {
         open
         onOpenChange={() => {}}
         issueId="issue-1"
-        identifier="MUL-7680"
+        identifier="ZOPN-7680"
         issueTitle="Issue wakeups v2"
       />
     </QueryClientProvider>,
@@ -105,7 +105,7 @@ describe("IssueRunsDialog", () => {
     ]);
 
     expect(screen.getByRole("heading", { name: "Runs" })).toBeInTheDocument();
-    expect(screen.getByText("MUL-7680 · Issue wakeups v2")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-7680 · Issue wakeups v2")).toBeInTheDocument();
     // $25 + $5, 1.2M output tokens, 30m + 15m of agent time over 23h 30m.
     const stat = (label: string) => screen.getByRole("group", { name: label });
     expect(stat("Spent")).toHaveTextContent("$30.00");
@@ -335,7 +335,7 @@ describe("IssueRunsDialog", () => {
     expect(within(hoverCard(plot)!).getByText("Late run")).toBeInTheDocument();
     expect(within(hoverCard(plot)!).getByText(/Total so far \$30\.00/)).toBeInTheDocument();
 
-    // Review repro (MUL-7780): between runs the crosshair used to snap to the
+    // Review repro (ZOPN-7780): between runs the crosshair used to snap to the
     // nearest run's end, hundreds of pixels away. Now it stays put and the
     // card says nothing ran here, for how long, and what was spent by then.
     fireEvent.pointerMove(plot, { clientX: x("2026-09-27T12:00:00") });

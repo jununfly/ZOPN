@@ -56,7 +56,7 @@ const EMPTY_PINS: PinnedItem[] = [];
  * screen.
  *
  * An issue pin matches by id, not by path: the address names the issue by
- * UUID or by its `MUL-123` identifier.
+ * UUID or by its `ZOPN-123` identifier.
  */
 export function usePanelPins(
   wsId: string | undefined,

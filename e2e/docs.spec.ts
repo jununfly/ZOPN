@@ -377,7 +377,7 @@ test("docs link from issues, show up in Cmd+K, and reorganize from the tree", as
 test("a doc or project mention's link is no wider than its truncated chip", async ({ page }) => {
   // A flex link around the chip drops the chip's min(18rem, 100%) cap while
   // sizing itself, so a long title leaves a blank gap after the truncated
-  // chip and pushes the following text away (MUL-9859).
+  // chip and pushes the following text away (ZOPN-9859).
   const doc = await api.createDoc(
     "GEO baseline report: share of voice across buyer prompts and competitor citations",
     "Baseline.",

@@ -5,7 +5,7 @@ authority-id: design.issue-status-lifecycle
 model-elements: [entity.issue-status-lifecycle, attr.status-categories, attr.status-archive-rule, rule.done-not-toward-closed, rule.archive-requires-empty]
 ---
 
-# Four-category issue lifecycle (MUL-7240)
+# Four-category issue lifecycle (ZOPN-7240)
 
 ## Contract
 
@@ -47,7 +47,7 @@ instruction to start, finish or fail an agent. The built-in platform skill and
 new daemon task briefs describe this distinction. This is not a workflow engine;
 PR #7990 is subsequent work, not part of this release.
 
-## Migration and release (MUL-7365)
+## Migration and release (ZOPN-7365)
 
 The supported upgrade entrypoint is the **matching revision's migration runner**
 (`cd server && go run ./cmd/migrate up`, with the approved target DATABASE_URL).
@@ -89,7 +89,7 @@ the same runner rather than deleting ledger rows or bypassing readiness.
 Release sequence:
 
 1. Phase 1 is based on main, including the GC/recovery fix merged in PR #8405
-   (MUL-7364). It builds on that GC lifecycle protocol and adds the legacy
+   (ZOPN-7364). It builds on that GC lifecycle protocol and adds the legacy
    `cancelled` spelling to its recovery prefilter. Both are required before
    permitting data conversion.
 2. Apply the matching runner through 478, then finish the agreed full backend
@@ -208,7 +208,7 @@ existing 409 cursor_query_mismatch response and must restart from the first page
 These changes restore the old consumer's whitelist contract without modifying
 installed clients. The general list API's legacy category-filter aliases still
 normalize to lifecycle (and can broaden as categories combine), as established
-in MUL-7240. Exact status filters keep their existing meanings.
+in ZOPN-7240. Exact status filters keep their existing meanings.
 Board/List/Swimlane status grouping uses concrete keys, with independent custom
 columns, counts and cursors. Hidden/collapsed preferences preserve exact keys;
 old category-named storage is read on load without merging sibling statuses.

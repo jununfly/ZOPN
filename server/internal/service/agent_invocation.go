@@ -45,7 +45,7 @@ func memberMayInvokeAgent(ctx context.Context, queries *db.Queries, agent db.Age
 		WorkspaceID: workspaceID,
 	}); {
 	case err == nil:
-		// Guests never run agents (MUL-9420).
+		// Guests never run agents (ZOPN-9420).
 		if projectaccess.IsGuestRole(member.Role) {
 			return false, nil
 		}

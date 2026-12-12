@@ -36,7 +36,7 @@ let authStore: ReturnType<typeof createAuthStore>;
 let chatStore: ReturnType<typeof createChatStore>;
 // Token mode only. Cookie-mode browsers have their session re-issued by the
 // server on any authenticated request, so there is nothing for a client-side
-// renewer to do there (MUL-7436).
+// renewer to do there (ZOPN-7436).
 let sessionRenewal: SessionRenewal | null = null;
 // Named rather than positional: onLogin / onLogout / onSessionExpired are
 // three adjacent `() => void`, and nothing but the argument order would tell
@@ -82,7 +82,7 @@ function initCore({
     // Dropping it alone left the shell mounted with `user` still set, so no
     // shell ever showed the login page and every following request went out
     // unauthenticated — the user got a wall of "missing authorization"
-    // toasts with no way forward (MUL-7028). The store action is idempotent,
+    // toasts with no way forward (ZOPN-7028). The store action is idempotent,
     // so a screenful of parallel 401s is still one expiry.
     //
     // `authStore` is assigned a few lines below, synchronously, and this
@@ -93,7 +93,7 @@ function initCore({
     // Token mode only. Desktop runs one ApiClient per window over one shared
     // localStorage, so the credential has to be read through to storage rather
     // than cached per instance — otherwise a session renewed in one window
-    // leaves the others sending a token that is on its way out (MUL-7436).
+    // leaves the others sending a token that is on its way out (ZOPN-7436).
     getToken: cookieAuth
       ? undefined
       : () => storage.getItem("zopn_token"),

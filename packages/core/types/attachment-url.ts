@@ -160,8 +160,8 @@ function contentReferencesURL(content: string, url?: string): boolean {
  * but not rendered as a card below).
  *
  * The two checks must both run because:
- *   - new uploads from a post-MUL-3130 client write the stable URL
- *   - edits to a pre-MUL-3130 comment may still have the legacy URL
+ *   - new uploads from a post-ZOPN-3130 client write the stable URL
+ *   - edits to a pre-ZOPN-3130 comment may still have the legacy URL
  *     in `entry.content`
  *   - mixed content (one image uploaded before the fix, one after)
  *     is possible during the rollout window

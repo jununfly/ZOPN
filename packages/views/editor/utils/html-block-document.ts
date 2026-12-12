@@ -3,7 +3,7 @@ import type { EmbedTheme } from "../../common/embed-theme";
 import { withFragmentNavShim } from "./iframe-fragment-nav";
 
 /**
- * Document assembly for the ```html dynamic block (MUL-7649).
+ * Document assembly for the ```html dynamic block (ZOPN-7649).
  *
  * The block sizes itself to its content and explains a script error in place,
  * which needs the sandboxed document to talk back. A sandbox without

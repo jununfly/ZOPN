@@ -9,7 +9,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Triage session isolation (MUL-7189 §5.6).
+// Triage session isolation (ZOPN-7189 §5.6).
 //
 // A triage run and the execution run that follows accept share an
 // (agent_id, issue_id) pair, which is the whole key GetLastTaskSession resumes
@@ -174,7 +174,7 @@ func TestTriageRunsCannotInvalidateAnExecutionSession(t *testing.T) {
 // back, so the two must exclude the same rows. A triage run is invisible to
 // that lookup, and reporting one here would tell the first execution run after
 // accept that it lost the previous turn's context — about a turn it was never
-// entitled to (MUL-7189 §5.6).
+// entitled to (ZOPN-7189 §5.6).
 func TestGetLatestTaskRolloutMissingIgnoresTriageRuns(t *testing.T) {
 	if testPool == nil {
 		t.Skip("no database connection")

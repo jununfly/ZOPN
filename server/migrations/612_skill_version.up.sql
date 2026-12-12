@@ -1,4 +1,4 @@
--- Append-only content history for workspace skills (MUL-4066).
+-- Append-only content history for workspace skills (ZOPN-4066).
 --
 -- Every write that changes a skill's name, description, SKILL.md content, or
 -- supporting files appends one immutable row holding a full snapshot of those

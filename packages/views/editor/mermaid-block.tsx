@@ -2,10 +2,10 @@
 
 /**
  * MermaidBlock — a fenced ```mermaid block rendered in place, inside the shared
- * DynamicBlock frame (MUL-7649). The diagram, its viewer and its layout cache
+ * DynamicBlock frame (ZOPN-7649). The diagram, its viewer and its layout cache
  * stay in MermaidDiagram; the frame takes the title bar, source view, copy,
  * fullscreen and the error panel. The editor's NodeView draws it too, with its
- * own editable source (`editing`, MUL-9760).
+ * own editable source (`editing`, ZOPN-9760).
  */
 
 import { useMemo, useRef, useState } from "react";

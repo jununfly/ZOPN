@@ -129,7 +129,7 @@ afterEach(() => {
 });
 
 describe("IssueStatusesTab", () => {
-  describe("PR merge status badge (MUL-7726)", () => {
+  describe("PR merge status badge (ZOPN-7726)", () => {
     const BUILT_IN_DONE = entry({ id: "done", key: "done", name: "Done", category: "done", is_system: true, position: 0 });
     const QA = entry({ key: "qa", name: "QA" });
     const badgeLink = () => screen.getByText(en.issue_statuses.pr_auto_complete_badge).closest("a");
@@ -325,7 +325,7 @@ describe("IssueStatusesTab", () => {
     }
   });
 
-  // Creation answers to workspace role alone since MUL-6643 removed the
+  // Creation answers to workspace role alone since ZOPN-6643 removed the
   // rollout flag; an owner gets the affordance on every deployment.
   it("offers status creation to an owner", () => {
     catalog = [BUILT_IN_IN_REVIEW];
@@ -366,7 +366,7 @@ describe("IssueStatusesTab", () => {
   });
 
   // The category header used to repeat the sentence its built-in row already
-  // carried, so every category said the same thing twice. (MUL-6422)
+  // carried, so every category said the same thing twice. (ZOPN-6422)
   it("states a category's behavior once, on its built-in row", () => {
     catalog = [BUILT_IN_IN_REVIEW];
     render(<IssueStatusesTab />);

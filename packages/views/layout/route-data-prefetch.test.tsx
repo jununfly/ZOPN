@@ -35,7 +35,7 @@ function renderLinks({ wsId, guest = false }: { wsId: string | undefined; guest?
             <AppLink href="/acme/agents">Agents</AppLink>
             <AppLink href="/acme/projects?view=board">Projects</AppLink>
             <AppLink href="/acme/settings">Settings</AppLink>
-            <AppLink href="/acme/issues/MUL-7">Issue by identifier</AppLink>
+            <AppLink href="/acme/issues/ZOPN-7">Issue by identifier</AppLink>
             <AppLink href={`/acme/issues/${ISSUE_ID}`}>Issue by id</AppLink>
             <AppLink href={`/acme/issues/${OTHER_ID}`}>Other issue</AppLink>
             <AppLink href={`/acme/issues/${ISSUE_ID}/deliverables/report.html`}>Deliverable</AppLink>
@@ -58,7 +58,7 @@ beforeEach(() => {
     const key = options.queryKey as readonly unknown[];
     fetched.push([...key]);
     const ref = key.at(-1);
-    return { id: ref === "MUL-7" ? ISSUE_ID : ref, identifier: "MUL-7" } as Issue;
+    return { id: ref === "ZOPN-7" ? ISSUE_ID : ref, identifier: "ZOPN-7" } as Issue;
   });
 });
 
@@ -119,7 +119,7 @@ describe("RouteDataPrefetch", () => {
     expect(fetched).toHaveLength(0);
 
     await vi.advanceTimersByTimeAsync(1);
-    expect(fetched).toEqual([[...issueKeys.detail("ws-1", "MUL-7")]]);
+    expect(fetched).toEqual([[...issueKeys.detail("ws-1", "ZOPN-7")]]);
     // The page resolves the identifier, then keys everything else by UUID.
     expect(qc.getQueryData(issueKeys.detail("ws-1", ISSUE_ID))).toMatchObject({ id: ISSUE_ID });
     expect(prefetched).toHaveLength(0);
@@ -131,7 +131,7 @@ describe("RouteDataPrefetch", () => {
         JSON.stringify(issueKeys.children("ws-1", ISSUE_ID)),
       ]),
     );
-    expect(keys()).not.toContain(JSON.stringify(issueKeys.timeline("MUL-7")));
+    expect(keys()).not.toContain(JSON.stringify(issueKeys.timeline("ZOPN-7")));
   });
 
   it("fetches a focused issue at once", async () => {

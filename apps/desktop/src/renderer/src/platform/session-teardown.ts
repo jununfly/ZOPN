@@ -8,7 +8,7 @@
  * window state — the login screen it lands on will take anyone's credentials —
  * but leaves the daemon alone: it holds its own PAT, minted separately from
  * this window's session token, and may be running agent work right now. An
- * expiring UI credential is no reason to kill it (MUL-7028).
+ * expiring UI credential is no reason to kill it (ZOPN-7028).
  *
  * An account switch stays safe without the expiry path stopping anything,
  * because it is handled at the other end: `daemon:sync-token` mints a fresh

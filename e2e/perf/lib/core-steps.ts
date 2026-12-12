@@ -1,6 +1,6 @@
 /**
  * Steps shared by the core-path benchmark and the Desktop resource scenarios
- * (MUL-9539, MUL-9612): waiting for an issue's content, and driving the Work
+ * (ZOPN-9539, ZOPN-9612): waiting for an issue's content, and driving the Work
  * panel's Inbox.
  */
 import { expect, type Locator, type Page, type Response } from "@playwright/test";
@@ -62,7 +62,7 @@ export async function waitForIssue(page: Page, title: string, commentId: string,
 export async function openInbox(sample: Sample, manifest: Manifest, rowsShown: "20" | "all"): Promise<Locator> {
   const { page } = sample;
   const rows = page.locator("li[data-inbox-row]");
-  // The API sheds Inbox reads under load (503, MUL-9456) and the panel then
+  // The API sheds Inbox reads under load (503, ZOPN-9456) and the panel then
   // shows "No notifications" instead of retrying. Nothing is measured before
   // the rows are there, so boot again rather than fail the run.
   for (let attempt = 1; ; attempt++) {

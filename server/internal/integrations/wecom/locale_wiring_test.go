@@ -107,21 +107,21 @@ func TestReplierNoticesReadTheAskersLanguage(t *testing.T) {
 					engine.Result{
 						Outcome:         engine.OutcomeIngested,
 						IssueID:         pgtype.UUID{Bytes: [16]byte{4}, Valid: true},
-						IssueIdentifier: "MUL-42",
+						IssueIdentifier: "ZOPN-42",
 						IssueTitle:      "Login is broken",
 					},
-					want.issueCreated("MUL-42", "Login is broken"),
+					want.issueCreated("ZOPN-42", "Login is broken"),
 				},
 				{
 					"issue duplicate",
 					engine.Result{
 						Outcome:         engine.OutcomeIngested,
 						IssueID:         pgtype.UUID{Bytes: [16]byte{4}, Valid: true},
-						IssueIdentifier: "MUL-7",
+						IssueIdentifier: "ZOPN-7",
 						IssueTitle:      "Login is broken",
 						IssueDuplicate:  true,
 					},
-					want.issueDuplicate("MUL-7", "Login is broken"),
+					want.issueDuplicate("ZOPN-7", "Login is broken"),
 				},
 			} {
 				t.Run(outcome.name, func(t *testing.T) {

@@ -11,7 +11,7 @@ import (
 )
 
 // Re-running checkout on a path that already holds a checkout must never
-// silently lose work (MUL-7284). These tests cover both checkout shapes: the
+// silently lose work (ZOPN-7284). These tests cover both checkout shapes: the
 // linked worktree most runtimes get and the task-local clone Linux and
 // Windows Codex get.
 
@@ -417,7 +417,7 @@ func TestFreshMigrationCarriesUnpushedBranch(t *testing.T) {
 // Two repositories whose checkout directories share a name — an upstream and
 // its fork — target the same path. The second checkout is refused before it
 // retargets, resets, cleans, or migrates the first one, whatever the modes
-// and fresh flag (MUL-9099).
+// and fresh flag (ZOPN-9099).
 func TestCheckoutRefusesPathHoldingAnotherRepository(t *testing.T) {
 	t.Parallel()
 	for _, existing := range checkoutModes {

@@ -284,7 +284,7 @@ describe("AgentAppsTab", () => {
   });
 });
 
-describe("AgentAppsTab on a plan without team app accounts (MUL-9491)", () => {
+describe("AgentAppsTab on a plan without team app accounts (ZOPN-9491)", () => {
   const lock = () => vi.mocked(api.getWorkspaceFeatures).mockResolvedValue({ features: { team_app_accounts: "locked" } });
   const dual = (slug: string) => {
     overview.team.push({ id: `team-${slug}`, toolkit_slug: slug, status: "active", connected_at: "", last_used_at: null });

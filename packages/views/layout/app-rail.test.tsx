@@ -392,7 +392,7 @@ describe("AppRail chat badge", () => {
     expect(chatBadge()).toHaveAttribute("aria-label", "5");
   });
 
-  // Backgrounded, auto mark-read is suppressed (MUL-4485): the reply stays
+  // Backgrounded, auto mark-read is suppressed (ZOPN-4485): the reply stays
   // unread and must badge, or the notification is eaten while away.
   it("counts the open session while the app is backgrounded", () => {
     state.chatSessions = [{ id: "a", unread_count: 2 }, { id: "b", unread_count: 3 }];

@@ -77,7 +77,7 @@ export class WSClient {
    * Reads the current token at connect time. A reconnect can happen long
    * after this client was built — long enough for a sliding session to have
    * been renewed in between — so the token the auth frame carries has to be
-   * looked up now, not captured once (MUL-7436).
+   * looked up now, not captured once (ZOPN-7436).
    */
   private getToken: (() => string | null) | undefined;
 
@@ -161,7 +161,7 @@ export class WSClient {
       // dispatcher and every ws.on subscriber) runs against a bad shape;
       // `msg.type.split(...)` in the realtime sync threw an uncaught TypeError
       // out of onmessage and surfaced as a flood of global `$exception` events
-      // (MUL-3418). Validate once at the boundary, trust the shape downstream.
+      // (ZOPN-3418). Validate once at the boundary, trust the shape downstream.
       if (!msg || typeof (msg as { type?: unknown }).type !== "string") {
         if (!this.badFrameLogged) {
           this.badFrameLogged = true;

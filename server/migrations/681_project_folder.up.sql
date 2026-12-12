@@ -1,4 +1,4 @@
--- Project folders (MUL-9390): a one-level, workspace-wide grouping of
+-- Project folders (ZOPN-9390): a one-level, workspace-wide grouping of
 -- projects. A project sits in at most one folder (project.folder_id); NULL
 -- means it is in none. Folders do not nest and are not an access boundary: a
 -- private project stays visible only to its members wherever it is filed.

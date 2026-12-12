@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// The built-in status rules a project workflow replaces (MUL-8145): each one
+// The built-in status rules a project workflow replaces (ZOPN-8145): each one
 // names a status the workflow may not list, or moves the issue into a step
 // that hands it to someone else.
 var builtInStatusRules = []string{
@@ -57,7 +57,7 @@ func TestBriefWithProjectWorkflowDropsBuiltInStatusRules(t *testing.T) {
 			}
 		}
 		// Nothing else in the brief asks for in_progress / in_review on this
-		// issue, so nothing has to forbid them either (MUL-8145).
+		// issue, so nothing has to forbid them either (ZOPN-8145).
 		for _, word := range []string{"`in_progress`", "`in_review`"} {
 			if strings.Contains(out, word) {
 				t.Errorf("%s: workflow brief still names %s", name, word)
@@ -98,7 +98,7 @@ func TestBriefWithoutProjectWorkflowKeepsBuiltInStatusRules(t *testing.T) {
 	}
 }
 
-// A status-map [Project workflow] block lists no commands (MUL-9913): the
+// A status-map [Project workflow] block lists no commands (ZOPN-9913): the
 // brief states how to choose from the map instead, and keeps every invariant
 // of the command form — no built-in moves, no competing status list.
 func TestBriefWithStatusMapStatesTheMapRules(t *testing.T) {
@@ -144,7 +144,7 @@ func TestBriefWithStatusMapStatesTheMapRules(t *testing.T) {
 			"Step done", "Needs changes", "Can't proceed  →", "Move this issue only with its commands", "statuses and commands are in",
 			"`wont_fix`", "`in_progress`", "`in_review`",
 			// The map lists no catalog, so whether custom statuses exist
-			// cannot be told from it (MUL-10467).
+			// cannot be told from it (ZOPN-10467).
 			"when there are no custom statuses",
 		} {
 			if strings.Contains(out, stale) {

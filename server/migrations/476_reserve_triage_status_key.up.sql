@@ -1,4 +1,4 @@
--- Intentionally empty (MUL-7400).
+-- Intentionally empty (ZOPN-7400).
 --
 -- This file was step 2 of reserving the `triage` status key: it renamed any
 -- pre-existing custom `triage` status to `triage_2`, moved that workspace's

@@ -15,7 +15,7 @@ import (
 
 // Background runs (wakeups, the sub-issue rule, app decisions, delegated
 // failure recovery) start without a person clicking anything, so the private
-// project rule (MUL-8472) has to hold where they are created: the run's human
+// project rule (ZOPN-8472) has to hold where they are created: the run's human
 // and the agent's owner must both see the issue's project.
 
 // privateRunFixture: a regular member who owns a private agent, and an issue
@@ -142,7 +142,7 @@ func TestIssueWakeupClaimRechecksPrivateProject(t *testing.T) {
 	}
 }
 
-// A workspace owner gets no pass (MUL-9284): their rule runs only while they
+// A workspace owner gets no pass (ZOPN-9284): their rule runs only while they
 // are in the project's member list, like anyone else's.
 func TestIssueWakeupPrivateProjectWorkspaceOwner(t *testing.T) {
 	ctx := context.Background()

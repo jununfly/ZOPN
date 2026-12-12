@@ -161,7 +161,7 @@ func TestRedactBearerToken(t *testing.T) {
 }
 
 // TestRedactBearerMCPToken is a regression guard for the Composio MCP session
-// headers (MUL-3720): the SDK attaches the project key as `Bearer mcp_...` on
+// headers (ZOPN-3720): the SDK attaches the project key as `Bearer mcp_...` on
 // some MCP transports, so the generic Bearer pattern must mask it before it can
 // reach a log line or WS broadcast.
 func TestRedactBearerMCPToken(t *testing.T) {
@@ -222,7 +222,7 @@ func TestRedactGitLabToken(t *testing.T) {
 	}
 }
 
-// TestRedactZopnTokens guards the mat_/mul_/mdt_/mcn_ credentials minted
+// TestRedactZopnTokens guards the mat_/zopn_/mdt_/mcn_ credentials minted
 // by auth.GeneratePATToken and siblings (prefix + 40 hex characters). The
 // generic TOKEN=/Bearer rules only cover some surrounding syntax, so a bare
 // token in a CLI flag, error string, or JSON field used to reach the
@@ -230,7 +230,7 @@ func TestRedactGitLabToken(t *testing.T) {
 func TestRedactZopnTokens(t *testing.T) {
 	t.Parallel()
 	const hex40 = "0123456789abcdef0123456789abcdef01234567"
-	prefixes := []string{"mat_", "mul_", "mdt_", "mcn_"}
+	prefixes := []string{"mat_", "zopn_", "mdt_", "mcn_"}
 	for _, prefix := range prefixes {
 		token := asm(prefix, hex40)
 		got := Text("retrying with --token " + token + " and moving on")

@@ -1,5 +1,5 @@
 /**
- * MUL-5208 — a link that points back at this deployment is an in-app
+ * ZOPN-5208 — a link that points back at this deployment is an in-app
  * destination, not an external one.
  *
  * Chat and comments render agent-written content full of absolute URLs. When one
@@ -49,7 +49,7 @@ vi.mock("../editor/link-hover-card", () => ({
 
 // Intercepted-attachment-link click handler. A plain `<a>` to the API-host
 // attachment endpoint cannot authenticate a bare navigation (WK-11), and a raw
-// CDN link lands on the storage host's media page (MUL-9566), so the renderer
+// CDN link lands on the storage host's media page (ZOPN-9566), so the renderer
 // opens the file in the viewer and downloads only what the viewer cannot show.
 // The download hook is mocked so the test asserts the dispatch, not the
 // download plumbing.
@@ -135,11 +135,11 @@ function renderContent(content: string) {
 
 describe("RichContent link routing", () => {
   it("routes a link to this deployment into the app instead of the browser", () => {
-    renderContent(`[MUL-1](${APP_ORIGIN}/acme/issues/MUL-1)`);
+    renderContent(`[ZOPN-1](${APP_ORIGIN}/acme/issues/ZOPN-1)`);
 
-    screen.getByText("MUL-1").click();
+    screen.getByText("ZOPN-1").click();
 
-    expect(navigatedPaths).toEqual(["/acme/issues/MUL-1"]);
+    expect(navigatedPaths).toEqual(["/acme/issues/ZOPN-1"]);
     expect(openSpy).not.toHaveBeenCalled();
   });
 
@@ -218,7 +218,7 @@ describe("RichContent link routing", () => {
     expect(openSpy).not.toHaveBeenCalled();
   });
 
-  // MUL-9566: a video link played on the storage host's native page, in a tab
+  // ZOPN-9566: a video link played on the storage host's native page, in a tab
   // with no way back into the app. It plays in the viewer instead.
   it("plays a video download link in the viewer", async () => {
     const id = "01a13179-08aa-7898-ae86-3a1994d2147e";

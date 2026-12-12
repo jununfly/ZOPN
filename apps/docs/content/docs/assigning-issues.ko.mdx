@@ -89,10 +89,10 @@ Zopn가 에이전트의 [실행](/tasks)을 만듭니다. 온라인 런타임이
 ## CLI 사용
 
 ```bash
-zopn issue assign MUL-42 --to "Agent name"
-zopn issue assign MUL-42 --to-id <agent-uuid> --no-start
-zopn issue status MUL-42 in_progress --no-start
-zopn issue assign MUL-42 --unassign
+zopn issue assign ZOPN-42 --to "Agent name"
+zopn issue assign ZOPN-42 --to-id <agent-uuid> --no-start
+zopn issue status ZOPN-42 in_progress --no-start
+zopn issue assign ZOPN-42 --unassign
 ```
 
 스크립트에서는 `--to-id <uuid>`를 사용하면 이름이 같은 객체를 잘못 매칭하는 일을 피할 수 있습니다. UUID는 `zopn agent list --output json` 또는 `zopn workspace member list --output json`으로 확인합니다.

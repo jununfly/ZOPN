@@ -5,7 +5,7 @@ import { rendersAsPlainText } from "../../rich-content/markdown-limit";
 
 /**
  * Estimated rendered height of each timeline row, for Virtuoso's
- * `heightEstimates` (MUL-9538).
+ * `heightEstimates` (ZOPN-9538).
  *
  * Without them Virtuoso sizes every unmeasured row like the first one it
  * measures — on an issue page usually a 30px activity line, while a thread is

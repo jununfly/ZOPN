@@ -66,7 +66,7 @@ export function CodeTab() {
   const isManager = role === "owner" || role === "admin";
   const vcsAvailable = useConfigStore((s) => s.vcsIntegrationAvailable);
 
-  // Every member can see the installation list (MUL-2413); connect and
+  // Every member can see the installation list (ZOPN-2413); connect and
   // disconnect follow the backend's `can_manage` so the UI never offers what
   // the server would reject.
   const { data: installationData } = useQuery({
@@ -282,7 +282,7 @@ export function CodeTab() {
             anchor="auto-link"
             label={t(($) => $.github.feature_auto_link_label)}
             description={t(($) => $.github.feature_auto_link_description, {
-              example: `${workspace.issue_prefix || "MUL"}-123`,
+              example: `${workspace.issue_prefix || "ZOPN"}-123`,
             })}
           >
             <Switch

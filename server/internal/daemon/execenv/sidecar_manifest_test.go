@@ -170,7 +170,7 @@ var allFileBasedProviders = []string{
 }
 
 // TestPrepareThenCleanupSidecarsRoundTripEmptyWorkdir is the headline
-// invariant the issue (MUL-2784) calls out: a user repo that contained
+// invariant the issue (ZOPN-2784) calls out: a user repo that contained
 // nothing related to Zopn before a task ran must contain nothing
 // related to Zopn after the task finishes — no .agent_context/,
 // no .claude/skills/, no .zopn/, no stub directories. The test

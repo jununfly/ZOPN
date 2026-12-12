@@ -104,7 +104,7 @@ function normalizeMarkdown(md: string): string {
 // are immutable, so each one is serialized at most once. A keystroke in a
 // controlled host used to serialize the same document up to four times — in
 // `onUpdate`, at the debounce fire, then twice while syncing the echoed
-// `value` — each a full pass over the doc (MUL-10424).
+// `value` — each a full pass over the doc (ZOPN-10424).
 const markdownByDoc = new WeakMap<PMNode, string>();
 
 /** `normalizeMarkdown` applied to the editor's serialized content: the live
@@ -333,7 +333,7 @@ interface ContentEditorRef {
   /**
    * Append a markdown fragment to the end of the document (parsed, not raw
    * text), firing the normal `onUpdate` pipeline. For the upload write-back
-   * path (MUL-5181): an upload that outlived the mount that started it settles
+   * path (ZOPN-5181): an upload that outlived the mount that started it settles
    * while a NEW editor instance is showing the same draft — that editor never
    * owned the upload's promise, so this is how the finished attachment's link
    * lands in the visible document instead of only in the persisted draft.
@@ -499,7 +499,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
     // Attachment.normalize() can't swap the persisted /api/attachments/<id>/
     // download URL to a freshly-loadable one, and the <img> renders broken in
     // any environment where the renderer's origin doesn't proxy /api to the
-    // API host (MUL-3192, Desktop/Electron).
+    // API host (ZOPN-3192, Desktop/Electron).
     const [sessionUploads, setSessionUploads] = useState<Attachment[]>([]);
     // Wrap the caller-supplied uploader so we can stash each successful result
     // in `sessionUploads`. The wrapper is rebuilt only when the underlying
@@ -628,7 +628,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
     // document from here on. Computed in a state initializer, not on every
     // render: preprocessing linkifies the whole text, which on a large doc
     // cost hundreds of milliseconds per keystroke in a controlled host
-    // (MUL-10424).
+    // (ZOPN-10424).
     const [{ initialMarkdown, initialContent }] = useState(() => {
       const markdown = collaboration ? "" : (value ?? defaultValue ?? "");
       return {
@@ -656,7 +656,7 @@ const ContentEditor = forwardRef<ContentEditorRef, ContentEditorProps>(
     // when they differ, calls `setOptions`, which re-runs every plugin view.
     // The collaboration plugin answers that by diffing the whole document
     // against the shared one, so a fresh array or object on each render made
-    // every host re-render cost a pass over the doc (MUL-9751). Extensions are
+    // every host re-render cost a pass over the doc (ZOPN-9751). Extensions are
     // only read when the editor is created; editorProps follow their inputs.
     const [extensions] = useState(() =>
       createEditorExtensions({

@@ -34,7 +34,7 @@ const maxEntryHintRunes = 160
 // command lives in the runtime brief's command list. The agent picks the
 // status that matches where the issue stands, under the rules its runtime
 // brief states, instead of following a move computed for each step
-// (MUL-9913).
+// (ZOPN-9913).
 func statusMapBrief(in BriefInput) string {
 	step, _ := in.Workflow.Step(in.StatusKey)
 	stepMoved := in.BoundStep != "" && in.BoundStep != in.StatusKey
@@ -56,7 +56,7 @@ func statusMapBrief(in BriefInput) string {
 		writeStepInstructions(&b, step)
 	}
 	// A status without a handler needs no introduction: the runtime rules
-	// say its work stays with the assignee (MUL-8231).
+	// say its work stays with the assignee (ZOPN-8231).
 
 	fmt.Fprintf(&b, "\nStatus map for %s:\n", in.IssueIdentifier)
 	for _, s := range in.Workflow.Steps {
@@ -115,7 +115,7 @@ func writeStatusMapEntry(b *strings.Builder, in BriefInput, s Step) {
 // step that hands off, the next status on the board — the stage that follows
 // it. A status without a handler names none; whoever owns the issue there
 // works on through the map. Nothing on the board follows a terminal status,
-// so it names only its author's choice (MUL-9746).
+// so it names only its author's choice (ZOPN-9746).
 func (in BriefInput) routedNext(s Step) string {
 	if s.NextStatusKey != "" {
 		return s.NextStatusKey

@@ -17,7 +17,7 @@ vi.mock("../layout/page-header", async (importOriginal) => ({
   PAGE_GUTTER: "px-[13px]",
 }));
 
-// MUL-7107: this toolbar is the leading edge the agent detail tab bar has to
+// ZOPN-7107: this toolbar is the leading edge the agent detail tab bar has to
 // line up with, but it lives here rather than in the pane, and the pane's own
 // suite mocks this component out. Without an assertion here the shared gutter
 // is unasserted anywhere, which is how the toolbar came to spell its own

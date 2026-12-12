@@ -63,9 +63,9 @@ export function StatusPicker({
   /**
    * The issue's project. When it uses a workflow, only that workflow's steps
    * are offered, in workflow order, each naming who entering it hands the
-   * issue to. (MUL-7420) `null` is an issue outside any project: it offers
-   * only the Default workflow's statuses, search included. (MUL-8121,
-   * MUL-8250) Omit (`undefined`) when the surface spans projects.
+   * issue to. (ZOPN-7420) `null` is an issue outside any project: it offers
+   * only the Default workflow's statuses, search included. (ZOPN-8121,
+   * ZOPN-8250) Omit (`undefined`) when the surface spans projects.
    */
   projectId?: string | null;
   /**
@@ -76,7 +76,7 @@ export function StatusPicker({
   /**
    * The single issue being edited. With a workflow, choosing a step that
    * hands the issue off first shows the handoff confirmation for it; the
-   * write carries the choice to stop the previous agent's run. (MUL-7420)
+   * write carries the choice to stop the previous agent's run. (ZOPN-7420)
    */
   issue?: { id: string; identifier: string };
 }) {
@@ -93,7 +93,7 @@ export function StatusPicker({
   const labelOf = useStatusLabel(wsId);
 
   // The project workflow's steps, or the catalog in canonical category order
-  // without archived statuses (MUL-6243).
+  // without archived statuses (ZOPN-6243).
   const {
     options: projectOptions,
     workflow,
@@ -216,7 +216,7 @@ export function StatusPicker({
 /**
  * The avatar of whoever entering a workflow column hands the issue to; the
  * name is in the tooltip. Nothing for a column that keeps the assignee.
- * (MUL-7420)
+ * (ZOPN-7420)
  */
 function StepHandoffHint({ step, project }: { step: IssueWorkflowStep | undefined; project: Project | null }) {
   const { t } = useT("issues");

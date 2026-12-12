@@ -14,8 +14,8 @@ function parseFailedTask(failure_reason: unknown) {
 
 describe("AgentTaskSchema failure_reason (#7913 regression)", () => {
   // The field was a closed six-value enum with `.catch("")`, so every refined
-  // reason the backend has written since MUL-1949 was erased to undefined
-  // before any surface could read it. The badge map was widened in MUL-5370
+  // reason the backend has written since ZOPN-1949 was erased to undefined
+  // before any surface could read it. The badge map was widened in ZOPN-5370
   // and has been unreachable ever since — the parser, not the map, was the
   // reason a failed run said only "Failed".
   it("keeps a refined reason the backend classifies today", () => {

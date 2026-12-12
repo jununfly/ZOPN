@@ -110,13 +110,13 @@ export function IssueActionsMenuItems({
   const formatDate = (date: string) => formatDateOnly(date, { month: "short", day: "numeric" }, locale);
   const wsId = useWorkspaceId();
   const { canDelete, offersDelete } = useIssueDeletion(wsId);
-  // A guest (MUL-9420) changes nothing about an issue: the menu keeps only
+  // A guest (ZOPN-9420) changes nothing about an issue: the menu keeps only
   // what the server lets it do — open, pin, copy, mark read.
   const guest = useIsGuest(wsId);
   const sidebar = variant === "sidebar";
   const statusLabel = useStatusLabel(wsId);
   // Only the statuses the issue's workflow allows; entering a step that hands
-  // the issue off confirms first, as in the status picker. (MUL-7420)
+  // the issue off confirms first, as in the status picker. (ZOPN-7420)
   const { options: statusOptions, workflow } = useIssueStatusOptions(wsId, issue.project_id, issue.status);
   const openModal = useModalStore((s) => s.open);
   const setStatus = (status: string) => {
@@ -258,7 +258,7 @@ export function IssueActionsMenuItems({
             <P.SubContent>
               {/* The same set as the status picker: every entry point that can
                   change a status must offer it, or a custom status is unreachable
-                  from the board's right-click menu. (MUL-6243) */}
+                  from the board's right-click menu. (ZOPN-6243) */}
               {statusOptions.map((option) => (
                 <P.Item
                   key={option.key}
@@ -309,7 +309,7 @@ export function IssueActionsMenuItems({
           {/* Assignee — a submenu like Status and Priority, filled with the
               shared assignee picker's own list (members + agents + squads, with
               search and permission checks) rather than menu items of its own, so
-              every entry point offers the same choices. (MUL-2157) */}
+              every entry point offers the same choices. (ZOPN-2157) */}
           <P.Sub>
             <P.SubTrigger>
               <UserMinus className="h-3.5 w-3.5" />
@@ -506,7 +506,7 @@ export function IssueActionsMenuItems({
                 <Flag className="h-3.5 w-3.5" />
                 {t(($) => $.actions.add_blocking)}
               </P.Item>
-              {/* Marking a duplicate cancels the issue. (MUL-7420) */}
+              {/* Marking a duplicate cancels the issue. (ZOPN-7420) */}
               {workflowAllowsStatus(workflow, "cancelled") && (
                 <P.Item onClick={openMarkDuplicate}>
                   <CircleEqual className="h-3.5 w-3.5" />

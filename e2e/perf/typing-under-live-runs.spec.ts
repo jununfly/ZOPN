@@ -1,5 +1,5 @@
 /**
- * Comment typing under live agent runs (MUL-7227).
+ * Comment typing under live agent runs (ZOPN-7227).
  *
  * #8172 keyed the run summary by message seq, so every streamed message
  * replaced a DOM node and the page paid a style recalculation for it. Typing a
@@ -264,7 +264,7 @@ test("comment typing stays responsive while runs stream", async ({ page, context
   try {
     await expect(bodies.first()).toBeVisible({ timeout: setupLeft() });
   } catch (error) { failSetup("comment bodies never rendered"); throw error; }
-  // The thread mounts its replies on demand (MUL-9409), and the unanchored
+  // The thread mounts its replies on demand (ZOPN-9409), and the unanchored
   // runs sit at its live end, above the composer: where the user types.
   await page.getByRole("button", { name: "Jump to latest" }).click({ timeout: setupLeft() });
   const summaries = page.locator("[data-run-summary]");

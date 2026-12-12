@@ -184,7 +184,7 @@ func setAuthCookiesFor(t *testing.T, authToken string) string {
 
 // The point of binding CSRF to `sid` instead of to the token string: sliding
 // renewal re-issues the auth cookie mid-session, and a CSRF token another tab
-// read before that must keep working afterwards (MUL-7436).
+// read before that must keep working afterwards (ZOPN-7436).
 func TestValidateCSRF_SurvivesSessionRenewal(t *testing.T) {
 	sid, err := NewSessionID()
 	if err != nil {
@@ -243,7 +243,7 @@ func TestValidateCSRF_AcceptsTokenBinding(t *testing.T) {
 		t.Error("a token without `sid` has no session to bind to; no session cookie should be set")
 	}
 	if !ValidateCSRF(legacyCSRFRequest(t, legacy, values[CSRFCookieName])) {
-		t.Error("a pre-MUL-7436 cookie pair must still validate")
+		t.Error("a pre-ZOPN-7436 cookie pair must still validate")
 	}
 
 	// And the token binding stays bound: it is keyed by the token itself, so
@@ -254,7 +254,7 @@ func TestValidateCSRF_AcceptsTokenBinding(t *testing.T) {
 	}
 }
 
-// Rolling BACK past MUL-7436 must not strand signed-in users able to read and
+// Rolling BACK past ZOPN-7436 must not strand signed-in users able to read and
 // unable to write. A previous release verifies only the token binding, so
 // every cookie set here has to include one — that is the sole reason it is
 // still issued alongside the session binding.
@@ -278,7 +278,7 @@ func TestSetAuthCookies_KeepsTokenBindingForRollback(t *testing.T) {
 	if !verifyCSRFToken(values[CSRFCookieName], func(nonce []byte) []byte {
 		return tokenCSRFSignature(token, nonce)
 	}) {
-		t.Error("the token-bound cookie must verify under the pre-MUL-7436 scheme")
+		t.Error("the token-bound cookie must verify under the pre-ZOPN-7436 scheme")
 	}
 
 	// And a current server accepts it too, so a client that only ever sends

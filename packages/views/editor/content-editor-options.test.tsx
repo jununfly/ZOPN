@@ -19,7 +19,7 @@ function adapter(): NavigationAdapter {
   };
 }
 
-// MUL-9751: Tiptap calls `setOptions` after any render whose options differ
+// ZOPN-9751: Tiptap calls `setOptions` after any render whose options differ
 // from the editor's, and that re-runs every plugin view — for a live doc, a
 // diff of the whole document against the shared one. A host re-render that
 // changes nothing must not reach it.

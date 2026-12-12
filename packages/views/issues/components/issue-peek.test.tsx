@@ -30,7 +30,7 @@ vi.mock("@zopn/core/permissions", () => ({ useIsGuest: () => viewer.guest }));
 
 vi.mock("@zopn/core/api", () => ({
   api: {
-    getIssue: vi.fn(async (id: string) => ({ id, identifier: `MUL-${id}` })),
+    getIssue: vi.fn(async (id: string) => ({ id, identifier: `ZOPN-${id}` })),
     listTimeline: vi.fn(async () => []),
     listTasksByIssue: vi.fn(async () => []),
     listChildIssues: vi.fn(async () => ({ issues: [] })),
@@ -272,12 +272,12 @@ describe("IssuePeekHost", () => {
 
   // The address the issue page settles on, so opening it navigates once.
   it("links to the full page by identifier once the issue is loaded", () => {
-    qc.setQueryData(issueKeys.detail("ws-1", "i-3"), { id: "i-3", identifier: "MUL-3" } as Issue);
+    qc.setQueryData(issueKeys.detail("ws-1", "i-3"), { id: "i-3", identifier: "ZOPN-3" } as Issue);
     renderHost();
     openCard("i-3");
     expect(screen.getByRole("link", { name: "Open full page" })).toHaveAttribute(
       "href",
-      "/acme/issues/MUL-3",
+      "/acme/issues/ZOPN-3",
     );
   });
 
@@ -521,7 +521,7 @@ describe("IssuePeekHost adjacent prefetch", () => {
 
     // Step to i-3: its prevId (i-2) is not yet cached, and its nextId (i-4) warms first.
     // Pre-seed i-2 as already warm (as if IssueDetail loaded it) to verify no duplicate fetch.
-    qc.setQueryData(issueKeys.detail("ws-1", "i-2"), { id: "i-2", identifier: "MUL-i-2" } as Issue);
+    qc.setQueryData(issueKeys.detail("ws-1", "i-2"), { id: "i-2", identifier: "ZOPN-i-2" } as Issue);
     qc.setQueryData(issueKeys.timeline("i-2"), []);
     qc.setQueryData(issueKeys.tasks("i-2"), []);
     qc.setQueryData(issueKeys.children("ws-1", "i-2"), []);

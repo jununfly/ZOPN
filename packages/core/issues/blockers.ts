@@ -7,7 +7,7 @@ import { issueKeys } from "./queries";
  * section reads the edge, is awaited, so the picker closes showing the saved
  * edge. Every other issue query (lists, board, table, the other end of the
  * edge) refetches in the background: awaiting them held the picker open for
- * seconds on a busy workspace (MUL-10169).
+ * seconds on a busy workspace (ZOPN-10169).
  */
 function refreshAfterBlockerWrite(qc: QueryClient, wsId: string, issueId: string): Promise<void> {
   const detailKey = issueKeys.detail(wsId, issueId);

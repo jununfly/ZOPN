@@ -150,10 +150,10 @@ func TestVCSWebhook_ForgejoMirrorsAndCloses(t *testing.T) {
 	}
 }
 
-// A bare body mention ("Related MUL-X", no closing keyword, not in title or
+// A bare body mention ("Related ZOPN-X", no closing keyword, not in title or
 // branch) claims nothing, so it must not link at all: it neither shows as a
 // working PR nor blocks a genuine Closes sibling from completing the issue.
-// Mirrors the GitHub claim rule (MUL-3739, MUL-7072).
+// Mirrors the GitHub claim rule (ZOPN-3739, ZOPN-7072).
 func TestVCSWebhook_BareBodyMentionIsNotLinked(t *testing.T) {
 	ctx := context.Background()
 	box := withVCSBox(t)
@@ -353,7 +353,7 @@ func TestDeleteIssue_VCSLinkCleanupIsWorkspaceScoped(t *testing.T) {
 }
 
 // A PR linked while open stays linked when its merge event no longer names the
-// issue, and that merge moves the issue: the keyword only links (MUL-7726).
+// issue, and that merge moves the issue: the keyword only links (ZOPN-7726).
 func TestVCSWebhook_MergeMovesIssueLinkedEarlier(t *testing.T) {
 	ctx := context.Background()
 	box := withVCSBox(t)

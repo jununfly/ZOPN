@@ -13,7 +13,7 @@ import (
 	"testing"
 )
 
-// MUL-9132: the registration probe must reach Hermes through `acp --version`.
+// ZOPN-9132: the registration probe must reach Hermes through `acp --version`.
 // The root `hermes --version` checks GitHub for updates; on a slow network that
 // outlasted the probe timeout every round and left a partial git pack behind
 // each time.

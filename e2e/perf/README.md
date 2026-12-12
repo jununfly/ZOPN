@@ -1,7 +1,7 @@
 # UI performance scenarios
 
 The comment-typing scenario models a long issue thread while three agent runs
-stream progress. It exists because of MUL-7227, where a summary animation
+stream progress. It exists because of ZOPN-7227, where a summary animation
 replaced a DOM node per streamed message and typing a comment slowed to a crawl.
 Component tests could not see it — they run in jsdom, which has no style
 recalculation, no layout and no main-thread contention.
@@ -85,7 +85,7 @@ success, on failure and on cancellation.
 The ordinary e2e suite ignores this directory; it needs a production build and
 a machine that is not busy doing anything else.
 
-The image-heavy thread scenario (MUL-8182) types a comment while a long thread
+The image-heavy thread scenario (ZOPN-8182) types a comment while a long thread
 of large screenshots loads in the viewport. Image responses are held until the
 first keystroke, so fetching, decoding and laying out the images all land in
 the measured window, which runs with the CPU throttled 4× — a fast workstation
@@ -209,7 +209,7 @@ the run. A full run takes about four minutes, two of which are the frozen
 
 ## Core paths: big issues and Inbox switching
 
-`core-paths.spec.ts` is the benchmark the performance work (MUL-9539) is
+`core-paths.spec.ts` is the benchmark the performance work (ZOPN-9539) is
 judged by. It measures the two paths people report as slow, on the production
 UI against a real local API, with a seeded "large workspace":
 
@@ -276,7 +276,7 @@ scenarios, because a GitHub runner has no local API to run them against.
 
 `desktop-tabs.spec.ts` measures what only Desktop has, in the real Electron
 app (production renderer from `electron-vite build`) on the core-path
-dataset (MUL-9609). Desktop mounts one tab at a time, so a tab switch
+dataset (ZOPN-9609). Desktop mounts one tab at a time, so a tab switch
 unmounts the outgoing page and mounts the incoming one from the Query cache.
 
 - **tabs**: open six tabs (issue list, Inbox, the `large` issue read down to
@@ -312,7 +312,7 @@ The renderer bundle is not minified, so profiles carry real function names.
 ## Core paths on Desktop, idle CPU and memory growth
 
 The same core paths run in the Electron app, plus two scenarios only Desktop
-has (MUL-9612). `scripts/perf-desktop.mjs` builds Desktop for production
+has (ZOPN-9612). `scripts/perf-desktop.mjs` builds Desktop for production
 against the environment's API, starts that build with a DevTools port, runs
 the specs over CDP with `PERF_PLATFORM=desktop`, and stops the app:
 
@@ -365,7 +365,7 @@ throttles a hidden window, so `desktop-idle` fails rather than report one.
 `--attach` measures the development Desktop of `make up C=desktop
 ARGS="--cdp"` instead and leaves it running. Its React is the development
 build: slower, and it records profiling data, so use it only for problems
-that exist only there, such as the User Timing leak of MUL-8781:
+that exist only there, such as the User Timing leak of ZOPN-8781:
 
 ```bash
 make up C=api,desktop ARGS="--ephemeral --cdp"
@@ -387,7 +387,7 @@ PERF_SCENARIO=inbox-heap PLAYWRIGHT_BASE_URL=http://localhost:3000 \
   make env-exec ARGS="-- pnpm exec playwright test --config=playwright.perf.config.ts inbox-heap.spec.ts"
 ```
 
-MUL-9634 found this way that every editor's Markdown tokenizers stayed on the
+ZOPN-9634 found this way that every editor's Markdown tokenizers stayed on the
 global `marked`, with the unmounted issue behind them: ~1,000 DOM nodes per
 switch, until each editor got its own instance.
 
@@ -397,7 +397,7 @@ switch, until each editor got its own instance.
 from the sidebar Inbox and measures the time from the pointer press to the
 reply being mounted and on screen, plus long tasks and how many comment bodies
 mounted on the way. It runs against production builds and an isolated local
-API, as the issue-history scenario does (MUL-9538).
+API, as the issue-history scenario does (ZOPN-9538).
 
 The first run seeds a deterministic issue shaped like GitHub #10775: 49
 comments (18 replies, agent reports with tables and code), 72 runs, 24
@@ -430,7 +430,7 @@ by the `bench:click` and `bench:visible` user-timing marks.
 
 The report holds per-target medians. Budgets on those medians are enforced
 only when set: `PERF_BUDGET_WARM_MS`, `PERF_BUDGET_WARM_LONGEST_TASK_MS`,
-`PERF_BUDGET_COLD_MS` and `PERF_BUDGET_COLD_LONGEST_TASK_MS`. The MUL-9538
+`PERF_BUDGET_COLD_MS` and `PERF_BUDGET_COLD_LONGEST_TASK_MS`. The ZOPN-9538
 targets are 100, 50, 300 and none. Machine load moves these numbers, and the
 report records it, so compare builds from one alternating run, not across
 runs.
@@ -439,7 +439,7 @@ runs.
 
 `scripts/web-nav-timing.mjs` times a hover-then-click navigation under added
 latency, from the click to the target content on screen, with each request
-and each frame's page state relative to the click (MUL-9796). By default it
+and each frame's page state relative to the click (ZOPN-9796). By default it
 opens a doc; `--from`, `--link` and `--until` time any other link.
 `make web-prod` serves the environment's web port from a production build for
 the length of one command, then starts the dev server again:
@@ -452,7 +452,7 @@ make destroy ARGS="--yes"
 ```
 
 Judge navigation on the production build. `next dev` does not prefetch routes
-on hover and serves every module unbundled: MUL-9781 measured "open a doc" at
+on hover and serves every module unbundled: ZOPN-9781 measured "open a doc" at
 0.66 s there, and only the production build showed the doc page's JS chunk
 waiting on the route's RSC payload. The build is same-origin and must use the
 environment's own web port, because the API accepts realtime WebSockets only
@@ -461,7 +461,7 @@ from `FRONTEND_ORIGIN`; the header of `scripts/web-prod.mjs` has the rest.
 ## When to run the typing scenarios
 
 Nothing runs this automatically. The routine guard is the component test from
-#8260, which pins the exact failure mode behind MUL-7227 — a streamed message
+#8260, which pins the exact failure mode behind ZOPN-7227 — a streamed message
 replacing the summary's DOM node — and runs with the normal suite.
 
 Run the comparison yourself, or through the **UI performance report** workflow

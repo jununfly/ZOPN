@@ -17,7 +17,7 @@ func TestPluginRateLimitIsPerCredentialAndUsesStableProblem(t *testing.T) {
 	handler := PluginRateLimit(rdb, 1, time.Minute)(okHandler)
 
 	call := func(token string) *httptest.ResponseRecorder {
-		request := httptest.NewRequest(http.MethodGet, "/v1/issues/MUL-1", nil)
+		request := httptest.NewRequest(http.MethodGet, "/v1/issues/ZOPN-1", nil)
 		request.Header.Set("Authorization", "Bearer "+token)
 		response := httptest.NewRecorder()
 		handler.ServeHTTP(response, request)
@@ -42,7 +42,7 @@ func TestPluginRateLimitIsPerCredentialAndUsesStableProblem(t *testing.T) {
 		t.Fatalf("different credential shared budget: status=%d", response.Code)
 	}
 
-	keys, err := rdb.Keys(context.Background(), "mul:ratelimit:plugin:*").Result()
+	keys, err := rdb.Keys(context.Background(), "zopn:ratelimit:plugin:*").Result()
 	if err != nil {
 		t.Fatalf("list limiter keys: %v", err)
 	}

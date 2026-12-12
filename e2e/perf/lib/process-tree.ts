@@ -1,5 +1,5 @@
 /**
- * CPU and memory of the Desktop app, sampled from outside the app (MUL-9612).
+ * CPU and memory of the Desktop app, sampled from outside the app (ZOPN-9612).
  *
  * `ps` reports every process's cumulative CPU time and resident set size; the
  * app is the Electron main process and its descendants. CPU % is the CPU time

@@ -11,7 +11,7 @@ import (
 )
 
 // TestClaimTaskByRuntime_LegacySkillRedirectFollowsTheCapability covers the
-// wiring the two end-to-end tests leave out (MUL-6986).
+// wiring the two end-to-end tests leave out (ZOPN-6986).
 //
 // The service test drives the decision by passing a bool straight in, and the
 // brief test hand-builds a skill set. Both ends were covered while the middle —

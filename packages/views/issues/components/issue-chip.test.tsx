@@ -58,13 +58,13 @@ describe("IssueChip", () => {
           data: [
             {
               id: "issue-1",
-              identifier: "MUL-3405",
+              identifier: "ZOPN-3405",
               title: "A very long issue title that should stay inside a narrow chat bubble",
               status: "todo",
             },
             {
               id: "issue-2",
-              identifier: "MUL-6956",
+              identifier: "ZOPN-6956",
               title: "Custom status color in Chat",
               status: "awaiting_response",
               status_category: "started",
@@ -80,11 +80,11 @@ describe("IssueChip", () => {
     render(
       <IssueChip
         issueId="missing-issue"
-        fallbackLabel="MUL-999999999999999999999999999999999"
+        fallbackLabel="ZOPN-999999999999999999999999999999999"
       />,
     );
 
-    expect(screen.getByText("MUL-999999999999999999999999999999999"))
+    expect(screen.getByText("ZOPN-999999999999999999999999999999999"))
       .toHaveClass("min-w-0", "truncate");
   });
 

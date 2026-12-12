@@ -228,7 +228,7 @@ test("Inbox landing survives a comment that arrives while it is still aligning",
     await api.seedCommentNotification(issue.id, targetId, title);
 
     await page.goto(`/${slug}/inbox`);
-    // A realtime comment re-renders the timeline mid-landing. Before MUL-9068
+    // A realtime comment re-renders the timeline mid-landing. Before ZOPN-9068
     // that cancelled the alignment for good, or aligned a replaced row that
     // measured as zero and scrolled the detail back to the top.
     for (const delay of [0, 120, 240, 360]) {
@@ -257,11 +257,11 @@ test("a notification under a long description lands on its reply, and again from
   try {
     const slug = await loginAsDefault(page);
     const title = "Landing below a long description";
-    // MUL-9492: the description alone is several viewports tall, so the
+    // ZOPN-9492: the description alone is several viewports tall, so the
     // timeline starts far below the fold and Virtuoso has measured nothing yet.
     const description = Array.from({ length: 7 }, (_, i) => [
       `## Section ${i}`,
-      `Opening paragraph ${i}, see [MUL-${9000 + i}](mention://issue/01a1e252-c081-7b00-b653-${String(100000000000 + i)}). ${"The description runs long. ".repeat(4)}`,
+      `Opening paragraph ${i}, see [ZOPN-${9000 + i}](mention://issue/01a1e252-c081-7b00-b653-${String(100000000000 + i)}). ${"The description runs long. ".repeat(4)}`,
       ...Array.from({ length: 6 }, (_, j) => `- Point ${i}.${j}: ${"a clause that wraps. ".repeat(3)}`),
       ["| Term | Value | Notes |", "|---|---|---|", ...Array.from({ length: 4 }, (_, j) => `| Row ${j} | ${j * 25}% | ${"A table cell that wraps. ".repeat(3)} |`)].join("\n"),
     ].join("\n\n")).join("\n\n");

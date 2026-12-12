@@ -1,5 +1,5 @@
 /**
- * A guest (MUL-9420) sees only the projects in its `project_ids`, cannot edit
+ * A guest (ZOPN-9420) sees only the projects in its `project_ids`, cannot edit
  * issue properties or run agents, and takes no seat.
  */
 export type MemberRole = "owner" | "admin" | "member" | "guest";

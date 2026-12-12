@@ -24,11 +24,11 @@ import (
 // briefing itself does not trigger, and the pasted syntax round-trips
 // through util.ParseMentions. The protocol text refers to that format.
 //
-// Responsibility 5 is the single statement of the no_action rule (MUL-6984).
+// Responsibility 5 is the single statement of the no_action rule (ZOPN-6984).
 // The runtime brief's workflow step 4 and ## Output, and the per-turn reply
 // imperative, carry only the EXCEPTION to their own instruction and point
 // back here; before that split the rule existed in four copies that had
-// already drifted on the MUL-6622 failure fallback. When the rule changes,
+// already drifted on the ZOPN-6622 failure fallback. When the rule changes,
 // it changes here. Do not restate it on another surface, and do not say so
 // inside the text: this const is sent to the model on every leader turn, so
 // a note addressed to maintainers is tokens the leader pays for and cannot
@@ -100,7 +100,7 @@ Your responsibilities, in order:
 // leader was woken on is assigned to THIS squad. Only then does the leader own
 // the parent's status arc.
 //
-// Since MUL-6417 the runtime brief has no grant routing that consumes this
+// Since ZOPN-6417 the runtime brief has no grant routing that consumes this
 // section by name: the unified workflow writes status as the work changes it
 // (in_progress when a turn starts advancing the issue's ask, the reached
 // state at turn end), and the leader's only brief-side special case is that a
@@ -126,7 +126,7 @@ const squadParentStatusOwned = `6. **Own the parent issue status.** This issue i
 
 // leaderWorkflow says whether an owning leader's issue follows a project
 // workflow that came with the claim, and whether the daemon's runtime brief
-// still states the built-in in_progress / in_review rules (MUL-8145).
+// still states the built-in in_progress / in_review rules (ZOPN-8145).
 type leaderWorkflow int
 
 const (
@@ -135,7 +135,7 @@ const (
 	// [Project workflow] and states no built-in moves.
 	leaderWorkflowCurrentDaemon
 	// leaderWorkflowStatusMap: [Project workflow] is a status map with no
-	// per-step commands; the runtime brief states its rules (MUL-9913).
+	// per-step commands; the runtime brief states its rules (ZOPN-9913).
 	leaderWorkflowStatusMap
 	// leaderWorkflowLegacyDaemon: the runtime brief still says to set
 	// in_progress first and in_review on delivery, so responsibility 6 has
@@ -155,7 +155,7 @@ const squadParentStatusStepMoved = `6. **Leave the parent issue's status unchang
    a member can review the current state and explicitly rerun the work.`
 
 // squadParentStatusOwnedInWorkflow is responsibility 6 for an owning leader
-// whose issue follows a project workflow that came with the claim (MUL-8145).
+// whose issue follows a project workflow that came with the claim (ZOPN-8145).
 // The workflow may list neither in_progress nor in_review — the server rejects
 // a status outside it — and entering a step with a handler reassigns the
 // issue, so squadParentStatusOwned's "move to in_progress, then in_review"
@@ -201,7 +201,7 @@ const squadParentStatusWorkflowOverridesRuntime = `
    delivery.`
 
 // squadParentStatusNotOwned is responsibility 6 for every other leader path:
-// an @squad mention on an issue owned by someone else (MUL-3724), and
+// an @squad mention on an issue owned by someone else (ZOPN-3724), and
 // quick-create, where no issue exists yet on this turn. Granting status
 // ownership there would let a squad that was merely pulled in to answer a
 // question push another assignee's in-flight issue to in_review.
@@ -310,7 +310,7 @@ func squadOperatingProtocolFor(ownsIssueStatus bool, workflow leaderWorkflow) st
 //
 // workflow says whether the claim carries a [Project workflow] block for the
 // issue; an owning leader then moves the parent with that block's commands
-// instead of in_progress / in_review (MUL-8145).
+// instead of in_progress / in_review (ZOPN-8145).
 //
 // Archived agent members are skipped — there's no point asking the leader
 // to delegate to a retired agent. Members whose underlying record can't be

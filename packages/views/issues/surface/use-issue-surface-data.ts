@@ -56,14 +56,14 @@ const EMPTY_PROJECTS: Project[] = [];
  * These rules live HERE rather than privately inside GanttView so the header
  * chip can narrow the same set the canvas draws. A view that filters its own
  * rows in secret is exactly how the chip's count drifted from the list in the
- * first place (MUL-4884); duplicating the rules in both places would just
+ * first place (ZOPN-4884); duplicating the rules in both places would just
  * reintroduce the drift with extra steps.
  */
 function ganttCanvasRows(issues: Issue[], showCompleted: boolean): Issue[] {
   const dated = issues.filter((i) => i.start_date || i.due_date);
   if (showCompleted) return dated;
   // By CATEGORY: a custom status in done/cancelled is completed work, and
-  // "show completed" has to hide it too. (MUL-6243)
+  // "show completed" has to hide it too. (ZOPN-6243)
   return dated.filter((i) => !issueBehavesAsAny(i, ["done", "closed"]));
 }
 
@@ -421,7 +421,7 @@ export function useIssueSurfaceData({
 
   const catalog = useIssueStatuses(wsId);
   // Columns follow the project's workflow, or Default outside a project.
-  // (MUL-7420)
+  // (ZOPN-7420)
   const statusNegated = negatedFilters.includes("status");
   const columnStatus = useMemo(
     () => statusColumnFilter(statusFilters, statusNegated, advancedFilter, hiddenStatusKeys),

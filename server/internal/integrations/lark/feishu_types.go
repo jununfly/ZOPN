@@ -11,7 +11,7 @@ import (
 // feishuChannel translates that into a channel.InboundMessage for the
 // channel-agnostic engine.Router, and the feishu resolvers / OutcomeReplier
 // translate back at the adapter boundary. (Formerly defined on dispatcher.go,
-// which the MUL-3620 Router cutover removed.)
+// which the ZOPN-3620 Router cutover removed.)
 
 // ContextMedia is collected only from a message rendered into this turn.
 // Occurrences lets repeated explicit source positions share one attachment.
@@ -117,7 +117,7 @@ type DispatchResult struct {
 	TaskID         pgtype.UUID
 	IssueID        pgtype.UUID
 	IssueNumber    int32
-	// IssueIdentifier is the workspace-qualified key ("MUL-42") for the
+	// IssueIdentifier is the workspace-qualified key ("ZOPN-42") for the
 	// created issue, used verbatim in the confirmation message.
 	IssueIdentifier string
 	// IssueWorkspaceSlug is the workspace route segment used in deep links.

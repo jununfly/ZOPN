@@ -5,7 +5,7 @@ import { StepWelcome } from "./step-welcome";
 
 // The welcome illustration's mock cards carry issue statuses, and the status
 // label used to come from `STATUS_CONFIG.label` — the server's English seed —
-// while every other string on the screen went through `useT` (MUL-6850). A
+// while every other string on the screen went through `useT` (ZOPN-6850). A
 // non-English member met the product on a line that read half in each
 // language. These assert against the REAL locale bundles, so a regression that
 // re-introduces the English seed fails here rather than in a screenshot.

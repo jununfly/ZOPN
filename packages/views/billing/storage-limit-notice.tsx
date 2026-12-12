@@ -35,7 +35,7 @@ type UpgradeKind = "upgrade_pro" | "upgrade_business" | "manage" | "view_plans";
 type UpgradeAction = { kind: UpgradeKind; href: string };
 
 /**
- * What an admin can do about a full workspace (MUL-9489). Storage grows with
+ * What an admin can do about a full workspace (ZOPN-9489). Storage grows with
  * seats, so a Business workspace adds seats in billing; a lower plan upgrades.
  * Members, and anyone outside a workspace, get no action: they ask an admin.
  */

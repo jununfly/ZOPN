@@ -258,7 +258,7 @@ type CreateDocCommentTaskParams struct {
 	TriggerEvidenceRefID pgtype.UUID `json:"trigger_evidence_ref_id"`
 }
 
-// Agent runs started from doc discussions (MUL-9933). A run records the doc,
+// Agent runs started from doc discussions (ZOPN-9933). A run records the doc,
 // the discussion's first comment (doc_thread_id) and the comment that
 // triggered it (doc_comment_id); the doc-scoped task context JSON carries the
 // workspace so events still resolve after the doc is gone.

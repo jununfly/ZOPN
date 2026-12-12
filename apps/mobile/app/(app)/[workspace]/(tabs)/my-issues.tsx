@@ -2,7 +2,7 @@
  * "My Issues" tab. Three scopes — assigned / created / agents — mirroring
  * web's `packages/views/my-issues/components/my-issues-page.tsx:48-65`. The
  * `agents` scope label is "Agents and Squads" because the backend predicate
- * (`involves_user_id`, MUL-2397) surfaces both the user's owned agents and
+ * (`involves_user_id`, ZOPN-2397) surfaces both the user's owned agents and
  * squads they're involved in (member / leader / has an owned agent inside).
  *
  * Issues are grouped by concrete status key; empty sections are omitted.
@@ -49,7 +49,7 @@ import { THEME } from "@/lib/theme";
 // must fit in 343pt usable space, so the agents scope renders "Agents" — the
 // full "Agents and Squads" label (~135pt) blows past safe limits and breaks
 // under Dynamic Type. Semantics unchanged: same backend predicate
-// (`involves_user_id`, MUL-2397) covers owned agents + related squads; the
+// (`involves_user_id`, ZOPN-2397) covers owned agents + related squads; the
 // empty state copy still says "agents or squads".
 const SCOPES: MyIssuesScope[] = ["assigned", "created", "agents"];
 

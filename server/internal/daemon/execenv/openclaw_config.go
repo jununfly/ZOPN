@@ -1270,7 +1270,7 @@ func openclawOutputComplete(args []string) agent.OutputComplete {
 //
 // When the CLI is a batch shim that exits non-zero and says nothing at all,
 // openclawShimDiagnostic adds the interpreter-resolution detail that a bare
-// `exit status 1` hides (MUL-5422 / #6061). Real stderr always wins — the
+// `exit status 1` hides (ZOPN-5422 / #6061). Real stderr always wins — the
 // diagnostic is a fallback for the silent case, not a replacement.
 //
 // Attribution order matters. openclawCLITimeout kills the child via
@@ -1287,7 +1287,7 @@ func openclawOutputComplete(args []string) agent.OutputComplete {
 func execOpenclawCLI(ctx context.Context, bin string, args ...string) (string, error) {
 	// agent.RunCollectQuiet, not cmd.Output(): this package owns the pipes and
 	// the process tree, which is what makes the deadline above enforceable at all
-	// (MUL-5467 — see openclawCLITimeout). The per-subcommand rule from
+	// (ZOPN-5467 — see openclawCLITimeout). The per-subcommand rule from
 	// openclawOutputComplete additionally lets a CLI that prints its answer and
 	// then refuses to exit be treated as finished, so `openclaw config file` no
 	// longer has to reach the deadline to be useful.

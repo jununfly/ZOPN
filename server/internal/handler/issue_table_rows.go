@@ -522,7 +522,7 @@ SELECT i.id, i.workspace_id, i.title, i.description, i.status, i.priority,
 	}
 	labelsByIssue := baseHandler.labelsByIssue(r.Context(), compiled.workspaceID, issueIDs)
 	// One Resolver and one originals read for the page — see
-	// newStatusCategoryFiller. (MUL-6243, MUL-7349)
+	// newStatusCategoryFiller. (ZOPN-6243, ZOPN-7349)
 	fillTableRow := baseHandler.newStatusCategoryFiller(r.Context(), compiled.workspaceID, compiled.hidden, originals, blockerPageIDs...)
 	responseRows := make([]issueTableRowResponse, len(scanned))
 	for index, row := range scanned {

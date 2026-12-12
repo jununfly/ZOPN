@@ -34,7 +34,7 @@ const TARGET_CATEGORIES: { category: IssueStatusCategory; builtIns: string[] }[]
 ];
 
 /**
- * "After PRs merge, move the issue to" (MUL-7726): the one PR merge rule,
+ * "After PRs merge, move the issue to" (ZOPN-7726): the one PR merge rule,
  * shared by GitHub and self-hosted providers. It lives on the Code page with
  * the other pull request rules and only affects merges from now on.
  */

@@ -1,5 +1,5 @@
 -- =====================
--- PR auto-complete (MUL-7429)
+-- PR auto-complete (ZOPN-7429)
 -- =====================
 
 -- name: GetIssuePRAutoCompleteDisabled :one

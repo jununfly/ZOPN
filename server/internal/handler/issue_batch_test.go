@@ -186,7 +186,7 @@ func deleteTestIssue(t *testing.T, id string) {
 	testHandler.DeleteIssue(w, req)
 }
 
-// --- MUL-4155: batch cross-stage child-done aggregation ---
+// --- ZOPN-4155: batch cross-stage child-done aggregation ---
 //
 // A single batch that finishes sub-issues spanning multiple stages must
 // evaluate the parent stage barrier ONCE against the batch's final committed
@@ -285,7 +285,7 @@ func batchSetStatus(t *testing.T, ids []string, status string) {
 	}
 }
 
-// TestBatchChildDoneCrossStage_OneWake is the MUL-4155 core. A single batch
+// TestBatchChildDoneCrossStage_OneWake is the ZOPN-4155 core. A single batch
 // that finishes children across two stages must wake the parent once, from
 // the final state: every sub-issue closed, never a stale "Stage 2 is next",
 // regardless of id order.

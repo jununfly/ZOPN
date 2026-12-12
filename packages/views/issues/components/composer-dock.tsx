@@ -44,7 +44,7 @@ export function ComposerDock({
 }
 
 /**
- * Jump to latest (MUL-8324, MUL-8951): a round button at the dock's right
+ * Jump to latest (ZOPN-8324, ZOPN-8951): a round button at the dock's right
  * edge, counting the comments that arrived while the reader was away. Its
  * name says the rest, in the tooltip.
  */

@@ -24,13 +24,13 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// PR merge automation (MUL-7429, MUL-7726).
+// PR merge automation (ZOPN-7429, ZOPN-7726).
 //
 // The whole rule, as users see it:
 //
 //   - A PR whose title or branch name carries an issue identifier is linked to
 //     that issue, and so is one whose title or body puts it after a closing
-//     keyword ("Closes MUL-1"). A member can also link or remove a PR by hand.
+//     keyword ("Closes ZOPN-1"). A member can also link or remove a PR by hand.
 //     The keyword only links; it has no say in what the merge does.
 //   - The workspace picks what a merge does: move the issue to one status (Done
 //     by default, or any started or done status, custom ones included) or leave
@@ -59,7 +59,7 @@ const (
 )
 
 // Workspace settings keys. pr_auto_complete_enabled is the switch desktop
-// clients before MUL-7726 still show and write; prMergeStatusFromSettings
+// clients before ZOPN-7726 still show and write; prMergeStatusFromSettings
 // reads it when pr_merge_status is absent, and reconcilePRMergeSettings keeps
 // the two in step on every write.
 const (
@@ -99,7 +99,7 @@ func prMergeStatusSetting(ws db.Workspace) string {
 
 // prMergeStatusFromSettings is prMergeStatusSetting on decoded settings.
 // Without pr_merge_status it follows the retired switch (a pod or client from
-// before MUL-7726 may have written only that): off means none, else Done.
+// before ZOPN-7726 may have written only that): off means none, else Done.
 func prMergeStatusFromSettings(s map[string]any) string {
 	raw, ok := s[prMergeStatusKey]
 	if !ok || raw == nil {
@@ -119,7 +119,7 @@ func prMergeStatusFromSettings(s map[string]any) string {
 }
 
 // prAutoCompleteLegacyOn reads the retired switch the way releases before
-// MUL-7726 did: absent means on, anything but a boolean means off.
+// ZOPN-7726 did: absent means on, anything but a boolean means off.
 func prAutoCompleteLegacyOn(s map[string]any) bool {
 	raw, ok := s[prAutoCompleteLegacyKey]
 	if !ok || raw == nil {
@@ -130,7 +130,7 @@ func prAutoCompleteLegacyOn(s map[string]any) bool {
 }
 
 // reconcilePRMergeSettings adjusts a settings write so desktop clients from
-// before MUL-7726 keep working. Those clients show and flip only the retired
+// before ZOPN-7726 keep working. Those clients show and flip only the retired
 // switch, and send back the rest of the settings they hold. A flip of that
 // switch becomes a choice here (off → none, on → Done). Every write then
 // mirrors the switch from the effective choice, so an old client shows it
@@ -317,7 +317,7 @@ func (h *Handler) maybeAutoCompleteIssue(ctx context.Context, workspaceID, issue
 		"creator_id":     uuidToString(issue.CreatorID),
 		"source":         "pr_automation",
 		"pull_requests":  prNumberList(d.PRs),
-		// Moving out of cancelled clears a duplicate mark (MUL-7349); carry
+		// Moving out of cancelled clears a duplicate mark (ZOPN-7349); carry
 		// both ends so the activity log and clients see the mark go.
 		"duplicate_of_issue_id":      liveDuplicateMark(updated.Status, updated.DuplicateOfIssueID),
 		"prev_duplicate_of_issue_id": liveDuplicateMark(issue.Status, issue.DuplicateOfIssueID),

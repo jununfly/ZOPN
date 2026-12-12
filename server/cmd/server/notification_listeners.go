@@ -64,13 +64,13 @@ var parentBubbleNotifTypes = map[string]bool{
 }
 
 // delegatedAlwaysNotifTypes are the events a DELEGATED subscriber (reason=
-// 'delegated' — an agent created this issue on their behalf, MUL-5483) receives
+// 'delegated' — an agent created this issue on their behalf, ZOPN-5483) receives
 // unconditionally: they are addressed at the human directly, carry the agent's
 // result, or are exceptions that stall the work until a human looks.
 //
 // new_comment is here because an agent posts its result as a comment: muting
 // status changes must not leave the human with no signal that the work they
-// started was answered (MUL-9314). The inbox keeps one row per issue, so a
+// started was answered (ZOPN-9314). The inbox keeps one row per issue, so a
 // comment lands on the row a handoff would light anyway.
 //
 // An agent that cannot proceed reaches the human as a blocked status change,
@@ -86,9 +86,9 @@ var delegatedAlwaysNotifTypes = map[string]bool{
 // issueStatusIsHandoff reports whether ARRIVING on this status hands the issue
 // back to a human. It is the one predicate behind both the delegated-subscriber
 // tier and the stale task_failed dismissal, which used to be two hand-kept
-// allowlists that drifted apart (MUL-7379).
+// allowlists that drifted apart (ZOPN-7379).
 //
-// It decides on LIFECYCLE plus one exact key, the split MUL-7364 established:
+// It decides on LIFECYCLE plus one exact key, the split ZOPN-7364 established:
 //
 //   - done / closed are terminal, so arriving there always ends someone's wait;
 //   - started is a handoff EXCEPT on the fixed in_progress key. in_progress is
@@ -101,16 +101,16 @@ var delegatedAlwaysNotifTypes = map[string]bool{
 // That makes a CUSTOM started status a handoff. This is deliberate. A workspace
 // does not mint "Awaiting Response" or "Code Review" to describe an agent
 // typing; it mints one to mark the point where a person has to look. Before
-// MUL-7240 those statuses carried the in_review/blocked category and notified
+// ZOPN-7240 those statuses carried the in_review/blocked category and notified
 // for that reason; collapsing to four categories silently stopped them, which
 // is the regression this restores. A custom status that really is an
 // in_progress synonym now notifies where it did not — an accepted cost, since a
 // missed handoff strands the issue while a spare inbox row costs one dismissal.
 //
 // Triage never reaches this predicate: it is not a status but a column of its
-// own (MUL-7213), so an entry waiting in Triage carries whatever status the
+// own (ZOPN-7213), so an entry waiting in Triage carries whatever status the
 // triager has proposed and is answered on that. Suppressing notifications for
-// Triage entries is a separate rule and belongs to MUL-7219.
+// Triage entries is a separate rule and belongs to ZOPN-7219.
 //
 // The error is preserved rather than swallowed so each caller can choose its
 // own failure direction; built-ins answer without touching the catalog, so only
@@ -143,7 +143,7 @@ func issueStatusIsHandoff(
 // the signal a delegated watcher needs, and there is one per piece of real work.
 // An earlier cut suppressed those and synthesized a single "the whole batch
 // finished" roll-up from sibling state instead. That was both the wrong shape
-// (see the MUL-5483 thread) and redundant: the human is subscribed to the PARENT
+// (see the ZOPN-5483 thread) and redundant: the human is subscribed to the PARENT
 // as well, so when the agent moves the parent to in_review/done that transition
 // delivers here — which is the natural "the tree is done" signal. Deriving it
 // from children was reinventing a notification the platform already sends.
@@ -496,7 +496,7 @@ func notifyIssueAndParentSubscribers(
 	// (reason='creator', full delivery) while their agent filed the children
 	// (reason='delegated', reduced). Without this the tier suppresses nothing
 	// in the one case it exists for — an agent-built tree under a parent the
-	// human is watching (MUL-5483).
+	// human is watching (ZOPN-5483).
 	for id := range tierSuppressed {
 		parentExclude[id] = true
 	}
@@ -617,7 +617,7 @@ func notifyIssueSubscribers(
 
 	// Resolve the handoff question once for the whole subscriber list, rather
 	// than per row. A built-in key answers without a query, so the common path
-	// still performs no I/O. (MUL-7379)
+	// still performs no I/O. (ZOPN-7379)
 	//
 	// FAIL OPEN. A catalog read can only fail for a CUSTOM status, and the two
 	// outcomes are not symmetric: a spare inbox row costs one dismissal, while
@@ -729,13 +729,13 @@ func notifyDirect(
 // notifyDelegatedIssueCreated tells the human behind an agent-created issue
 // that it exists. The delegated tier otherwise stays silent until a handoff
 // status, which left a new top-level issue findable only from the comment of
-// the run that filed it (MUL-9314). It reads the delegated subscription the
+// the run that filed it (ZOPN-9314). It reads the delegated subscription the
 // subscriber listener wrote for this same event, and adds each recipient to
 // skip so the project fanout that follows does not notify them twice.
 //
 // A sub-issue under a parent the human already watches stays quiet: the parent
 // leads there, and an agent splitting work into many children is the noise
-// the delegated tier exists to suppress (MUL-5483).
+// the delegated tier exists to suppress (ZOPN-5483).
 func notifyDelegatedIssueCreated(
 	ctx context.Context,
 	queries *db.Queries,
@@ -1020,7 +1020,7 @@ func registerNotificationListeners(bus *events.Bus, queries *db.Queries) {
 			// blocked hands the issue to a human, but it hands over work that
 			// is still stuck, so the past failures remain worth triaging.
 			// Blocked is excluded by its exact key — a custom started status is
-			// a review gate, not a stall. (MUL-7379)
+			// a review gate, not a stall. (ZOPN-7379)
 			//
 			// FAIL CLOSED here, unlike delivery: hiding a failure notice on a
 			// guess is worse than leaving a stale one the user can dismiss.
@@ -1158,7 +1158,7 @@ func registerNotificationListeners(bus *events.Bus, queries *db.Queries) {
 			return
 		}
 
-		// Platform-authored system comments (MUL-2538 child-done parent
+		// Platform-authored system comments (ZOPN-2538 child-done parent
 		// notify) must NOT create inbox rows or parse mentions from their
 		// body — the comment is a controlled platform signal, not a human
 		// commenter. Mention parsing is the dangerous bit: if the body

@@ -32,7 +32,7 @@ function pageParam(matched: Parameters<typeof getDynamicParam>[0], key: string):
 }
 
 async function renderLink(filename: string) {
-  const href = paths.workspace("acme").issueDeliverable("MUL-1" as IssueRouteRef, filename);
+  const href = paths.workspace("acme").issueDeliverable("ZOPN-1" as IssueRouteRef, filename);
   const matched = matchRoute(href);
   if (!matched) throw new Error(`route did not match ${href}`);
   const params = { id: pageParam(matched, "id"), name: pageParam(matched, "name") };
@@ -63,6 +63,6 @@ describe("deliverable link page", () => {
     "100%.html",
   ])("opens the deliverable the link was built for: %s", async (filename) => {
     const props = await renderLink(filename);
-    expect(props).toEqual({ routeId: "MUL-1", deliverable: filename });
+    expect(props).toEqual({ routeId: "ZOPN-1", deliverable: filename });
   });
 });

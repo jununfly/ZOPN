@@ -69,7 +69,7 @@ func TestRunIssueUpdatePRAutoComplete(t *testing.T) {
 							t.Errorf("ordinary update body = %v", body)
 						}
 					}
-					_ = json.NewEncoder(w).Encode(map[string]any{"id": prAutoCompleteTestIssueID, "identifier": "MUL-8688", "title": "Multi PR work"})
+					_ = json.NewEncoder(w).Encode(map[string]any{"id": prAutoCompleteTestIssueID, "identifier": "ZOPN-8688", "title": "Multi PR work"})
 				case path + "/pr-auto-complete":
 					var body map[string]any
 					_ = json.NewDecoder(r.Body).Decode(&body)
@@ -146,7 +146,7 @@ func TestRunIssueCreatePRAutoComplete(t *testing.T) {
 					if r.Method != http.MethodPost || present != (tc.value != "") || (present && value != (tc.value == "off")) {
 						t.Errorf("create request = %s %v", r.Method, body)
 					}
-					_, _ = w.Write([]byte(`{"id":"` + prAutoCompleteTestIssueID + `","identifier":"MUL-8688","title":"Multi PR work"` + tc.echo + `}`))
+					_, _ = w.Write([]byte(`{"id":"` + prAutoCompleteTestIssueID + `","identifier":"ZOPN-8688","title":"Multi PR work"` + tc.echo + `}`))
 				case "/api/issues/" + prAutoCompleteTestIssueID + "/pr-auto-complete":
 					var body map[string]any
 					_ = json.NewDecoder(r.Body).Decode(&body)

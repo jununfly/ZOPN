@@ -85,7 +85,7 @@ type GetLastIssueStatusChangeRow struct {
 }
 
 // Who last changed an issue's status, and to what: names the mover when an
-// agent's status change is refused because the issue left its step (MUL-7420).
+// agent's status change is refused because the issue left its step (ZOPN-7420).
 func (q *Queries) GetLastIssueStatusChange(ctx context.Context, issueID pgtype.UUID) (GetLastIssueStatusChangeRow, error) {
 	row := q.db.QueryRow(ctx, getLastIssueStatusChange, issueID)
 	var i GetLastIssueStatusChangeRow
@@ -148,7 +148,7 @@ type ListActivitiesForIssueParams struct {
 // made a busy issue's timeline appear to stop at some point in the past with no
 // indication anything was missing. Activity is machine-paced (description
 // autosave, every agent run, status/assignee changes), so this was reachable in
-// normal use, not only on pathological issues (MUL-5492).
+// normal use, not only on pathological issues (ZOPN-5492).
 func (q *Queries) ListActivitiesForIssue(ctx context.Context, arg ListActivitiesForIssueParams) ([]ActivityLog, error) {
 	rows, err := q.db.Query(ctx, listActivitiesForIssue, arg.IssueID, arg.Limit)
 	if err != nil {

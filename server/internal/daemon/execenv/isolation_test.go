@@ -183,7 +183,7 @@ func TestPreparationHelperRoundTripsProjectResources(t *testing.T) {
 // dropped failed every task on the host for the whole window: removing
 // TaskContextForEnv.HandoffNote (#7626) left installed daemons sending an
 // untagged, non-omitempty `"HandoffNote": ""` and the helper answered
-// `json: unknown field "HandoffNote"` (MUL-7029).
+// `json: unknown field "HandoffNote"` (ZOPN-7029).
 func TestPreparationHelperAcceptsFieldsFromAnOlderParent(t *testing.T) {
 	logger := slog.New(slog.NewTextHandler(io.Discard, nil))
 	workDir := filepath.Join(t.TempDir(), "workdir")
@@ -377,7 +377,7 @@ func TestPrepareIsolatedKeepsTheClaimWithTheParent(t *testing.T) {
 		WorkspaceID:     workspaceID,
 		WorkspaceSlug:   "Readable Workspace",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	}
 	claim, err := ClaimEnvRoot(rootParams)
 	if err != nil {
@@ -390,7 +390,7 @@ func TestPrepareIsolatedKeepsTheClaimWithTheParent(t *testing.T) {
 		WorkspaceID:       workspaceID,
 		WorkspaceSlug:     "Readable Workspace",
 		TaskID:            taskID,
-		IssueIdentifier:   "MUL-6063",
+		IssueIdentifier:   "ZOPN-6063",
 		AgentName:         "Isolated",
 		EnvRootPreclaimed: true,
 		Task:              TaskContextForEnv{IssueID: taskID},

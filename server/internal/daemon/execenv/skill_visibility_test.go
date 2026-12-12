@@ -125,7 +125,7 @@ Hidden body.`,
 		{ChatSessionID: "c-1", AgentName: ctx.AgentName, AgentID: ctx.AgentID, AgentSkills: ctx.AgentSkills},
 	} {
 		out := buildMetaSkillContent("codex", kind)
-		// Listings carry the on-disk slug, not the display name (MUL-5529).
+		// Listings carry the on-disk slug, not the display name (ZOPN-5529).
 		if !strings.Contains(out, "visible-skill") {
 			t.Errorf("brief missing visible skill:\n%s", out)
 		}
@@ -281,7 +281,7 @@ Hidden body.`,
 		t.Fatalf("writeContextFiles failed: %v", err)
 	}
 
-	// The sidecar brief is gone (MUL-6984): nothing pointed at
+	// The sidecar brief is gone (ZOPN-6984): nothing pointed at
 	// .agent_context/issue_context.md, so it was a third copy of facts the
 	// runtime brief and per-turn message already carry. Prepare must not
 	// resurrect it — a workdir-local file no surface names is exactly how a

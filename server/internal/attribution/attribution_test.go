@@ -77,7 +77,7 @@ func TestClassifyComment_AutopilotRootedParentInheritsAccountableOnly(t *testing
 	// (ParentAccountable = human). Delegating from it must copy accountable down —
 	// keeping the chain root stable and precise — while leaving originator NULL so
 	// authorization is unchanged and a fail-closed workspace does not reject the
-	// fan-out (MUL-4302 §3.2).
+	// fan-out (ZOPN-4302 §3.2).
 	got := ClassifyComment(CommentFacts{
 		CommentID:         comment,
 		AuthorType:        "agent",
@@ -252,7 +252,7 @@ func TestClassifyDirect_AgentCreatedNoOriginIsUnattributed(t *testing.T) {
 
 func TestClassifyDirect_ActorOverridesCreator(t *testing.T) {
 	// A member directly assigned/promoted an issue someone else created: the
-	// acting member is accountable, ahead of the creator (MUL-4302 §4).
+	// acting member is accountable, ahead of the creator (ZOPN-4302 §4).
 	got := ClassifyDirect(DirectFacts{
 		IssueID:     issue,
 		CreatorType: "member",
@@ -293,7 +293,7 @@ func TestClassifyDirect_ActorOverridesAgentOriginInheritance(t *testing.T) {
 }
 
 func TestClassifyDirect_AgentCreateInheritsOriginAsDelegation(t *testing.T) {
-	// agent_create (an agent's ordinary `issue create`, MUL-4305) inherits the
+	// agent_create (an agent's ordinary `issue create`, ZOPN-4305) inherits the
 	// origin task's human exactly like quick_create.
 	got := ClassifyDirect(DirectFacts{
 		IssueID:          issue,
@@ -310,7 +310,7 @@ func TestClassifyDirect_AgentCreateInheritsOriginAsDelegation(t *testing.T) {
 	}
 }
 
-// TestAccountableMirrorsOriginatorInvariant is the MUL-4302 §11 acceptance check
+// TestAccountableMirrorsOriginatorInvariant is the ZOPN-4302 §11 acceptance check
 // at the classification layer: EVERY result the resolver produces must satisfy the
 // ONE-WAY invariant `originator (UserID) IS NOT NULL ⟹ accountable == originator`.
 // When UserID is NULL the two MAY diverge (owner_fallback names an accountable
@@ -318,7 +318,7 @@ func TestClassifyDirect_AgentCreateInheritsOriginAsDelegation(t *testing.T) {
 // valid-originator direction. finalizeAttribution centralizes this; the test
 // guards against a future Classify path forgetting to route through it.
 //
-// Since MUL-6951 trigger_owner is NOT in that divergent set — an armed autopilot
+// Since ZOPN-6951 trigger_owner is NOT in that divergent set — an armed autopilot
 // carries its trigger creator's authorization — so it is excluded from the
 // allow-list below and the check proves it populates the originator. rule_owner
 // stays divergent on purpose: it is a guess at who owns a rule, and must never
@@ -338,7 +338,7 @@ func TestAccountableMirrorsOriginatorInvariant(t *testing.T) {
 		Unattributed(EvidenceAutopilotRun, srcTask),
 		RuleOwner(human, ruleVer, EvidenceAutopilotRun, srcTask),         // divergent: accountable set, originator NULL
 		RuleOwner(pgtype.UUID{}, ruleVer, EvidenceAutopilotRun, srcTask), // no publisher → unattributed
-		TriggerOwner(human, EvidenceAutopilotRun, srcTask),               // originator = trigger owner (MUL-6951)
+		TriggerOwner(human, EvidenceAutopilotRun, srcTask),               // originator = trigger owner (ZOPN-6951)
 		TriggerOwner(pgtype.UUID{}, EvidenceAutopilotRun, srcTask),       // no owner → unattributed
 	}
 	for i, r := range results {
@@ -376,7 +376,7 @@ func TestDirectHumanRun(t *testing.T) {
 }
 
 func TestRuleOwner(t *testing.T) {
-	// The divergent case, and deliberately so (MUL-6951, Elon review): the rule
+	// The divergent case, and deliberately so (ZOPN-6951, Elon review): the rule
 	// publisher never armed anything, so it is accountable for audit but carries no
 	// authorization. A run that lands here fails the invoke gate closed.
 	got := RuleOwner(human, ruleVer, EvidenceAutopilotRun, issue)
@@ -407,7 +407,7 @@ func TestRuleOwner(t *testing.T) {
 }
 
 func TestTriggerOwner(t *testing.T) {
-	// MUL-4302 (Bohan) resolves the trigger's human; MUL-6951 makes the trigger
+	// ZOPN-4302 (Bohan) resolves the trigger's human; ZOPN-6951 makes the trigger
 	// CREATOR the run's ORIGINATOR, so a scheduled fire carries the same
 	// authorization their manual "run now" would.
 	got := TriggerOwner(human, EvidenceAutopilotRun, issue)

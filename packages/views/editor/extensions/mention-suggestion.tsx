@@ -89,7 +89,7 @@ export interface MentionItem {
    * The category that status behaves as, carried from the issue payload so the
    * list never has to resolve a custom key itself. Both the glyph and the
    * "closed / demoted" rules read this — comparing the raw key left a custom
-   * done status looking and ranking like active work. (MUL-6243)
+   * done status looking and ranking like active work. (ZOPN-6243)
    */
   statusCategory?: IssueStatusCategory;
   /** Project emoji/icon snapshot for ProjectIcon rendering */
@@ -869,7 +869,7 @@ export function createMentionSuggestion(
     const userId = useAuthStore.getState().user?.id ?? null;
     const myRole =
       members.find((m) => m.user_id === userId)?.role ?? null;
-    // A guest (MUL-9420) mentions people only: the server refuses agent and
+    // A guest (ZOPN-9420) mentions people only: the server refuses agent and
     // squad mentions from it, and it does not page the whole workspace.
     const guest = myRole === "guest";
 
@@ -987,7 +987,7 @@ export function createMentionSuggestion(
     allowedPrefixes: null,
     // Only open over an `@` the user actually typed. Tiptap matches on document
     // content alone, so without this a pasted, dropped, undone or server-loaded
-    // `@` opens the picker just as readily (MUL-5429).
+    // `@` opens the picker just as readily (ZOPN-5429).
     shouldShow: ({ editor, range, transaction }) =>
       isTriggerArmedAt(editor, range.from) &&
       isMentionBoundary(transaction.doc, range.from),

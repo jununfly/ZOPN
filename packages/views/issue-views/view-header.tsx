@@ -150,7 +150,7 @@ export function IssueViewHeader({
   const { t } = useT("issues");
   const reduceMotion = useReducedMotion();
   const wsId = useWorkspaceId();
-  // A guest (MUL-9420) cannot create issues.
+  // A guest (ZOPN-9420) cannot create issues.
   const guest = useIsGuest(wsId);
   const paths = useWorkspacePaths();
   const viewScope = viewScopeOf(base);

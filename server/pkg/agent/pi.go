@@ -1286,7 +1286,7 @@ func buildPiArgsFor(label, sessionPath string, opts ExecOptions, logger *slog.Lo
 	// SystemPrompt is intentionally not forwarded as --append-system-prompt:
 	// Pi loads the per-task AGENTS.md the daemon writes into the workdir, so
 	// inlining the same runtime brief would duplicate it on every turn.
-	// Pi 0.67.2 was verified by the MUL-5392 canary. For the author-reported
+	// Pi 0.67.2 was verified by the ZOPN-5392 canary. For the author-reported
 	// Pi 1.5.2 in-band evidence (GitHub #10713) and upstream contract, see
 	// providerNeedsInlineSystemPrompt's evidence ledger.
 	args = append(args, filterPiCustomArgs(opts.CustomArgs, logger)...)

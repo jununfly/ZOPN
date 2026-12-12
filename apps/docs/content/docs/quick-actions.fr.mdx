@@ -80,8 +80,8 @@ Gérez et exécutez vos actions rapides avec `zopn quick-action` :
 ```bash
 zopn quick-action list
 zopn quick-action create --name "Code Review" --agent Reviewer --prompt-file ./review.md
-zopn quick-action run "Code Review" MUL-123 --dry-run
-zopn quick-action run "Code Review" MUL-123
+zopn quick-action run "Code Review" ZOPN-123 --dry-run
+zopn quick-action run "Code Review" ZOPN-123
 ```
 
 Une action peut être désignée par son UUID, un préfixe d’UUID unique ou son nom exact (insensible à la casse). `--dry-run` affiche un aperçu du commentaire sans le publier. La création, la modification, l’archivage, la restauration et la suppression sont réservés aux membres humains (`--visibility` vaut `private` par défaut ; `public` requiert le rôle `owner` ou `admin`). Voir [Utiliser la CLI](/cli) pour toutes les sous-commandes et options.

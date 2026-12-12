@@ -370,7 +370,7 @@ func TestServeAvatar_ProxiesPrivateHostBody(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
-// Authorization boundary (MUL-5393 review)
+// Authorization boundary (ZOPN-5393 review)
 // ---------------------------------------------------------------------------
 //
 // Naming a storage object is not permission to publish it. These cover the

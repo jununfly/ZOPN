@@ -118,7 +118,7 @@ func (r *bubbleRig) refusedOrigin(t *testing.T, wantReason string) {
 }
 
 // askedInTheBrowser files a task row for a run the installer started in the
-// web UI: it owns its own input batch, like every direct task since MUL-4351,
+// web UI: it owns its own input batch, like every direct task since ZOPN-4351,
 // and the messages in that batch carry no channel_ingested stamp.
 func (r *bubbleRig) askedInTheBrowser(t *testing.T, taskName string) {
 	t.Helper()

@@ -40,7 +40,7 @@ import { useNavigation } from "../navigation";
  * from "slug not found". Otherwise users could see a transient redirect
  * before their workspace list arrives.
  */
-// The workspace sections a guest (MUL-9420) may open; every other section is
+// The workspace sections a guest (ZOPN-9420) may open; every other section is
 // about agents or workspace administration, which the server refuses it.
 const GUEST_SECTIONS = new Set(["inbox", "my-issues", "issues", "projects", "settings"]);
 

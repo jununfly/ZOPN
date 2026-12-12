@@ -130,7 +130,7 @@ function makeIssue(overrides: Partial<Issue> = {}): Issue {
     id: "issue-1",
     workspace_id: "ws-1",
     number: 1,
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "Issue 1",
     description: null,
     status: "todo",
@@ -159,7 +159,7 @@ beforeEach(() => {
   selection.selectedIds = new Set();
 });
 
-describe("BatchActionToolbar for a guest (MUL-9883)", () => {
+describe("BatchActionToolbar for a guest (ZOPN-9883)", () => {
   it("offers only Copy links in place of the field pickers and the More menu", () => {
     viewer.guest = true;
     const issues = [makeIssue({ id: "a" }), makeIssue({ id: "b" })];
@@ -256,7 +256,7 @@ describe("BatchActionToolbar picker wiring", () => {
     expect(screen.getByTestId("status-picker")).toHaveAttribute("data-allowed", "done,todo");
   });
 
-  it("offers Default's statuses for issues on Default or outside any project (MUL-8250)", () => {
+  it("offers Default's statuses for issues on Default or outside any project (ZOPN-8250)", () => {
     const issues = [makeIssue({ id: "a", project_id: "p-default" }), makeIssue({ id: "b" })];
     selection.selectedIds = new Set(["a", "b"]);
 

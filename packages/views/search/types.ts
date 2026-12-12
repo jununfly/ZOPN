@@ -24,7 +24,7 @@ export type PalettePage =
 
 export interface PaletteStackEntry {
   page: PalettePage;
-  /** Breadcrumb segments shown above the input, e.g. ["MUL-12", "Assign to"]. */
+  /** Breadcrumb segments shown above the input, e.g. ["ZOPN-12", "Assign to"]. */
   crumbs: string[];
 }
 

@@ -4,7 +4,7 @@ import { isQuietRun, type CommentRun } from "../components/comment-runs";
 /** Minimum consecutive process events before a non-trailing block folds. */
 export const PROCESS_GROUP_FOLD_MIN = 3;
 
-/** Consecutive quiet-only runs fold at 2+ even at the tail (MUL-10549). */
+/** Consecutive quiet-only runs fold at 2+ even at the tail (ZOPN-10549). */
 export const QUIET_ONLY_FOLD_MIN = 2;
 
 /** Trailing process block shows at most this many recent events by default. */
@@ -112,7 +112,7 @@ export function resolveProcessGroupDisplay({
   const allQuietRuns = events.length > 0 && events.every((event) => event.kind === "quiet-run");
 
   // 2+ consecutive quiet-only runs always fold by default, even at the tail of
-  // an issue (MUL-10549: scheduled babysitter checks with nothing to report).
+  // an issue (ZOPN-10549: scheduled babysitter checks with nothing to report).
   if (allQuietRuns && events.length >= QUIET_ONLY_FOLD_MIN) {
     const expanded = manuallyExpanded && !manuallyCollapsed;
     return {

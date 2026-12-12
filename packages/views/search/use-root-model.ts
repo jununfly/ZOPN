@@ -25,7 +25,7 @@ import { useDocSearch } from "./use-doc-search";
 // registry the sidebar nav and the desktop tab bar read. It used to be a
 // hand-written list, which silently went stale every time a page was added:
 // Chat, Autopilot, Squads and Analytics shipped in the sidebar but were
-// unreachable from the palette (MUL-6272). Deriving the list means a new
+// unreachable from the palette (ZOPN-6272). Deriving the list means a new
 // workspace page is in the palette the moment it is in the registry.
 //
 // Page keys double as WorkspacePaths method names, so `p[key]()` resolves the
@@ -194,7 +194,7 @@ export function useRootModel(
 
   const searching = active && scope !== "commands" && scope !== "people" ? text : "";
   const server = useServerSearch(searching, { projects: scope === "all" });
-  // A guest (MUL-9420) has no docs; the server refuses doc search.
+  // A guest (ZOPN-9420) has no docs; the server refuses doc search.
   const guest = useIsGuest(useWorkspaceId());
   const docSearch = useDocSearch(searching, scope === "all" && !guest);
   const objects = useObjectSearch(scope === "issues" || scope === "commands" ? "" : q, active);
@@ -294,7 +294,7 @@ export function useRootModel(
       workspaces: scope === "all" ? objects.workspaces : [],
     };
 
-    // Best match: a top hit worth acting on directly ("Assign MUL-1 to
+    // Best match: a top hit worth acting on directly ("Assign ZOPN-1 to
     // Lambda", "Chat with Lambda") is lifted above everything, actions under
     // it. Only prefix-or-better hits qualify; a substring hit is a guess.
     let bestMatch: BestMatch | null = null;

@@ -57,15 +57,15 @@ func TestRunIssueStatusReportsWhyNoRunStarted(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				switch {
-				case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-					_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "backlog"})
+				case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+					_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "backlog"})
 				case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 					var body map[string]any
 					_ = json.NewDecoder(r.Body).Decode(&body)
 					if suppress, _ := body["suppress_run"].(bool); suppress != tc.noStart {
 						t.Errorf("suppress_run = %v, want %v", body["suppress_run"], tc.noStart)
 					}
-					resp := map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"}
+					resp := map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"}
 					if tc.runOutcome != nil {
 						resp["run_outcome"] = tc.runOutcome
 					}
@@ -85,10 +85,10 @@ func TestRunIssueStatusReportsWhyNoRunStarted(t *testing.T) {
 			if tc.noStart {
 				_ = cmd.Flags().Set("no-start", "true")
 			}
-			if err := runIssueStatus(cmd, []string{"MUL-1", "todo"}); err != nil {
+			if err := runIssueStatus(cmd, []string{"ZOPN-1", "todo"}); err != nil {
 				t.Fatalf("runIssueStatus: %v", err)
 			}
-			report := strings.TrimPrefix(stderr.read(), "Issue MUL-1 status changed to todo.\n")
+			report := strings.TrimPrefix(stderr.read(), "Issue ZOPN-1 status changed to todo.\n")
 			if report != tc.want {
 				t.Fatalf("stderr after the status line = %q, want %q", report, tc.want)
 			}
@@ -100,7 +100,7 @@ func TestRunIssueStatusReportsWhyNoRunStarted(t *testing.T) {
 // and --output json keeps the outcome.
 func TestPrintIssueBatchResultsShowsRunOutcome(t *testing.T) {
 	var resp issueBatchResponse
-	if err := json.Unmarshal([]byte(`{"updated":1,"results":[{"issue_id":"issue-1","identifier":"MUL-1","outcome":"updated",
+	if err := json.Unmarshal([]byte(`{"updated":1,"results":[{"issue_id":"issue-1","identifier":"ZOPN-1","outcome":"updated",
 		"run_outcome":{"target_type":"agent","target_id":"agent-1","status":"blocked","reason_code":"issue_in_triage"}}]}`), &resp); err != nil {
 		t.Fatal(err)
 	}
@@ -127,9 +127,9 @@ func TestPrintIssueBatchResultsShowsRunOutcome(t *testing.T) {
 func TestPrintIssueBatchResultsNoStartNamesOnlySuppressedRuns(t *testing.T) {
 	var resp issueBatchResponse
 	if err := json.Unmarshal([]byte(`{"updated":3,"results":[
-		{"issue_id":"issue-1","identifier":"MUL-1","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"run_suppressed"}},
-		{"issue_id":"issue-2","identifier":"MUL-2","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"deferred"}},
-		{"issue_id":"issue-3","identifier":"MUL-3","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"already_active"}}]}`), &resp); err != nil {
+		{"issue_id":"issue-1","identifier":"ZOPN-1","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"run_suppressed"}},
+		{"issue_id":"issue-2","identifier":"ZOPN-2","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"deferred"}},
+		{"issue_id":"issue-3","identifier":"ZOPN-3","outcome":"updated","run_outcome":{"target_type":"agent","target_id":"agent-1","status":"deferred","reason_code":"already_active"}}]}`), &resp); err != nil {
 		t.Fatal(err)
 	}
 	cmd := &cobra.Command{Use: "update"}
@@ -142,9 +142,9 @@ func TestPrintIssueBatchResultsNoStartNamesOnlySuppressedRuns(t *testing.T) {
 	const note = "--no-start suppressed the run this change would have started"
 	for _, line := range strings.Split(stdout, "\n") {
 		switch {
-		case strings.Contains(line, "MUL-1") && !strings.Contains(line, note):
+		case strings.Contains(line, "ZOPN-1") && !strings.Contains(line, note):
 			t.Errorf("suppressed row = %q, want it to contain %q", line, note)
-		case (strings.Contains(line, "MUL-2") || strings.Contains(line, "MUL-3")) && strings.Contains(line, "run started"):
+		case (strings.Contains(line, "ZOPN-2") || strings.Contains(line, "ZOPN-3")) && strings.Contains(line, "run started"):
 			t.Errorf("row %q names a run, want it blank", line)
 		}
 	}

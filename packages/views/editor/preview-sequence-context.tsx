@@ -2,7 +2,7 @@
 
 /**
  * PreviewSequenceProvider — prev / next for the attachments of ONE surface
- * (MUL-5752, MUL-7642).
+ * (ZOPN-5752, ZOPN-7642).
  *
  * A surface that can hold several attachments (an issue: description + every
  * comment; a chat session: every message) mounts this once with the ordered
@@ -30,7 +30,7 @@
  *
  * A surface that knows more about its files than the sequence does (the issue
  * page: which comment a file came from, its earlier versions) supplies
- * `describeItem`, and `onOpenOverview` for a grid of everything (MUL-7649).
+ * `describeItem`, and `onOpenOverview` for a grid of everything (ZOPN-7649).
  * The viewer stays generic — it only renders the slots it is handed.
  */
 
@@ -141,7 +141,7 @@ function toPreviewSource(item: ImageSequenceItem): PreviewSource {
     filename: item.filename,
     // A body image's `filename` is its markdown caption — prose with no
     // extension to read — so say what it is instead of letting the modal
-    // re-derive it (MUL-7518). A file card's name is a real filename.
+    // re-derive it (ZOPN-7518). A file card's name is a real filename.
     forceKind: item.imageByConstruction ? "image" : undefined,
   };
 }

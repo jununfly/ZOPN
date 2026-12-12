@@ -20,7 +20,7 @@ import (
 // GET /lark/install/{session_id}/status every ~5s and any replica can
 // receive that poll. When the state lived in one process's map, a poll
 // routed elsewhere 404'd and the dialog reported "session lost" about 5s
-// after the QR rendered (MUL-7340).
+// after the QR rendered (ZOPN-7340).
 //
 // What is NOT stored here: the device_code. It is a bearer credential —
 // anyone holding it can complete the authorization — and only the process
@@ -93,7 +93,7 @@ type InstallSessionOutcome struct {
 // MemoryInstallSessionStore is the single-process implementation used when
 // the deployment has no Redis. Correct for local development and for a
 // genuinely single-replica install; on a multi-replica deployment WITHOUT
-// Redis it reproduces MUL-7340, which is why the router logs a warning
+// Redis it reproduces ZOPN-7340, which is why the router logs a warning
 // rather than choosing this silently.
 type MemoryInstallSessionStore struct {
 	mu      sync.Mutex

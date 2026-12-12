@@ -432,14 +432,14 @@ export const AgentTaskSchema: z.ZodType<AgentTask> = z.object({
   error: z.string().nullable().default(null),
   // Open string, not an enum — same contract as `failure_reason` in
   // packages/core/types/agent.ts and as the chat message schema above. The
-  // backend taxonomy passed the six coarse values at MUL-1949 and keeps
+  // backend taxonomy passed the six coarse values at ZOPN-1949 and keeps
   // growing (26 canonical reasons today), so an installed build meets reasons
   // it predates.
   //
   // This field WAS a closed six-value enum, which made the whole thing moot:
   // `.catch("")` erased every refined reason to `undefined`, so run-row's
   // badge map has been unreachable for anything but the coarse values since
-  // MUL-5370 widened it, and every agent_error.* / skill_bundle_unavailable /
+  // ZOPN-5370 widened it, and every agent_error.* / skill_bundle_unavailable /
   // environment_prepare_failed run rendered a bare "Failed" (#7913). Unknown
   // reasons are the badge map's problem to degrade, not the parser's to drop.
   //
@@ -632,7 +632,7 @@ export const MemberWithUserSchema: z.ZodType<MemberWithUser> = z.object({
   id: z.string(),
   workspace_id: z.string().default(""),
   user_id: z.string().default(""),
-  // `guest` (MUL-9420) must survive parsing: folded into `member`, a guest
+  // `guest` (ZOPN-9420) must survive parsing: folded into `member`, a guest
   // would be offered every member control the server then refuses.
   role: z.enum(["owner", "admin", "member", "guest"]).catch("member"),
   created_at: z.string().default(""),
@@ -685,7 +685,7 @@ export const AgentSchema: z.ZodType<Agent> = z.object({
   >,
   runtime_config: z.record(z.string(), z.unknown()).default({}),
   custom_args: z.array(z.string()).default([]),
-  // MUL-2600: agent resource shape no longer carries custom_env or
+  // ZOPN-2600: agent resource shape no longer carries custom_env or
   // custom_env_redacted. Mobile keeps only the coarse metadata that
   // mirrors web's expectations. Real env values are reachable via the
   // dedicated /env endpoint and we don't expose env editing on mobile.

@@ -23,7 +23,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Self-service account deletion (MUL-10578).
+// Self-service account deletion (ZOPN-10578).
 //
 // The account row stays as a tombstone so the content it authored keeps a
 // valid author; everything personal is removed. The flow is:

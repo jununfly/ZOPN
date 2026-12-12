@@ -176,7 +176,7 @@ function mappingPlanFrom(err: unknown): IssueWorkflowMappingPlan | null {
 }
 
 /**
- * The workflow editor (MUL-7420): a workflow is a whole pipeline — its
+ * The workflow editor (ZOPN-7420): a workflow is a whole pipeline — its
  * columns and who each one hands an issue to. Todo, done and cancelled are
  * always there; backlog and blocked can be switched off; the editor arranges
  * what sits between. Selecting a column edits its handoff.
@@ -202,7 +202,7 @@ export function WorkflowEditorPage({
   canDuplicate?: boolean;
   /**
    * Whether saving may add statuses to the workspace catalog: statuses are
-   * shared by every board, so only admins create them (MUL-8120).
+   * shared by every board, so only admins create them (ZOPN-8120).
    */
   canCreateStatus?: boolean;
   onBack: () => void;

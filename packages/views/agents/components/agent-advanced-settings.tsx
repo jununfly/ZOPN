@@ -131,7 +131,7 @@ export function AgentAdvancedSettings({
         if (qoderRuntime) return item.id !== "env" && item.id !== "custom_args";
         // Env is the only section backed by a secret-bearing endpoint.
         // GET/PUT /api/agents/{id}/env admits the agent owner or a workspace
-        // owner/admin (MUL-5438) — the same rule `canEdit` encodes — so
+        // owner/admin (ZOPN-5438) — the same rule `canEdit` encodes — so
         // showing it to anyone else guarantees a 403 on "Reveal & edit".
         // The server stays the boundary; this only removes a dead entry point.
         if (item.id === "env") return canEdit;

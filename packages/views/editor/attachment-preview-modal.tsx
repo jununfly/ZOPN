@@ -159,7 +159,7 @@ export type PreviewSource =
        * kind from `filename` — and for a body image that "filename" is the
        * markdown caption, which is prose, not a file name. `![报告图表](…png)`
        * then reads as an extension-less unknown and the reader is told the
-       * image can't be previewed (MUL-7518). Callers that know the slot is
+       * image can't be previewed (ZOPN-7518). Callers that know the slot is
        * definitionally an image (markdown `![]()`, the Tiptap image node, any
        * member of an image sequence) pass it through instead of guessing.
        */
@@ -236,7 +236,7 @@ function normalize(source: PreviewSource): PreviewState {
 // Public props
 
 /**
- * Position of this preview inside a surface's image sequence (MUL-5752).
+ * Position of this preview inside a surface's image sequence (ZOPN-5752).
  *
  * `onPrev` / `onNext` are undefined AT the boundaries — the sequence does not
  * wrap, so first/last simply disable the corresponding control. Supplied only
@@ -266,7 +266,7 @@ export interface PreviewCopyLinkAction {
   onSelect: () => void;
 }
 
-/** The info panel beside the stage (MUL-7649). Its open state outlives the file. */
+/** The info panel beside the stage (ZOPN-7649). Its open state outlives the file. */
 export interface PreviewInfoPanel {
   content: ReactNode;
   open: boolean;
@@ -372,7 +372,7 @@ export function useAttachmentPreview(): AttachmentPreviewHandle {
 // image that worked (with the "unavailable" toast) instead of a broken glyph.
 //
 // Engines without `Image.decode()` (jsdom in tests) swap immediately: the old
-// pre-MUL-5752 behaviour, traded back for correctness there.
+// pre-ZOPN-5752 behaviour, traded back for correctness there.
 function useSettledImageURL(
   targetUrl: string,
   enabled: boolean,

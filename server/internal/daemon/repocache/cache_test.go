@@ -2309,7 +2309,7 @@ func TestCreateWorktreeRemovesCoAuthoredByHookWhenDisabled(t *testing.T) {
 // sentinel — only the older `# Installed by the Zopn daemon.` comment.
 // Toggling the workspace setting off must still remove those legacy hooks,
 // otherwise users who flip the toggle in production keep seeing the trailer
-// indefinitely (the exact bug reported in MUL-1704).
+// indefinitely (the exact bug reported in ZOPN-1704).
 func TestCreateWorktreeRemovesLegacyCoAuthoredByHook(t *testing.T) {
 	t.Parallel()
 	sourceRepo := createTestRepo(t)
@@ -2608,7 +2608,7 @@ func TestBranchNameDistinctForSharedUUIDv7Prefix(t *testing.T) {
 	}
 }
 
-// TestCoAuthoredByStateStopsTrailerInExistingCheckout is the MUL-6921
+// TestCoAuthoredByStateStopsTrailerInExistingCheckout is the ZOPN-6921
 // regression: disabling the workspace toggle used to apply only to checkouts
 // created afterwards, because the decision was frozen into the hook file at
 // checkout time. A checkout that already exists must honor the new value on
@@ -2754,7 +2754,7 @@ func TestWriteCoAuthoredByStateIsAtomic(t *testing.T) {
 }
 
 // releasedUngatedHook is the exact prepare-commit-msg script shipped before
-// MUL-6921: it carries the marker, so the daemon still recognizes it as its
+// ZOPN-6921: it carries the marker, so the daemon still recognizes it as its
 // own, but it reads no state and appends the trailer unconditionally. Hosts
 // that upgrade have this file sitting in every bare cache they checked out
 // under the old release, so the migration path has to be tested against the

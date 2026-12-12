@@ -57,7 +57,7 @@ export function IssueShortcuts() {
     enabled: wsId !== "" && userId !== null,
   });
   const role = members?.find((member) => member.user_id === userId)?.role ?? null;
-  // A guest (MUL-9420) only comments, and the server refuses its quick-action
+  // A guest (ZOPN-9420) only comments, and the server refuses its quick-action
   // reads, so field verbs wait until the role is known to be a member's.
   const canEdit = role !== null && role !== "guest";
   const onSingleIssue = useCommandBarContextStore(

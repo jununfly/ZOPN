@@ -7,7 +7,7 @@
 // that stays open while runs stream grows without bound: about 1.4KB per entry
 // at 50–200 entries a second, mostly in native memory that V8's heap limit
 // does not cap. A Desktop Canary left open for two days reached 30GB+
-// (MUL-8781). Production React emits no measures, so production never needs
+// (ZOPN-8781). Production React emits no measures, so production never needs
 // this.
 //
 // DevTools Performance recordings capture measures as they are emitted, so

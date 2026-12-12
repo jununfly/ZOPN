@@ -23,7 +23,7 @@ vi.mock("@zopn/core/permissions", async (importOriginal) => ({
   useIsGuest: () => false,
 }));
 vi.mock("@zopn/core/api", () => ({
-  // Uploads flow through the coordinator, which calls api.uploadFile (MUL-5181).
+  // Uploads flow through the coordinator, which calls api.uploadFile (ZOPN-5181).
   api: { uploadFile: apiUploadFile },
   dispatchReasonCode: () => undefined,
   errorCode: (error: unknown) =>
@@ -296,7 +296,7 @@ describe("comment edit — content conflict", () => {
   });
 });
 
-// MUL-4808 — comment edit had no upload gate: saving mid-upload persisted the
+// ZOPN-4808 — comment edit had no upload gate: saving mid-upload persisted the
 // edit with the pending image stripped out of the body and its id unbound.
 describe("comment edit — upload submit gate", () => {
   function startPendingUpload(container: HTMLElement) {

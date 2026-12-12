@@ -453,7 +453,7 @@ export function AgentDetailPage({ agentId }: AgentDetailPageProps) {
   const canManageLifecycle = canEdit.allowed && isArchivableAgent(agent);
   const canArchive = canManageLifecycle && !isArchived;
 
-  // Chat shares the invocation gate with assignment (MUL-3963): starting a
+  // Chat shares the invocation gate with assignment (ZOPN-3963): starting a
   // chat triggers agent runs. The button stays visible either way — a denied
   // click explains itself instead of the affordance silently missing. While
   // membership is still resolving the decision is undetermined, so the button

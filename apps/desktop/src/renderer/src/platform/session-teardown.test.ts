@@ -61,7 +61,7 @@ describe("tearDownOnLogout", () => {
 describe("tearDownOnSessionExpiry", () => {
   // The decision this file exists to protect: the daemon authenticates with
   // its own PAT and may be running agent work, so a UI credential expiring
-  // must not take it down. Only this window has to sign in again (MUL-7028).
+  // must not take it down. Only this window has to sign in again (ZOPN-7028).
   it("leaves the daemon running", () => {
     const t = makeTeardown();
     tearDownOnSessionExpiry(t);

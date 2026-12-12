@@ -259,7 +259,7 @@ export interface ProcessActivityBlockProps extends ProcessRowRenderContext {
 
 /**
  * Unified process-event block for consecutive activities and quiet runs
- * (MUL-10723). Renders 1–2 events directly with no header; folds 3+ older
+ * (ZOPN-10723). Renders 1–2 events directly with no header; folds 3+ older
  * events (or 2+ quiet-only runs) behind one semantic summary row; truncates
  * long trailing blocks to the 4 most recent events on a vertical timeline spine.
  */
@@ -449,7 +449,7 @@ export interface ActivityStreamBlockProps extends ProcessRowRenderContext {
 
 /**
  * Flattened continuous process timeline for the Activity-only filter
- * (MUL-10723): removes comment-driven secondary folds, keeps 2+ consecutive
+ * (ZOPN-10723): removes comment-driven secondary folds, keeps 2+ consecutive
  * quiet-only runs aggregated, and caps initial display to the 20 most recent
  * rows with a single top "Show N more" control.
  */

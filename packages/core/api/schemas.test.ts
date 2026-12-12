@@ -123,7 +123,7 @@ const baseIssue = {
   id: "11111111-1111-1111-1111-111111111111",
   workspace_id: "ws-1",
   number: 1,
-  identifier: "MUL-1",
+  identifier: "ZOPN-1",
   title: "Test",
   description: null,
   status: "todo",
@@ -221,7 +221,7 @@ describe("IssueSchema (via ListIssuesResponseSchema)", () => {
     }
   });
   it("reads blocking from a detail response and tolerates it missing or malformed", () => {
-    const dependent = { id: "d", identifier: "MUL-3", title: "Dashboard", status: "todo", via: "manual", closed: false };
+    const dependent = { id: "d", identifier: "ZOPN-3", title: "Dashboard", status: "todo", via: "manual", closed: false };
     const parsed = ListIssuesResponseSchema.parse({
       issues: [{ ...baseIssue, blocking: [dependent] }, { ...baseIssue, blocking: "bad" }, baseIssue],
       total: 3,
@@ -229,7 +229,7 @@ describe("IssueSchema (via ListIssuesResponseSchema)", () => {
     expect(parsed.issues.map((issue) => issue.blocking)).toEqual([[dependent], undefined, undefined]);
   });
   it("carries manual and stage blockers independently of status", () => {
-    const blocker = { id: "b", identifier: "MUL-2", title: "Contract", status: "done", via: "stage", closed: true };
+    const blocker = { id: "b", identifier: "ZOPN-2", title: "Contract", status: "done", via: "stage", closed: true };
     const parsed = ListIssuesResponseSchema.parse({ issues: [{ ...baseIssue, blocked_by: [blocker], blocked_count: 0 }], total: 1 });
     expect(parsed.issues[0]?.blocked_by).toEqual([blocker]);
     expect(parsed.issues[0]?.status).toBe(baseIssue.status);
@@ -238,7 +238,7 @@ describe("IssueSchema (via ListIssuesResponseSchema)", () => {
   // A custom status key can be derived rather than readable — "客户确认" becomes
   // `in_review_2` — so the display name travels with it. The field has to
   // survive a server that predates it, since an issue that fails validation
-  // degrades to a stub rather than losing one field. (MUL-6749)
+  // degrades to a stub rather than losing one field. (ZOPN-6749)
   it("carries a custom status's display name", () => {
     const parsed = ListIssuesResponseSchema.parse({
       issues: [{ ...baseIssue, status: "in_review_2", status_name: "客户确认" }],
@@ -298,7 +298,7 @@ describe("IssueSchema (via ListIssuesResponseSchema)", () => {
       },
       snapshot: {
         source_issue: {
-          id: "issue-1", identifier: "MUL-1", number: 1, title: "Source",
+          id: "issue-1", identifier: "ZOPN-1", number: 1, title: "Source",
           description: null, created_at: "now", updated_at: "now", revision: 1,
           attachments: [],
         },
@@ -444,7 +444,7 @@ describe("SourceContextPreviewSchema", () => {
   it("parses a thread-history preview and rejects a missing token", () => {
     const preview = {
       source_issue: {
-        id: "issue-1", identifier: "MUL-1", number: 1, title: "Source",
+        id: "issue-1", identifier: "ZOPN-1", number: 1, title: "Source",
         description: null, created_at: "now", updated_at: "now", revision: 1,
         attachments: [],
       },
@@ -464,7 +464,7 @@ describe("SourceContextPreviewSchema", () => {
   it("normalizes null attachment lists from early source-context servers", () => {
     const preview = {
       source_issue: {
-        id: "issue-1", identifier: "MUL-1", number: 1, title: "Source",
+        id: "issue-1", identifier: "ZOPN-1", number: 1, title: "Source",
         description: null, created_at: "now", updated_at: "now", revision: 1,
         attachments: null,
       },
@@ -536,7 +536,7 @@ describe("IssuePropertySchema (via ListPropertiesResponseSchema)", () => {
 
 // POST /api/issues/preview-trigger feeds this schema through parseWithFallback
 // in client.previewIssueTrigger with fallback { triggers: [], total_count: 0 }
-// (MUL-3375). The four entry points read it to decide "will this start a run",
+// (ZOPN-3375). The four entry points read it to decide "will this start a run",
 // so malformed / missing / null drift must degrade to "nothing will start"
 // rather than throw into the picker/modal.
 const PREVIEW_FALLBACK = { triggers: [], total_count: 0 };
@@ -1069,10 +1069,10 @@ describe("CreateFeedbackResponseSchema", () => {
 describe("DuplicateIssueErrorBodySchema", () => {
   const valid = {
     code: "active_duplicate_issue",
-    error: "An active issue with this title already exists: MUL-12 – Login bug",
+    error: "An active issue with this title already exists: ZOPN-12 – Login bug",
     issue: {
       id: "11111111-1111-1111-1111-111111111111",
-      identifier: "MUL-12",
+      identifier: "ZOPN-12",
       title: "Login bug",
     },
   };
@@ -1522,7 +1522,7 @@ describe("AppConfigSchema issue_create_properties_supported drift", () => {
 });
 
 describe("AppConfigSchema cdn_signed drift", () => {
-  it("defaults cdn_signed to false when the server omits it (pre-MUL-3254 servers)", () => {
+  it("defaults cdn_signed to false when the server omits it (pre-ZOPN-3254 servers)", () => {
     const parsed = AppConfigSchema.parse({ cdn_domain: "cdn.example.com" });
     expect(parsed.cdn_signed).toBe(false);
   });
@@ -1618,12 +1618,12 @@ describe("SnoozedInboxListSchema", () => {
 
   it("keeps a row whose issue identifier is missing or unusable", () => {
     const parsed = parseWithFallback(
-      [row(), row({ issue_id: "issue-2", issue_identifier: 7 }), row({ issue_id: "issue-3", issue_identifier: "MUL-3" })],
+      [row(), row({ issue_id: "issue-2", issue_identifier: 7 }), row({ issue_id: "issue-3", issue_identifier: "ZOPN-3" })],
       SnoozedInboxListSchema,
       EMPTY_SNOOZED_INBOX,
       ENDPOINT,
     );
-    expect(parsed.map((item) => item.issue_identifier)).toEqual([undefined, null, "MUL-3"]);
+    expect(parsed.map((item) => item.issue_identifier)).toEqual([undefined, null, "ZOPN-3"]);
   });
 
   it("keeps a row whose issue title or status is missing or unusable", () => {
@@ -1708,12 +1708,12 @@ describe("InboxItemListSchema", () => {
 
   it("keeps the row when the issue identifier is unusable", () => {
     const parsed = parseWithFallback(
-      [row({ issue_identifier: 7 }), row({ id: "inbox-2", issue_identifier: "MUL-7" })],
+      [row({ issue_identifier: 7 }), row({ id: "inbox-2", issue_identifier: "ZOPN-7" })],
       InboxItemListSchema,
       EMPTY_INBOX_ITEMS,
       ENDPOINT,
     );
-    expect(parsed.map((item) => item.issue_identifier)).toEqual([null, "MUL-7"]);
+    expect(parsed.map((item) => item.issue_identifier)).toEqual([null, "ZOPN-7"]);
   });
 
   it("returns the empty fallback when an issue projection is wrong-typed", () => {
@@ -1806,7 +1806,7 @@ describe("SearchProjectsResponseSchema date drift", () => {
 });
 
 // The "run now" flow branches on run.status/reason_code to avoid a false-success
-// toast (MUL-4525), so the trigger response must survive backend drift.
+// toast (ZOPN-4525), so the trigger response must survive backend drift.
 describe("AutopilotRunSchema", () => {
   const ENDPOINT = { endpoint: "POST /api/autopilots/:id/trigger" };
   const baseRun = {
@@ -1883,7 +1883,7 @@ describe("AutopilotQuotaUsageSchema", () => {
 });
 
 // The comment composer branches on preview.blocked to warn before sending
-// (MUL-4525 §2), so the additive field must parse and degrade gracefully.
+// (ZOPN-4525 §2), so the additive field must parse and degrade gracefully.
 describe("CommentTriggerPreviewSchema.blocked", () => {
   it("parses blocked mention outcomes alongside agents", () => {
     const parsed = CommentTriggerPreviewSchema.parse({
@@ -1980,7 +1980,7 @@ describe("RuntimeModelListRequestSchema", () => {
     expect(parsed.cached_at).toBe("2026-07-29T00:00:00Z");
   });
 
-  // A backend that predates MUL-5444 sends neither marker; an even older one
+  // A backend that predates ZOPN-5444 sends neither marker; an even older one
   // may omit `supported`. Both must stay usable rather than reading as
   // "runtime manages the model itself" off an undefined.
   it("defaults supported to true on an older backend that omits it", () => {
@@ -1995,7 +1995,7 @@ describe("RuntimeModelListRequestSchema", () => {
     expect(parsed.cached).toBeUndefined();
   });
 
-  // MUL-6961: models the runtime cannot run arrive in their OWN list. The
+  // ZOPN-6961: models the runtime cannot run arrive in their OWN list. The
   // separation is the compatibility contract — a client that never learned the
   // field reads `models` and therefore cannot offer one — so the schema must
   // keep them apart rather than folding them together.
@@ -2025,7 +2025,7 @@ describe("RuntimeModelListRequestSchema", () => {
   });
 
   // An older daemon or server sends no such key. The picker then shows no
-  // unavailable section, which is exactly the pre-MUL-6961 behaviour.
+  // unavailable section, which is exactly the pre-ZOPN-6961 behaviour.
   it("tolerates a backend that omits unavailable models entirely", () => {
     const parsed = parseWithFallback(
       completed,
@@ -2450,7 +2450,7 @@ describe("Plugin schemas", () => {
   });
 });
 
-// Issue status catalog (MUL-6243). The catalog drives how every status renders,
+// Issue status catalog (ZOPN-6243). The catalog drives how every status renders,
 // so a drifting or malformed response must degrade to the built-ins rather than
 // leaving the UI with no statuses at all.
 describe("issue status catalog schemas", () => {
@@ -2511,7 +2511,7 @@ describe("issue status catalog schemas", () => {
 
   // PATCH /api/issue-statuses/reorder returns the same catalog shape as the
   // list endpoint, so a malformed reorder response degrades the same way rather
-  // than leaving the settings page holding an unparsed blob. (MUL-6243)
+  // than leaving the settings page holding an unparsed blob. (ZOPN-6243)
   it("falls back on a malformed reorder response", () => {
     const parsed = parseWithFallback(
       { statuses: [{ id: 1 }], total: "many" },

@@ -14,7 +14,7 @@ function formatResetAt(value: string | undefined): string {
 }
 
 /**
- * The workspace used its monthly app calls (MUL-10047). Only owners and admins
+ * The workspace used its monthly app calls (ZOPN-10047). Only owners and admins
  * receive it, so it leads to Billing, where they upgrade or add seats.
  */
 export function AppCallQuotaNotice({ item }: { item: InboxItem }) {

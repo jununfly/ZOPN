@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { api } from "../api";
 import type { AppAccountScope } from "../types";
 
-/** Query keys for Connected Apps (MUL-8516). Everything sits under the
+/** Query keys for Connected Apps (ZOPN-8516). Everything sits under the
  * workspace id: team accounts, activity, and requests are workspace data. */
 export const connectedAppsKeys = {
   all: (wsId: string) => ["connected-apps", wsId] as const,

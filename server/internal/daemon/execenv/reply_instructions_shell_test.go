@@ -102,9 +102,9 @@ func runSnippet(t *testing.T, shell string, args []string, stubDir string) (int,
 // prove the command itself returns an error, not that the pasted block
 // preserves it.
 //
-// The doc discussion reply (MUL-9933) is held to the same property: it shares
+// The doc discussion reply (ZOPN-9933) is held to the same property: it shares
 // the snippet, and a doc run on Windows gets no `## Comment Formatting`
-// section to fall back on. So is the wakeup delivery reply (MUL-10271), which
+// section to fall back on. So is the wakeup delivery reply (ZOPN-10271), which
 // used to be a hand-written bash one-liner.
 //
 // Not parallel: mutates the package-level runtimeGOOS.

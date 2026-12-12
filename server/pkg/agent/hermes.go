@@ -810,14 +810,14 @@ func (b *hermesBackend) Execute(ctx context.Context, prompt string, opts ExecOpt
 		// auth error. Re-selecting the model the session is already on is pure
 		// downside. An empty sessionCurrentModel (older runtime or unparsable
 		// state) falls through and still sends set_model, preserving prior
-		// behaviour. See MUL-5029 / NousResearch/hermes-agent#59089.
+		// behaviour. See ZOPN-5029 / NousResearch/hermes-agent#59089.
 		//
 		// The comparison is provider-normalised (acpModelIDsEquivalent), not a
 		// raw string match: Hermes always reports its current model in the
 		// provider-encoded `provider:model` form, while agent.model is stored
 		// verbatim from the API and is routinely bare. A literal == therefore
 		// never matched for those agents, so the gate above was dead code and
-		// the MUL-5029 mis-routing hazard it exists to prevent stayed live for
+		// the ZOPN-5029 mis-routing hazard it exists to prevent stayed live for
 		// exactly the agents that hit it. See acpModelIDsEquivalent for the
 		// evidence and for what the redundant call actually costs.
 		effortStateIsCurrent := true
@@ -1002,7 +1002,7 @@ func (b *hermesBackend) Execute(ctx context.Context, prompt string, opts ExecOpt
 			// startOwnedProcessTree failed open and the child runs unowned, so
 			// the kill reaches the leader alone. Joining the readers is then an
 			// unbounded wait — the turn hangs with no result until the user
-			// cancels by hand, which is the MUL-5241 report.
+			// cancels by hand, which is the ZOPN-5241 report.
 			cancel()
 			// Reap here rather than leaving it to the deferred cleanup. Wait
 			// closes the pipes, which is what frees a reader the kill could not
@@ -2392,7 +2392,7 @@ func parseToolArgsJSON(argsText string) map[string]any {
 // that field as a Go string made json.Unmarshal fail, which made
 // handleToolCallUpdate return early and silently DROP the entire update —
 // including its status:"completed" — so the completion signal was lost and the
-// task was wrongly marked failed (issue #5509 / MUL-4860). Accept both shapes.
+// task was wrongly marked failed (issue #5509 / ZOPN-4860). Accept both shapes.
 func acpRawText(raw json.RawMessage) string {
 	if len(raw) == 0 {
 		return ""
@@ -2604,7 +2604,7 @@ func splitACPModelID(modelID string) (provider, model string) {
 // persisted verbatim (handler/agent.go CreateAgent/UpdateAgent) and the CLI
 // documents the bare spelling as valid, while an ACP runtime commonly answers
 // session/new with a provider-encoded `provider:model` id. A raw == across
-// those two spellings misses, which is why the MUL-5029 skip-gate added in
+// those two spellings misses, which is why the ZOPN-5029 skip-gate added in
 // #5690 never fired for bare-configured agents and set_model was replayed
 // every turn.
 //

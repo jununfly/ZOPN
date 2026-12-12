@@ -39,7 +39,7 @@ type RefreshSessionResponse struct {
 // returning to the foreground, and on use; the server owns the "is it time
 // yet" decision so no client ever has to read `exp` or trust its own clock.
 //
-// Only our own UI session JWTs are refreshable. A PAT (mul_) and an agent
+// Only our own UI session JWTs are refreshable. A PAT (zopn_) and an agent
 // task token (mat_) both authenticate perfectly well at the middleware, and every one of them must be refused here: none of them is
 // an interactive session, and exchanging a machine credential for one would
 // turn a scoped, revocable token into an unscoped, unrevocable one. An

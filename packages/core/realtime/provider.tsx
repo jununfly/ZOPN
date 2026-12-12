@@ -93,7 +93,7 @@ export function WSProvider({
   );
   const wsId = useSyncExternalStore(subscribeToCurrentSlug, getCurrentWsId, () => null);
   const [wsClient, setWsClient] = useState<WSClient | null>(null);
-  // The server streams nothing to a guest (MUL-9420), so a guest polls the
+  // The server streams nothing to a guest (ZOPN-9420), so a guest polls the
   // queries on screen instead of holding a socket.
   const isGuest = useIsGuest(wsId);
   const queryClient = useQueryClient();

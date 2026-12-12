@@ -91,9 +91,9 @@ func TestRunIssueDeleteSingleByKey(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests = append(requests, issueDeleteRequest{r.Method, r.URL.Path})
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
 			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 		case r.Method == http.MethodDelete && r.URL.Path == "/api/issues/"+issueDeleteTestID1:
 			w.WriteHeader(http.StatusNoContent)
 		default:
@@ -106,14 +106,14 @@ func TestRunIssueDeleteSingleByKey(t *testing.T) {
 	setIssueDeleteFlags(t, true, "json")
 
 	out, err := captureStdout(t, func() error {
-		return runIssueDelete(issueDeleteCmd, []string{"MUL-1"})
+		return runIssueDelete(issueDeleteCmd, []string{"ZOPN-1"})
 	})
 	if err != nil {
 		t.Fatalf("run delete: %v", err)
 	}
 
 	want := []issueDeleteRequest{
-		{http.MethodGet, "/api/issues/MUL-1"},
+		{http.MethodGet, "/api/issues/ZOPN-1"},
 		{http.MethodDelete, "/api/issues/" + issueDeleteTestID1},
 	}
 	if !issueDeleteRequestsEqual(requests, want) {
@@ -143,8 +143,8 @@ func TestRunIssueDeleteBatchResolvesStaleUUIDBeforeWrite(t *testing.T) {
 		requests = append(requests, issueDeleteRequest{r.Method, r.URL.Path})
 		w.Header().Set("Content-Type", "application/json")
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/"+issueDeleteTestID2:
 			w.WriteHeader(http.StatusNotFound)
 			json.NewEncoder(w).Encode(map[string]string{"error": "issue not found"})
@@ -158,7 +158,7 @@ func TestRunIssueDeleteBatchResolvesStaleUUIDBeforeWrite(t *testing.T) {
 	setIssueDeleteFlags(t, true, "json")
 
 	_, err := captureStdout(t, func() error {
-		return runIssueDelete(issueDeleteCmd, []string{"MUL-1", issueDeleteTestID2})
+		return runIssueDelete(issueDeleteCmd, []string{"ZOPN-1", issueDeleteTestID2})
 	})
 	if err == nil {
 		t.Fatal("delete succeeded, want the stale UUID to abort the batch")
@@ -177,7 +177,7 @@ func TestRunIssueDeleteBatchResolvesStaleUUIDBeforeWrite(t *testing.T) {
 // the CLI must resolve keys first. A key sent unchanged would produce
 // {"deleted": 0} instead of failing.
 func TestRunIssueDeleteBatchResolvesKeysToUUIDs(t *testing.T) {
-	keys := map[string]string{"MUL-1": issueDeleteTestID1, "MUL-2": issueDeleteTestID2}
+	keys := map[string]string{"ZOPN-1": issueDeleteTestID1, "ZOPN-2": issueDeleteTestID2}
 	var batchIDs []string
 	var deleteCalls int
 
@@ -214,7 +214,7 @@ func TestRunIssueDeleteBatchResolvesKeysToUUIDs(t *testing.T) {
 	setIssueDeleteFlags(t, true, "json")
 
 	out, err := captureStdout(t, func() error {
-		return runIssueDelete(issueDeleteCmd, []string{"MUL-1", "MUL-2"})
+		return runIssueDelete(issueDeleteCmd, []string{"ZOPN-1", "ZOPN-2"})
 	})
 	if err != nil {
 		t.Fatalf("run delete: %v", err)
@@ -245,7 +245,7 @@ func TestRunIssueDeleteDuplicateKeysDeleteOnce(t *testing.T) {
 		switch r.Method {
 		case http.MethodGet:
 			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 		case http.MethodDelete:
 			deleteCalls++
 			w.WriteHeader(http.StatusNoContent)
@@ -258,7 +258,7 @@ func TestRunIssueDeleteDuplicateKeysDeleteOnce(t *testing.T) {
 	setIssueDeleteFlags(t, true, "json")
 
 	_, err := captureStdout(t, func() error {
-		return runIssueDelete(issueDeleteCmd, []string{"MUL-1", "MUL-1"})
+		return runIssueDelete(issueDeleteCmd, []string{"ZOPN-1", "ZOPN-1"})
 	})
 	if err != nil {
 		t.Fatalf("run delete: %v", err)
@@ -273,7 +273,7 @@ func TestRunIssueDeletePromptAborts(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests++
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+		json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 	}))
 	defer srv.Close()
 	setIssueDeleteTestEnv(t, srv.URL)
@@ -297,7 +297,7 @@ func TestRunIssueDeletePromptAborts(t *testing.T) {
 		t.Fatalf("stdout = %q, want empty", out)
 	}
 	msg := stderr.read()
-	if !strings.Contains(msg, "Delete issue MUL-1") {
+	if !strings.Contains(msg, "Delete issue ZOPN-1") {
 		t.Fatalf("prompt = %q, want it to name the issue", msg)
 	}
 	if !strings.Contains(msg, "cannot be undone") {
@@ -313,7 +313,7 @@ func TestRunIssueDeletePromptAcceptsYes(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodGet {
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 			return
 		}
 		if r.Method != http.MethodDelete {
@@ -346,8 +346,8 @@ func TestRunIssueDeletePromptWaitDoesNotConsumeDeleteTimeout(t *testing.T) {
 		name string
 		args []string
 	}{
-		{"single", []string{"MUL-1"}},
-		{"batch", []string{"MUL-1", "MUL-2"}},
+		{"single", []string{"ZOPN-1"}},
+		{"batch", []string{"ZOPN-1", "ZOPN-2"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Setenv("ZOPN_HTTP_TIMEOUT", "1s")
@@ -358,7 +358,7 @@ func TestRunIssueDeletePromptWaitDoesNotConsumeDeleteTimeout(t *testing.T) {
 				switch r.Method {
 				case http.MethodGet:
 					id := issueDeleteTestID1
-					if r.URL.Path == "/api/issues/MUL-2" {
+					if r.URL.Path == "/api/issues/ZOPN-2" {
 						id = issueDeleteTestID2
 					}
 					json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": strings.TrimPrefix(r.URL.Path, "/api/issues/")})
@@ -425,10 +425,10 @@ func TestRunIssueDeletePromptWaitDoesNotConsumeDeleteTimeout(t *testing.T) {
 // A batch prompt has to name the count and the issues, not just "these".
 func TestIssueDeleteConfirmationNamesCountAndConsequences(t *testing.T) {
 	got := issueDeleteConfirmation([]resolvedID{
-		{ID: issueDeleteTestID1, Display: "MUL-1"},
-		{ID: issueDeleteTestID2, Display: "MUL-2"},
+		{ID: issueDeleteTestID1, Display: "ZOPN-1"},
+		{ID: issueDeleteTestID2, Display: "ZOPN-2"},
 	})
-	for _, want := range []string{"2 issues", "MUL-1", "MUL-2", "comments and attachments", "cannot be undone"} {
+	for _, want := range []string{"2 issues", "ZOPN-1", "ZOPN-2", "comments and attachments", "cannot be undone"} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("confirmation = %q, want it to contain %q", got, want)
 		}
@@ -442,7 +442,7 @@ func TestRunIssueDeleteNonInteractiveFails(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests++
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+		json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 	}))
 	defer srv.Close()
 	setIssueDeleteTestEnv(t, srv.URL)
@@ -478,8 +478,8 @@ func TestRunIssueDeleteBatchAbortsOnUnknownKey(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 		case r.Method == http.MethodGet:
 			w.WriteHeader(http.StatusNotFound)
 			json.NewEncoder(w).Encode(map[string]string{"error": "issue not found"})
@@ -492,9 +492,9 @@ func TestRunIssueDeleteBatchAbortsOnUnknownKey(t *testing.T) {
 	setIssueDeleteTestEnv(t, srv.URL)
 	setIssueDeleteFlags(t, true, "json")
 
-	err := runIssueDelete(issueDeleteCmd, []string{"MUL-1", "MUL-404"})
-	if err == nil || !strings.Contains(err.Error(), `resolve issue "MUL-404"`) {
-		t.Fatalf("error = %v, want a resolve failure for MUL-404", err)
+	err := runIssueDelete(issueDeleteCmd, []string{"ZOPN-1", "ZOPN-404"})
+	if err == nil || !strings.Contains(err.Error(), `resolve issue "ZOPN-404"`) {
+		t.Fatalf("error = %v, want a resolve failure for ZOPN-404", err)
 	}
 	if wrote {
 		t.Fatal("wrote to the server, want no writes after a failed resolution")
@@ -510,7 +510,7 @@ func TestRunIssueDeletePartialBatchReportsJSON(t *testing.T) {
 		switch {
 		case r.Method == http.MethodGet:
 			id := strings.TrimPrefix(r.URL.Path, "/api/issues/")
-			json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "MUL-" + id[:1]})
+			json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "ZOPN-" + id[:1]})
 		case r.Method == http.MethodPost && r.URL.Path == "/api/issues/batch-delete":
 			json.NewEncoder(w).Encode(map[string]any{"deleted": 1})
 		default:
@@ -551,7 +551,7 @@ func TestRunIssueDeleteTableOutput(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodGet {
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -561,12 +561,12 @@ func TestRunIssueDeleteTableOutput(t *testing.T) {
 	setIssueDeleteFlags(t, true, "table")
 
 	out, err := captureStdout(t, func() error {
-		return runIssueDelete(issueDeleteCmd, []string{"MUL-1"})
+		return runIssueDelete(issueDeleteCmd, []string{"ZOPN-1"})
 	})
 	if err != nil {
 		t.Fatalf("run delete: %v", err)
 	}
-	if out != "Deleted issue MUL-1\n" {
+	if out != "Deleted issue ZOPN-1\n" {
 		t.Fatalf("stdout = %q, want the human-facing line", out)
 	}
 }
@@ -577,7 +577,7 @@ func TestRunIssueDeletePromptKeepsStdoutJSON(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodGet {
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 			return
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -590,7 +590,7 @@ func TestRunIssueDeletePromptKeepsStdoutJSON(t *testing.T) {
 	out, err := captureStdout(t, func() error {
 		var runErr error
 		pipeStdin(t, "y\n", func() {
-			runErr = runIssueDelete(issueDeleteCmd, []string{"MUL-1"})
+			runErr = runIssueDelete(issueDeleteCmd, []string{"ZOPN-1"})
 		})
 		return runErr
 	})
@@ -607,7 +607,7 @@ func TestRunIssueDeletePromptKeepsStdoutJSON(t *testing.T) {
 	if result.ID != issueDeleteTestID1 || !result.Deleted {
 		t.Fatalf("output = %q, want the deleted issue", out)
 	}
-	if !strings.Contains(stderr.read(), "Delete issue MUL-1") {
+	if !strings.Contains(stderr.read(), "Delete issue ZOPN-1") {
 		t.Fatal("prompt missing from stderr")
 	}
 }
@@ -617,7 +617,7 @@ func TestRunIssueDeletePermissionErrorIsSurfaced(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodGet {
-			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": issueDeleteTestID1, "identifier": "ZOPN-1"})
 			return
 		}
 		w.WriteHeader(http.StatusForbidden)
@@ -644,7 +644,7 @@ func TestRunIssueDeleteBatchPermissionErrorIsSurfaced(t *testing.T) {
 		w.Header().Set("Content-Type", "application/json")
 		if r.Method == http.MethodGet {
 			id := strings.TrimPrefix(r.URL.Path, "/api/issues/")
-			json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "MUL-1"})
+			json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "ZOPN-1"})
 			return
 		}
 		w.WriteHeader(http.StatusForbidden)

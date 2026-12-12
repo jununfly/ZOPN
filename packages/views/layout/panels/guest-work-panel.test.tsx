@@ -46,7 +46,7 @@ vi.mock("@zopn/core/issue-statuses/hooks", async () => {
 
 const ISSUE = {
   id: "0a3f0a8e-6a52-4c1e-9f5e-1b2c3d4e5f60",
-  identifier: "MUL-1",
+  identifier: "ZOPN-1",
   title: "Review the brief",
   status: "todo",
 } as Issue;

@@ -1,4 +1,4 @@
--- MUL-9420: guests. A guest is a workspace member row with role 'guest' that
+-- ZOPN-9420: guests. A guest is a workspace member row with role 'guest' that
 -- sees only the projects it is a project_member of. An invitation records the
 -- projects a guest invitee will join on acceptance.
 --

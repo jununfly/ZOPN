@@ -18,7 +18,7 @@ import { useWorkflowPermissions } from "./permissions";
 import { stepHandlerActor, useStepHandlerLabel } from "./step-handler";
 
 /**
- * The workflow an issue follows through its project (MUL-7420), opening a
+ * The workflow an issue follows through its project (ZOPN-7420), opening a
  * read-only card of its columns and who each hands to. It changes on the
  * project, so nothing here edits it.
  */

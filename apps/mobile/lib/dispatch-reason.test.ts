@@ -37,7 +37,7 @@ describe("sendFailureMessage", () => {
     sendFailureMessage(err, i18n.getFixedT(locale, "chat"));
 
   // The point of the helper: a revoked permission must not read as a transient
-  // failure the user should retry (MUL-6380).
+  // failure the user should retry (ZOPN-6380).
   it("names revoked permission instead of suggesting a retry", () => {
     const err = apiError({ reason_code: "invocation_not_allowed" });
     expect(send("en", err)).toBe(

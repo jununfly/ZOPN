@@ -293,7 +293,7 @@ Codex 原生子智能体同样默认关闭：父线程结束时，Zopn 就把这
 
 ### 通过密钥管理工具启动 [#secrets-managers]
 
-有些团队会通过密钥管理工具启动智能体，例如命令写成 `doppler run -- claude`。密钥管理工具在守护进程之后启动，会用密钥项目里的值重建智能体的环境。如果这个项目里也存了 `ZOPN_TOKEN`（常见的是给脚本用的个人 `mul_` 令牌），它会覆盖 task 令牌，task 里所有 Zopn CLI 调用都会失败，报错 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`。CLI 发现 `ZOPN_TASK_ID` 旁边是 `mul_` 令牌时，报错会指向本节。
+有些团队会通过密钥管理工具启动智能体，例如命令写成 `doppler run -- claude`。密钥管理工具在守护进程之后启动，会用密钥项目里的值重建智能体的环境。如果这个项目里也存了 `ZOPN_TOKEN`（常见的是给脚本用的个人 `zopn_` 令牌），它会覆盖 task 令牌，task 里所有 Zopn CLI 调用都会失败，报错 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`。CLI 发现 `ZOPN_TASK_ID` 旁边是 `zopn_` 令牌时，报错会指向本节。
 
 让守护进程注入的值优先：
 

@@ -13,7 +13,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// MUL-8198: Remote MCP daemon tokens minted before migration 588 have no
+// ZOPN-8198: Remote MCP daemon tokens minted before migration 588 have no
 // owner_id. Through v0.6.5 FinalizeTaskClaim inserted them in the same
 // transaction as the task's task_token, so DaemonAuth recovers the issuing
 // owner from that task_token. These tests pin that a running pre-upgrade task

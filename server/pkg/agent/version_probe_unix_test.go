@@ -41,7 +41,7 @@ func readProbeInvocations(t *testing.T, record string) []string {
 	return strings.Split(strings.TrimRight(string(data), "\n"), "\n")
 }
 
-// MUL-9132: `hermes --version` runs an update check against GitHub, so the
+// ZOPN-9132: `hermes --version` runs an update check against GitHub, so the
 // Hermes probe must go through `acp --version`, and a Hermes that answers it
 // must never see the root `--version`.
 func TestDetectVersionHermesUsesACPVersion(t *testing.T) {

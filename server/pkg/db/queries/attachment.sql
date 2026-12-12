@@ -86,7 +86,7 @@ RETURNING url;
 
 -- name: LinkAttachmentsToComment :exec
 -- An unbound upload is a draft and joins only its own uploader's comment
--- (MUL-9420): a guest's file taken off its comment must not be adoptable by
+-- (ZOPN-9420): a guest's file taken off its comment must not be adoptable by
 -- anyone else who learns its id.
 UPDATE attachment
 SET comment_id = sqlc.arg(comment_id),
@@ -106,7 +106,7 @@ WHERE workspace_id = sqlc.arg(workspace_id)
 
 -- name: ReplaceCommentAttachments :execrows
 -- A file removed from the comment stays an issue attachment, except a guest's
--- (MUL-9420): a guest attaches files only through its comments, so its file
+-- (ZOPN-9420): a guest attaches files only through its comments, so its file
 -- goes back to being its unbound draft rather than staying on the issue.
 UPDATE attachment
 SET comment_id = CASE
@@ -133,7 +133,7 @@ WHERE issue_id = $2
 -- name: BindUploaderDraftAttachmentsToIssue :execrows
 -- A comment edit's own drafts: attachments the editor uploaded that are not
 -- bound to anything yet (a guest's uploads stay unbound until a comment takes
--- them, MUL-9420) join the comment's issue, so ReplaceCommentAttachments can
+-- them, ZOPN-9420) join the comment's issue, so ReplaceCommentAttachments can
 -- link them in the same transaction.
 UPDATE attachment
 SET issue_id = sqlc.arg(issue_id)
@@ -367,7 +367,7 @@ WHERE workspace_id = sqlc.arg(workspace_id)
   AND source_context_id IS NOT NULL;
 
 -- name: SumWorkspaceAttachmentBytes :one
--- Attachment bytes a workspace holds, for its storage limit (MUL-9489). Every
+-- Attachment bytes a workspace holds, for its storage limit (ZOPN-9489). Every
 -- row counts, whatever owns it; thumbnails are not attachment rows. An
 -- index-only scan on idx_attachment_workspace_size.
 SELECT COALESCE(SUM(size_bytes), 0)::bigint AS used_bytes

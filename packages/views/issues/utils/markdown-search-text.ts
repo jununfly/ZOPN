@@ -1,6 +1,6 @@
 /**
  * The text a reader sees when `markdown` renders, for counting in-page find
- * matches in timeline comments that are not mounted (MUL-9538).
+ * matches in timeline comments that are not mounted (ZOPN-9538).
  *
  * Find matches inside one DOM text node at a time, so a query never spans
  * formatting: `foo **bar**` renders as the text nodes "foo " and "bar". This

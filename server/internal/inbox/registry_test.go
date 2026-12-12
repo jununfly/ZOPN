@@ -59,7 +59,7 @@ func TestMutedGroupSplit(t *testing.T) {
 }
 
 // Status changes start muted: a member without a stored choice, or without a
-// row at all, hears them only after turning them on (MUL-9449).
+// row at all, hears them only after turning them on (ZOPN-9449).
 func TestStatusChangesMutedByDefault(t *testing.T) {
 	cases := []struct {
 		name  string
@@ -289,8 +289,8 @@ func frontendTypeMismatches(frontend []string) []string {
 }
 
 // TestMutedSquadHandoff pins that squad_handoffs only ever drops a marked
-// new_comment row, and only for a member who muted it (MUL-10008), and that a
-// squad result reaches only those members (MUL-10054).
+// new_comment row, and only for a member who muted it (ZOPN-10008), and that a
+// squad result reaches only those members (ZOPN-10054).
 func TestMutedSquadHandoff(t *testing.T) {
 	marked := []byte(`{"comment_id":"c","squad_handoff":"true"}`)
 	plain := []byte(`{"comment_id":"c"}`)
