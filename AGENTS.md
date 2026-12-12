@@ -155,6 +155,20 @@ Workspace-scoped queries filter by `workspace_id`; membership gates access and `
 - New global pre-workspace routes use a single word or `/{noun}/{verb}`, not hyphenated root names. Update `server/internal/handler/reserved_slugs.json`, run `pnpm generate:reserved-slugs`, and commit `packages/core/paths/reserved-slugs.ts` when changing reserved slugs.
 - Use atomic conventional commits and the repository PR template. Follow the [pull request requirements](CONTRIBUTING.md#pull-request-requirements): Problem, Goal, Proposal (high-level design understandable without much background), Alternatives (optional), and Screenshots. Attach screenshots or a screen recording for UI or interaction changes (missing both means rejection by default). For releases, follow [.github/RELEASING.md](.github/RELEASING.md); default to a patch bump unless specified otherwise.
 
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues via the `gh` CLI; external PRs are not a triage surface. See `docs/agreements/agent-workflow/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles map to default label strings (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agreements/agent-workflow/triage-labels.md`.
+
+### Documentation and agreements
+
+Selected map: `docs/README.md`. See `docs/agreements/agent-workflow/domain-docs.md`.
+
 ## Public Repository Writing
 
 This repository is public. PR titles and descriptions, commit messages, code comments, tests and fixtures, docs, screenshots, and GitHub issue or PR comments are readable by anyone, and history on `main` is permanent.
