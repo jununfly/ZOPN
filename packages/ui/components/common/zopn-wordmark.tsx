@@ -12,7 +12,9 @@ interface ZopnWordmarkProps extends React.ComponentProps<"svg"> {
 }
 
 const LETTER_MS = 150;
-const STAR_AFTER_MS = 6 * LETTER_MS + 420;
+// The star rides on the last letter (the p), so it spins on just after that
+// letter is written, a hair ahead of the pen.
+const STAR_AFTER_MS = (WORDMARK.letters.length - 1) * LETTER_MS + 60;
 
 /**
  * The Zopn wordmark (G2 with the star on the i). Drawn, not typed — never

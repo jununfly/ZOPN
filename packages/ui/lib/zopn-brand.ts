@@ -98,39 +98,46 @@ function buildWordmark() {
   const W = 62;
   const X = 76;
   const asc = 30;
+  // p drops below the baseline by the same 30 the ascender rises above the
+  // x-height; multica had no descenders, so the descender mirrors the ascender.
+  const desc = 30;
   const gap = 12;
   const r = (W - t) / 2;
   const a = t / 2;
   const cy1 = a + r;
   const cy2 = X - a - r;
-  const c45 = Math.SQRT1_2;
   const A = (x1: number, y1: number) => `A${r3(r)} ${r3(r)} 0 0 1 ${r3(x1)} ${r3(y1)}`;
-  const Ar = (x1: number, y1: number) => `A${r3(r)} ${r3(r)} 0 0 0 ${r3(x1)} ${r3(y1)}`;
+  // The round bowl shared by o and p: a closed centre-line stadium whose caps
+  // reach the x-height and the baseline, its left edge a vertical at x + a.
+  const bowl = (x: number) => `M${r3(x + a)} ${r3(cy1)}${A(x + a + 2 * r, cy1)}V${r3(cy2)}${A(x + a, cy2)}Z`;
   const glyphs: Record<string, [number, (x: number) => string, ((x: number) => string)?]> = {
-    m: [4 * r + t, (x) => `M${r3(x + a)} ${X}V${r3(cy1)}${A(x + a + 2 * r, cy1)}V${X}M${r3(x + a + 2 * r)} ${r3(cy1)}${A(x + a + 4 * r, cy1)}V${X}`],
-    u: [2 * r + t, (x) => `M${r3(x + a)} 0V${r3(cy2)}${Ar(x + a + 2 * r, cy2)}M${r3(x + a + 2 * r)} 0V${X}`],
-    l: [t, (x) => `M${r3(x + a)} ${-asc}V${X}`],
-    t: [2.5 * t, (x) => `M${r3(x + 0.75 * t + a)} ${r3(-asc * 0.66)}V${X}M${r3(x)} ${r3(a)}H${r3(x + 2.5 * t)}`],
-    i: [t, (x) => `M${r3(x + a)} 0V${X}`, (x) => starPath(WORDMARK_STAR.stroke, x + a, WORDMARK_STAR.cy, WORDMARK_STAR.r)],
-    c: [(W / 2) * (1 + c45), (x) => {
-      const cx = x + W / 2;
-      return `M${r3(cx + r * c45)} ${r3(cy1 - r * c45)}${Ar(cx - r, cy1)}V${r3(cy2)}${Ar(cx + r * c45, cy2 + r * c45)}`;
-    }],
-    a: [W, (x) => `M${r3(x + a)} ${r3(cy1)}${A(x + a + 2 * r, cy1)}V${r3(cy2)}${A(x + a, cy2)}ZM${r3(x + a + 2 * r)} 0V${X}`],
+    // z: the one angular letter — top bar, diagonal down-left, bottom bar, its
+    // bars centred a half-stroke in from the x-height and the baseline.
+    z: [W, (x) => `M${r3(x + a)} ${a}H${r3(x + W - a)}L${r3(x + a)} ${r3(X - a)}H${r3(x + W - a)}`],
+    // o: the plain bowl.
+    o: [W, bowl],
+    // p: the bowl on a stem that runs from the x-height down through the baseline
+    // to the descender, and the star crowning that stem where the i once wore it.
+    p: [W, (x) => `M${r3(x + a)} 0V${r3(X + desc)}${bowl(x)}`, (x) => starPath(WORDMARK_STAR.stroke, x + a, WORDMARK_STAR.cy, WORDMARK_STAR.r)],
+    // n: a single arch — the left half of the m.
+    n: [W, (x) => `M${r3(x + a)} ${X}V${r3(cy1)}${A(x + a + 2 * r, cy1)}V${X}`],
   };
-  // Optical kerning: the four pairs that read loose at the default spacing.
-  const kern: Record<string, number> = { lt: 0.8, ti: 0.85, ic: 0.92, ca: 0.8 };
+  // Optical kerning: round-to-round pairs run loose at the default spacing, so
+  // they tighten a touch. First cut; retune against the rendered preview.
+  const kern: Record<string, number> = { zo: 0.9, op: 0.9, pn: 0.9 };
   const word = "zopn";
   const letters: WordmarkLetter[] = [];
   let x = 0;
   for (let k = 0; k < word.length; k++) {
-    const [w, d, star] = glyphs[word[k]!]!;
+    const glyph = glyphs[word[k]!];
+    if (!glyph) throw new Error(`zopn-brand: no glyph for "${word[k]}" in word "${word}"`);
+    const [w, d, star] = glyph;
     letters.push({ d: d(x), star: star?.(x) });
     x += w;
     if (k < word.length - 1) x += gap * (kern[word[k]! + word[k + 1]!] ?? 1);
   }
   const top = Math.min(-asc, WORDMARK_STAR.cy - WORDMARK_STAR.r) - 0.5;
-  return { letters, viewBox: `0 ${r3(top)} ${r3(x)} ${r3(X - top)}` };
+  return { letters, viewBox: `0 ${r3(top)} ${r3(x)} ${r3(X + desc - top)}` };
 }
 
 export const WORDMARK = buildWordmark();
