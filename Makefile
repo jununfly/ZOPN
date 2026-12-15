@@ -40,6 +40,13 @@ ZOPN_ARGS ?= $(ARGS)
 
 COMPOSE := docker compose
 
+# Build tag that enables the dev-only test-account mechanism (server/internal/
+# handler/devtest_*.go, cmd/server/devtest_routes.go). It is added ONLY to the dev
+# `go run ./cmd/server` entry points below; the release `build` target deliberately
+# omits it, so a shipped server binary has no test-account code at all. Override
+# with `make api-dev DEV_GO_TAGS=` to run the dev server without it.
+DEV_GO_TAGS ?= zopntest
+
 define REQUIRE_ENV
 	@if [ ! -f "$(ENV_FILE)" ]; then \
 		echo "Missing env file: $(ENV_FILE)"; \
@@ -205,7 +212,7 @@ web-prod: ## Serve this environment's web port from a production build, then res
 # The commit ldflag is what makes /health's identity useful: without it every
 # environment reports "unknown" and cannot prove which revision it is serving.
 api-dev: ## Run only the Go backend for the current env file
-	cd server && go run -ldflags "-X main.commit=$(COMMIT)" ./cmd/server
+	cd server && go run -tags $(DEV_GO_TAGS) -ldflags "-X main.commit=$(COMMIT)" ./cmd/server
 
 web-dev: ## Run only the Next.js dev server for the current env file
 	pnpm dev:web
@@ -240,7 +247,7 @@ start: ## Start backend and frontend for the current checkout and run migrations
 	cd server && go run ./cmd/migrate up
 	@echo "Starting backend and frontend..."
 	@trap 'kill 0' EXIT; \
-		(cd server && go run ./cmd/server) & \
+		(cd server && go run -tags $(DEV_GO_TAGS) ./cmd/server) & \
 		pnpm dev:web & \
 		wait
 
@@ -337,7 +344,7 @@ dev: ## Bootstrap this checkout end-to-end: create env if needed, ensure DB, mig
 server: ## Run only the Go server for the current checkout
 	$(REQUIRE_ENV)
 	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
-	cd server && go run ./cmd/server
+	cd server && go run -tags $(DEV_GO_TAGS) ./cmd/server
 
 daemon: ## Restart the local agent daemon using the CLI's stored auth/session
 	@$(MAKE) zopn ZOPN_ARGS="daemon restart --profile local"

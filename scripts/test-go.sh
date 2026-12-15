@@ -13,7 +13,12 @@ usage() {
 # the default parallelism, then pkg/agent throttled (see below). `--only`
 # selects one half so CI can give each its own runner; the default still runs
 # both for `make test`, check.sh, and the release workflow.
-go_test_args=(test)
+#
+# The zopntest tag compiles the dev-only test-account files so their tests run in
+# the normal suite. It affects TESTS ONLY — the release `build` target in the
+# Makefile omits the tag, so the shipped server binary still excludes the whole
+# mechanism (verified by cmd/server's devtest_route_test.go and the nm check).
+go_test_args=(test -tags zopntest)
 only=all
 while [ "$#" -gt 0 ]; do
   case "$1" in
