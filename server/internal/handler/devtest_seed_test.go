@@ -124,6 +124,11 @@ func TestEnsureDevTestAccounts(t *testing.T) {
 // There are no foreign keys, so deleting in any order is safe.
 func cleanupDevTestData(ctx context.Context) {
 	_, _ = testPool.Exec(ctx,
+		`DELETE FROM workspace_invitation
+		 WHERE inviter_id IN (SELECT id FROM "user" WHERE email LIKE $1)
+		    OR invitee_user_id IN (SELECT id FROM "user" WHERE email LIKE $1)`,
+		"%@"+devTestEmailDomain)
+	_, _ = testPool.Exec(ctx,
 		`DELETE FROM member WHERE user_id IN (SELECT id FROM "user" WHERE email LIKE $1)`,
 		"%@"+devTestEmailDomain)
 	_, _ = testPool.Exec(ctx, `DELETE FROM workspace WHERE slug = ANY($1)`, devTestUsernames)

@@ -21,9 +21,10 @@ type DevTestLoginRequest struct {
 	Username  string `json:"username"`   // one of test0..test9
 	Password  string `json:"password"`   // compared against the devTestPassword constant
 	DeviceKey string `json:"device_key"` // browser localStorage UUID, or CLI daemon_id
-	// ClearTestData requests the reset cascade before the session is issued.
-	// The reset itself is implemented in devtest_reset.go (design plan §4.4);
-	// until those tickets land this flag is parsed and held but not yet acted on.
+	// ClearTestData requests the reset cascade before the session is issued:
+	// every built-in test account is reset back to its freshly-seeded state
+	// (business data gone, tokens/caches revoked, a NEW user id), see
+	// resetDevTestAccounts in devtest_reset.go.
 	ClearTestData bool `json:"clear_test_data"`
 }
 
@@ -82,10 +83,27 @@ func (h *Handler) DevTestLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	ctx := r.Context()
+
+	// clear_test_data: reset ALL built-in test accounts back to their freshly
+	// seeded state before the session is issued (design plan §4.4, decision Q11).
+	// This recreates the requested account with a NEW user id, so the user lookup
+	// below runs AFTER the reset and picks up the new identity; a session bound to
+	// the previous id is refused.
+	if req.ClearTestData {
+		if err := h.resetDevTestAccounts(ctx); err != nil {
+			slog.Error("devtest login: clear_test_data reset failed",
+				append(logger.RequestAttrs(r), "error", err, "username", username)...)
+			writeError(w, http.StatusInternalServerError, "failed to reset test data")
+			return
+		}
+		// Defensive: drop any stale session cookie; a fresh one is set below.
+		auth.ClearAuthCookies(w)
+	}
+
 	// Resolve the test user. Startup normally seeds it; if the account is missing
 	// (fresh box, seed not yet run, or the endpoint exercised in isolation) we
 	// lazily ensure it so the endpoint is self-sufficient and integration-testable.
-	ctx := r.Context()
 	user, err := h.Queries.GetUserByEmail(ctx, devTestEmail(username))
 	if isNotFound(err) {
 		if seedErr := h.ensureDevTestAccount(ctx, username); seedErr != nil {
@@ -107,10 +125,6 @@ func (h *Handler) DevTestLogin(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "failed to load test account")
 		return
 	}
-
-	// clear_test_data seam: reset cascade (design plan §4.4, tickets t8–t10) runs
-	// here before issuing the session. Intentionally not invoked until
-	// devtest_reset.go provides h.resetDevTestAccountsForLogin.
 
 	tokenString, err := h.issueJWT(user)
 	if err != nil {
