@@ -1501,6 +1501,30 @@ export class ApiClient {
     });
   }
 
+  /**
+   * Dev-only test-account login. The endpoint exists ONLY on a server built with
+   * `-tags zopntest`; a release server returns 404. The UI that calls this is
+   * itself gated behind NODE_ENV === "development", so it never ships. The
+   * endpoint sets the same auth cookie as verifyCode (fetch uses credentials:
+   * "include"), so a success lands a normal session.
+   */
+  async devTestLogin(input: {
+    username: string;
+    password: string;
+    deviceKey: string;
+    clearTestData: boolean;
+  }): Promise<LoginResponse> {
+    return this.fetch("/auth/dev-test-login", {
+      method: "POST",
+      body: JSON.stringify({
+        username: input.username,
+        password: input.password,
+        device_key: input.deviceKey,
+        clear_test_data: input.clearTestData,
+      }),
+    });
+  }
+
   async logout(): Promise<void> {
     await this.fetch("/auth/logout", { method: "POST" });
   }

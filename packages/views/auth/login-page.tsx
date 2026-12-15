@@ -34,6 +34,7 @@ import {
   createGoogleOAuthState,
   type GoogleOAuthStateMetadata,
 } from "./google-oauth-state";
+import { DevTestLoginForm } from "./devtest-login";
 
 export { validateCliCallback, formatCliCallbackHost, redirectToCliCallback };
 
@@ -465,6 +466,23 @@ export function LoginPage({
               </svg>
               {t(($) => $.signin.google)}
             </Button>
+          )}
+          {/* Dev-only test-account panel. The literal `process.env.NODE_ENV ===
+              "development"` folds to `false` in a production build (Next/webpack
+              and Vite both inline NODE_ENV), so this whole branch — and the panel
+              module it is the only user of — is dead-code eliminated from the
+              shipped bundle. (design plan §5, Q8=A/Q16) */}
+          {process.env.NODE_ENV === "development" && (
+            <DevTestLoginForm
+              onAuthenticated={async () => {
+                // Mirror the normal verify-code landing: seed the workspace list
+                // so onSuccess can pick a destination, then hand control back.
+                const wsList = await api.listWorkspaces();
+                qc.setQueryData(workspaceKeys.list(), wsList);
+                onTokenObtained?.();
+                onSuccess();
+              }}
+            />
           )}
           {extra && <div className="w-full pt-1 text-center">{extra}</div>}
         </CardFooter>
