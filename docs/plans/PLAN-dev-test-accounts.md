@@ -37,7 +37,7 @@ authority-id: plan.dev-test-accounts
 | i18n | 9 个 locale 全补 key，保持 parity 测试绿（Q15=A） |
 | 文档 | ① PRD 增补一节 ② `docs/` 新建开发者帮助文档（含各平台 device key 原理）（Q7 附加） |
 
-**待用户最终确认的一点**：Q13(c) 采用「删除并以**新 user id** 重建 test 用户」来真正失效旧无状态 JWT（旧 `sub` 解析不到活账户 → 401）。代价：每次清库后 test 账号 user id 会变。email 不变。
+**已确认（Q13(c)）**：清库时「删除并以**新 user id** 重建 test 用户」来真正失效旧无状态 JWT（旧 `sub` 解析不到活账户 → 401）。代价：每次清库后 test 账号 user id 会变，email 不变。用户已接受。
 
 ## 2. 现状事实（已核实）
 
