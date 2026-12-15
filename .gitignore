@@ -49,6 +49,9 @@ server/tmp/
 server/migrate
 server/daemon
 server/zopn
+# Scratch Go build cache used inside the sandbox when the host GOCACHE is not
+# writable; regenerable, never commit it.
+server/.gotmp-cache/
 
 # Test artifacts
 test-results/
