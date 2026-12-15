@@ -29,6 +29,7 @@ home for that fact.
 - [Lark typing cleanup](references/lark-typing-cleanup.md) — registration ledger and terminal sweep of typing reactions. `authority-id: ref.lark-typing-cleanup` · `doc-kind: reference` · role: primary
 - [Maintenance jobs](references/maintenance-jobs.md) — operator-driven maintenance listener and processors. `authority-id: ref.maintenance-jobs` · `doc-kind: reference` · role: primary
 - [Brand pipeline](references/brand-pipeline.md) — wordmark source of truth, generate/sync flow, and the glyphs-cover-`word` invariant. `authority-id: ref.brand-pipeline` · `doc-kind: reference` · role: primary
+- [Dev-only test accounts](references/dev-test-accounts.md) — tag-gated `test0..9` mechanism, embedded device allowlist, per-surface device key, clear-data reset, and how it is stripped from release builds. `authority-id: ref.dev-test-accounts` · `doc-kind: reference` · role: primary
 
 ## Designs — deliberate design records
 

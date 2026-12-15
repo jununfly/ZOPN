@@ -154,6 +154,45 @@ Workspace identity is route-driven. After verification the client seeds the
 workspace list: a user with zero workspaces is sent to the create-workspace path,
 otherwise into their first workspace. See §7 for the onboarding flow proper.
 
+### 4.5 Dev-only test accounts (development builds only)
+
+A shared, non-production test box can seed ten fixed accounts `test0 … test9`, each
+with the single password `test`, so testers and CI can enter a workspace without an
+email inbox. This branch is **compiled out of every release artifact**: the server
+code lives behind the `//go:build zopntest` tag (`server/internal/handler/devtest_*.go`,
+`server/cmd/server/devtest_routes.go`), so a plain `go build ./cmd/server` contains
+no test-account code and registers no route; the login-page panel is gated on the
+inlined `process.env.NODE_ENV === "development"` and is dead-code-eliminated from
+the production web and desktop bundles.
+
+Behavior (dev/test builds):
+
+- **Sign-in** is a separate username+password branch (`POST /auth/dev-test-login`),
+  not the passwordless email-code flow and not the production credential model. The
+  `test` password is a compile-time constant compared in the handler only — never
+  stored. A successful test login issues the **same** HS256 `zopn_auth` session as
+  `VerifyCode`, so web, desktop deep-link, and CLI→PAT behave identically afterward.
+- **Accounts** are keyed `test{N}@zopn.test` (RFC-2606 reserved domain, isolated
+  from real users) and are seeded idempotently at startup, each with an `owner`
+  workspace and its status catalog so sign-in lands in a usable space. Seeding
+  bypasses the signup allowlist gates because these are fixed scaffolding, not
+  signups.
+- **Device allowlist**: a repo-committed, embedded YAML (`testallowlist.yaml`) maps
+  `device_id → [usernames]` one-to-many. The **server** enforces that the login's
+  device id may use the requested username (a client-side check would be trivially
+  bypassable and would leak into the shipped artifact). The device id is a weak
+  convenience identifier by design — a browser `localStorage` UUID for web/desktop,
+  the `daemon_id` for the CLI. It is not a security boundary.
+- **Clear test data**: a checkbox on the login page resets **all ten** accounts back
+  to their seeded state at login — deleting each account's workspaces and business
+  data, revoking its PAT/`mat_`/`mdt_` tokens and dropping their cache entries, and
+  deleting/recreating the account under a **new user id** so outstanding stateless
+  JWTs no longer resolve. See the full mechanism in
+  [Dev-only test accounts](../references/dev-test-accounts.md) (`ref.dev-test-accounts`).
+
+It changes none of §1–§8: the production model stays passwordless, and no test
+account or endpoint exists in a release build.
+
 ## 5. Credentials and sessions
 
 The product exposes four credential kinds, each shaped to a different trust
@@ -314,6 +353,7 @@ dimension (`server/internal/handler/onboarding.go`):
 | R11 | CLI login via loopback → 90-day PAT in profile config | implemented | `server/cmd/zopn/cmd_login.go`; `auth-tokens.mdx` |
 | R12 | Onboarding flips `onboarded_at` once across 5 paths | implemented | `handler/onboarding.go` |
 | R13 | Account deletion is human-only, blocker-checked, irreversible, cascading | implemented | `handler/account_deletion.go`; `delete-account.mdx` |
+| R14 | Dev-only test accounts (`test0..9`/`test`), device allowlist, clear-data — physically absent from release builds | implemented (dev build) | `handler/devtest_*.go`; `cmd/server/devtest_routes.go`; `packages/views/auth/devtest-login.tsx`; [ref](../references/dev-test-accounts.md) |
 
 ## 10. Known gaps, risks, and open questions
 
@@ -341,6 +381,8 @@ dimension (`server/internal/handler/onboarding.go`):
 ## Related authority
 
 - Technical structure: [architecture overview](../architecture/ta-overview.md).
+- Dev-only sign-in scaffolding (this branch, stripped from release):
+  [Dev-only test accounts](../references/dev-test-accounts.md) — `authority-id: ref.dev-test-accounts`.
 - Durable per-behavior owners linked, not restated here:
   [agent secret encryption](../references/agent-secret-encryption.md) for the
   sealing applied to agent credentials.
@@ -384,6 +426,17 @@ dimension (`server/internal/handler/onboarding.go`):
 - `../../server/cmd/zopn/cmd_auth.go`
 - `../../packages/views/auth/login-page.tsx`
 - `../../packages/views/auth/google-oauth-state.ts`
+- `../../packages/views/auth/devtest-login.tsx`
+- `../../packages/core/api/client.ts`
+- `../../server/internal/handler/devtest.go`
+- `../../server/internal/handler/devtest_allowlist.go`
+- `../../server/internal/handler/testallowlist.yaml`
+- `../../server/internal/handler/devtest_seed.go`
+- `../../server/internal/handler/devtest_handler.go`
+- `../../server/internal/handler/devtest_reset.go`
+- `../../server/cmd/server/devtest_routes.go`
+- `../../Makefile`
+- `../../scripts/test-go.sh`
 - `../../packages/core/auth`
 - `../../packages/core/platform/session-renewal.ts`
 - `../../apps/web/app/auth/callback`
