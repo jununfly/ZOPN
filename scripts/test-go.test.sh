@@ -43,8 +43,8 @@ esac
 FAKE
 chmod 755 "$BIN_DIR/go"
 
-regular_call='test -tags zopntest -race github.com/jununfly/zopn/server github.com/jununfly/zopn/server/internal/daemon'
-agent_call='test -tags zopntest -race -p 2 -parallel 2 ./pkg/agent/...'
+regular_call='test -race github.com/jununfly/zopn/server github.com/jununfly/zopn/server/internal/daemon'
+agent_call='test -race -p 2 -parallel 2 ./pkg/agent/...'
 
 # $1: case label; $2: expected go calls, one per line. Clears the log after.
 expect_calls() {

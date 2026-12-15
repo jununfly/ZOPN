@@ -129,9 +129,13 @@ on each reset; its email does not. A full-database wipe is still
 - Run a dev server **with** the mechanism: `make api-dev` (or `make server` /
   `make start`) — these add `-tags zopntest` via `DEV_GO_TAGS`
   (`make api-dev DEV_GO_TAGS=` runs without it).
-- Run the tests: `bash scripts/test-go.sh` already passes `-tags zopntest`, so
-  `make test` / CI exercise the devtest code and its tests. To run one directly:
-  `cd server && go test -tags zopntest ./internal/handler ./cmd/server`.
+- Run the tests: the devtest files are `//go:build zopntest`, so the default
+  `make test` / `scripts/test-go.sh` (release code path, untagged) does not touch
+  them. Use the dedicated tagged run — `make test-devtest`, or directly:
+  `cd server && go test -tags zopntest -run 'DevTest' ./internal/handler ./cmd/server`.
+  CI runs the same command as its own step (`.github/workflows/ci.yml`,
+  "Test dev-only test accounts"), mirroring how the repo isolates the
+  `agentintegration` suite.
 - The release `build` target, `Dockerfile`, and CI release/publish steps never pass
   the tag, and frontend packaging builds set `NODE_ENV=production`.
 - Not a security boundary: the browser device id is bypassable (clear storage /

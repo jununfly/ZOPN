@@ -588,6 +588,13 @@ jobs:
         # pkg/agent runs on its own runner: backend-agent-tests below.
         run: bash scripts/test-go.sh --race --only regular
 
+      # The dev-only test-account code and its tests are //go:build zopntest, so
+      # they are excluded from the untagged suite above. Run just them under the
+      # tag (the route-inventory integration tests are filtered out by -run, so
+      # the tagged build cannot disturb them). Mirrors the agentintegration gate.
+      - name: Test dev-only test accounts
+        run: cd server && go test -tags zopntest -run 'DevTest' ./internal/handler/ ./cmd/server/
+
       # Go's own trim (cmd/go/internal/cache) with this run as the window
       # instead of five days: only `-a`/`-d` entries, and an executable entry
       # is a directory, so it goes whole. See the job comment.

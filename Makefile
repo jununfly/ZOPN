@@ -1,4 +1,4 @@
-.PHONY: help makehelp dev server daemon cli zopn build test migrate-up migrate-down sqlc seed clean setup start stop check worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree remove-worktree db-up db-down db-drop db-reset selfhost selfhost-start selfhost-build selfhost-build-start selfhost-stop up down status list destroy gc env-exec web-prod api-dev web-dev collab-dev desktop-dev
+.PHONY: help makehelp dev server daemon cli zopn build test test-devtest migrate-up migrate-down sqlc seed clean setup start stop check worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree remove-worktree db-up db-down db-drop db-reset selfhost selfhost-start selfhost-build selfhost-build-start selfhost-stop up down status list destroy gc env-exec web-prod api-dev web-dev collab-dev desktop-dev
 
 MAIN_ENV_FILE ?= .env
 WORKTREE_ENV_FILE ?= .env.worktree
@@ -381,6 +381,16 @@ test: ## Run Go tests after ensuring the target DB exists and migrations are app
 	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
 	cd server && go run ./cmd/migrate up
 	bash scripts/test-go.sh --race
+
+# The devtest files are //go:build zopntest, so they only compile with the tag.
+# Run just those tests under the tag (the route-inventory integration tests are
+# filtered out by -run), so the default suite above stays exactly the release code
+# path. Mirrors how the repo isolates the agentintegration tagged suite.
+test-devtest: ## Run the dev-only test-account tests (needs -tags zopntest + DB)
+	$(REQUIRE_ENV)
+	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
+	cd server && go run ./cmd/migrate up
+	cd server && go test -tags $(DEV_GO_TAGS) -run 'DevTest' ./internal/handler/ ./cmd/server/
 
 # Database
 ##@ Database
