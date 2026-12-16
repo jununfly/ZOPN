@@ -20,6 +20,18 @@
 # id, or an empty username list fail the load and panic the -tags zopntest build
 # at init — fix the file rather than ship a silently-broken allowlist.
 #
+# WHICH FILE IS ACTIVE:
+#   - If the dev server's environment sets ZOPN_TEST_ALLOWLIST=/path/to/file, that
+#     on-disk file is loaded INSTEAD of this checked-in template (add/rotate devices
+#     with just a restart, no recompile — the fit for a long-lived shared test box). A
+#     set-but-missing path is a hard error (the dev server refuses to start); it never
+#     silently falls back to this template, since a wrong-but-silent allowlist is worse
+#     than an obvious crash.
+#   - If ZOPN_TEST_ALLOWLIST is unset, this embedded template is the allowlist, so a
+#     plain `make api-dev` works with zero config.
+# Either way the whole loader lives behind `//go:build zopntest`; a release build
+# reads neither this file nor any path.
+#
 # This box's real device ids:
 #   - CLI / daemon: the machine daemon_id below (read from ~/.zopn/daemon.id;
 #     minted once by the daemon and stable until the file is removed).
@@ -31,6 +43,10 @@
 allowlist:
   # This development machine's daemon_id → may use any test account.
   "01a27ce8-4f96-78f1-90b2-6ee7290c11b7":
+    [test0, test1, test2, test3, test4, test5, test6, test7, test8, test9]
+  # This box's web/desktop browser device key (localStorage "zopn_device_key"),
+  # read after the panel first ran → may use any test account.
+  "a6b70906-346b-4163-b7b0-52b69bd0c72a":
     [test0, test1, test2, test3, test4, test5, test6, test7, test8, test9]
   # Test fixture consumed by cmd/server/devtest_route_test.go: this device is
   # mapped to test0/test1 only, so the e2e test can assert an allow (test0) and a

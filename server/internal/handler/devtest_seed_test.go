@@ -4,6 +4,8 @@ package handler
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -62,6 +64,52 @@ func TestParseDevTestAllowlist_embeddedIsValid(t *testing.T) {
 	if _, err := parseDevTestAllowlist(devTestAllowlistYAML); err != nil {
 		t.Fatalf("embedded testallowlist.yaml is invalid: %v", err)
 	}
+}
+
+// ZOPN_TEST_ALLOWLIST, when set, takes priority over the embedded template: the
+// on-disk file is the active allowlist. This is the long-lived-test-box path.
+func TestLoadDevTestAllowlist_diskOverride(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "allow.yaml")
+	body := "allowlist:\n  \"disk-device\": [test0, test3]\n"
+	if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
+		t.Fatalf("write temp allowlist: %v", err)
+	}
+	t.Setenv(devTestAllowlistEnvVar, p)
+	a := loadDevTestAllowlist()
+	if !a.allows("disk-device", "test0") || !a.allows("disk-device", "test3") {
+		t.Errorf("disk allowlist should grant test0/test3 to disk-device")
+	}
+	if a.allows("disk-device", "test9") {
+		t.Errorf("disk allowlist must not grant test9")
+	}
+	// The embedded fixture device must NOT be active when a disk override is set,
+	// proving disk fully replaces the template (not merged).
+	if a.allows("00000000-0000-4000-8000-0000000000a1", "test0") {
+		t.Errorf("embedded fixture device must not resolve when a disk override is active")
+	}
+}
+
+// Unset/blank ZOPN_TEST_ALLOWLIST falls back to the embedded template, so a plain
+// `make api-dev` works with zero config.
+func TestLoadDevTestAllowlist_fallsBackToEmbed(t *testing.T) {
+	t.Setenv(devTestAllowlistEnvVar, "")
+	a := loadDevTestAllowlist()
+	if !a.allows("00000000-0000-4000-8000-0000000000a1", "test0") {
+		t.Errorf("fallback should use the embedded template (fixture device test0 must be allowed)")
+	}
+}
+
+// A set-but-unreadable path is a hard configuration error (panic), NOT a silent
+// fallback to the template — an operator who pointed at a path must never get a
+// different, checked-in allowlist.
+func TestLoadDevTestAllowlist_badPathPanics(t *testing.T) {
+	t.Setenv(devTestAllowlistEnvVar, filepath.Join(t.TempDir(), "does-not-exist.yaml"))
+	defer func() {
+		if r := recover(); r == nil {
+			t.Fatalf("expected panic on unreadable ZOPN_TEST_ALLOWLIST path, recovered nil")
+		}
+	}()
+	_ = loadDevTestAllowlist()
 }
 
 func TestDevTestHelpers(t *testing.T) {

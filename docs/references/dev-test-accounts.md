@@ -52,8 +52,9 @@ sign-in branch that never touches the passwordless email-code model:
 2. Require the username to be one of `test0..9`.
 3. Compare the submitted password against the compile-time constant `test`
    (`subtle.ConstantTimeCompare`); the password is **never stored** or hashed.
-4. Check the embedded allowlist: the request's device id must be mapped to that
-   username (`devTestDeviceAllowed`, backed by `testallowlist.yaml`).
+4. Check the active allowlist: the request's device id must be mapped to that
+   username (`devTestDeviceAllowed`; disk file via `ZOPN_TEST_ALLOWLIST`, else the
+   embedded `testallowlist.yaml` template).
 5. Resolve the account; if the box has not been seeded yet, seed it lazily.
 6. Issue the same session the production `VerifyCode` path issues: an HS256 JWT in
    the `zopn_auth` HttpOnly cookie plus the CSRF cookie (and CloudFront cookies
@@ -89,12 +90,43 @@ convenience gate, not a security boundary.
 | **Desktop** | the same browser `localStorage` UUID | desktop opens the web login in an external browser via `zopn://`, so the sign-in runs in a browser context | the renderer's `daemon_id` is **not** available at login time (the daemon may not have started yet), which is why desktop uses the browser key, not `daemon_id` |
 | **CLI / daemon** | `daemon_id` | persisted at `~/.zopn/daemon.id` (`server/internal/daemon/identity.go`) | stable per machine until reinstall; the CLI itself does not type a username/password — it reuses the browser sign-in and receives a `zopn_` PAT over the existing loopback flow |
 
-Put the real id into `testallowlist.yaml` for the box. The browser id can be read
+Put the real id into the active allowlist for the box. The browser id can be read
 from `localStorage`; the daemon id from the settings/daemon panel or the file. The
 allowlist format is `device_id: [username, …]` and is validated at load — an unknown
 test account, an empty device id, or an empty username list panics the tag build at
 init (the same fail-fast style as `reserved_slugs`), so a malformed file is caught
 immediately rather than silently granting nothing.
+
+### Choosing which allowlist is active
+
+Two sources, resolved once at startup in `loadDevTestAllowlist`
+(`server/internal/handler/devtest_allowlist.go`):
+
+| Condition | Active allowlist | Restart cost |
+| --- | --- | --- |
+| `ZOPN_TEST_ALLOWLIST=/path/file.yaml` set | that **on-disk file** (fully replaces the template, no merge) | edit file → restart the api process (no recompile) |
+| `ZOPN_TEST_ALLOWLIST` unset/blank | the **embedded** `testallowlist.yaml` template | edit template → rebuild + restart (`go:embed`) |
+
+- **Set-but-unreadable path is a hard error** (the dev server panics at init and
+  refuses to start). It deliberately does *not* fall back to the template — an
+  operator who pointed at a path expects exactly that list, and silently loading a
+  different checked-in one is worse than an obvious crash.
+- **Long-lived shared test box** → prefer the disk file: point `ZOPN_TEST_ALLOWLIST`
+  at a path (e.g. `server/dev-test-allowlist.local.yaml`, kept out of git), and adding
+  or rotating a tester's device is a restart, not a rebuild. Because the loader is
+  tag-gated, this changes only *where the data comes from* — a release build still
+  contains neither the loader nor any path read.
+- **A fixed roster, or you want the binary self-contained/reproducible** → keep the
+  template (`go:embed`) and commit the box's *stable* device ids (see pinning below).
+
+To stop a browser's device id from churning on a long-term box, pin it once instead of
+relying on the auto-minted value — run this in the app's devtools console a single time
+and use the same chosen UUID in the allowlist:
+
+```js
+localStorage.setItem("zopn_device_key", "<a-uuid-you-choose>")
+```
+
 
 ## "Clear test data" reset
 
@@ -130,6 +162,12 @@ on each reset; its email does not. A full-database wipe is still
 - Run a dev server **with** the mechanism: `make api-dev` (or `make server` /
   `make start`) — these add `-tags zopntest` via `DEV_GO_TAGS`
   (`make api-dev DEV_GO_TAGS=` runs without it).
+- **Long-term test box:** put `ZOPN_TEST_ALLOWLIST=/abs/path/to/allowlist.yaml` in the
+  box's env file (e.g. `.env`, or `.env.worktree`). The api then loads that disk file
+  instead of the embedded template, so adding/rotating a device is a restart
+  (`make down C=api && make up C=api`), not a recompile. Keep that file out of git
+  (it is per-box deployment config); the checked-in `testallowlist.yaml` stays as the
+  zero-config default/template.
 - Run the tests: the devtest files are `//go:build zopntest`, so the default
   `make test` / `scripts/test-go.sh` (release code path, untagged) does not touch
   them. Use the dedicated tagged run — `make test-devtest`, or directly:

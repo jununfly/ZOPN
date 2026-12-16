@@ -45,6 +45,10 @@ COMPOSE := docker compose
 # `go run ./cmd/server` entry points below; the release `build` target deliberately
 # omits it, so a shipped server binary has no test-account code at all. Override
 # with `make api-dev DEV_GO_TAGS=` to run the dev server without it.
+# Related runtime knob (env, not a build flag): set ZOPN_TEST_ALLOWLIST=/abs/path
+# in the box's env file and the tagged api loads that on-disk allowlist instead of
+# the embedded testallowlist.yaml template — device churn on a long-lived test box
+# becomes a restart, not a rebuild. See docs/references/dev-test-accounts.md.
 DEV_GO_TAGS ?= zopntest
 
 define REQUIRE_ENV

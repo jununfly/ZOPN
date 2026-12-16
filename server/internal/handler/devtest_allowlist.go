@@ -5,14 +5,23 @@ package handler
 import (
 	_ "embed"
 	"fmt"
+	"os"
 	"strings"
 
 	"gopkg.in/yaml.v3"
 )
 
-// devTestAllowlistYAML is the embedded device→username allowlist. It ships only
-// in the -tags zopntest build; a release build excludes both this variable and
-// the file's contents.
+// devTestAllowlistEnvVar points the loader at an on-disk allowlist instead of the
+// embedded template. A long-lived test box that adds/rotates devices often sets it
+// so editing the list is a restart, not a recompile. It is read ONLY in a
+// -tags zopntest build (this whole file is tag-gated); a release build neither
+// reads it nor embeds the template, so there is nothing to override.
+const devTestAllowlistEnvVar = "ZOPN_TEST_ALLOWLIST"
+
+// devTestAllowlistYAML is the embedded device→username allowlist template, used
+// when ZOPN_TEST_ALLOWLIST is unset (see loadDevTestAllowlist). It ships only in
+// the -tags zopntest build; a release build excludes both this variable and the
+// file's contents.
 //
 //go:embed testallowlist.yaml
 var devTestAllowlistYAML []byte
@@ -87,10 +96,29 @@ func parseDevTestAllowlist(raw []byte) (devTestAllowlist, error) {
 }
 
 // devTestDeviceAllowlist is loaded once at init. A parse/validation failure
-// panics: in a -tags zopntest build the allowlist is checked into the repo, so a
-// bad file is a programming error that must surface immediately, exactly like the
-// reserved-slugs embed precedent.
-var devTestDeviceAllowlist = mustLoadDevTestAllowlist(devTestAllowlistYAML)
+// panics: in a -tags zopntest build the allowlist is a checked-in template (or an
+// operator-supplied file), so a bad file is a configuration error that must surface
+// immediately rather than start the dev server with a silently-wrong allowlist.
+var devTestDeviceAllowlist = loadDevTestAllowlist()
+
+// loadDevTestAllowlist resolves the active allowlist:
+//   - ZOPN_TEST_ALLOWLIST set → read that file from disk; a missing/unreadable
+//     path is a hard error (panic). We deliberately do NOT fall back to the
+//     template here: an operator who pointed at a path expects that exact list,
+//     and silently loading a different (checked-in) one is a security surprise.
+//   - ZOPN_TEST_ALLOWLIST unset/blank → use the embedded template (default, so a
+//     plain `make api-dev` still works with zero config).
+func loadDevTestAllowlist() devTestAllowlist {
+	path := strings.TrimSpace(os.Getenv(devTestAllowlistEnvVar))
+	if path == "" {
+		return mustLoadDevTestAllowlist(devTestAllowlistYAML)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		panic(fmt.Sprintf("test allowlist: %s=%q could not be read: %v", devTestAllowlistEnvVar, path, err))
+	}
+	return mustLoadDevTestAllowlist(raw)
+}
 
 func mustLoadDevTestAllowlist(raw []byte) devTestAllowlist {
 	a, err := parseDevTestAllowlist(raw)
