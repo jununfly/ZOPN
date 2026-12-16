@@ -2,6 +2,7 @@
 doc-kind: reference
 authority: primary
 authority-id: ref.dev-test-accounts
+model-elements: [entity.dev-test-accounts, attr.devtest-device-allowlist, attr.devtest-device-key-per-surface, attr.devtest-reset-cascade, rule.devtest-compile-time-strip]
 ---
 
 # Dev-only test accounts

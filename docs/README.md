@@ -35,10 +35,6 @@ home for that fact.
 
 - [Four-category issue lifecycle](designs/issue-status-lifecycle-rollout.md) — unstarted/started/done/closed contract and its rollout. `authority-id: design.issue-status-lifecycle` · `doc-kind: design` · role: primary
 
-## Plans — execution plans
-
-- [Dev-only test accounts](plans/PLAN-dev-test-accounts.md) — 三轮 grilling 锁定的 devtest 机制实现计划：tag 内后端 + embed 白名单 + dev 登录端点 + 清库 reset + 前端 dev 面板 + 文档/构建接线。 `authority-id: plan.dev-test-accounts` · `doc-kind: plan` · role: primary
-
 ## Agreements — agent collaboration contracts
 
 - [Issue tracker](agreements/agent-workflow/issue-tracker.md) — GitHub Issues via `gh`; external PRs are not a triage surface. `authority-id: agreement.agent-workflow-issue-tracker` · `doc-kind: agreement` · role: primary
