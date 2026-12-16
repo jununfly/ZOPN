@@ -52,6 +52,9 @@ server/zopn
 # Scratch Go build cache used inside the sandbox when the host GOCACHE is not
 # writable; regenerable, never commit it.
 server/.gotmp-*/
+# Per-box disk-loaded dev-test allowlist (referenced by ZOPN_TEST_ALLOWLIST).
+# Contains this machine's volatile device ids; deployment config, not repo data.
+server/dev-test-allowlist.local.yaml
 
 # Test artifacts
 test-results/
