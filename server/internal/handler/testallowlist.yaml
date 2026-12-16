@@ -20,11 +20,24 @@
 # id, or an empty username list fail the load and panic the -tags zopntest build
 # at init — fix the file rather than ship a silently-broken allowlist.
 #
-# The entries below are scaffolding. Replace the placeholder device ids with the
-# real ids from your test box (read them from the Dev settings panel / the
-# ~/.zopn/daemon.id file / localStorage "zopn_device_key").
+# This box's real device ids:
+#   - CLI / daemon: the machine daemon_id below (read from ~/.zopn/daemon.id;
+#     minted once by the daemon and stable until the file is removed).
+#   - Web / Desktop browser: NOT filled — the browser mints its
+#     "zopn_device_key" UUID only when the app first runs, so it cannot be known
+#     from here. After launching the web/desktop dev app once, read it with:
+#         localStorage.getItem("zopn_device_key")   # in the app's devtools console
+#     and add it as an `allowlist:` entry below, then restart the dev server.
 allowlist:
-  # Example: one dev machine's browser may use test0 and test1.
-  "00000000-0000-4000-8000-000000000001": [test0, test1]
-  # Example: a CI box daemon_id may use only test2.
-  "00000000-0000-4000-8000-000000000002": [test2]
+  # This development machine's daemon_id → may use any test account.
+  "01a27ce8-4f96-78f1-90b2-6ee7290c11b7":
+    [test0, test1, test2, test3, test4, test5, test6, test7, test8, test9]
+  # Test fixture consumed by cmd/server/devtest_route_test.go: this device is
+  # mapped to test0/test1 only, so the e2e test can assert an allow (test0) and a
+  # deny (test9 → 403) for the SAME device. Keep in sync with that test's
+  # devTestAllowlistedDevice. Harmless: this file exists only in -tags zopntest.
+  "00000000-0000-4000-8000-0000000000a1": [test0, test1]
+  # Add your browser's localStorage "zopn_device_key" UUID here to enable the
+  # web/desktop test panel on this box, e.g.:
+  # "<browser-uuid>": [test0, test1]
+

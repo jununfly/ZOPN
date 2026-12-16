@@ -16,10 +16,10 @@ import (
 	"github.com/jununfly/zopn/server/internal/realtime"
 )
 
-// devTestAllowlistedDevice is a device_id present in the embedded
+// devTestAllowlistedDevice is the test-fixture device_id in the embedded
 // testallowlist.yaml (mapped to [test0, test1]), so the e2e login can satisfy the
-// server-side allowlist deterministically.
-const devTestAllowlistedDevice = "00000000-0000-4000-8000-000000000001"
+// server-side allowlist deterministically and still prove a deny for test9.
+const devTestAllowlistedDevice = "00000000-0000-4000-8000-0000000000a1"
 
 func newDevTestRouter(t *testing.T) chi.Router {
 	t.Helper()
