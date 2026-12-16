@@ -2,6 +2,7 @@
 doc-kind: reference
 authority: primary
 authority-id: ref.brand-pipeline
+model-elements: [entity.brand-pipeline, attr.brand-single-source, rule.glyphs-cover-word, rule.brand-sync-drift-clean]
 ---
 
 # Brand pipeline

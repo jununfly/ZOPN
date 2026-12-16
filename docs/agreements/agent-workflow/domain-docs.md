@@ -2,6 +2,7 @@
 doc-kind: agreement
 authority: primary
 authority-id: agreement.agent-workflow-domain-docs
+model-elements: [entity.docs-entry-agreement, attr.map-first-entry, rule.use-map-vocabulary, rule.flag-doc-conflicts]
 ---
 
 # Documentation Entry Points

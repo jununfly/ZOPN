@@ -2,6 +2,7 @@
 doc-kind: prd
 authority: primary
 authority-id: prd.account-and-login
+model-elements: [entity.credential-model, attr.credential-taxonomy, attr.signup-vs-signin-control, rule.machine-attribution, rule.account-deletion-irreversible]
 ---
 
 # Account & login — product design

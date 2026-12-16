@@ -2,6 +2,7 @@
 doc-kind: architecture-overview
 authority: primary
 authority-id: architecture.overview
+model-elements: [entity.system-composition, attr.exterior-boundary, attr.major-parts, attr.run-dataflow, rule.overview-routes-not-owns]
 ---
 
 # Technical architecture overview
