@@ -9,7 +9,7 @@ import {
 } from "./workspace-subscription-queries";
 
 /**
- * The no-card Business trial (MUL-9485), as the app shell shows it.
+ * The no-card Business trial (ZOPN-9485), as the app shell shows it.
  *
  * Cloud decides what the workspace is entitled to; this module only turns the
  * trial's timestamps into what to show today. Days are counted from `endsAt`

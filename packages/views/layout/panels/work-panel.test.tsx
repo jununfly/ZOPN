@@ -114,7 +114,7 @@ vi.mock("@zopn/core/issue-statuses/hooks", async () => {
 
 const ISSUE = {
   id: "0a3f0a8e-6a52-4c1e-9f5e-1b2c3d4e5f60",
-  identifier: "MUL-1",
+  identifier: "ZOPN-1",
   title: "Fix the sidebar",
   status: "todo",
 } as Issue;
@@ -122,7 +122,7 @@ const ISSUE = {
 const INBOX_ROW_NAME = new RegExp(`^${ISSUE.title}`);
 const OTHER = {
   id: "7b9e2c41-0d3a-4f6b-8e7c-2a1b0c9d8e7f",
-  identifier: "MUL-2",
+  identifier: "ZOPN-2",
   title: "Polish the header",
   status: "todo",
 } as Issue;
@@ -500,7 +500,7 @@ describe("WorkPanel issue highlight", () => {
     expect(allIssues()).not.toHaveAttribute("aria-current");
   });
 
-  it.each(["MUL-1", "mul-1"])("finds an issue opened by its identifier (%s) in the tree", async (segment) => {
+  it.each(["ZOPN-1", "zopn-1"])("finds an issue opened by its identifier (%s) in the tree", async (segment) => {
     renderPanel(`/acme/issues/${segment}`);
 
     expect(await screen.findByRole("link", { name: ISSUE.title })).toHaveAttribute("aria-current", "page");

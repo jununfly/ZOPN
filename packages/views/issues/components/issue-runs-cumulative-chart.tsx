@@ -117,7 +117,7 @@ export function RunCumulativeChart({
   // runs. Whatever is under it answers: the run whose bar spans that moment,
   // or between runs, the quiet stretch and what the curve reads there. It used
   // to snap to the nearest run's end instead, which moved it hundreds of
-  // pixels for a few pixels of pointer travel (MUL-7780). The list below
+  // pixels for a few pixels of pointer travel (ZOPN-7780). The list below
   // carries the same figures for keyboard and screen-reader users.
   const plotRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<ChartHover | null>(null);

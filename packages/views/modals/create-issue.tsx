@@ -111,7 +111,7 @@ import { CopyParentFields } from "./copy-parent-fields";
 // remounting the Dialog Root (no overlay flash). `onSwitchMode` flips the
 // shell's local mode state.
 
-// CreateRunHint is the create modal's passive pre-trigger label (MUL-3375 §4):
+// CreateRunHint is the create modal's passive pre-trigger label (ZOPN-3375 §4):
 // whether saving will start a run, driven by the unified backend predicate
 // (preview, isCreate) — never a frontend guess. No dialog, no blocking.
 //
@@ -203,7 +203,7 @@ function CreateRunHint({
 
 /**
  * Names who a new issue will be handed to when its project's workflow starts
- * it on a step with a handler and no assignee was picked. (MUL-7420)
+ * it on a step with a handler and no assignee was picked. (ZOPN-7420)
  */
 function WorkflowHandoffHint({ projectId, status }: { projectId?: string; status: IssueStatus }) {
   const { t } = useT("issues");
@@ -425,7 +425,7 @@ export function ManualCreatePanel({
   // mode (which assist-inits the agent prompt from the description and would
   // carry a stripped body across).
   const uploadGate = useUploadGate(descEditorRef);
-  // Coordinator-owned uploads in the shared pool (MUL-5181, L2): a file picked
+  // Coordinator-owned uploads in the shared pool (ZOPN-5181, L2): a file picked
   // here survives dialog close, aborts on logout, and is dropped after a
   // reload. `gate` widens the editor gate with the pool's placeholders.
   const {
@@ -460,7 +460,7 @@ export function ManualCreatePanel({
   };
   // An issue only takes its workflow's columns — its project's, or Default's
   // outside a project: a status it does not list moves to todo, which every
-  // workflow keeps. (MUL-7420, MUL-8250)
+  // workflow keeps. (ZOPN-7420, ZOPN-8250)
   const { workflow: projectWorkflow, defaultWorkflow: workspaceDefault } = useProjectWithWorkflow(wsId, projectId);
   const createWorkflow = projectId ? projectWorkflow : workspaceDefault;
   useEffect(() => {
@@ -545,7 +545,7 @@ export function ManualCreatePanel({
   // editor body — a title-only issue is valid — so `normalize` ignores the
   // description markdown and feeds the title through as the empty-guard/content;
   // the body is read separately inside onSubmit.
-  // Stale-submit guard (MUL-5181 P0): the issue draft is a SINGLETON store
+  // Stale-submit guard (ZOPN-5181 P0): the issue draft is a SINGLETON store
   // and the editors stay interactive during a request. Snapshot the draft's
   // object identity at submit; success clears ONLY an untouched draft —
   // whether the edit came mid-flight or from a reopened dialog.
@@ -701,7 +701,7 @@ export function ManualCreatePanel({
       }
 
       // The old post-create "agent paused in Backlog" blocking panel is gone —
-      // a passive inline hint now warns before submit (MUL-3375). The draft
+      // a passive inline hint now warns before submit (ZOPN-3375). The draft
       // reset + close/keep-open happens in onAccepted once we report success.
       {
         toast.custom((toastId) => (
@@ -741,7 +741,7 @@ export function ManualCreatePanel({
       return true;
     } catch (err) {
       // A sub-issue copies its source attachments; a full workspace refuses
-      // that before creating anything (MUL-9489).
+      // that before creating anything (ZOPN-9489).
       const copyRefusal = anchorCommentId ? storageLimitRefusal(err, "") : null;
       if (copyRefusal) {
         if (mountedRef.current) setStorageCopyRefusal({ ...copyRefusal, kind: "copy" });
@@ -868,7 +868,7 @@ export function ManualCreatePanel({
       // Only the assignee persists across independent create sessions.
       setLastAssignee(assigneeType, assigneeId);
       setLastMode("manual");
-      // Success may only consume the draft it submitted (MUL-5181 P0): any
+      // Success may only consume the draft it submitted (ZOPN-5181 P0): any
       // edit after the submit snapshot — typing while the request is in
       // flight, or a reopened dialog — survives, and the dialog then stays
       // open on the newer draft instead of closing/resetting over it. Flush
@@ -1572,7 +1572,7 @@ export function ManualCreatePanel({
 
             {/* Footer — same 2x2-grid-on-phones / single-row-from-`sm` shape
                 as the agent panel; see the note on AgentCreatePanel's footer
-                for why (MUL-6236). Tooltip renders no DOM and
+                for why (ZOPN-6236). Tooltip renders no DOM and
                 TooltipContent is portaled, so the Create button stays a direct
                 grid child in both branches below. */}
             <VoiceDialogFooter voice={voice}>
@@ -1634,7 +1634,7 @@ export function manualDialogContentClass(isExpanded: boolean) {
     // Phone gutter — see the matching note in create-issue-dialog.tsx: the
     // `!important` widths below also override DialogContent's
     // `max-w-[calc(100%-2rem)]`, leaving the card edge to edge on a phone
-    // (MUL-6236). `!h-96` stays a hard height; it already fits the shortest
+    // (ZOPN-6236). `!h-96` stays a hard height; it already fits the shortest
     // phone we support.
     "!w-full !max-w-[calc(100%-1.5rem)]",
     isExpanded

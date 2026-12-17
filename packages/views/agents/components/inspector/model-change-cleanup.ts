@@ -25,7 +25,7 @@ export type ModelChangeUpdate = {
  * `thinking_level` and catalog service tiers are per-model capabilities:
  * keeping a value the new model never advertised leaves an orphan override
  * that the daemon silently drops at execution time, so the settings page would
- * claim a tier that never ran (MUL-5390). Explicit Standard is the exception:
+ * claim a tier that never ran (ZOPN-5390). Explicit Standard is the exception:
  * its advertised capability belongs to the installed Codex CLI. Clearing
  * unconditionally is worse though — moving between two models that both
  * support Fast would throw the user's choice away, and clearing while the

@@ -109,7 +109,7 @@ const inboxRereadsOwed = new WeakMap<QueryClient, Set<string>>();
 // runs when a write reaches its terminal state, not in onSettled: TanStack
 // calls onSettled while the mutation still counts as pending, so two writes
 // settling in the same tick would each count the other and both skip
-// (MUL-7286).
+// (ZOPN-7286).
 function owedInboxRereads(qc: QueryClient): Set<string> {
   const existing = inboxRereadsOwed.get(qc);
   if (existing) return existing;
@@ -385,7 +385,7 @@ export function useUpdateIssue() {
       // the specific list keys the coordinator flagged as drifted (unknown
       // membership, enter/leave beyond the loaded window, bucket-count drift).
       // Those stale keys are the surgical replacement for the old blanket
-      // "invalidate myAll on project move" safety net (MUL-3669 / #4548): the
+      // "invalidate myAll on project move" safety net (ZOPN-3669 / #4548): the
       // old project's loaded list already had the card removed in onMutate,
       // and only genuinely undecidable lists refetch here.
       invalidateIssueDerivatives(qc, wsId, {
@@ -711,7 +711,7 @@ export function useBatchUpdateIssues() {
       // caches that cannot be recomputed from a single-issue patch are
       // refreshed below, plus the specific keys the coordinator flagged as
       // drifted — the surgical replacement for the old blanket "invalidate
-      // myAll on project move" safety net (MUL-3669 / #4548).
+      // myAll on project move" safety net (ZOPN-3669 / #4548).
       // Label and property writes are not patched optimistically; the
       // realtime events usually land first, and this catches a dropped socket.
       if (_vars.labels || _vars.properties) {
@@ -1295,7 +1295,7 @@ export function useToggleIssueSubscriber(issueId: string) {
 }
 
 /**
- * Leave an issue AND its whole sub-tree (MUL-5483). Not optimistic: it writes
+ * Leave an issue AND its whole sub-tree (ZOPN-5483). Not optimistic: it writes
  * to an unknown number of other issues' subscriber lists, so there is nothing
  * determinate to patch — invalidate every subscriber query instead and let the
  * server be the source of truth.

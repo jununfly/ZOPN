@@ -1,5 +1,5 @@
 /**
- * Shared in-page measurement for the core-path benchmark (MUL-9539).
+ * Shared in-page measurement for the core-path benchmark (ZOPN-9539).
  *
  * Two numbers matter to the people reporting slowness: how long until the
  * content they asked for is on screen, and how badly the page stalls while

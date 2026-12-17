@@ -84,7 +84,7 @@ type GetSearchIndexManifestRow struct {
 	ProjectBytes int64  `json:"project_bytes"`
 }
 
-// Local search index sync (MUL-7754). Web and Desktop copy the issue, comment,
+// Local search index sync (ZOPN-7754). Web and Desktop copy the issue, comment,
 // and project text of a workspace, then catch up through search_index_change.
 // Snapshots are exchanged as pg_snapshot text; see migration 561.
 // Taken before any snapshot page, so every write the pages might miss is newer
@@ -504,7 +504,7 @@ type MarkSearchAccessChangedParams struct {
 }
 
 // Records that this transaction changed what the user can see in the
-// workspace without rewriting the content (MUL-9420), so local search copies
+// workspace without rewriting the content (ZOPN-9420), so local search copies
 // built before it are rebuilt.
 func (q *Queries) MarkSearchAccessChanged(ctx context.Context, arg MarkSearchAccessChangedParams) error {
 	_, err := q.db.Exec(ctx, markSearchAccessChanged, arg.WorkspaceID, arg.UserID)

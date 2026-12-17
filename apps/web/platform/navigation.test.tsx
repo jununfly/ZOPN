@@ -1,5 +1,5 @@
 /**
- * MUL-5208 — the web half of the `zopn:navigate` bridge.
+ * ZOPN-5208 — the web half of the `zopn:navigate` bridge.
  *
  * Shared content (comments, chat, issue descriptions) fires this event whenever
  * a link resolves to an in-app destination, including an absolute URL on this
@@ -53,9 +53,9 @@ describe("WebNavigationProvider internal link bridge", () => {
   it("pushes the path a content link resolved to", () => {
     render(<WebNavigationProvider>{null}</WebNavigationProvider>);
 
-    navigate("/acme/issues/MUL-1");
+    navigate("/acme/issues/ZOPN-1");
 
-    expect(router.push).toHaveBeenCalledWith("/acme/issues/MUL-1");
+    expect(router.push).toHaveBeenCalledWith("/acme/issues/ZOPN-1");
   });
 
   it("ignores an event without a path", () => {
@@ -72,7 +72,7 @@ describe("WebNavigationProvider internal link bridge", () => {
     );
 
     unmount();
-    navigate("/acme/issues/MUL-1");
+    navigate("/acme/issues/ZOPN-1");
 
     expect(router.push).not.toHaveBeenCalled();
   });
@@ -125,7 +125,7 @@ describe("WebNavigationProvider canGoBack", () => {
 });
 
 /**
- * MUL-6784 — the fragment is the only part of the current location Next.js
+ * ZOPN-6784 — the fragment is the only part of the current location Next.js
  * never hands to React: `usePathname()` drops it. Shared views rebuild share
  * and feedback links from the adapter, so a missing `hash` silently turns a
  * `#comment-…` deep link into a link to the whole page.
@@ -159,11 +159,11 @@ describe("WebNavigationProvider hash", () => {
 });
 
 describe("WebNavigationProvider prefetch", () => {
-  it("prefetches a route's full payload, not just its loading shell (MUL-9538)", () => {
+  it("prefetches a route's full payload, not just its loading shell (ZOPN-9538)", () => {
     const adapter = renderAdapter();
 
-    adapter().prefetch?.("/acme/issues/MUL-1");
+    adapter().prefetch?.("/acme/issues/ZOPN-1");
 
-    expect(router.prefetch).toHaveBeenCalledWith("/acme/issues/MUL-1", { kind: "full" });
+    expect(router.prefetch).toHaveBeenCalledWith("/acme/issues/ZOPN-1", { kind: "full" });
   });
 });

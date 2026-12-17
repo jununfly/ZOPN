@@ -39,8 +39,8 @@ vi.mock("@zopn/core/paths", () => ({
 }));
 vi.mock("@zopn/core/realtime", () => ({ useWSEvent: () => {} }));
 vi.mock("@zopn/core/onboarding", () => ({
-  memberNeedsMikaSetup: () => false,
-  useBootstrapMika: () => ({ isPending: false, mutateAsync: vi.fn() }),
+  memberNeedsZakuSetup: () => false,
+  useBootstrapZaku: () => ({ isPending: false, mutateAsync: vi.fn() }),
 }));
 vi.mock("../../navigation", () => ({
   AppLink: ({ href, children, ...props }: { href: string; children: ReactNode }) => (

@@ -1,7 +1,7 @@
 import type { SearchIndexComment, SearchIndexIssue, SearchIndexProject } from "../types";
 
 /**
- * Persistence for one workspace's local search index (MUL-7754): IndexedDB in
+ * Persistence for one workspace's local search index (ZOPN-7754): IndexedDB in
  * browsers and Electron, an in-memory implementation for tests.
  *
  * Every write that advances the catch-up cursor carries the records it covers

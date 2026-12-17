@@ -19,7 +19,7 @@ import { SEARCH_INDEX_SCHEMA_VERSION, emptyIndexMeta, type IndexMeta, type Index
 
 /**
  * Keeps one workspace's local search index in step with the server
- * (MUL-7754): a first full copy through the manifest and snapshot pages, then
+ * (ZOPN-7754): a first full copy through the manifest and snapshot pages, then
  * catch-up through the change log. Answers searches only while the copy is
  * complete and recently confirmed current; otherwise callers use server search.
  */

@@ -20,7 +20,7 @@ function issue(overrides: Partial<SearchIndexIssue> & { title: string }): Search
     id,
     workspace_id: "ws",
     number: seq,
-    identifier: `MUL-${overrides.number ?? seq}`,
+    identifier: `ZOPN-${overrides.number ?? seq}`,
     description: null,
     status: "todo",
     priority: "none",
@@ -144,7 +144,7 @@ describe("SearchIndexEngine.searchIssues ranking", () => {
     ]);
   });
 
-  it.each(["MUL", "V2", "A1"])("puts a %s identifier or bare number first, even without a text match", (prefix) => {
+  it.each(["ZOPN", "V2", "A1"])("puts a %s identifier or bare number first, even without a text match", (prefix) => {
     const target = issue({ title: "no text overlap", number: 4242, identifier: `${prefix}-4242` });
     const textHit = issue({ title: "mentions 4242 in the title" });
     const engine = engineWith([textHit, target]);

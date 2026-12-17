@@ -6,7 +6,7 @@ afterEach(cleanup);
 
 // jsdom runs no CSS animations, so these check the popup's classes. In a
 // browser, a closing tooltip that turns instant mid-exit stayed on screen when
-// the instant rule removed the exit animation (MUL-9998).
+// the instant rule removed the exit animation (ZOPN-9998).
 describe("TooltipContent", () => {
   function popupClasses() {
     render(

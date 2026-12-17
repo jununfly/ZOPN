@@ -152,7 +152,7 @@ func countQueuedOrDispatched(t *testing.T, agentID, issueID string) int {
 }
 
 // TestEnqueueMentionedAgentTasks_SelfMentionCrossIssueEnqueues is the
-// regression test for the MUL-2338 child→parent handoff. The same agent runs
+// regression test for the ZOPN-2338 child→parent handoff. The same agent runs
 // in a child issue, then posts a top-level comment on the parent issue (whose
 // assignee is the same agent) that @mentions itself. The comment handler MUST
 // enqueue a task on the parent issue — silently dropping the trigger was the

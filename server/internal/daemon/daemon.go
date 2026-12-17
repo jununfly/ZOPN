@@ -82,7 +82,7 @@ var errTaskPrepareTimeout = errors.New("task preparation timed out")
 // sentinel — rather than leaving handleTask to pattern-match the wrapped
 // transport error — is what lets the failure land on the platform-side
 // skill_bundle_unavailable reason instead of agent_error.unknown, which is not
-// on the server's retry allowlist. (MUL-5370)
+// on the server's retry allowlist. (ZOPN-5370)
 var errSkillBundleUnavailable = errors.New("skill bundle unavailable")
 
 const (
@@ -97,7 +97,7 @@ const (
 	// provider process after the task reaches running.
 	defaultTaskPrepareTimeout = 5 * time.Minute
 	// pendingWorkHeartbeatTimeout bounds the out-of-band heartbeat a
-	// server-pushed daemon:pending_work hint triggers (MUL-5444). Short on
+	// server-pushed daemon:pending_work hint triggers (ZOPN-5444). Short on
 	// purpose: the hint is only a latency optimisation, and the scheduled
 	// heartbeat still picks the request up if this attempt fails.
 	pendingWorkHeartbeatTimeout = 15 * time.Second
@@ -283,7 +283,7 @@ type terminalTaskReport struct {
 	// noToolCallsStarted accompanies a verified Trae prompt failure.
 	noToolCallsStarted bool
 	// sessionRolloutMissing is true when the daemon withheld this task's Codex
-	// session because its rollout was not in the store (MUL-5305). The server
+	// session because its rollout was not in the store (ZOPN-5305). The server
 	// clears the resume pointer and flags the continuity gap for the next claim.
 	sessionRolloutMissing bool
 	// retiredSessionID names a session this run was told to resume and then
@@ -402,7 +402,7 @@ var (
 	lookPath = exec.LookPath
 
 	// resolveProfileOverridePath is what appendProfileRuntimes uses before
-	// trusting a per-machine command path override (MUL-3284). It must be the
+	// trusting a per-machine command path override (ZOPN-3284). It must be the
 	// same contract agent launches use — resolveAgentExecutablePath /
 	// exec.LookPath — so Windows PATHEXT completion (.cmd shims, extension-less
 	// pins) and unix exec-bit checks stay in one place. A stale or mistyped
@@ -437,7 +437,7 @@ type workspaceState struct {
 	// one step without holding the daemon's central lock across file I/O.
 	coAuthorPublishMu sync.Mutex
 	// profileSetSig is a content hash of the workspace's custom runtime
-	// profile list (MUL-3332) as last seen from the server. An on-demand
+	// profile list (ZOPN-3332) as last seen from the server. An on-demand
 	// refresh compares the live signature with this cached value; any drift
 	// triggers a re-register so newly-added (or edited / disabled) custom
 	// runtimes appear without a daemon restart. Empty before the first
@@ -528,7 +528,7 @@ type Daemon struct {
 	runtimeIndex map[string]Runtime // runtimeID -> Runtime for provider lookups
 	// profileLaunchSpecs maps a custom runtime profile_id -> the absolute
 	// executable path plus fixed launch args resolved for that profile
-	// (MUL-3284). Populated in registerRuntimesForWorkspace when a profile's
+	// (ZOPN-3284). Populated in registerRuntimesForWorkspace when a profile's
 	// command resolves; read by runTask to launch the custom command for a
 	// claimed task. Guarded by mu.
 	profileLaunchSpecs map[string]profileLaunchSpec
@@ -591,14 +591,14 @@ type Daemon struct {
 	// a whole new map, and readers (agents()) take the pointer once and then
 	// only read. cfg.Agents used to be read unlocked from task-execution paths
 	// (resolveAgentEntry, runTask), so making the discovery set refreshable at
-	// runtime (MUL-5439) would otherwise be a data race.
+	// runtime (ZOPN-5439) would otherwise be a data race.
 	agentsAvailable atomic.Pointer[map[string]AgentEntry]
 
 	// skippedAgents records why a discovered provider did not make it into the
 	// last registration round (version undetectable, below minimum). Purely
 	// diagnostic: surfaced on /health so the UI can tell "not installed" apart
 	// from "installed but dropped", instead of silently showing nothing
-	// (MUL-5439). Guarded by skippedAgentsMu.
+	// (ZOPN-5439). Guarded by skippedAgentsMu.
 	skippedAgentsMu sync.RWMutex
 	skippedAgents   map[string]string // provider -> human-readable reason
 
@@ -646,7 +646,7 @@ type Daemon struct {
 
 	// resolvedPathsMu guards concrete executable paths paired with the version
 	// detected for each. On POSIX these are self-heals cached after a pinned path
-	// vanishes (MUL-4486). On Windows they are launch targets resolved from a
+	// vanishes (ZOPN-4486). On Windows they are launch targets resolved from a
 	// stable installer junction; that junction is followed on every launch so a
 	// retarget takes effect even while the old release remains installed. Path
 	// and version are stored together so no reader can launch a new binary under
@@ -655,7 +655,7 @@ type Daemon struct {
 	resolvedPaths   map[string]healedAgent
 	// healGroup coalesces concurrent self-heal re-resolutions per provider so a
 	// just-upgraded agent seen by many queued tasks at once pays for a single
-	// login-shell probe + version detection instead of one per task (MUL-4486).
+	// login-shell probe + version detection instead of one per task (ZOPN-4486).
 	healGroup singleflight.Group
 
 	wsHBMu      sync.RWMutex         // guards wsHBLastAck
@@ -672,7 +672,7 @@ type Daemon struct {
 	// runtime profiles that may have changed during the gap.
 	workspaceChanges *workspaceChangeSignal
 
-	// wsRPC carries generic request/response RPCs (e.g. tasks.claim, MUL-4257)
+	// wsRPC carries generic request/response RPCs (e.g. tasks.claim, ZOPN-4257)
 	// over the task-wakeup WS connection. It is attached to the live
 	// connection in runTaskWakeupConnection and detached on disconnect; when
 	// detached, callers fall back to HTTP.
@@ -682,7 +682,7 @@ type Daemon struct {
 	// server (no /api/daemon/tasks/claim route — an un-upgraded server), so
 	// subsequent polls skip WS+batch and use the legacy per-runtime claim
 	// directly. Reset when the WS (re)connects, so a server upgrade that
-	// bounces the connection re-probes the batch route (MUL-4257).
+	// bounces the connection re-probes the batch route (ZOPN-4257).
 	batchClaimUnsupported atomic.Bool
 	// wsClaimHTTPFallbackAfter is set after an uncertain WS claim outcome. Once
 	// the safety delay elapses, the next claim bypasses WS once and uses HTTP so
@@ -700,7 +700,7 @@ type Daemon struct {
 	reregisterLastCompletedAt map[string]time.Time // workspace_id -> wall-clock at which the last SUCCESSFUL re-register call returned (failures intentionally not stamped — see recordRegisterCompletion)
 
 	// pendingWorkMu guards pendingWorkInflight and pendingWorkLastRun, which
-	// coalesce and rate-limit server-pushed "heartbeat now" hints (MUL-5444).
+	// coalesce and rate-limit server-pushed "heartbeat now" hints (ZOPN-5444).
 	// Several UI surfaces can request the same runtime's model list within
 	// milliseconds; without the guard each hint would fire its own out-of-band
 	// heartbeat, and an authenticated caller looping the list-models endpoint
@@ -789,7 +789,7 @@ type Daemon struct {
 
 	activeStoresMu   sync.Mutex
 	activeStoresCond *sync.Cond      // signalled when an in-flight store deletion finishes, so a blocked markActive can proceed
-	activeStores     map[string]int  // persistent store path (per-conversation Codex sessions, per-agent Hermes memories) -> live-task refcount; guards the store from GC mid-task (MUL-4424)
+	activeStores     map[string]int  // persistent store path (per-conversation Codex sessions, per-agent Hermes memories) -> live-task refcount; guards the store from GC mid-task (ZOPN-4424)
 	deletingStores   map[string]bool // store paths a GC delete has reserved; markActive waits these out so a task never mounts a store mid-removal
 
 	// repoCheckoutTasks binds the localhost /repo/checkout endpoint to the
@@ -808,7 +808,7 @@ type Daemon struct {
 	// local_directory pinned to this daemon. Two tasks targeting the same
 	// on-disk path run sequentially; the second blocks on the lock and is
 	// surfaced via the server-side waiting_local_directory status while it
-	// waits. See MUL-2663.
+	// waits. See ZOPN-2663.
 	localPathLocks *LocalPathLocker
 
 	// bgSyncs tracks background goroutines started by registerTaskRepos so
@@ -832,7 +832,7 @@ type Daemon struct {
 	// envRootBusyWait is how long a task that is entitled to a prior env root
 	// waits for the previous run to let go of it before giving up and preparing
 	// a fresh one. New() sets it; the zero value means "do not wait", which is
-	// what focused unit tests want. See lockReusablePriorEnvRoot (MUL-6880).
+	// what focused unit tests want. See lockReusablePriorEnvRoot (ZOPN-6880).
 	envRootBusyWait time.Duration
 	// executionEnvironmentCommand resolves the killable helper used for
 	// Prepare/Reuse. New always sets it; nil keeps focused unit tests in-process.
@@ -1100,7 +1100,7 @@ func (d *Daemon) hasDetectedAgentVersions() bool {
 // returned together from resolveAgentEntry, so a caller that observes the new
 // path necessarily observes the matching version — closing the window where a
 // just-upgraded binary would run under the daemon's previous version policy
-// (MUL-4486 review).
+// (ZOPN-4486 review).
 type healedAgent struct {
 	path    string
 	version string
@@ -1317,7 +1317,7 @@ func (d *Daemon) adoptAgentPath(ctx context.Context, provider, command, newPath,
 	// Verify before adopting. An in-place "upgrade" that actually repoints at an
 	// older or broken install must not be launched under the daemon's stale
 	// version policy, and must not slip past the minimum-version gate that the
-	// registration path applies (MUL-4486 review).
+	// registration path applies (ZOPN-4486 review).
 	version, err := detectAgentVersion(ctx, agent.Command{Path: newPath}.ForVersionProbe(provider))
 	if err != nil {
 		d.logger.Warn("re-resolved agent executable failed version detection; keeping pinned path",
@@ -1674,7 +1674,7 @@ func (d *Daemon) applyRegisterResponseInPlace(workspaceID string, resp *Register
 // applyRegisterResponseInPlace treats the response as authoritative and drops
 // unmentioned IDs, which is right for the convergence paths that deliberately
 // re-derive a workspace's whole runtime set. It is wrong for CLI discovery
-// (MUL-5439): that payload carries built-in runtimes only, so under the
+// (ZOPN-5439): that payload carries built-in runtimes only, so under the
 // authoritative rule it would evict the workspace's custom profile runtimes from
 // runtimeIndex and stop their heartbeats, possibly mid-task. The server's
 // register endpoint is a pure per-entry upsert and prunes nothing, so omitted
@@ -1833,7 +1833,7 @@ func (r *revivedRuntimes) add(d *Daemon, runtimeID, provider string) {
 // upsert overwrites metadata wholesale — so the reason this daemon just stored
 // is gone, and the cleanup that takes the revived row offline again has to
 // re-attach it. Without that the server ends up "offline, no reason", which
-// downgrades the refusal back to "wait for the machine" (MUL-6164).
+// downgrades the refusal back to "wait for the machine" (ZOPN-6164).
 type demotionRecord struct {
 	evidence string
 	offline  *RuntimeOfflineReason
@@ -2055,7 +2055,7 @@ func (d *Daemon) reregisterWorkspaceAfterRuntimeGone(ctx context.Context, worksp
 	// that needs to be failed-and-retried. The drift-refresh path (which
 	// also feeds applyRegisterResponseInPlace) deliberately skips this step
 	// because its surviving runtime IDs may still be actively executing
-	// tasks for the user (MUL-3332).
+	// tasks for the user (ZOPN-3332).
 	for _, rid := range newIDs {
 		if err := d.client.RecoverOrphans(ctx, rid); err != nil {
 			d.logger.Warn("recover-orphans after re-register failed",
@@ -2268,7 +2268,7 @@ func (d *Daemon) run(ctx context.Context, healthLn net.Listener) error {
 	go d.workspaceSyncLoop(ctx)
 	go d.terminalReportReplayLoop(ctx)
 
-	// Discover agent CLIs installed after startup (MUL-5439). Separate from the
+	// Discover agent CLIs installed after startup (ZOPN-5439). Separate from the
 	// workspace sync loop because that one runs on a thirty-minute consistency
 	// interval — far too slow for "install a CLI, see it under Runtimes".
 	go d.agentDiscoveryLoop(ctx)
@@ -2413,7 +2413,7 @@ const runtimeVersionProbeConcurrency = 8
 // --version` probe runs inside a single probe round before that provider is
 // dropped from the registration payload.
 //
-// A round now serves a whole batch of workspace registrations (MUL-5225), so a
+// A round now serves a whole batch of workspace registrations (ZOPN-5225), so a
 // single failed attempt no longer costs one workspace its runtime — it costs
 // every workspace registered in that batch, and nothing re-probes until a
 // daemon restart or a standalone re-registration. That amplification is worth
@@ -2435,7 +2435,7 @@ var runtimeVersionProbeRetryDelay = 500 * time.Millisecond
 // came back. A probe that burned its full timeout is a hung CLI, not a hiccup,
 // and retrying it would double the worst case for the whole round — the same
 // latency that used to push the desktop runtime step into its empty "no runtime
-// found" state before probes were parallelized (MUL-5119). Only fast failures,
+// found" state before probes were parallelized (ZOPN-5119). Only fast failures,
 // which are the transient ones, are retried.
 //
 // The window is measured over the WHOLE attempt, self-heal included: a vanished
@@ -2477,7 +2477,7 @@ const (
 	builtinProbeProtocolSkew
 	// builtinProbeNotExecutable: the file resolved, but the OS rejected it as
 	// not a runnable program (an npm placeholder stub whose postinstall was
-	// blocked is the case in the field — MUL-6164). Deterministic in the same
+	// blocked is the case in the field — ZOPN-6164). Deterministic in the same
 	// sense as below-minimum: the same bytes will be refused every time until
 	// someone reinstalls, so retrying is not what fixes it.
 	builtinProbeNotExecutable
@@ -2650,7 +2650,7 @@ type builtinProbeResult struct {
 // The result carries a short human-readable reason when the verdict is not OK.
 // It is surfaced on /health as skipped_agents so a user can tell "CLI
 // not installed" apart from "CLI installed but dropped at registration", which
-// was previously only visible in the daemon log (MUL-5439).
+// was previously only visible in the daemon log (ZOPN-5439).
 func (d *Daemon) probeBuiltinRuntime(ctx context.Context, name string, entry AgentEntry) builtinProbeResult {
 	// museapp has no local binary: version detection runs against the remote
 	// receptionist instead. This must come before any path resolution — an
@@ -2698,7 +2698,7 @@ probeLoop:
 		// slow half twice.
 		startedAt := time.Now()
 		// Self-heal a pinned executable path an in-place upgrade deleted
-		// (MUL-4486) so version detection — and thus staying registered/online —
+		// (ZOPN-4486) so version detection — and thus staying registered/online —
 		// recovers without a daemon restart. resolveAgentEntry already
 		// version-gates the healed binary; the detect + min-version check below
 		// still runs to produce the version string this registration reports.
@@ -2856,7 +2856,7 @@ probeLoop:
 	// The OS refusing to execute the file is not a failed probe, it is a
 	// finding: the CLI is installed, resolvable, and unrunnable. Report it as
 	// its own verdict so the caller can take the runtime offline instead of
-	// keeping it online for a binary that cannot start (MUL-6164). The
+	// keeping it online for a binary that cannot start (ZOPN-6164). The
 	// diagnosis attached in pkg/agent rides along as the reason, so /health
 	// carries the repair command and not just the errno.
 	if agent.IsExecFormatError(lastErr) {
@@ -3082,7 +3082,7 @@ func preserveProvidersFromProbe(unavailable map[string]string, demotable map[str
 // Built-in CLIs are a machine-level fact, not a per-workspace one, but
 // registration is per-workspace — so probing inside every registration made a
 // daemon serving N workspaces spawn N×M `<cli> --version` processes at startup
-// (24 workspaces × 5 agents = 120 instead of 5, MUL-5225 / #5837). Beyond the
+// (24 workspaces × 5 agents = 120 instead of 5, ZOPN-5225 / #5837). Beyond the
 // wasted startup time, some CLI wrappers have visible side effects when
 // executed, and a single slow probe gets multiplied by the workspace count.
 //
@@ -3101,7 +3101,7 @@ func (d *Daemon) registerRuntimesForWorkspaceBatchLocked(ctx context.Context, wo
 	var failedProfiles []map[string]string
 
 	// Append any workspace custom runtime profiles whose command resolves on
-	// this host (MUL-3284). This is best-effort: a fetch error (e.g. an older
+	// this host (ZOPN-3284). This is best-effort: a fetch error (e.g. an older
 	// server returning 404) must never fail registration — the daemon simply
 	// continues with the built-in runtimes it already collected. A profile
 	// whose command_name is neither on PATH nor already discovered for the same
@@ -3109,7 +3109,7 @@ func (d *Daemon) registerRuntimesForWorkspaceBatchLocked(ctx context.Context, wo
 	//
 	// profileSig is a content hash of the workspace's profile list captured
 	// here so an on-demand server notification can skip re-registration when
-	// the effective profile set is already current (MUL-3332). An empty string
+	// the effective profile set is already current (ZOPN-3332). An empty string
 	// means the fetch failed and the caller must keep whatever signature was
 	// previously cached on the workspaceState.
 	profileSig := d.appendProfileRuntimes(ctx, workspaceID, &runtimes, &failedProfiles)
@@ -3150,7 +3150,7 @@ func (d *Daemon) registerRuntimesForWorkspaceBatchLocked(ctx context.Context, wo
 // workspace: no custom runtime profiles are fetched or sent, and no profile
 // signature is produced.
 //
-// This exists for the CLI-discovery path (MUL-5439), which must not participate
+// This exists for the CLI-discovery path (ZOPN-5439), which must not participate
 // in custom-profile convergence at all. Going through the profile-appending
 // registration made discovery observe the profile set as a side effect, and
 // caching that observation told the drift path "already converged" — so a
@@ -3193,7 +3193,7 @@ func (d *Daemon) registerBuiltinRuntimesForWorkspaceLocked(ctx context.Context, 
 }
 
 // appendProfileRuntimes fetches the workspace's enabled custom runtime
-// profiles (MUL-3284) and appends a runtime registration entry for each one
+// profiles (ZOPN-3284) and appends a runtime registration entry for each one
 // whose command_name resolves on this host. For each resolved profile
 // it records the absolute command path and fixed args keyed by profile_id (via
 // recordProfileLaunch) so runTask can later launch the custom executable for a
@@ -3209,7 +3209,7 @@ func (d *Daemon) registerBuiltinRuntimesForWorkspaceLocked(ctx context.Context, 
 // runtime_type (the compatibility target), version = best-effort detected
 // version, status = "online", plus the profile_id the server validates.
 //
-// Returns a content signature of the fetched profile list (MUL-3332). The
+// Returns a content signature of the fetched profile list (ZOPN-3332). The
 // signature is used by on-demand profile refreshes to ignore duplicate change
 // notifications while still triggering a re-register without a daemon
 // restart. Returns the empty string when the fetch failed — callers must treat
@@ -3251,7 +3251,7 @@ func (d *Daemon) appendProfileRuntimes(ctx context.Context, workspaceID string, 
 			continue
 		}
 		// Resolve the executable to launch for this profile. A per-machine
-		// path override (MUL-3284, `zopn runtime profile set-path`) wins
+		// path override (ZOPN-3284, `zopn runtime profile set-path`) wins
 		// over the PATH lookup when it is set AND points at a real
 		// executable — this is how an operator pins a profile to a binary
 		// that isn't on the daemon's PATH, or selects between multiple
@@ -3338,7 +3338,7 @@ func (d *Daemon) appendProfileRuntimes(ctx context.Context, workspaceID string, 
 }
 
 // profileSetSignature is a stable content hash of the workspace's custom
-// runtime profile list (MUL-3332). An on-demand refresh diffs this against the
+// runtime profile list (ZOPN-3332). An on-demand refresh diffs this against the
 // cached value after the server reports a create, edit, disable, or delete; a
 // mismatch makes the daemon re-register so the new runtime instance appears
 // without a restart.
@@ -3538,7 +3538,7 @@ func (d *Daemon) repoBarePathIsLive(barePath string) bool {
 // The hook is gated by BOTH the GitHub master switch (`github_enabled`) and
 // the dedicated co-author switch (`co_authored_by_enabled`) so flipping the
 // workspace's master GitHub toggle off also stops new trailers from landing
-// in commits, matching the contract documented in RFC MUL-2414 §4.8.
+// in commits, matching the contract documented in RFC ZOPN-2414 §4.8.
 func (d *Daemon) workspaceCoAuthoredByEnabled(workspaceID string) bool {
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -3733,7 +3733,7 @@ func (d *Daemon) refreshWorkspaceRepos(ctx context.Context, workspaceID string) 
 	// Publish the refreshed Co-authored-by verdict to the repo cache. Hooks
 	// installed by earlier checkouts read that file at commit time, so this is
 	// what makes a toggled-off setting apply to checkouts that already exist
-	// instead of only to the next one (MUL-6921).
+	// instead of only to the next one (ZOPN-6921).
 	d.persistCoAuthoredByState(workspaceID)
 
 	return resp, nil
@@ -3968,7 +3968,7 @@ func (d *Daemon) refreshTrackedWorkspaceSettings(ctx context.Context) {
 }
 
 // refreshWorkspaceRuntimeProfiles fetches the workspace's enabled custom
-// runtime profile list (MUL-3332), compares its content signature against
+// runtime profile list (ZOPN-3332), compares its content signature against
 // the value cached on the workspaceState, and triggers a re-register when
 // the signature has drifted. This is the entry point used by the daemon
 // WebSocket change notification so profiles added / edited / disabled via the
@@ -4488,7 +4488,7 @@ func (d *Daemon) syncWorkspacesFromAPI(ctx context.Context, reconcileProfiles bo
 	d.mu.Unlock()
 
 	// Built-in agent CLIs are installed per machine, so one probe round serves
-	// every workspace this sync has to register (MUL-5225). Probing is lazy —
+	// every workspace this sync has to register (ZOPN-5225). Probing is lazy —
 	// a sync that finds nothing new to register never shells out at all, which
 	// is the common case for the periodic sync — and scoped to this call, so
 	// the next sync re-detects and an in-place CLI upgrade is still reported.
@@ -4844,7 +4844,7 @@ func (d *Daemon) handleHeartbeatActions(ctx context.Context, runtimeID string, r
 
 // handlePendingWorkHint reacts to a server-pushed daemon:pending_work frame by
 // sending ONE immediate heartbeat for the runtime, then dispatching whatever
-// that heartbeat claimed (MUL-5444).
+// that heartbeat claimed (ZOPN-5444).
 //
 // Why a heartbeat and not the work itself: the hint deliberately carries no
 // request payload, so the server never has to un-claim anything when delivery
@@ -4953,15 +4953,15 @@ func (d *Daemon) handlePendingWorkHint(runtimeID, kind string) {
 // function's. Providers with a safe static catalog swallow the error and return
 // the stand-in (marked Fallback); providers without one — hermes — return the
 // error, and it is forwarded as status=failed so the picker can show the reason
-// and keep manual entry (MUL-6606). Both outcomes leave the creatable dropdown
+// and keep manual entry (ZOPN-6606). Both outcomes leave the creatable dropdown
 // usable; only the second one tells the user why it is empty.
 func (d *Daemon) handleModelList(ctx context.Context, rt Runtime, requestID string) {
 	d.logger.Info("model list requested", "runtime_id", rt.ID, "request_id", requestID, "provider", rt.Provider)
 
 	// Discovery must enumerate the binary this runtime will actually execute,
 	// otherwise the picker advertises a catalog the launched CLI never agreed
-	// to (MUL-5789). Mirror runTask's resolution order: a custom runtime
-	// profile (MUL-3284) owns the executable path, and such a runtime can live
+	// to (ZOPN-5789). Mirror runTask's resolution order: a custom runtime
+	// profile (ZOPN-3284) owns the executable path, and such a runtime can live
 	// on a host with NO built-in agent of the same protocol family installed —
 	// so a custom runtime must never fail on the built-in lookup. A custom
 	// path is also never re-resolved: like runTask, we don't second-guess a
@@ -4979,7 +4979,7 @@ func (d *Daemon) handleModelList(ctx context.Context, rt Runtime, requestID stri
 			"fixed_args", len(fixedArgs))
 	} else if entry, ok := d.agents()[rt.Provider]; ok {
 		// Built-in provider: self-heal a pinned executable path an in-place
-		// upgrade deleted (MUL-4486).
+		// upgrade deleted (ZOPN-4486).
 		entry, _ = d.resolveAgentEntry(ctx, rt.Provider, entry)
 		execPath = entry.Path
 	} else {
@@ -5021,7 +5021,7 @@ func (d *Daemon) handleModelList(ctx context.Context, rt Runtime, requestID stri
 	// map[string]string) so the Default bool and the per-model
 	// Thinking catalog round-trip — without it the UI loses its
 	// "default" badge on the advertised pick and the thinking-level
-	// picker for claude/codex (MUL-2339).
+	// picker for claude/codex (ZOPN-2339).
 	type thinkingLevelWire struct {
 		Value       string `json:"value"`
 		Label       string `json:"label"`
@@ -5049,7 +5049,7 @@ func (d *Daemon) handleModelList(ctx context.Context, rt Runtime, requestID stri
 	// that needs a newer CLI). Reported in their own list, never inside
 	// `models`: a client that does not know this field — an installed desktop
 	// build predating it — then cannot offer one as a real model, which a flag
-	// on the model itself could not guarantee (MUL-6961).
+	// on the model itself could not guarantee (ZOPN-6961).
 	type unavailableModelWire struct {
 		ID     string `json:"id"`
 		Label  string `json:"label"`
@@ -5100,10 +5100,10 @@ func (d *Daemon) handleModelList(ctx context.Context, rt Runtime, requestID stri
 		"models":    wire,
 		"supported": agent.ModelSelectionSupported(rt.Provider),
 		// Additive: an older server drops the key and the picker simply shows
-		// no unavailable section, which is the pre-MUL-6961 behaviour.
+		// no unavailable section, which is the pre-ZOPN-6961 behaviour.
 		"unavailable_models": unavailableWire,
 		// Additive field: the models are still worth rendering, but the server
-		// must not persist them as this runtime's real catalog (MUL-5549).
+		// must not persist them as this runtime's real catalog (ZOPN-5549).
 		// Older servers ignore it and keep the previous behaviour.
 		"fallback":                    catalog.Fallback,
 		"effort_discovery_incomplete": catalog.EffortDiscoveryIncomplete,
@@ -5599,7 +5599,7 @@ func (d *Daemon) restartTargetBinary() (string, error) {
 	return cli.StableExecutablePath(newBin, d.brewPrefix, d.brewInstall), nil
 }
 
-// pollLoop runs the machine-level batch claim poller (MUL-4257): a single
+// pollLoop runs the machine-level batch claim poller (ZOPN-4257): a single
 // goroutine claims across ALL of the daemon's runtimes per cycle via
 // ClaimTasksWSFirst (WS-first, HTTP fallback), replacing the previous
 // one-HTTP-poller-per-runtime model. Wake-up signals — a WS task_available /
@@ -5607,7 +5607,7 @@ func (d *Daemon) restartTargetBinary() (string, error) {
 // batch claim already covers every runtime. On shutdown it stops the poller,
 // then drains in-flight tasks.
 //
-// This trades the per-runtime isolation the old model gave (MUL-1744) for a
+// This trades the per-runtime isolation the old model gave (ZOPN-1744) for a
 // single request; the head-of-line risk is bounded by ClaimTasksWSFirst's short
 // per-request timeout (WS) / the client's timeout (HTTP fallback), and the
 // server-side batch claim is index-backed + short.
@@ -6295,7 +6295,7 @@ func (d *Daemon) handleTask(ctx context.Context, task Task, slot *taskSlotLease)
 		// stamp a bogus reason on every ordinary mid-run cancel.
 		// RetiredSessionID rides along too: a resumed session the run never
 		// got a single message out of must not stay this issue's resume
-		// pointer (MUL-8188).
+		// pointer (ZOPN-8188).
 		ack := taskCancelAcknowledgement(result, err, provider)
 		if ackErr := d.client.AckTaskCancelled(finalCtx, task.ID, ack); ackErr != nil {
 			taskLog.Warn("cancel ack failed; server sweeper will finalize", "error", ackErr)
@@ -6309,7 +6309,7 @@ func (d *Daemon) handleTask(ctx context.Context, task Task, slot *taskSlotLease)
 		// runTask may have reached worktree finalization before returning the
 		// error. Preserve any delivery metadata that defer attached to the named
 		// result, especially the actual/preserved workdir and delivered branch.
-		// MUL-2946: route the bare error string through the canonical
+		// ZOPN-2946: route the bare error string through the canonical
 		// classifier so the failure_reason column reflects the actual
 		// shape of the failure (provider 5xx, network, process crash,
 		// …) rather than the coarse legacy "agent_error" bucket.
@@ -6466,7 +6466,7 @@ func taskRunFailureReason(err error) string {
 	// out, runTask has already collapsed the error into errTaskPrepareTimeout
 	// and that classification is the more accurate one. This branch is for the
 	// per-skill download deadline firing inside a prepare budget that still had
-	// room (MUL-5370).
+	// room (ZOPN-5370).
 	if errors.Is(err, errSkillBundleUnavailable) {
 		return taskfailure.ReasonSkillBundleUnavailable.String()
 	}
@@ -6836,7 +6836,7 @@ func (d *Daemon) reportTaskResult(ctx context.Context, taskID string, result Tas
 				// it differently from a real failure.
 				failureReason = "cancelled"
 			} else {
-				// MUL-2946: classify the agent's comment text so the
+				// ZOPN-2946: classify the agent's comment text so the
 				// failure_reason lands in the refined taxonomy
 				// (provider_auth_or_access, context_overflow,
 				// process_failure, …) instead of the legacy coarse
@@ -7067,7 +7067,7 @@ func providerDisplayName(name string) string {
 // issues stuck in `todo` with no comment and no error. Adding one that DOES
 // read the file just duplicates the brief on every turn.
 //
-// Confirmed to load their context file, so deliberately absent here. MUL-5392
+// Confirmed to load their context file, so deliberately absent here. ZOPN-5392
 // probed each one over its real launch path with a canary in the context file
 // and no inline delivery: claude 2.1.220 (CLAUDE.md), codex 0.144.6 driving the
 // app-server (AGENTS.md), opencode 1.17.7 (AGENTS.md), pi 0.67.2 (AGENTS.md),
@@ -7080,7 +7080,7 @@ func providerDisplayName(name string) string {
 // transcript is attached. Separately, upstream v1.5.2 documents context-file
 // discovery from the working directory without project trust:
 // https://github.com/earendil-works/pi/blob/v1.5.2/packages/coding-agent/docs/configuration.md
-// That is the loader contract, not a canary result. No fresh MUL-5392 canary
+// That is the loader contract, not a canary result. No fresh ZOPN-5392 canary
 // was run for 1.5.2.
 func providerNeedsInlineSystemPrompt(provider string) bool {
 	switch provider {
@@ -7339,8 +7339,8 @@ func gateResumeToReachableSession(task *Task, taskCtx *execenv.TaskContextForEnv
 		task.PriorSessionID = ""
 		taskCtx.PriorSessionResumed = false
 		// The user expected this run to continue the prior conversation; surface
-		// the loss instead of silently restarting (MUL-4424). Set it on BOTH
-		// carriers: the notice is rendered from `task` by BuildPrompt (MUL-5377
+		// the loss instead of silently restarting (ZOPN-4424). Set it on BOTH
+		// carriers: the notice is rendered from `task` by BuildPrompt (ZOPN-5377
 		// moved it out of the brief), while taskCtx still drives execenv.
 		taskCtx.PriorSessionResumeUnavailable = true
 		task.PriorSessionResumeUnavailable = true
@@ -7542,7 +7542,7 @@ func sessionHomeReachable(provider string, env *execenv.Environment, envReused b
 // terminal state). The server's task-complete handler reconciles a follow-up
 // and wakes the runtime before the prior task's daemon handler writes the GC
 // file, so a successor can be claimed inside that window; keying off the
-// terminal file raced and dropped the session (MUL-4886). Both proofs this
+// terminal file raced and dropped the session (ZOPN-4886). Both proofs this
 // function reads — the env-root provenance and the workdir task-context marker
 // — are written at Prepare time, so neither depends on completion ordering.
 func shouldReusePriorWorkdir(task Task, localAssignment *localDirectoryAssignment, workspacesRoot string) (string, bool) {
@@ -7625,7 +7625,7 @@ func shouldReusePriorWorkdir(task Task, localAssignment *localDirectoryAssignmen
 // gateCodexResumeToRolloutPresence drops the prior Codex session when its
 // rollout is not actually present in the task's CODEX_HOME sessions. A reused
 // workdir keeps PriorSessionID (gateResumeToReachableSession), but Codex session
-// isolation (MUL-4424) means the rollout may be missing: a migrated legacy home
+// isolation (ZOPN-4424) means the rollout may be missing: a migrated legacy home
 // that could not locate it, or a local_directory task whose shared history was
 // pruned. Codex would then silently thread/start from scratch, so we clear the
 // resume claim from both the backend (PriorSessionID) and the brief
@@ -7643,8 +7643,8 @@ func gateCodexResumeToRolloutPresence(task *Task, taskCtx *execenv.TaskContextFo
 	task.PriorSessionID = ""
 	taskCtx.PriorSessionResumed = false
 	// The user expected this run to continue the prior conversation; surface the
-	// loss instead of silently restarting (MUL-4424). Set it on BOTH carriers:
-	// the notice is rendered from `task` by BuildPrompt (MUL-5377 moved it out
+	// loss instead of silently restarting (ZOPN-4424). Set it on BOTH carriers:
+	// the notice is rendered from `task` by BuildPrompt (ZOPN-5377 moved it out
 	// of the brief), while taskCtx still drives execenv.
 	taskCtx.PriorSessionResumeUnavailable = true
 	task.PriorSessionResumeUnavailable = true
@@ -7664,7 +7664,7 @@ const (
 // codexSessionResumable reports whether a Codex session's rollout is present in
 // the task's per-issue session store, so the daemon never records a session
 // pointer the next follow-up would only discover is unresumable — and then drop
-// via gateCodexResumeToRolloutPresence, losing the conversation (MUL-5305). It
+// via gateCodexResumeToRolloutPresence, losing the conversation (ZOPN-5305). It
 // mirrors, at write time, the presence gate the daemon already applies at resume
 // time: only a session whose rollout is on disk is worth persisting as the
 // resumable pointer.
@@ -7695,7 +7695,7 @@ func codexSessionResumable(codexHome, sessionID string, wait time.Duration) bool
 // status, so a fixed one-shot check would miss a rollout that flushes a beat
 // later; polling for the life of the run (bounded by ctx) catches it while never
 // outliving the task. Non-Codex providers (codexHome == "") have no rollout to
-// verify and return immediately (MUL-5305).
+// verify and return immediately (ZOPN-5305).
 func waitCodexRolloutPresent(ctx context.Context, codexHome, sessionID string) bool {
 	if codexHome == "" || sessionID == "" {
 		return true
@@ -7749,7 +7749,7 @@ func (d *Daemon) ensureTaskSkillBundles(ctx context.Context, task *Task) error {
 	// everything and timed out again. Per-skill, each download fits its own
 	// size-scaled deadline and is persisted independently, so even a dispatch
 	// that ultimately fails leaves the skills it did fetch cached for the next
-	// one. (GitHub #4505 / MUL-3650)
+	// one. (GitHub #4505 / ZOPN-3650)
 	for _, ref := range misses {
 		started := time.Now()
 		bundle, stats, err := d.resolveSkillBundle(ctx, task, ref)
@@ -7786,7 +7786,7 @@ func (d *Daemon) ensureTaskSkillBundles(ctx context.Context, task *Task) error {
 // the bundle's declared size rather than the daemon's fixed 30s control-plane
 // timeout, so a large bundle on a slow link is given room to finish instead of
 // being cut off mid-body. Caching on success is what lets the resolve converge
-// across dispatches. (GitHub #4505 / MUL-3650)
+// across dispatches. (GitHub #4505 / ZOPN-3650)
 func (d *Daemon) resolveSkillBundle(ctx context.Context, task *Task, ref SkillRefData) (SkillData, TransferStats, error) {
 	reqCtx, cancel := context.WithTimeout(ctx, skillBundleResolveTimeout(ref.SizeBytes))
 	defer cancel()
@@ -8120,7 +8120,7 @@ var errPriorEnvRootWaitAborted = errors.New("waiting for the prior env root was 
 //
 // Giving up immediately costs the workdir, and with it the provider session
 // living in it: the agent restarts with no memory of the conversation the user
-// was in the middle of editing (MUL-6880). Waiting costs a few seconds of one
+// was in the middle of editing (ZOPN-6880). Waiting costs a few seconds of one
 // task slot, which is far less than the fresh Prepare — including a repo
 // checkout — that declining forces instead.
 //
@@ -8259,11 +8259,11 @@ type taskModelSelection struct {
 //
 // The single read is the point. Discovery is a CLI subprocess with a 15-30s
 // ceiling, and cachedDiscovery deliberately does not memoize a result that
-// came back empty or as a fallback (#3729, MUL-5549) so a transient failure
+// came back empty or as a fallback (#3729, ZOPN-5549) so a transient failure
 // can retry immediately. A logged-out or timing-out runtime therefore pays
 // that ceiling in full on every read, and a task that read the catalog once to
 // qualify its model and again to validate thinking_level would pay it twice
-// before the agent even starts (MUL-6471 review).
+// before the agent even starts (ZOPN-6471 review).
 //
 // Who asks for the catalog:
 //   - opencode and its DevEco fork cannot execute an unqualified selector, so
@@ -8308,7 +8308,7 @@ func resolveTaskModelSelection(
 	// runtime default instead of failing the task. A catalog that cannot
 	// validate — a lookup error, or a fallback catalog standing in for a
 	// failed discovery — passes the value through, so a discovery failure does
-	// not silently disable a previously valid user choice (MUL-7691).
+	// not silently disable a previously valid user choice (ZOPN-7691).
 	if sel.ServiceTier != "" {
 		ok, err := agent.ValidateServiceTierWith(loadCatalog, provider, sel.Model, sel.ServiceTier)
 		if err != nil {
@@ -8339,7 +8339,7 @@ func resolveTaskModelSelection(
 	// level here without a catalog read at all. Only a verified catalog can
 	// drop a level: on a lookup error or a fallback/empty catalog we keep the
 	// persisted level and let the CLI object, unless the binary itself has no
-	// such effort flag (MUL-7691).
+	// such effort flag (ZOPN-7691).
 	if sel.ThinkingLevel != "" {
 		check, err := agent.CheckThinkingLevelWith(loadCatalog, provider, sel.Model, sel.ThinkingLevel)
 		if err != nil {
@@ -8481,7 +8481,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	defer d.clearTaskRepoRefs(task.WorkspaceID, task.ID)
 
 	entry, ok := d.agents()[provider]
-	// A custom runtime profile (MUL-3284) overrides the executable path: the
+	// A custom runtime profile (ZOPN-3284) overrides the executable path: the
 	// runtime identity is the provider (so ResolveBackend applies its descriptor),
 	// but the actual binary on PATH is the profile's
 	// command_name, resolved at registration time and keyed by RuntimeID here.
@@ -8491,7 +8491,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	var profileFixedArgs []string
 	// resolvedVersion is the CLI version of the built-in binary entry.Path
 	// resolves to, paired with the path by resolveAgentEntry so a just-upgraded
-	// codex is never launched under the previous version's policy (MUL-4486).
+	// codex is never launched under the previous version's policy (ZOPN-4486).
 	var resolvedVersion string
 	// usesCustomProfileCommand distinguishes "this provider's own binary" from
 	// "some other binary speaking this provider's protocol". Backends need it
@@ -8514,7 +8514,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 			"fixed_args", len(profileFixedArgs))
 	} else if ok {
 		// Built-in provider: self-heal a pinned executable path that an in-place
-		// upgrade deleted (MUL-4486). Only reached when no custom profile owns
+		// upgrade deleted (ZOPN-4486). Only reached when no custom profile owns
 		// the launch, so a custom runtime's path is never second-guessed and a
 		// custom-only host pays no wasted re-resolution.
 		var resolveErr error
@@ -8553,7 +8553,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		NewCommentCount:     task.NewCommentCount,
 		NewCommentsSince:    task.NewCommentsSince,
 		PriorSessionResumed: task.PriorSessionID != "",
-		// MUL-5305: the server sets this when a more recent Codex session was
+		// ZOPN-5305: the server sets this when a more recent Codex session was
 		// withheld (rollout missing) and PriorSessionID is an older fallback (or
 		// absent). Seed the brief's continuity disclosure from it; the local
 		// resume gates below only ever OR it to true, so the signal is monotonic.
@@ -8670,7 +8670,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	var env *execenv.Environment
 	// For a built-in codex task, use the version paired with the resolved path
 	// so an in-place upgrade can't leave the sandbox policy on the old version
-	// (MUL-4486). A custom codex runtime skips the self-heal, so resolvedVersion
+	// (ZOPN-4486). A custom codex runtime skips the self-heal, so resolvedVersion
 	// is empty and it keeps the existing cached-version fallback — its binary is
 	// the profile's own command, which the daemon never pins or version-detects.
 	// Non-codex providers carry the value through without consuming it.
@@ -8792,7 +8792,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	// split so the filtering matches launch exactly. Threaded into execenv so
 	// the Windows sandbox decision can honor a `-c windows.sandbox=...` override
 	// that never lands in config.toml — even when it arrives shell-quoted —
-	// instead of silently downgrading a user's isolation opt-in (MUL-4957).
+	// instead of silently downgrading a user's isolation opt-in (ZOPN-4957).
 	var codexSandboxArgs []string
 	if provider == "codex" {
 		// profileFixedArgs still belongs in this reconstruction even though it
@@ -9162,7 +9162,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 			// Excise the sidecar tree (.agent_context/, .zopn/,
 			// provider-specific .claude/skills/ etc.) that Prepare wrote
 			// into the user's repo. Without this pass the user's tree
-			// accumulates one directory layer per task — see MUL-2784.
+			// accumulates one directory layer per task — see ZOPN-2784.
 			// CleanupRuntimeConfig handles the runtime brief inside
 			// CLAUDE.md / AGENTS.md; CleanupSidecars handles
 			// every other file Prepare placed under WorkDir. Together
@@ -9219,7 +9219,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	// On error we return early. A rejected claim is discarded by handleTask;
 	// other errors use its existing FailTask + taskfailure.Classify path with the same
 	// "start task failed: <…>" string and the same failure_reason
-	// taxonomy as before — see MUL-2946 for the classifier contract.
+	// taxonomy as before — see ZOPN-2946 for the classifier contract.
 	var taskCapabilities []string
 	if provider == "pi" || provider == "omp" {
 		taskCapabilities = append(taskCapabilities, protocol.DaemonCapabilityPiProcessCleanupV1)
@@ -9311,7 +9311,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	)
 	// A reachable workdir or continued local worktree is not sufficient for a
 	// Codex resume: the prior thread's rollout must be in this task's CODEX_HOME
-	// sessions (MUL-4424 isolates them). Drop the resume before the brief is
+	// sessions (ZOPN-4424 isolates them). Drop the resume before the brief is
 	// generated below if it isn't, so we never tell the agent it is continuing a
 	// conversation Codex will silently restart from scratch.
 	if resumeReachable {
@@ -9344,7 +9344,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	// Worktree mode hands this turn a tree that is mid-merge when the user's
 	// edits since the previous turn collided with the branch's own work. The
 	// conflict is deliberately left in place for the agent to resolve, so the
-	// prompt has to be the thing that tells it (MUL-6881).
+	// prompt has to be the thing that tells it (ZOPN-6881).
 	if env.LocalWorktree != nil && len(env.LocalWorktree.ReplayConflicts) > 0 {
 		promptOptions = append(promptOptions, WithWorktreeReplayConflicts(env.LocalWorktree.ReplayConflicts))
 	}
@@ -9409,7 +9409,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	}
 	// HOME and the XDG base dirs are deliberately not touched here: provider
 	// tools such as gh, aws, kubectl, and npm continue resolving the daemon
-	// user's existing state (MUL-5578). The Zopn CLI is the exception:
+	// user's existing state (ZOPN-5578). The Zopn CLI is the exception:
 	// ZOPN_TASK_CONFIG_ROOT above redirects its implicit profile lookup to
 	// private task-local state and prevents Owner-profile fallback.
 	// (Hermes HERMES_HOME is applied after custom_env below so the per-task
@@ -9654,13 +9654,13 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		// resume gates (a dropped resume is surfaced via the prompt instead). If it
 		// survived to here, the backend must disclose the loss when the live
 		// resume still fails — even across the fresh-session retry below, which
-		// clears ResumeSessionID but not this (MUL-4424).
+		// clears ResumeSessionID but not this (ZOPN-4424).
 		//
 		// What that disclosure SAYS, and whether it addresses the user at all,
 		// depends on whether this surface's conversation is still readable, which
 		// only the daemon knows — hence handing the backend finished text rather
 		// than a flag. Empty when the prompt already carries the notice, so a turn
-		// can never pay for it twice (MUL-5722).
+		// can never pay for it twice (ZOPN-5722).
 		ResumeExpected:         task.PriorSessionID != "",
 		ResumeContinuityNotice: backendResumeContinuityNotice(task),
 		TaskToken:              agentToken,
@@ -9704,7 +9704,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	}
 
 	// A quick-actions refresh task from a server that predates server-side
-	// generation (MUL-5573). This daemon no longer has a suggestion pass to run
+	// generation (ZOPN-5573). This daemon no longer has a suggestion pass to run
 	// it with, and it must NOT fall through to the ordinary chat path below:
 	// the task carries no user message, so the agent would answer a prompt
 	// nobody wrote and that server would persist the result as a real assistant
@@ -9749,7 +9749,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		"idle_watchdog_override", execOpts.IdleWatchdogTimeout,
 	)
 
-	// MUL-9013: record what this run is being handed, before it starts, so a
+	// ZOPN-9013: record what this run is being handed, before it starts, so a
 	// run that dies early still has a receipt. Rebuilt for the cold retry.
 	receiptInput := contextReceiptInput{
 		Provider:             provider,
@@ -9819,7 +9819,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	}
 	stopUsageFlush := d.startUsageFlush(ctx, task.ID, &liveUsage, taskLog)
 	defer stopUsageFlush()
-	// MUL-9427: forward the account's rate-limit state the CLI reports, so the
+	// ZOPN-9427: forward the account's rate-limit state the CLI reports, so the
 	// runtime pages show how much of the plan's windows is left.
 	observeRateLimits, stopRateLimitFlush := d.startRateLimitFlush(ctx, task.ID, taskLog)
 	execOpts.OnRateLimits = observeRateLimits
@@ -9860,7 +9860,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		//     continuity notice for this surface, so the agent knows not to
 		//     assume continuity it no longer has. This is now the ONLY injector
 		//     on the retry path: the backend's own copy is suppressed below,
-		//     because before MUL-5722 both fired and the turn carried the same
+		//     because before ZOPN-5722 both fired and the turn carried the same
 		//     paragraph twice.
 		// task and taskCtx are local (runTask takes task by value), so these
 		// mutations only affect the retry.
@@ -9949,7 +9949,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 		d.reportCursorMcpLoginNotice(ctx, task.ID, *pendingCursorLoginCheck, &msgSeq, taskLog)
 	}
 
-	// MUL-8188: a resumed run that was cancelled after minutes of total
+	// ZOPN-8188: a resumed run that was cancelled after minutes of total
 	// silence resumed a session the runtime cannot drive. Retire it so the
 	// next trigger starts fresh instead of re-entering the same hang; the
 	// cancel-ack (or the fail callback on daemon shutdown) carries it.
@@ -9982,14 +9982,14 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	// flush above uses, so both reports write the same rows.
 	usageEntries := taskUsageEntries(provider, result.Usage)
 
-	// MUL-5305: withhold a Codex session whose rollout never reached the per-issue
+	// ZOPN-5305: withhold a Codex session whose rollout never reached the per-issue
 	// store, for ANY terminal state — including `completed`, since a completed
 	// turn whose rollout is missing is exactly the #5934 case and must not be
 	// recorded as a resume pointer the next follow-up would only drop. Blanking
 	// the id keeps GetLastTaskSession falling back to the last session whose
 	// rollout is real; SessionRolloutMissing tells the server to clear the row's
 	// session and record a continuity gap, so the next claim still discloses the
-	// loss (PriorSessionResumeUnavailable, MUL-4424 transparency) even while
+	// loss (PriorSessionResumeUnavailable, ZOPN-4424 transparency) even while
 	// resuming that older good session. No-op for non-Codex providers
 	// (env.CodexHome == "") and when there is no session.
 	var sessionRolloutMissing bool
@@ -10001,7 +10001,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 	}
 	// Stamp the withhold flag onto whichever TaskResult the status switch below
 	// returns (SessionID is already blanked above); reportTaskResult forwards it
-	// as session_rollout_missing on the terminal callback (MUL-5305).
+	// as session_rollout_missing on the terminal callback (ZOPN-5305).
 	defer func() { taskResult.SessionRolloutMissing = sessionRolloutMissing }()
 
 	switch result.Status {
@@ -10146,7 +10146,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 			// in-turn fresh-session retry did not save the run (it is gated on
 			// tools == 0, and can fail on its own), so classify it to keep the
 			// NEXT task off that thread rather than replaying the overflow
-			// forever (MUL-5722).
+			// forever (ZOPN-5722).
 			failureReason, _ = classifyResumeUnsafeTransport(provider, errMsg)
 			if failureReason != "" && retiredSessionID == "" && task.PriorSessionID != "" {
 				// Name the thread explicitly. The failure happens before the
@@ -10172,7 +10172,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 				"failure_reason", failureReason,
 			)
 		} else {
-			// MUL-2946: classifyPoisonedError only matches the
+			// ZOPN-2946: classifyPoisonedError only matches the
 			// session-poisoning Anthropic 400 shape. Everything else
 			// falls through to taskfailure.Classify, which maps the
 			// raw error string to one of the 14 agent_error.*
@@ -10180,7 +10180,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 			// runner crash, …) or to ReasonAgentUnknown. This keeps
 			// the failure_reason column in the canonical refined
 			// taxonomy at write time instead of waiting on the
-			// MUL-1949 offline backfill to re-classify after the
+			// ZOPN-1949 offline backfill to re-classify after the
 			// fact.
 			failureReason = taskfailure.Classify(errMsg).String()
 		}
@@ -10226,7 +10226,7 @@ func (d *Daemon) runTask(ctx context.Context, task Task, provider string, slot i
 //     discards the one recoverable thing — the conversation pointer — and
 //     re-runs the task for nothing. provider_network in particular is
 //     documented resume-safe in internal/service/task.go (retryableReasons,
-//     MUL-4910): the platform's own retry is supposed to inherit the session
+//     ZOPN-4910): the platform's own retry is supposed to inherit the session
 //     and continue the truncated conversation.
 //
 //     Not every backend can answer, though, and a false ResumeRejected means
@@ -10293,7 +10293,7 @@ func shouldRetryWithFreshSession(result agent.Result, priorSessionID string, too
 	// for every step of the ACP lifecycle: the failure surfaces at
 	// session/resume, at session/set_model (a resumed session whose persisted
 	// provider was normalised gets a redundant set_model that re-routes to the
-	// wrong provider — MUL-5029) or at session/prompt, and only two of those
+	// wrong provider — ZOPN-5029) or at session/prompt, and only two of those
 	// three carry any resume-failure signal today. The final error text carries
 	// the phrase on all three.
 	//
@@ -10369,7 +10369,7 @@ func (d *Daemon) repairWorktreeDelivery(ctx context.Context, backend agent.Backe
 	// message accepted here would be acknowledged as delivered and its answer
 	// lost. Left unclaimed, the server settles it as turn_ended when the task
 	// ends, so its receipt honestly reads "run ended before delivery" and the
-	// author can resend it (MUL-8139 review).
+	// author can resend it (ZOPN-8139 review).
 	opts.EnableTaskSupplement = false
 	if opts.Timeout <= 0 || opts.Timeout > worktreeRepairTimeout {
 		opts.Timeout = worktreeRepairTimeout
@@ -10579,7 +10579,7 @@ func (d *Daemon) executeAndDrain(ctx context.Context, backend agent.Backend, pro
 		// One provider-agnostic boundary for launches: every backend's
 		// cmd.Start() failure arrives here, so diagnosing ENOEXEC at this point
 		// covers claude, opencode and any CLI added later without a wrap in
-		// each backend (MUL-6164).
+		// each backend (ZOPN-6164).
 		err = agent.ExplainExecError(err)
 		taskLog.Debug("backend execute returned error", "error", err)
 		return agent.Result{}, 0, err
@@ -10617,7 +10617,7 @@ func (d *Daemon) executeAndDrain(ctx context.Context, backend agent.Backend, pro
 	// backend's own deadline fires). With no cap (opts.Timeout <= 0) the
 	// inactivity watchdog is the only liveness net, so the drain must NOT
 	// impose its own deadline either — otherwise an actively streaming long run
-	// would be cut off here regardless of progress (MUL-3064).
+	// would be cut off here regardless of progress (ZOPN-3064).
 	var drainCtx context.Context
 	var drainCancel context.CancelFunc
 	if opts.Timeout > 0 {
@@ -10829,7 +10829,7 @@ func (d *Daemon) executeAndDrain(ctx context.Context, backend agent.Backend, pro
 					// reveals them. Without this, a daemon crash mid-run
 					// loses the resume pointer and the auto-retry fires
 					// without context.
-					// MUL-5305: pin the resume pointer only once the session's
+					// ZOPN-5305: pin the resume pointer only once the session's
 					// rollout is actually in the store, so a crash-recovery pointer
 					// the daemon cannot resume never poisons the next follow-up
 					// (FailAgentTask keeps the pinned session_id via COALESCE, so a
@@ -11200,7 +11200,7 @@ func idleWatchdogTickInterval(window time.Duration) time.Duration {
 //     toolWindow <= 0 keeps the historical behavior of never force-stopping
 //     while a tool is in flight. Without this in-flight budget a backend that
 //     emits tool_use and never the matching tool_result would run forever now
-//     that there is no wall-clock cap (MUL-3064).
+//     that there is no wall-clock cap (ZOPN-3064).
 //
 // In both cases the watchdog also requires the session.Messages buffer to be
 // empty — a buffered-but-undrained message means the drain loop is behind, not
@@ -11468,7 +11468,7 @@ func (d *Daemon) reserveEnvRootForGC(envRoot string) (release func(), ok bool) {
 // markActiveStore records that a task is about to use the given persistent
 // store — a per-issue Codex session store or a per-agent Hermes memory store —
 // so the GC never reclaims it mid-task. These stores live outside the env root,
-// so isActiveEnvRoot does not cover them (MUL-4424). If a GC
+// so isActiveEnvRoot does not cover them (ZOPN-4424). If a GC
 // delete has already reserved this store, we wait for that removal to finish
 // before claiming it, so a task never mounts a store mid-removal; the store is
 // then recreated fresh by Prepare. Reference-counted like the env-root guard.
@@ -11504,7 +11504,7 @@ func (d *Daemon) unmarkActiveStore(store string) {
 // (PruneCodexSessionStores, PruneHermesMemoryStores) need:
 // the "confirm inactive" and the mark happen under one lock acquisition, so a
 // markActiveStore either loses the check (store stays) or blocks on the
-// reservation, closing the stat->remove race (MUL-4424).
+// reservation, closing the stat->remove race (ZOPN-4424).
 func (d *Daemon) reserveStoreForDeletion(store string) (commit func(), ok bool) {
 	d.activeStoresMu.Lock()
 	defer d.activeStoresMu.Unlock()

@@ -17,7 +17,7 @@ const TEST_RESOURCES = { en: { common: enCommon, onboarding: enOnboarding, agent
 
 // Drive the runtime picker via a hoisted mock so the step renders without a
 // live daemon. (The onboarding_runtime_detected PostHog event this file used
-// to cover was removed in MUL-4127.)
+// to cover was removed in ZOPN-4127.)
 const mocks = vi.hoisted(() => ({
   pickerState: {
     runtimes: [] as AgentRuntime[],
@@ -93,10 +93,10 @@ describe("StepRuntimeConnect", () => {
     vi.useRealTimers();
   });
 
-  it("does not render a permanently-disabled Mika action while scanning", () => {
+  it("does not render a permanently-disabled Zaku action while scanning", () => {
     renderStep();
     expect(
-      screen.queryByRole("button", { name: /start with mika/i }),
+      screen.queryByRole("button", { name: /start with zaku/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -112,7 +112,7 @@ describe("StepRuntimeConnect", () => {
     renderStep({ runtimesPending: true });
 
     // Past the soft budget the daemon still reports work in flight, so the
-    // false-negative empty state must not appear (MUL-5119).
+    // false-negative empty state must not appear (ZOPN-5119).
     act(() => vi.advanceTimersByTime(5000));
     expect(
       screen.getByText(/connecting this computer/i),
@@ -145,9 +145,9 @@ describe("StepRuntimeConnect", () => {
     expect(
       screen.queryByText(/no agent runtime found/i),
     ).not.toBeInTheDocument();
-    // Starting with Mika is actionable in the found phase.
+    // Starting with Zaku is actionable in the found phase.
     expect(
-      screen.getByRole("button", { name: /start with mika/i }),
+      screen.getByRole("button", { name: /start with zaku/i }),
     ).toBeInTheDocument();
   });
 

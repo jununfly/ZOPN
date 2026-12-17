@@ -41,7 +41,7 @@ type DashboardSquad = { id: string; name: string; avatar_url: string | null; arc
  * No "clear" entry: the range is a required parameter of every query on the
  * page, so it has no empty value to return to.
  *
- * Under a plan's history limit (`maxDays`, MUL-9490) the longer ranges stay
+ * Under a plan's history limit (`maxDays`, ZOPN-9490) the longer ranges stay
  * listed but locked, each marked with the plan that covers it when that is
  * known, and the menu ends with a note and a way to the plans. Admins and
  * members see the same menu. `onViewPlans` is null where billing is off.

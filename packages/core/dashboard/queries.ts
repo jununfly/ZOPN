@@ -12,7 +12,7 @@ import {
  * The plan's history limit a dashboard query is made under: a day count, null
  * for none, or undefined while it is still loading. Every key carries it, so a
  * plan change is a new key: no cached result or placeholder from the old limit
- * is shown under the new one (MUL-9490).
+ * is shown under the new one (ZOPN-9490).
  */
 export type DashboardHistoryLimitParam = number | null | undefined;
 

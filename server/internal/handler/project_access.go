@@ -15,7 +15,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// hiddenProjects returns the private projects (MUL-8472) this request may not
+// hiddenProjects returns the private projects (ZOPN-8472) this request may not
 // see. A member request is bounded by the member; an agent request by the
 // run's originator and the agent's owner together (projectaccess.RunPrincipals).
 func (h *Handler) hiddenProjects(r *http.Request, workspaceID string) (projectaccess.Hidden, error) {
@@ -228,7 +228,7 @@ func (h *Handler) sourceContextProjectVisible(r *http.Request, workspaceID, proj
 
 // requireAssigneeCanAccessProject refuses handing an issue in a private
 // project to an agent (or a squad, through its leader) whose owner cannot
-// see that project (MUL-8472). Enqueue enforces the same rule
+// see that project (ZOPN-8472). Enqueue enforces the same rule
 // (service.ErrProjectAccessDenied); checking at assignment turns what would be
 // a run that never starts into an explicit 403 with a stable reason code.
 func (h *Handler) requireAssigneeCanAccessProject(w http.ResponseWriter, r *http.Request, workspaceID pgtype.UUID, assigneeType pgtype.Text, assigneeID, projectID pgtype.UUID) bool {
@@ -298,7 +298,7 @@ func (h *Handler) attachmentInHiddenProject(ctx context.Context, hidden projecta
 // issue) in a project the caller cannot see.
 func (h *Handler) requireAttachmentVisible(w http.ResponseWriter, r *http.Request, workspaceID string, att db.Attachment) bool {
 	if !att.IssueID.Valid && !att.CommentID.Valid {
-		// Outside any issue (docs, chat): a guest (MUL-9420) sees nothing
+		// Outside any issue (docs, chat): a guest (ZOPN-9420) sees nothing
 		// outside its projects, except what it uploaded itself, such as an
 		// image in a comment it has not posted yet.
 		userID := requestUserID(r)
@@ -364,7 +364,7 @@ func (h *Handler) visibleAttachmentIDs(w http.ResponseWriter, r *http.Request, w
 }
 
 // requireChatProjectVisible gates a chat session's project context
-// (MUL-8472). The context is injected into the chat agent's runs, so both the
+// (ZOPN-8472). The context is injected into the chat agent's runs, so both the
 // caller and the agent's owner must see the project; otherwise it 404s like a
 // missing project.
 func (h *Handler) requireChatProjectVisible(w http.ResponseWriter, r *http.Request, workspaceID string, projectID, agentID pgtype.UUID) bool {

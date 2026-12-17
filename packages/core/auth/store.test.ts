@@ -169,7 +169,7 @@ describe("authStore", () => {
     store.getState().sessionExpired();
 
     // Desktop's logout teardown stops the local daemon, which is the wrong
-    // answer for a session the user did not choose to end (MUL-7028).
+    // answer for a session the user did not choose to end (ZOPN-7028).
     expect(onSessionExpired).toHaveBeenCalledOnce();
     expect(onLogout).not.toHaveBeenCalled();
   });

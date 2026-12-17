@@ -277,7 +277,7 @@ func TestSweepStaleTasksBroadcastsWithWorkspaceID(t *testing.T) {
 	issueID, agentID, taskID := setupSweeperTestFixture(t, "running")
 	t.Cleanup(func() { cleanupSweeperFixture(t, issueID, agentID) })
 	// The running-task sweep now requires the task's runtime to be NOT
-	// heartbeating (MUL-4107). Age the runtime out so this test still
+	// heartbeating (ZOPN-4107). Age the runtime out so this test still
 	// exercises the sweeper wall clock rather than being silently skipped.
 	ageOutAgentRuntime(t, agentID, defaultRuntimeReconnectGrace+time.Hour)
 
@@ -372,7 +372,7 @@ func TestSweepStaleTasksReconcileAgentStatus(t *testing.T) {
 
 	issueID, agentID, _ := setupSweeperTestFixture(t, "running")
 	t.Cleanup(func() { cleanupSweeperFixture(t, issueID, agentID) })
-	// Runtime must be stale for the running-task wall clock to fire (MUL-4107).
+	// Runtime must be stale for the running-task wall clock to fire (ZOPN-4107).
 	ageOutAgentRuntime(t, agentID, defaultRuntimeReconnectGrace+time.Hour)
 
 	queries := db.New(testPool)
@@ -546,7 +546,7 @@ func TestSweepDispatchedTaskWaitsThroughReconnectGrace(t *testing.T) {
 	}
 }
 
-// TestSweepRunningTaskSkippedWhenRuntimeFresh is the MUL-4107 regression test:
+// TestSweepRunningTaskSkippedWhenRuntimeFresh is the ZOPN-4107 regression test:
 // a running task whose wall-clock deadline has already passed MUST NOT be
 // killed by the sweeper as long as its owning runtime is 'online' and its
 // last_seen_at is within the runtime stale window. This preserves healthy
@@ -576,7 +576,7 @@ func TestSweepRunningTaskSkippedWhenRuntimeFresh(t *testing.T) {
 
 	for _, ft := range failedTasks {
 		if ft.ID.Bytes == parseUUIDBytes(taskID) {
-			t.Fatalf("healthy long-running task on live daemon must NOT be swept — that was the MUL-4107 bug")
+			t.Fatalf("healthy long-running task on live daemon must NOT be swept — that was the ZOPN-4107 bug")
 		}
 	}
 
@@ -886,7 +886,7 @@ func TestSweepResetsInProgressIssueToTodo(t *testing.T) {
 	queries := db.New(testPool)
 	bus := events.New()
 
-	// Runtime must be stale for the running-task wall clock to fire (MUL-4107).
+	// Runtime must be stale for the running-task wall clock to fire (ZOPN-4107).
 	ageOutAgentRuntime(t, agentID, defaultRuntimeReconnectGrace+time.Hour)
 
 	// Fail the stale task (running timeout of 1 second — our task is 3 hours old).
@@ -976,7 +976,7 @@ func TestSweepDoesNotResetIssueAlreadyInReview(t *testing.T) {
 	queries := db.New(testPool)
 	bus := events.New()
 
-	// Runtime must be stale for the running-task wall clock to fire (MUL-4107).
+	// Runtime must be stale for the running-task wall clock to fire (ZOPN-4107).
 	ageOutAgentRuntime(t, agentID, defaultRuntimeReconnectGrace+time.Hour)
 
 	failedTasks, err := queries.FailStaleTasks(ctx, db.FailStaleTasksParams{
@@ -1003,7 +1003,7 @@ func TestSweepDoesNotResetIssueAlreadyInReview(t *testing.T) {
 }
 
 // TestExpireStaleQueuedTasks pins the queued sweep to runtime liveness rather
-// than queue age (MUL-6558). The same ancient queued task must survive while
+// than queue age (ZOPN-6558). The same ancient queued task must survive while
 // its runtime is heartbeating — a busy runtime is not a dead one — and only
 // become expirable once that runtime has been silent past the reconnect grace.
 // A third phase covers the other direction: liveness alone is not enough
@@ -1114,7 +1114,7 @@ func TestExpireStaleQueuedTasks(t *testing.T) {
 	}
 	live := expiredIDs(survivors)
 	if live[parseUUIDBytes(oldTaskID)] {
-		t.Fatal("live runtime: the 5h-old queued task was expired — queue age must not expire work behind a heartbeating runtime (MUL-6558)")
+		t.Fatal("live runtime: the 5h-old queued task was expired — queue age must not expire work behind a heartbeating runtime (ZOPN-6558)")
 	}
 	if live[parseUUIDBytes(freshTaskID)] {
 		t.Fatal("live runtime: the fresh queued task was expired")

@@ -2,7 +2,7 @@
  * The people-style rows of the comment @mention picker (`@all`, people,
  * agents, squads), filtered by the search query and sorted by name.
  *
- * A guest (MUL-9420) mentions people only: the server refuses its agent and
+ * A guest (ZOPN-9420) mentions people only: the server refuses its agent and
  * squad mentions, and it does not page the whole workspace with `@all`.
  * Mirrors `packages/views/editor/extensions/mention-suggestion.tsx`.
  */

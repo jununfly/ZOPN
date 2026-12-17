@@ -20,7 +20,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Issue Quick Actions (MUL-5465): workspace-level presets for "who to call and
+// Issue Quick Actions (ZOPN-5465): workspace-level presets for "who to call and
 // what to say" on an existing issue.
 //
 // Contract highlights:
@@ -28,7 +28,7 @@ import (
 //     ordinary comment carrying optional target mention markup (marked with
 //     quick_action_id), and hands off to triggerTasksForComment. Permission, attribution, squad routing,
 //     the execution log, and pending-task coalescing are inherited from the
-//     comment path rather than reimplemented — the MUL-3375 lesson about four
+//     comment path rather than reimplemented — the ZOPN-3375 lesson about four
 //     drifting copies of one trigger decision.
 //   - PERMISSION IS CHECKED IN EXACTLY ONE PLACE: RunQuickAction. The list
 //     endpoint does no permission work and hides nothing beyond `private`
@@ -881,7 +881,7 @@ func (h *Handler) RunQuickAction(w http.ResponseWriter, r *http.Request) {
 	// agreed the work should be done yet. Opening it later is deleting this if.
 	//
 	// Before the comment is written, not after: a targeted action is a comment
-	// AND a run (MUL-7189 §2.3). Targetless actions are ordinary messages, so
+	// AND a run (ZOPN-7189 §2.3). Targetless actions are ordinary messages, so
 	// they can be posted in triage without dispatching work.
 	if qa.AssigneeType != "" && issue.TriageState.Valid {
 		h.writeDispatchBlocked(w, http.StatusForbidden, ReasonIssueInTriage)

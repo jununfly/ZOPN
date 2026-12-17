@@ -42,7 +42,7 @@ func (b *supplementRepairBackend) Execute(ctx context.Context, prompt string, op
 	}, nil
 }
 
-// MUL-8139 review: the repair turn's reply is discarded, so it must not claim
+// ZOPN-8139 review: the repair turn's reply is discarded, so it must not claim
 // an additional message — that would ack it as delivered and lose the answer.
 // Left unclaimed, the server settles it as turn_ended, which the receipt shows.
 func TestRepairWorktreeDeliveryDoesNotConsumeAdditionalMessages(t *testing.T) {

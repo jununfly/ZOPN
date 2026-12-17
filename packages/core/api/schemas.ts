@@ -31,7 +31,7 @@ import type {
   ChatWakeup,
   PrioritizeQueuedChatTaskResponse,
   SendChatMessageResponse,
-  StartMikaOnboardingResponse,
+  StartZakuOnboardingResponse,
   Comment,
   CreateBillingCheckoutSessionResponse,
   CreateBillingPortalSessionResponse,
@@ -649,7 +649,7 @@ export const EMPTY_LIST_LABELS_RESPONSE: ListLabelsResponse = {
   total: 0,
 };
 
-// Issue status catalog (MUL-6243). `category` is parsed as a plain string
+// Issue status catalog (ZOPN-6243). `category` is parsed as a plain string
 // rather than an enum: a newer server could in principle report a category this
 // build does not know, and failing the whole catalog parse would leave the UI
 // with no statuses at all. Consumers fall back to rendering by `color`/`name`
@@ -699,7 +699,7 @@ export const EMPTY_LIST_ISSUE_STATUSES_RESPONSE: ListIssueStatusesResponse = {
   total: 0,
 };
 
-// Workspace workflows (MUL-7420). Handler types parse as plain strings and an
+// Workspace workflows (ZOPN-7420). Handler types parse as plain strings and an
 // unknown one degrades to "none": a newer server may add a handler this build
 // cannot render, and the step's status must still show.
 const IssueWorkflowHandlerSchema = z.object({
@@ -831,7 +831,7 @@ export const EMPTY_RESOURCE_LABELS_RESPONSE: ResourceLabelsResponse = {
   labels: [],
 };
 
-// Saved issue views (MUL-4796). `query`/`display` are opaque definition
+// Saved issue views (ZOPN-4796). `query`/`display` are opaque definition
 // blobs interpreted client-side per `definition_version` — keep them as
 // loose records so newer servers can add fields freely. `scope_type` /
 // `visibility` stay lenient strings; downstream code uses explicit `===`
@@ -952,7 +952,7 @@ export const EMPTY_ISSUE_PROPERTY: IssueProperty = {
   updated_at: "",
 };
 
-// Quick actions (MUL-5465). `visibility` and `status` stay z.string() rather
+// Quick actions (ZOPN-5465). `visibility` and `status` stay z.string() rather
 // than z.enum: they are server-driven, and a newer server adding a value must
 // degrade to the UI's default branch, not blank the whole list.
 export const QuickActionSchema = z.object({
@@ -1052,7 +1052,7 @@ export interface AppConfigResponse {
   // True when the CDN domain serves private content via time-bounded signed
   // URLs (CloudFront signing) — raw storage URLs on that domain are NOT
   // publicly fetchable and must not be used as native media sources
-  // (MUL-3254). Older servers omit the field; treat that as false.
+  // (ZOPN-3254). Older servers omit the field; treat that as false.
   cdn_signed?: boolean;
   allow_signup: boolean;
   google_client_id?: string;
@@ -1192,7 +1192,7 @@ export const ChatMessagesPageSchema = z.object({
 // also enforced so a missing value falls back to the empty record below.
 //
 // `markdown_url` is parsed lenient: a server old enough to predate
-// MUL-3192 omits the field, in which case the schema defaults it to "".
+// ZOPN-3192 omits the field, in which case the schema defaults it to "".
 // Callers that need to persist a URL into markdown should go through the
 // `useFileUpload` helper (which falls back to the legacy
 // `attachmentDownloadPath` shape when `markdown_url` is empty), so the
@@ -1330,7 +1330,7 @@ const FeatureFlagsSchema = z.preprocess(
 );
 
 /**
- * POST /api/auth/refresh — sliding session renewal (MUL-7436).
+ * POST /api/auth/refresh — sliding session renewal (ZOPN-7436).
  *
  * `token` is present only for clients that carry the session as a string
  * (Desktop, mobile). A cookie-authenticated browser gets the renewed session
@@ -1519,7 +1519,7 @@ export const CommentSchema = z.object({
   supplement_status: z.enum(["pending", "delivering", "delivered", "failed"]).optional().catch(undefined),
   supplement_failure_reason: z.string().optional().catch(undefined),
   supplement_delivered_at: z.string().optional().catch(undefined),
-  // Set only on comments a quick action produced (MUL-5465). Server-only.
+  // Set only on comments a quick action produced (ZOPN-5465). Server-only.
   quick_action_id: z.string().nullable().optional(),
   deleted_at: z.string().nullable().optional().catch(undefined),
 }).loose();
@@ -1554,7 +1554,7 @@ const CommentTriggerPreviewAgentSchema = z.object({
   reason: z.string().default(""),
 }).loose();
 
-// Per-target outcome of an explicit @agent / @squad mention (MUL-4525 §2).
+// Per-target outcome of an explicit @agent / @squad mention (ZOPN-4525 §2).
 // target_id is required to correlate with the client's rendered mention; a
 // malformed entry (missing id) is dropped rather than failing the whole payload.
 export const CommentTriggerOutcomeSchema = z.object({
@@ -1566,7 +1566,7 @@ export const CommentTriggerOutcomeSchema = z.object({
 
 export const CommentTriggerPreviewSchema = z.object({
   agents: z.array(CommentTriggerPreviewAgentSchema).default([]),
-  // Drop malformed blocked entries INDIVIDUALLY (MUL-4525): a single bad item
+  // Drop malformed blocked entries INDIVIDUALLY (ZOPN-4525): a single bad item
   // must not discard the whole set of valid blocked mentions. A non-array
   // degrades to []; each valid entry is kept, each malformed one dropped.
   blocked: z
@@ -1727,7 +1727,7 @@ export const IssueSchema = z.object({
   // `status` for the 7 built-ins, and the inherited category for a custom
   // status. Optional because only endpoints that resolve it emit it, so
   // consumers must fall back to `status` rather than treat "" as a category.
-  // (MUL-6243)
+  // (ZOPN-6243)
   status_category: z.string().transform((value) => normalizeIssueStatusCategory(value) ?? value).optional(),
   // A CUSTOM status's display name; "" for a built-in, which clients localize
   // from the key. Optional so a response from a server that predates the field
@@ -1739,7 +1739,7 @@ export const IssueSchema = z.object({
   // so one malformed name from a mixed-version deploy would blank an entire
   // issue list. Same treatment as source_context and labels above. Nothing reads
   // this field to make a decision — useStatusLabel resolves the label from the
-  // catalog — so dropping it costs a fallback to the key. (MUL-6749)
+  // catalog — so dropping it costs a fallback to the key. (ZOPN-6749)
   status_name: z.string().optional().catch(undefined),
   priority: z.string(),
   assignee_type: z.string().nullable(),
@@ -1748,7 +1748,7 @@ export const IssueSchema = z.object({
   creator_id: z.string(),
   requester_id: z.string().nullable().optional().catch(undefined),
   parent_issue_id: z.string().nullable(),
-  // Additive pointer (MUL-7349); same disproportionate-failure reasoning as
+  // Additive pointer (ZOPN-7349); same disproportionate-failure reasoning as
   // status_name above, and older backends do not send it at all.
   duplicate_of: z
     .object({ id: z.string(), identifier: z.string(), title: z.string(), status: z.string() })
@@ -1998,7 +1998,7 @@ export const EMPTY_SEARCH_PROJECTS_RESPONSE: SearchProjectsResponse = {
   projects: [],
 };
 
-// Local search index sync (MUL-7754). Callers reject a response that fails
+// Local search index sync (ZOPN-7754). Callers reject a response that fails
 // these schemas instead of degrading to an empty value: an empty snapshot page
 // or change set would be applied to the local copy as truth.
 const SearchIndexIssueSchema = IssueSchema.extend({
@@ -2436,7 +2436,7 @@ export const ActiveRuntimeUpdateResponseSchema = z.object({
 // Agent task responses. The base object stays loose so daemon/runtime fields
 // can drift while task-list consumers still validate the fields they render.
 
-// Human attribution (MUL-4302 §9): who an agent run is accountable to, and how
+// Human attribution (ZOPN-4302 §9): who an agent run is accountable to, and how
 // that human was resolved. Every field is defensive so a departed member, an
 // autopilot run (no originator), or an older backend degrades to a partial
 // object instead of a parse failure.
@@ -2605,7 +2605,7 @@ export const TaskMessagePayloadSchema = z.object({
 
 export const TaskMessageListSchema = z.array(TaskMessagePayloadSchema).default([]);
 
-// Context receipt (`GET /api/tasks/:id/context-receipt`, MUL-9013). Lenient:
+// Context receipt (`GET /api/tasks/:id/context-receipt`, ZOPN-9013). Lenient:
 // unknown enum values pass through as strings, and a malformed row is dropped
 // rather than failing the whole receipt.
 const ContextReceiptSourceSchema = z.object({
@@ -2837,7 +2837,7 @@ export const SendChatMessageResponseSchema: z.ZodType<SendChatMessageResponse> =
 // `started` is the only field the flow branches on, and a malformed response
 // must not be read as "the opening landed" — parseWithFallback's fallback says
 // it did not, which leaves the flow's own retry as the recovery path.
-export const StartMikaOnboardingResponseSchema: z.ZodType<StartMikaOnboardingResponse> = z.object({
+export const StartZakuOnboardingResponseSchema: z.ZodType<StartZakuOnboardingResponse> = z.object({
   started: z.boolean(),
   message_id: z.string().nullish().transform((id) => id ?? undefined),
   created_at: z.string().nullish().transform((at) => at ?? undefined),
@@ -3175,7 +3175,7 @@ const AutopilotListItemSchema = z.object({
   title: z.string(),
   description: z.string().nullable().optional(),
   project_id: z.string().nullable().optional(),
-  // Older servers (pre-MUL-2429) omit assignee_type; "agent" is the
+  // Older servers (pre-ZOPN-2429) omit assignee_type; "agent" is the
   // documented default.
   assignee_type: z.string().default("agent"),
   assignee_id: z.string(),
@@ -3207,7 +3207,7 @@ export const EMPTY_LIST_AUTOPILOTS_RESPONSE = {
 };
 
 // Autopilot run (POST /trigger, GET /runs). Consumed by the "run now" flow,
-// which branches on `status` to avoid a false-success toast (MUL-4525), so the
+// which branches on `status` to avoid a false-success toast (ZOPN-4525), so the
 // response must be schema-parsed. `reason_code` is an additive, stable
 // classification of a non-success run the UI localizes; older servers omit it.
 // Defaults are conservative: an unreadable run degrades to a non-success status
@@ -3301,7 +3301,7 @@ export const EMPTY_WEBHOOK_DELIVERY: WebhookDelivery = {
 // lenient by the same rules as IssueSchema: enums stay `z.string()`,
 // nullable fields are unioned with `null`, unknown server fields pass
 // through via `.loose()`. `profile_description` is the field added in
-// MUL-2406; the server emits `""` when unset (NOT NULL DEFAULT ''), so
+// ZOPN-2406; the server emits `""` when unset (NOT NULL DEFAULT ''), so
 // the schema defaults to `""` too — keeps the type tight without
 // breaking older backends that don't return the column yet.
 
@@ -3340,7 +3340,7 @@ export const EMPTY_USER: User = {
   updated_at: "",
 };
 
-// Account deletion (`/api/me/deletion/*`, MUL-10578). Lenient like the rest:
+// Account deletion (`/api/me/deletion/*`, ZOPN-10578). Lenient like the rest:
 // unknown blocker kinds pass through as strings and still block. A preflight
 // that fails to parse falls back to "cannot delete" — for an irreversible
 // action the safe degradation is to refuse, not to show an empty checklist
@@ -4272,7 +4272,7 @@ export const MemberLimitSchema = z
           },
   );
 
-// Same reading as MemberLimitSchema, for the guest limit (MUL-10513).
+// Same reading as MemberLimitSchema, for the guest limit (ZOPN-10513).
 export const GuestLimitSchema = z
   .object({
     action: z.enum(["off", "observe", "enforce"]).catch("off"),
@@ -4523,7 +4523,7 @@ export const CreateWorkspaceSubscriptionPortalResponseSchema = z
 // rendering "managed by runtime" off an `undefined`.
 //
 // `cached` / `cached_at` are additive markers for a snapshot served from the
-// server-side catalog cache (MUL-5444); an older backend omits them.
+// server-side catalog cache (ZOPN-5444); an older backend omits them.
 
 const RuntimeModelThinkingLevelSchema = z.object({
   value: z.string(),
@@ -4556,7 +4556,7 @@ const RuntimeModelSchema = z.object({
   supports_explicit_standard_service_tier: z.boolean().optional(),
 }).loose();
 
-// A row the runtime named but will not run (MUL-6961). Parsed from its own
+// A row the runtime named but will not run (ZOPN-6961). Parsed from its own
 // top-level list, never from `models`, so nothing here can become a selectable
 // value. `id` is required for the same reason it is on RuntimeModelSchema — a
 // row without one cannot even be keyed in a list.
@@ -5207,7 +5207,7 @@ export const EMPTY_LIST_LARK_INSTALLATIONS_RESPONSE: ListLarkInstallationsRespon
   configured: false,
 };
 
-// Connected Apps (MUL-8516). Enum fields the UI indexes into label tables
+// Connected Apps (ZOPN-8516). Enum fields the UI indexes into label tables
 // fall back to their most cautious value, so a value this client does not
 // know yet renders as something safe instead of a missing label; statuses
 // and outcomes stay strings because their renderers already handle unknowns.

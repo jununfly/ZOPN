@@ -1,5 +1,5 @@
 /**
- * Workspace workflows (MUL-7420).
+ * Workspace workflows (ZOPN-7420).
  *
  * A workflow is a whole pipeline: an ordered pick from the shared status
  * catalog plus who each column hands an issue to. Every workflow lists todo,
@@ -127,7 +127,7 @@ export interface WorkflowHandoffRun {
 
 /**
  * What moving an issue to a status would do under its project's workflow
- * (MUL-7420). `handoff` is false for the Default workflow and for steps that
+ * (ZOPN-7420). `handoff` is false for the Default workflow and for steps that
  * keep the assignee.
  */
 export interface WorkflowHandoffPreview {

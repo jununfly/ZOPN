@@ -50,12 +50,12 @@ describe("parseTabSubject", () => {
     ],
     // Containers — selection (and archived sub-list) live in the query string
     ["/acme/inbox", { kind: "inbox", selectedKey: null, view: "inbox" }],
-    ["/acme/inbox?issue=MUL-9", { kind: "inbox", selectedKey: "MUL-9", view: "inbox" }],
+    ["/acme/inbox?issue=ZOPN-9", { kind: "inbox", selectedKey: "ZOPN-9", view: "inbox" }],
     ["/acme/inbox?view=archived", { kind: "inbox", selectedKey: null, view: "archived" }],
-    ["/acme/inbox?view=snoozed&issue=MUL-9", { kind: "inbox", selectedKey: "MUL-9", view: "snoozed" }],
+    ["/acme/inbox?view=snoozed&issue=ZOPN-9", { kind: "inbox", selectedKey: "ZOPN-9", view: "snoozed" }],
     [
-      "/acme/inbox?view=archived&issue=MUL-9",
-      { kind: "inbox", selectedKey: "MUL-9", view: "archived" },
+      "/acme/inbox?view=archived&issue=ZOPN-9",
+      { kind: "inbox", selectedKey: "ZOPN-9", view: "archived" },
     ],
     ["/acme/chat", { kind: "chat", sessionId: null }],
     ["/acme/chat?session=sess-1", { kind: "chat", sessionId: "sess-1" }],

@@ -1,5 +1,5 @@
 // Package projectfolder groups a workspace's projects one level deep
-// (MUL-9390), a Business plan feature.
+// (ZOPN-9390), a Business plan feature.
 //
 // Every member can create, rename and delete folders and file projects in
 // them; a folder carries no access of its own. Creating a folder and filing a

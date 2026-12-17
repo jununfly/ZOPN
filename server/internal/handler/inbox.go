@@ -28,7 +28,7 @@ type InboxItemResponse struct {
 	Type          string  `json:"type"`
 	Severity      string  `json:"severity"`
 	IssueID       *string `json:"issue_id"`
-	// The issue's identifier (MUL-123), so a client links to the canonical
+	// The issue's identifier (ZOPN-123), so a client links to the canonical
 	// issue URL. Opening `/issues/<uuid>` instead rewrites the address once
 	// the issue loads, and on web that mounts the whole page a second time.
 	// Null when the item has no issue or the prefix could not be resolved.
@@ -52,7 +52,7 @@ type InboxItemResponse struct {
 	ActorType         *string         `json:"actor_type"`
 	ActorID           *string         `json:"actor_id"`
 	Details           json.RawMessage `json:"details"`
-	// When the issue comes back from a snooze (MUL-9333). In the list it is
+	// When the issue comes back from a snooze (ZOPN-9333). In the list it is
 	// always past: the issue came back on its own at that time.
 	SnoozedUntil *string `json:"snoozed_until,omitempty"`
 	// When that snooze began; the issue's rows written after it arrived
@@ -362,7 +362,7 @@ func (h *Handler) ListArchivedInbox(w http.ResponseWriter, r *http.Request) {
 
 // MarkInboxRead reads the item and, when it belongs to an issue, every other
 // unread active item the caller has on that issue: selecting a row in the inbox
-// opens the whole issue (MUL-8618, see the query comment).
+// opens the whole issue (ZOPN-8618, see the query comment).
 func (h *Handler) MarkInboxRead(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "id")
 	prev, ok := h.loadInboxItemForUser(w, r, id)
@@ -687,7 +687,7 @@ func (h *Handler) MarkAllInboxRead(w http.ResponseWriter, r *http.Request) {
 // MarkIssueInboxRead marks every unread active notification the caller has on
 // one issue read (see MarkInboxReadByIssue). The client calls it while the
 // issue is on screen outside the inbox, so reading an issue anywhere also
-// reads it in the inbox (MUL-8588). The update
+// reads it in the inbox (ZOPN-8588). The update
 // is scoped to the caller's own rows, so an issue id from another workspace
 // matches nothing.
 func (h *Handler) MarkIssueInboxRead(w http.ResponseWriter, r *http.Request) {
@@ -708,7 +708,7 @@ func (h *Handler) MarkIssueInboxRead(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Notifications about an issue in a private project the caller can no
-	// longer see stay hidden (MUL-8472): the issue answers like a missing one,
+	// longer see stay hidden (ZOPN-8472): the issue answers like a missing one,
 	// which has nothing to mark.
 	hidden, err := h.issueInHiddenProject(r, workspaceID, issueUUID)
 	if err != nil {

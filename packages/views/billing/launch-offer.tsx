@@ -87,7 +87,7 @@ export function useStartTrialAction(wsId: string) {
 }
 
 /**
- * The launch announcement (MUL-9416 §6) for an owner or admin of a workspace
+ * The launch announcement (ZOPN-9416 §6) for an owner or admin of a workspace
  * created before automatic trials: the plans, the Business trial it can start,
  * whether Free's limits block yet, and the launch discount while it lasts.
  *
@@ -121,7 +121,7 @@ export function LaunchOfferDialog({ wsId }: { wsId: string }) {
 
   const { data: prices } = useQuery({ ...workspaceSubscriptionPricesOptions(wsId), enabled: open && !seen });
   // Whether Free's limits block yet decides what the dialog promises about
-  // them (MUL-10573): the rollout starts with every limit observed. Read from
+  // them (ZOPN-10573): the rollout starts with every limit observed. Read from
   // eligibility on, so the row is usually there when the dialog opens.
   const readLimits = eligible && !seen;
   const limitReads = [

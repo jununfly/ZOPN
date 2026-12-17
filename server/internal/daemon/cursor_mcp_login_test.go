@@ -18,8 +18,8 @@ func TestCursorMcpLoginNoticePosixCommand(t *testing.T) {
 
 	got := cursorMcpLoginNotice{
 		Servers:       []string{"mobbin", "plugin-mobbin-mobbin"},
-		WorkDir:       "/Users/me/zopn_workspaces/ws/mul-1-abc/workdir",
-		CursorDataDir: "/Users/me/zopn_workspaces/ws/mul-1-abc/cursor-data",
+		WorkDir:       "/Users/me/zopn_workspaces/ws/zopn-1-abc/workdir",
+		CursorDataDir: "/Users/me/zopn_workspaces/ws/zopn-1-abc/cursor-data",
 		Executable:    "/Users/me/.local/bin/cursor-agent",
 		Host:          "Jiayuan's MacBook",
 		GOOS:          "darwin",
@@ -27,7 +27,7 @@ func TestCursorMcpLoginNoticePosixCommand(t *testing.T) {
 	for _, want := range []string{
 		"Cursor MCP login needed: mobbin, plugin-mobbin-mobbin.",
 		"on the runtime machine (Jiayuan's MacBook)",
-		"    cd /Users/me/zopn_workspaces/ws/mul-1-abc/workdir && CURSOR_DATA_DIR=/Users/me/zopn_workspaces/ws/mul-1-abc/cursor-data /Users/me/.local/bin/cursor-agent mcp login mobbin\n",
+		"    cd /Users/me/zopn_workspaces/ws/zopn-1-abc/workdir && CURSOR_DATA_DIR=/Users/me/zopn_workspaces/ws/zopn-1-abc/cursor-data /Users/me/.local/bin/cursor-agent mcp login mobbin\n",
 		"cursor-agent mcp login plugin-mobbin-mobbin\n",
 		"its next runs use it",
 	} {

@@ -16,8 +16,8 @@ func TestStripActivityIssueRef(t *testing.T) {
 	cases := []struct {
 		name, action, details, want string
 	}{
-		{"marked keeps the rest", "duplicate_marked", `{"original_id":"a","original_identifier":"MUL-1","to":"done"}`, `{"to":"done"}`},
-		{"added", "duplicate_added", `{"duplicate_id":"a","duplicate_identifier":"MUL-2"}`, `{}`},
+		{"marked keeps the rest", "duplicate_marked", `{"original_id":"a","original_identifier":"ZOPN-1","to":"done"}`, `{"to":"done"}`},
+		{"added", "duplicate_added", `{"duplicate_id":"a","duplicate_identifier":"ZOPN-2"}`, `{}`},
 		{"unrelated action untouched", "status_changed", `{"from":"todo","to":"done"}`, `{"from":"todo","to":"done"}`},
 		{"no ref keys untouched", "duplicate_removed", `{"reason":"x"}`, `{"reason":"x"}`},
 		{"unreadable details dropped", "duplicate_marked", `not json`, `{}`},
@@ -37,9 +37,9 @@ func TestActivityIssueRef(t *testing.T) {
 		name, action, details string
 		named, valid          bool
 	}{
-		{"id and identifier", "duplicate_marked", `{"original_id":"` + id + `","original_identifier":"MUL-1"}`, true, true},
-		{"identifier without id", "duplicate_added", `{"duplicate_identifier":"MUL-1"}`, true, false},
-		{"unreadable id", "duplicate_unmarked", `{"original_id":"x","original_identifier":"MUL-1"}`, true, false},
+		{"id and identifier", "duplicate_marked", `{"original_id":"` + id + `","original_identifier":"ZOPN-1"}`, true, true},
+		{"identifier without id", "duplicate_added", `{"duplicate_identifier":"ZOPN-1"}`, true, false},
+		{"unreadable id", "duplicate_unmarked", `{"original_id":"x","original_identifier":"ZOPN-1"}`, true, false},
 		{"unreadable details", "duplicate_marked", `not json`, true, false},
 		{"no reference left", "duplicate_removed", `{"reason":"x"}`, false, false},
 		{"unrelated action", "status_changed", `{"original_id":"` + id + `"}`, false, false},

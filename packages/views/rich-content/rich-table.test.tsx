@@ -48,7 +48,7 @@ const TABLE = [
   "",
   "| GitHub | Relation | Count |",
   "| --- | --- | --- |",
-  "| #7738 harness switch | MUL-12 tracks it | 10 |",
+  "| #7738 harness switch | ZOPN-12 tracks it | 10 |",
   "| #4753 agent registry | see ==hot== | 9 |",
   "| #9250 PATH key | none | 100 |",
 ].join("\n");
@@ -333,7 +333,7 @@ describe("RichTable", () => {
       [
         "| GitHub | Relation | Count |",
         "| --- | --- | --- |",
-        "| #7738 harness switch | MUL-12 tracks it | 10 |",
+        "| #7738 harness switch | ZOPN-12 tracks it | 10 |",
         "| #4753 agent registry | see ==hot== | 9 |",
         "| #9250 PATH key | none | 100 |",
       ].join("\n"),
@@ -363,7 +363,7 @@ describe("RichTable", () => {
         .map((row) => within(row).getAllByRole("cell").map((cell) => cell.textContent));
 
     expect(bodyRows()).toEqual([
-      ["1", "#7738 harness switch", "MUL-12 tracks it", "10"],
+      ["1", "#7738 harness switch", "ZOPN-12 tracks it", "10"],
       ["2", "#4753 agent registry", "see hot", "9"],
       ["3", "#9250 PATH key", "none", "100"],
     ]);
@@ -379,7 +379,7 @@ describe("RichTable", () => {
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Copy as CSV" }));
     expect(copyText).toHaveBeenCalledWith(
-      "GitHub,Relation,Count\n#7738 harness switch,MUL-12 tracks it,10\n#4753 agent registry,see hot,9\n#9250 PATH key,none,100",
+      "GitHub,Relation,Count\n#7738 harness switch,ZOPN-12 tracks it,10\n#4753 agent registry,see hot,9\n#9250 PATH key,none,100",
     );
 
     await userEvent.click(within(dialog).getByRole("button", { name: "Close" }));

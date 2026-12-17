@@ -222,9 +222,9 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// A PR titled "MUL-1: fix x" or "fix x (MUL-1)" repeats the issue it is listed
-// under. Drop that one key — a leading "MUL-1:" / "MUL-1 " or a trailing
-// "(MUL-1)" — so the truncated title spends its width on what the PR does.
+// A PR titled "ZOPN-1: fix x" or "fix x (ZOPN-1)" repeats the issue it is listed
+// under. Drop that one key — a leading "ZOPN-1:" / "ZOPN-1 " or a trailing
+// "(ZOPN-1)" — so the truncated title spends its width on what the PR does.
 // Other keys, and titles that are nothing but the key, stay as written.
 export function stripIssueKeyFromTitle(title: string, identifier: string): string {
   if (!identifier) return title;

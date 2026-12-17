@@ -130,7 +130,7 @@ export function SettingsPage({ extraDeviceTabs = [] }: SettingsPageProps = {}) {
   const workspaceName = workspace?.name ?? t(($) => $.page.workspace_fallback);
   const { role, isLoading: roleLoading } = useCurrentMember(workspace?.id ?? "");
   const isMember = role === "member";
-  // A guest (MUL-9420) has personal settings only.
+  // A guest (ZOPN-9420) has personal settings only.
   const isGuest = role === "guest";
   const navigation = useNavigation();
   const paths = useWorkspacePaths();

@@ -27,7 +27,7 @@ vi.mock("./status-icon", () => ({
 const issue = {
   id: "11111111-1111-4111-8111-111111111111",
   workspace_id: "workspace-1",
-  identifier: "MUL-7",
+  identifier: "ZOPN-7",
   title: "Newly created issue",
   status: "todo",
 } as Issue;

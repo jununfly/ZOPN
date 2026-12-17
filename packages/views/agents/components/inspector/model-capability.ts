@@ -30,7 +30,7 @@ export function findModelCapabilityEntry(
   // would really run, tag included (`claude-opus-5[1m]`), so comparing a
   // stripped query against raw catalog ids would miss the entry for the very
   // model the user just picked — and hiding a model's own effort picker is how
-  // that failure would show up (MUL-6961). Mirrors the daemon's lookup in
+  // that failure would show up (ZOPN-6961). Mirrors the daemon's lookup in
   // ValidateThinkingLevelWith.
   return models.find(
     (entry) => modelIdForCapabilityLookup(provider, entry.id) === lookupId,

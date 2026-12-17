@@ -55,7 +55,7 @@ describe("redactSecrets", () => {
     expect(result).toContain("[REDACTED GITLAB TOKEN]");
   });
 
-  it.each(["mat_", "mul_", "mdt_", "mcn_"])("redacts %s credentials in stored output", (prefix) => {
+  it.each(["mat_", "zopn_", "mdt_", "mcn_"])("redacts %s credentials in stored output", (prefix) => {
     const token = prefix + zopnTokenBody;
     expect(redactSecrets(`retrying with --token ${token} and moving on`))
       .toBe("retrying with --token [REDACTED_ZOPN_TOKEN] and moving on");

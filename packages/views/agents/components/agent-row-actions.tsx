@@ -14,7 +14,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { Agent } from "@zopn/core/types";
 import type { AgentPresenceDetail } from "@zopn/core/agents";
-import { isArchivableAgent, isMikaAgent } from "@zopn/core/onboarding";
+import { isArchivableAgent, isZakuAgent } from "@zopn/core/onboarding";
 import { api } from "@zopn/core/api";
 import { useWorkspaceId } from "@zopn/core/hooks";
 import { useWorkspacePaths } from "@zopn/core/paths";
@@ -255,7 +255,7 @@ export function AgentRowActions({
                   </AlertDialogTitle>
                   <AlertDialogDescription>
                     {t(($) => $.row_actions.archive_dialog_description)}
-                    {isMikaAgent(agent) && t(($) => $.row_actions.archive_dialog_mika_note)}
+                    {isZakuAgent(agent) && t(($) => $.row_actions.archive_dialog_zaku_note)}
                   </AlertDialogDescription>
                 </div>
               </div>

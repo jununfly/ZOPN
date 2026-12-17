@@ -46,8 +46,8 @@ afterEach(() => {
 describe("toInternalAppPath", () => {
   it("returns the path (with search and hash) for a URL on the app origin", () => {
     expect(
-      toInternalAppPath(`${APP_ORIGIN}/acme/issues/MUL-1?tab=a#c`, APP_ORIGIN),
-    ).toBe("/acme/issues/MUL-1?tab=a#c");
+      toInternalAppPath(`${APP_ORIGIN}/acme/issues/ZOPN-1?tab=a#c`, APP_ORIGIN),
+    ).toBe("/acme/issues/ZOPN-1?tab=a#c");
   });
 
   it("returns null for another origin", () => {
@@ -90,15 +90,15 @@ describe("toInternalAppPath", () => {
 });
 
 describe("openLink", () => {
-  it("navigates in-app for a URL pointing back at this deployment (MUL-5208)", () => {
-    openLink(`${APP_ORIGIN}/acme/issues/MUL-1`, "acme", APP_ORIGIN);
-    expect(navigatedPaths()).toEqual(["/acme/issues/MUL-1"]);
+  it("navigates in-app for a URL pointing back at this deployment (ZOPN-5208)", () => {
+    openLink(`${APP_ORIGIN}/acme/issues/ZOPN-1`, "acme", APP_ORIGIN);
+    expect(navigatedPaths()).toEqual(["/acme/issues/ZOPN-1"]);
     expect(openSpy).not.toHaveBeenCalled();
   });
 
   it("navigates in-app for a cross-workspace app URL without rewriting the slug", () => {
-    openLink(`${APP_ORIGIN}/other/issues/MUL-1`, "acme", APP_ORIGIN);
-    expect(navigatedPaths()).toEqual(["/other/issues/MUL-1"]);
+    openLink(`${APP_ORIGIN}/other/issues/ZOPN-1`, "acme", APP_ORIGIN);
+    expect(navigatedPaths()).toEqual(["/other/issues/ZOPN-1"]);
   });
 
   it("opens an external URL in a new window", () => {
@@ -112,30 +112,30 @@ describe("openLink", () => {
   });
 
   it("still opens an app URL externally when no app origin is known", () => {
-    openLink(`${APP_ORIGIN}/acme/issues/MUL-1`, "acme");
+    openLink(`${APP_ORIGIN}/acme/issues/ZOPN-1`, "acme");
     expect(dispatched).toHaveLength(0);
     expect(openSpy).toHaveBeenCalled();
   });
 
   it("prefixes the current slug on a slugless workspace path", () => {
-    openLink("/issues/MUL-1", "acme", APP_ORIGIN);
-    expect(navigatedPaths()).toEqual(["/acme/issues/MUL-1"]);
+    openLink("/issues/ZOPN-1", "acme", APP_ORIGIN);
+    expect(navigatedPaths()).toEqual(["/acme/issues/ZOPN-1"]);
   });
 
   it("leaves a path that already carries a slug alone", () => {
-    openLink("/other/issues/MUL-1", "acme", APP_ORIGIN);
-    expect(navigatedPaths()).toEqual(["/other/issues/MUL-1"]);
+    openLink("/other/issues/ZOPN-1", "acme", APP_ORIGIN);
+    expect(navigatedPaths()).toEqual(["/other/issues/ZOPN-1"]);
   });
 
   it("defaults the disposition to push and carries an explicit click intent through the event", () => {
-    openLink("/acme/issues/MUL-1", "acme", APP_ORIGIN);
-    openLink("/acme/issues/MUL-2", "acme", APP_ORIGIN, "background-tab");
+    openLink("/acme/issues/ZOPN-1", "acme", APP_ORIGIN);
+    openLink("/acme/issues/ZOPN-2", "acme", APP_ORIGIN, "background-tab");
     const details = dispatched.map(
       (e) => (e as CustomEvent<{ path: string; disposition: string }>).detail,
     );
     expect(details).toEqual([
-      { path: "/acme/issues/MUL-1", disposition: "push" },
-      { path: "/acme/issues/MUL-2", disposition: "background-tab" },
+      { path: "/acme/issues/ZOPN-1", disposition: "push" },
+      { path: "/acme/issues/ZOPN-2", disposition: "background-tab" },
     ]);
   });
 
@@ -258,9 +258,9 @@ describe("parseWorkspaceEntityLink", () => {
   // the issue route rewrites a UUID URL back to the identifier, so this — not
   // the UUID form — is what a user actually copies out of the app.
   it("parses an issue addressed by identifier", () => {
-    expect(parseWorkspaceEntityLink("/acme/issues/MUL-1")).toEqual({
+    expect(parseWorkspaceEntityLink("/acme/issues/ZOPN-1")).toEqual({
       kind: "issue",
-      id: "MUL-1",
+      id: "ZOPN-1",
       slug: "acme",
     });
   });
@@ -268,14 +268,14 @@ describe("parseWorkspaceEntityLink", () => {
   // A project has no shorthand, so an identifier-shaped id under /projects/
   // addresses nothing this parser could resolve.
   it("returns null for an identifier-shaped project id", () => {
-    expect(parseWorkspaceEntityLink("/acme/projects/MUL-1")).toBeNull();
+    expect(parseWorkspaceEntityLink("/acme/projects/ZOPN-1")).toBeNull();
   });
 
   it("returns null for an id that is neither a UUID nor an identifier", () => {
     expect(parseWorkspaceEntityLink("/acme/issues/roadmap")).toBeNull();
     // Lowercase is not the identifier form — matching it would turn ordinary
     // hyphenated path segments into entity references.
-    expect(parseWorkspaceEntityLink("/acme/issues/mul-1")).toBeNull();
+    expect(parseWorkspaceEntityLink("/acme/issues/zopn-1")).toBeNull();
   });
 
   it("returns null when the slug position holds a reserved slug", () => {
@@ -291,19 +291,19 @@ describe("parseWorkspaceEntityLink", () => {
 describe("existing reserved-slug workspaces", () => {
   it("keeps known reserved workspace links internal, including route-name slugs", () => {
     const client = withWorkspaces(["dingtalk", "issues"]);
-    expect(toInternalAppPath(`${APP_ORIGIN}/dingtalk/issues/MUL-123`, APP_ORIGIN)).toBe(
-      "/dingtalk/issues/MUL-123",
+    expect(toInternalAppPath(`${APP_ORIGIN}/dingtalk/issues/ZOPN-123`, APP_ORIGIN)).toBe(
+      "/dingtalk/issues/ZOPN-123",
     );
     expect(
-      parseWorkspaceEntityLink(`${APP_ORIGIN}/dingtalk/issues/MUL-123`, APP_ORIGIN),
-    ).toEqual({ kind: "issue", id: "MUL-123", slug: "dingtalk" });
-    openLink(`${APP_ORIGIN}/dingtalk/issues/MUL-123`, "acme", APP_ORIGIN);
-    openLink("/issues/issues/MUL-123", "acme", APP_ORIGIN);
-    expect(navigatedPaths()).toEqual(["/dingtalk/issues/MUL-123", "/issues/issues/MUL-123"]);
+      parseWorkspaceEntityLink(`${APP_ORIGIN}/dingtalk/issues/ZOPN-123`, APP_ORIGIN),
+    ).toEqual({ kind: "issue", id: "ZOPN-123", slug: "dingtalk" });
+    openLink(`${APP_ORIGIN}/dingtalk/issues/ZOPN-123`, "acme", APP_ORIGIN);
+    openLink("/issues/issues/ZOPN-123", "acme", APP_ORIGIN);
+    expect(navigatedPaths()).toEqual(["/dingtalk/issues/ZOPN-123", "/issues/issues/ZOPN-123"]);
     expect(openSpy).not.toHaveBeenCalled();
     expect(toInternalAppPath(`${APP_ORIGIN}/dingtalk/bind`, APP_ORIGIN)).toBeNull();
     client.clear();
-    expect(toInternalAppPath(`${APP_ORIGIN}/dingtalk/issues/MUL-123`, APP_ORIGIN)).toBeNull();
+    expect(toInternalAppPath(`${APP_ORIGIN}/dingtalk/issues/ZOPN-123`, APP_ORIGIN)).toBeNull();
   });
 
   it("still scopes legacy unscoped links whose route is not a reserved slug", () => {

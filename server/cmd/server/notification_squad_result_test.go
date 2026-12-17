@@ -17,7 +17,7 @@ import (
 
 // TestNotification_SquadResult posts a handoff on a squad's issue, completes
 // the leader run it woke, and checks that a member who muted squad handoffs
-// gets the handoff only when that run passed nothing on (MUL-10054), while a
+// gets the handoff only when that run passed nothing on (ZOPN-10054), while a
 // member on the default keeps exactly the handoff's own row.
 func TestNotification_SquadResult(t *testing.T) {
 	queries := db.New(testPool)

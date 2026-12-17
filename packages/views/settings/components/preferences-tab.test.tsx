@@ -219,7 +219,7 @@ describe("PreferencesTab — Language switcher", () => {
 
 describe("PreferencesTab — Time zone", () => {
   // Shrink the picker to the curated COMMON_TIMEZONES fallback so the list
-  // stays small enough for fast userEvent traversal (MUL-4427). Everything
+  // stays small enough for fast userEvent traversal (ZOPN-4427). Everything
   // these tests pick — Asia/Tokyo and the "(browser)" entry — exists in the
   // fallback list too.
   const intlWithValues = Intl as typeof Intl & {

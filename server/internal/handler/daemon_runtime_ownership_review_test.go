@@ -22,7 +22,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/remotemcp"
 )
 
-// Regression tests for the PR #9423 review (MUL-8154), derived from the
+// Regression tests for the PR #9423 review (ZOPN-8154), derived from the
 // reviewer's reproduction probes.
 
 // registrationPrecheckBarrier delays every registration's owner pre-check

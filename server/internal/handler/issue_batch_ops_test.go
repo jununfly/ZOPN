@@ -128,7 +128,7 @@ func TestBatchUpdateSkipsBlockerConflicts(t *testing.T) {
 }
 
 // A batch that cannot apply to every issue reports, per issue, which ones it
-// skipped and why, instead of only a short count. (MUL-8882)
+// skipped and why, instead of only a short count. (ZOPN-8882)
 func TestBatchUpdateReportsSkippedIssues(t *testing.T) {
 	root := createTestIssue(t, "BU-skip root", "todo", "low")
 	child := createTestIssue(t, "BU-skip child", "todo", "low")

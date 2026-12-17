@@ -14,7 +14,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// MUL-8218 / GH #9492: the user writes X, the agent starts, the user edits the
+// ZOPN-8218 / GH #9492: the user writes X, the agent starts, the user edits the
 // comment to Y. The edit cancels that run and retriggers from Y, but the new
 // run resumes the cancelled run's session — whose history still quotes X. The
 // claim must tell the daemon the trigger was edited after that run started.

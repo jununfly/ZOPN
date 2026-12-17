@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { createTestApi, loginAsDefault, waitForPageText } from "./helpers";
 import type { TestApiClient } from "./fixtures";
 
-// MUL-8100: absolutely positioned content inside the issue's right sidebar
+// ZOPN-8100: absolutely positioned content inside the issue's right sidebar
 // (the execution log's `sr-only` status labels) must stay clipped by the
 // sidebar's own scroller. When it resolved against an ancestor outside the
 // scroller, it stretched the surrounding panel's scroll height; wheeling past

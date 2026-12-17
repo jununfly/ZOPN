@@ -58,7 +58,7 @@ describe("dropInboxItemsByIssue", () => {
   it("refreshes the unread summary the dropped rows can change", async () => {
     // Parity with web (packages/core/inbox/ws-updaters.ts). The tab badge
     // reads the server summary, and `issue:deleted` fires no `inbox:*` event,
-    // so without this the badge stays lit over an emptied inbox (MUL-6967).
+    // so without this the badge stays lit over an emptied inbox (ZOPN-6967).
     const qc = new QueryClient();
     const invalidate = vi.spyOn(qc, "invalidateQueries");
     qc.setQueryData<InboxItem[]>(inboxKeys.list(wsId), [item("n1", "issue-a")]);
@@ -77,7 +77,7 @@ describe("refreshInboxUnreadSummary", () => {
     // (`Query.fetch` guards it on `state.data !== undefined`) and reuses the
     // request already on the wire, whose success clears `isInvalidated` — so
     // an invalidate alone can be answered by a pre-change response and never
-    // asked again (MUL-6967).
+    // asked again (ZOPN-6967).
     const qc = new QueryClient();
     const calls: string[] = [];
     vi.spyOn(qc, "cancelQueries").mockImplementation(async () => {
@@ -139,7 +139,7 @@ describe("refreshInboxList", () => {
     // Parity with web. Without the cancel, a change during the list's first
     // load is answered by the pre-change request and never re-read — the tab
     // badge (already cancel-first) then counts rows the list does not show
-    // (MUL-6967).
+    // (ZOPN-6967).
     const qc = new QueryClient();
     const calls: string[] = [];
     vi.spyOn(qc, "cancelQueries").mockImplementation(async () => {

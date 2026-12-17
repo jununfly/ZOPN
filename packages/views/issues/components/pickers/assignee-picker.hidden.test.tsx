@@ -112,7 +112,7 @@ describe("AssigneePicker unpickable actors", () => {
     expect(screen.queryByText("Private Squad")).toBeNull();
   });
 
-  it("offers a guest no agent or squad, not even one it owns or was granted (MUL-9877)", async () => {
+  it("offers a guest no agent or squad, not even one it owns or was granted (ZOPN-9877)", async () => {
     MEMBERS[0]!.role = "guest";
     useAssigneePicksStore.setState({ byScope: { "user-1:workspace-1": PICKS } });
     renderPicker();

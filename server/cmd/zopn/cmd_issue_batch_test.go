@@ -45,7 +45,7 @@ func (s *issueBatchTestServer) start(t *testing.T, labels, properties []map[stri
 			json.NewEncoder(w).Encode(s.response)
 		default:
 			if id, ok := strings.CutPrefix(r.URL.Path, "/api/issues/"); ok && r.Method == http.MethodGet {
-				json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "MUL-9"})
+				json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "ZOPN-9"})
 				return
 			}
 			http.NotFound(w, r)
@@ -79,8 +79,8 @@ func TestIssueBatchUpdateSendsLabelAndPropertyOpsAndFailsOnSkips(t *testing.T) {
 	s := &issueBatchTestServer{supported: true, response: map[string]any{
 		"updated": 1,
 		"results": []map[string]any{
-			{"issue_id": a, "identifier": "MUL-1", "outcome": "updated"},
-			{"issue_id": b, "identifier": "MUL-2", "outcome": "skipped", "code": "parent_cycle", "message": "MUL-2 is an ancestor"},
+			{"issue_id": a, "identifier": "ZOPN-1", "outcome": "updated"},
+			{"issue_id": b, "identifier": "ZOPN-2", "outcome": "skipped", "code": "parent_cycle", "message": "ZOPN-2 is an ancestor"},
 		},
 	}}
 	s.start(t,
@@ -174,7 +174,7 @@ func TestIssueDeleteDryRunSendsDryRunWithoutPrompt(t *testing.T) {
 	id := uuid.NewString()
 	s := &issueBatchTestServer{supported: true, response: map[string]any{
 		"deleted": 0, "dry_run": true,
-		"results": []map[string]any{{"issue_id": id, "identifier": "MUL-9", "outcome": "would_delete"}},
+		"results": []map[string]any{{"issue_id": id, "identifier": "ZOPN-9", "outcome": "would_delete"}},
 	}}
 	s.start(t, nil, nil)
 	if err := issueDeleteCmd.Flags().Set("dry-run", "true"); err != nil {

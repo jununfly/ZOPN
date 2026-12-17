@@ -36,7 +36,7 @@ var issuePrefixPattern = regexp.MustCompile(`^[A-Z0-9]{1,10}$`)
 // from its slug: alphanumerics only, first 4 chars, uppercased.
 // Examples: "acme" → "ACME", "front-end" → "FRON", "team-2" → "TEAM".
 //
-// The slug — not the name — is the derivation source on purpose (MUL-6050).
+// The slug — not the name — is the derivation source on purpose (ZOPN-6050).
 // Name is the one field in the create flow that accepts non-ASCII, so deriving
 // an ASCII-only prefix from it forced every CJK/emoji-named workspace onto the
 // same "WS" fallback. Slug is validated as `^[a-z0-9]+(-[a-z0-9]+)*$` and
@@ -58,7 +58,7 @@ func defaultIssuePrefixFromSlug(slug string) string {
 	return strings.ToUpper(head)
 }
 
-// legacyIssuePrefixFromName is the pre-MUL-6050 derivation: first 3 ASCII
+// legacyIssuePrefixFromName is the pre-ZOPN-6050 derivation: first 3 ASCII
 // letters of the workspace name, uppercased, "WS" when the name has none.
 //
 // FROZEN — do not "fix" this to match defaultIssuePrefixFromSlug. Its only
@@ -152,7 +152,7 @@ var guestWorkspaceSettings = []string{
 }
 
 // workspaceResponseFor is workspaceToResponse narrowed to the viewer's role.
-// A guest (MUL-9420) gets what identifies and displays the workspace, not the
+// A guest (ZOPN-9420) gets what identifies and displays the workspace, not the
 // agent instructions (context), repositories, or settings that configure it.
 // The fields stay present, empty, so every client parses the same shape.
 func (h *Handler) workspaceResponseFor(w db.Workspace, role string) WorkspaceResponse {
@@ -406,7 +406,7 @@ func (h *Handler) CreateWorkspace(w http.ResponseWriter, r *http.Request) {
 
 	// Seed the 7 built-in issue statuses inside the same transaction, so a
 	// workspace is never visible without its status catalog — an issue cannot
-	// be created before its status can be resolved. (MUL-6243)
+	// be created before its status can be resolved. (ZOPN-6243)
 	if err := issuestatus.Ensure(r.Context(), qtx, ws.ID); err != nil {
 		slog.Warn("seed issue statuses failed", append(logger.RequestAttrs(r), "error", err)...)
 		writeError(w, http.StatusInternalServerError, "failed to seed issue statuses")
@@ -660,7 +660,7 @@ func (h *Handler) ListMembersWithUser(w http.ResponseWriter, r *http.Request) {
 	includeGuests := clientRendersGuestRole(r)
 	// Everyone else sees a guest's grants only on projects they can see
 	// themselves: a private project's id is not shown outside its members,
-	// owners and admins included (MUL-9284).
+	// owners and admins included (ZOPN-9284).
 	var requesterHidden projectaccess.Hidden
 	if !requesterIsGuest {
 		if requesterHidden, ok = h.requestHiddenProjects(w, r, uuidToString(wsUUID)); !ok {
@@ -1017,7 +1017,7 @@ func (h *Handler) LeaveWorkspace(w http.ResponseWriter, r *http.Request) {
 // Waiting without a cap is what the user sees as "delete does nothing": the
 // request never returns, and no layer above it times out — the
 // browser/Electron fetch in packages/core/api/client.ts has no deadline and
-// the delete dialog stays in its "Deleting…" state forever (MUL-5983). A
+// the delete dialog stays in its "Deleting…" state forever (ZOPN-5983). A
 // bounded wait turns contention into a retryable error.
 //
 // 10 s is far above the millisecond-scale waits an uncontended teardown sees,
@@ -1077,7 +1077,7 @@ func failWorkspaceDelete(w http.ResponseWriter, r *http.Request, workspaceID, st
 // the array parameter sent back to Postgres, and the row count of a single
 // DELETE. A whole workspace's task set is not bounded by anything — one busy
 // agent can own millions of historical rows — so it must never be materialized at
-// once (MUL-5999 review).
+// once (ZOPN-5999 review).
 //
 // This and workspaceDeleteOwnerPageSize are variables only so the paging tests
 // can cross a page boundary without seeding thousands of rows; nothing outside
@@ -1449,7 +1449,7 @@ func (h *Handler) refuseDeleteWithLiveSubscription(w http.ResponseWriter, r *htt
 
 // workspaceSubscriptionBlocksDelete reports whether the workspace has a paid
 // subscription that is not set to cancel, the rule refuseDeleteWithLiveSubscription
-// applies. Account deletion (MUL-10578) applies it to the workspaces it would
+// applies. Account deletion (ZOPN-10578) applies it to the workspaces it would
 // delete. An error means the summary could not be read; callers refuse.
 func (h *Handler) workspaceSubscriptionBlocksDelete(ctx context.Context, workspaceID, userID, requestID string) (bool, error) {
 	if h.CloudClient == nil || !h.CloudClient.Enabled() ||
@@ -1591,7 +1591,7 @@ func (h *Handler) deleteWorkspaceData(ctx context.Context, wsID pgtype.UUID, act
 // deleteWorkspaceDataTimed deletes a workspace: the bulk purge, the teardown
 // transaction and the post-commit side effects (runtime invalidation, stored
 // object purge, the workspace:deleted event and daemon refreshes).
-// DeleteWorkspace and account deletion (MUL-10578), which removes the
+// DeleteWorkspace and account deletion (ZOPN-10578), which removes the
 // workspaces nobody else belongs to, share it; access and subscription checks
 // stay with the callers. actorUserID is who the workspace:deleted event is
 // attributed to.
@@ -1629,7 +1629,7 @@ func (h *Handler) deleteWorkspaceDataTimed(ctx context.Context, wsID pgtype.UUID
 	// are still held when DeleteWorkspace sweeps chat_draft_restore. Without
 	// them, FinalizeDeferredCancelledChat could commit a restore for one of
 	// these sessions after the sweep's snapshot was taken: the session cascades
-	// away, the restore has no FK to follow it (MUL-3515) and no reaper, and the
+	// away, the restore has no FK to follow it (ZOPN-3515) and no reaper, and the
 	// user's prompt is stranded forever (#5219). The finalizer takes the same
 	// lock before inserting, so it either blocks until the session is gone and
 	// skips the insert, or commits first and the sweep sees its row.
@@ -1825,7 +1825,7 @@ func (h *Handler) deleteWorkspaceDataTimed(ctx context.Context, wsID pgtype.UUID
 			// issue_status carries no foreign key by project rule, so its rows
 			// are swept explicitly. Placed after the issue deletes so no issue
 			// row outlives the catalog its status key resolves against.
-			// (MUL-6243)
+			// (ZOPN-6243)
 			name: "delete issue statuses",
 			run: func() error {
 				return qtx.DeleteIssueStatusEntriesForWorkspace(ctx, wsID)
@@ -1833,7 +1833,7 @@ func (h *Handler) deleteWorkspaceDataTimed(ctx context.Context, wsID pgtype.UUID
 		},
 		{
 			// issue_workflow references the status catalog and projects by
-			// value only, so it is swept alongside the catalog. (MUL-7420)
+			// value only, so it is swept alongside the catalog. (ZOPN-7420)
 			name: "delete issue workflows",
 			run: func() error {
 				return qtx.DeleteIssueWorkflowsForWorkspace(ctx, wsID)

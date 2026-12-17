@@ -1,7 +1,7 @@
 import { maybeRenewSession } from "./session-renewal";
 
 /**
- * The touch-observer half of activity-driven session renewal (MUL-7436).
+ * The touch-observer half of activity-driven session renewal (ZOPN-7436).
  *
  * Kept out of the component so it can be tested where mobile's test setup
  * lives — the data layer — rather than requiring a React Native renderer for

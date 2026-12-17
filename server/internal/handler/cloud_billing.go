@@ -65,7 +65,7 @@ type cloudSubscriptionCheckoutRequest struct {
 	IdempotencyKey string `json:"idempotency_key,omitempty"`
 	// AdditionalSeats buys seats beyond the current members and pending
 	// invitations, so an invitation the Free member limit held back fits
-	// right after checkout (MUL-9488).
+	// right after checkout (ZOPN-9488).
 	AdditionalSeats int `json:"additional_seats,omitempty"`
 }
 

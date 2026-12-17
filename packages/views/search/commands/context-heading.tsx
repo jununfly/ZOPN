@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * "Current issue · MUL-12 Fix login". The object a group acts on is named in
+ * "Current issue · ZOPN-12 Fix login". The object a group acts on is named in
  * its heading, not in the input: the input always searches everything.
  */
 export function ContextHeading({

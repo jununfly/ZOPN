@@ -11,7 +11,7 @@ import { IssueAppRequests } from "./app-requests";
 
 const nav = vi.hoisted(() => ({
   searchParams: new URLSearchParams(),
-  pathname: "/acme/issues/MUL-1",
+  pathname: "/acme/issues/ZOPN-1",
   hash: "",
   replace: vi.fn(),
 }));
@@ -59,7 +59,7 @@ it("explains a connect the plan refused and refetches the plan", async () => {
   await waitFor(() => expect(toast.error).toHaveBeenCalledWith(enBilling.paid_feature.locked_error));
   expect(toast.error).not.toHaveBeenCalledWith(enSettings.connected_apps.toast_connect_failed);
   expect(invalidate).toHaveBeenCalledWith({ queryKey: workspaceFeatureKeys.all("ws-1") });
-  expect(nav.replace).toHaveBeenCalledWith("/acme/issues/MUL-1?keep=1");
+  expect(nav.replace).toHaveBeenCalledWith("/acme/issues/ZOPN-1?keep=1");
 });
 
 it("keeps the generic retry message when an older server sends no reason", async () => {
@@ -69,5 +69,5 @@ it("keeps the generic retry message when an older server sends no reason", async
     expect(toast.error).toHaveBeenCalledWith(enSettings.connected_apps.toast_connect_failed),
   );
   expect(toast.error).not.toHaveBeenCalledWith(enBilling.paid_feature.locked_error);
-  expect(nav.replace).toHaveBeenCalledWith("/acme/issues/MUL-1");
+  expect(nav.replace).toHaveBeenCalledWith("/acme/issues/ZOPN-1");
 });

@@ -57,7 +57,7 @@ func DaemonAuthPathFromContext(ctx context.Context) string {
 // authenticated the request, or "" for any other auth path. Checks that must
 // re-validate the exact credential (e.g. Qoder revocation) read it from here
 // rather than the Authorization header, so they also work for requests that
-// are replayed in-process from a WebSocket connection (MUL-8154).
+// are replayed in-process from a WebSocket connection (ZOPN-8154).
 func DaemonTokenHashFromContext(ctx context.Context) string {
 	h, _ := ctx.Value(ctxKeyDaemonTokenHash).(string)
 	return h
@@ -65,7 +65,7 @@ func DaemonTokenHashFromContext(ctx context.Context) string {
 
 // DaemonTokenOwnerIDFromContext returns the runtime owner the authenticating
 // mdt_ token is bound to, or "" when it is unbound (Qoder-managed) or the
-// request did not use a daemon token (MUL-8154).
+// request did not use a daemon token (ZOPN-8154).
 func DaemonTokenOwnerIDFromContext(ctx context.Context) string {
 	id, _ := ctx.Value(ctxKeyDaemonTokenOwnerID).(string)
 	return id
@@ -104,7 +104,7 @@ func WithDaemonContext(ctx context.Context, workspaceID, daemonID string) contex
 // Both caches are optional. When non-nil:
 //   - daemonCache short-circuits the daemon_token DB lookup on the mdt_ path
 //   - patCache short-circuits the PAT DB lookup AND the last_used_at update
-//     on the mul_ fallback path. This is the same cache shared with the
+//     on the zopn_ fallback path. This is the same cache shared with the
 //     regular Auth middleware, so a single hot PAT used by both human CLI
 //     and a daemon converges on one DB round-trip per AuthCacheTTL window.
 //
@@ -126,7 +126,7 @@ func DaemonAuth(queries *db.Queries, patCache *auth.PATCache, daemonCache *auth.
 			// value here as well, so a handler reached through the daemon
 			// chain gets the same guarantee as one reached through Auth.
 			// The daemon's own endpoints take task ids in the request body,
-			// never these headers (MUL-3428, #4313).
+			// never these headers (ZOPN-3428, #4313).
 			r.Header.Del("X-Agent-ID")
 			r.Header.Del("X-Task-ID")
 
@@ -221,8 +221,8 @@ func DaemonAuth(queries *db.Queries, patCache *auth.PATCache, daemonCache *auth.
 				return
 			}
 
-			// Fallback: PAT tokens ("mul_" prefix).
-			if strings.HasPrefix(tokenString, "mul_") {
+			// Fallback: PAT tokens ("zopn_" prefix).
+			if strings.HasPrefix(tokenString, "zopn_") {
 				hash := auth.HashToken(tokenString)
 
 				if userID, ok := patCache.Get(r.Context(), hash); ok {
@@ -317,7 +317,7 @@ func rejectDeniedDaemonTokenOwner(w http.ResponseWriter, r *http.Request, ownerI
 }
 
 // legacyDaemonTokenOwner recovers the issuing runtime owner of a daemon token
-// minted before migration 588 added daemon_token.owner_id (MUL-8198).
+// minted before migration 588 added daemon_token.owner_id (ZOPN-8198).
 //
 // Through v0.6.5 the only daemon tokens were per-task Remote MCP credentials,
 // inserted by FinalizeTaskClaim in the same transaction as the task's

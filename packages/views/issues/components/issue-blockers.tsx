@@ -143,7 +143,7 @@ export function IssueRelationTypeItems({ issue }: { issue: Issue }) {
       () => openModal("issue-add-blocker", { issueId: issue.id }))}
     {item(<Flag className="mt-0.5 text-warning" />, t(($) => $.actions.add_blocking), t(($) => $.relations.add_blocking_hint),
       () => openModal("issue-add-blocking", { issueId: issue.id }))}
-    {/* Marking a duplicate cancels the issue. (MUL-7420) */}
+    {/* Marking a duplicate cancels the issue. (ZOPN-7420) */}
     {workflowAllowsStatus(workflow, "cancelled") && <>
       <DropdownMenuSeparator />
       {item(<CircleEqual className="mt-0.5" />, t(($) => $.actions.mark_duplicate), t(($) => $.relations.mark_duplicate_hint),
@@ -154,11 +154,11 @@ export function IssueRelationTypeItems({ issue }: { issue: Issue }) {
 
 /**
  * Blockers, the issues this one blocks, and its duplicates in one section
- * (MUL-10050). Only unfinished blockers are listed; the section disappears
+ * (ZOPN-10050). Only unfinished blockers are listed; the section disappears
  * when there is nothing to list.
  *
  * A relation the parent's stages create has no edge to delete, so its row
- * offers this issue's stage instead of a remove button (MUL-10515).
+ * offers this issue's stage instead of a remove button (ZOPN-10515).
  */
 export function IssueRelationsSection({ issue, siblings, onUpdate }: {
   issue: Issue;

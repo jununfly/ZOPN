@@ -1995,7 +1995,7 @@ export function createZhDict(): LandingDict {
           "企业微信连不上时，页面会说清是被拒绝还是根本连不通。",
         ],
         improvements: [
-          "注册完就能直接看到 Mika 的开场消息。",
+          "注册完就能直接看到 Zaku 的开场消息。",
           "保存视图时可以选升序或降序。",
           "新建任务上的项目标签可以一键清掉，也不再记住你上次选的项目。",
           "频道里只发一个 /new 或 /issue，现在会明确告诉你结果。",
@@ -2052,11 +2052,11 @@ export function createZhDict(): LandingDict {
       {
         version: "0.4.20",
         date: "2026-08-06",
-        title: "钉钉机器人、Mika 带你上手、每次运行的 token 花费",
+        title: "钉钉机器人、Zaku 带你上手、每次运行的 token 花费",
         changes: [],
         features: [
           "智能体可以入驻钉钉，私聊或在群里 @ 它就能用。",
-          "注册完成后 Mika 已经在等你，还有卡片帮你开第一个任务。",
+          "注册完成后 Zaku 已经在等你，还有卡片帮你开第一个任务。",
           "执行记录里能看到每次运行的花费，以及整个任务的合计。",
           "静音评论通知后，@ 到你的消息依然会送达。",
           "手机上聊天以全屏打开，输入框会浮在键盘上方。",
@@ -2640,7 +2640,7 @@ export function createZhDict(): LandingDict {
         changes: [],
         features: [
           "你现在可以让智能体运行在全新的 Codex gpt-5.6 模型上——Sol、Terra 和 Luna。",
-          "输入或粘贴像 MUL-123 这样的任务编号，它会自动变成可点击的任务链接。",
+          "输入或粘贴像 ZOPN-123 这样的任务编号，它会自动变成可点击的任务链接。",
           "上传头像时，你现在可以先裁剪、缩放和旋转，再保存。",
           "当智能体最终没有文字回复时，聊天里会显示清晰的“无回复”提示，而不是一条空消息。",
           "在多个不同的评论会话里提到同一个繁忙的智能体，现在每个会话都会各自得到回复。",
@@ -2751,7 +2751,7 @@ export function createZhDict(): LandingDict {
           "Codex 智能体的 MCP 设置能被正确读取了。",
           "Pi 智能体的 task 结果只显示最终答案，不再夹带中间步骤。",
           "自动化不再在单次运行超时的时候重复派发同一个任务。",
-          "任务的 PR 列表只显示真正关联到本任务的 PR，仅在描述里顺带提到「Related to MUL-…」的 PR 不再露出。",
+          "任务的 PR 列表只显示真正关联到本任务的 PR，仅在描述里顺带提到「Related to ZOPN-…」的 PR 不再露出。",
           "任务操作菜单里嵌套的「More」项改名为「Relations」，你不用点开也知道里面装的是关系类操作。",
           "所有附件上传按钮——对话输入、任务创建、任务描述、反馈——都支持在系统对话框里一次选多个文件。",
         ],
@@ -2848,7 +2848,7 @@ export function createZhDict(): LandingDict {
           "Slack 频道可以把过往对话回灌到 Zopn，智能体一进入频道即拥有完整上下文。",
           "Slack 智能体处理消息期间会在用户消息上加 👀 反应表情，处理结束后稳定清除，不再出现卡死。",
           "技能包支持从本地 .skill / .zip 归档导入。",
-          "zopn issue 命令不再接受短 UUID 前缀，请使用任务 Key（MUL-123）或完整 UUID。",
+          "zopn issue 命令不再接受短 UUID 前缀，请使用任务 Key（ZOPN-123）或完整 UUID。",
           "Agents 页面适配移动端。",
         ],
         improvements: [
@@ -3471,7 +3471,7 @@ export function createZhDict(): LandingDict {
         features: [
           "父任务会在子任务完成时自动收到更新，并通知对应负责人",
           "任务列表新增实时智能体工作状态，支持详情查看和工作中筛选",
-          "新用户完成设置后，会进入 Mika 的交互式引导，先完成一个真实任务，再按需添加 specialist",
+          "新用户完成设置后，会进入 Zaku 的交互式引导，先完成一个真实任务，再按需添加 specialist",
           "官网新增 Contact Sales 流程，支持商务邮箱提交和防滥用保护",
           "桌面端支持 macOS 触控板前进/后退手势",
         ],
@@ -3779,7 +3779,7 @@ export function createZhDict(): LandingDict {
           "新增 `zopn daemon disk-usage` CLI，按 task / workspace 维度查看磁盘占用",
           "Skill Picker 弹窗新增搜索框，Agent 设置里挑技能更快",
           "Daemon GC 覆盖扩展到 chat、autopilot、quick-create task",
-          "任务详情页面包屑直接显示 MUL-xxxx identifier",
+          "任务详情页面包屑直接显示 ZOPN-xxxx identifier",
         ],
         improvements: [
           "Timeline 分页 size 提到 50，评论与活动按池独立 keyset 游标，长任务翻页更顺",
@@ -4301,7 +4301,7 @@ export function createZhDict(): LandingDict {
         ],
         improvements: [
           "侧边栏重新设计——个人/工作区分组、用户档案底栏、⌘K 搜索入口",
-          "搜索排序优化——大小写无关匹配、标识符搜索（MUL-123）、多词匹配",
+          "搜索排序优化——大小写无关匹配、标识符搜索（ZOPN-123）、多词匹配",
           "搜索结果关键词高亮",
           "每日 Token 用量图表优化，Y 轴标签更清晰，新增分类 Tooltip",
           "Master Agent 支持多行输入",

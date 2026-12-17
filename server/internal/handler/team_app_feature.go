@@ -12,7 +12,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Paid feature team_app_accounts (MUL-9491): team Apps accounts, their use
+// Paid feature team_app_accounts (ZOPN-9491): team Apps accounts, their use
 // by agents, and custom team rules.
 //
 // Additions: connecting a team account for an app that has none (including

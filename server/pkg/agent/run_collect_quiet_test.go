@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Reproduces the second OpenClaw failure mode behind MUL-5467: the CLI prints
+// Reproduces the second OpenClaw failure mode behind ZOPN-5467: the CLI prints
 // the correct answer and then never exits. Measured on a host running openclaw
 // 2026.5.27:
 //
@@ -148,7 +148,7 @@ func TestRunCollectQuietDoesNotSalvagePartialOutputAtDeadline(t *testing.T) {
 // TestRunCollectQuietWaitsForTheAnswerAfterAPrompt is the second regression the
 // review asked for. Output arriving and then going quiet is NOT sufficient: the
 // CLI may be pausing between a banner and the real answer. `openclaw config file`
-// does exactly this — it prints Doctor warning UI first (MUL-3136) — and cutting
+// does exactly this — it prints Doctor warning UI first (ZOPN-3136) — and cutting
 // off there would return the banner as the answer.
 func TestRunCollectQuietWaitsForTheAnswerAfterAPrompt(t *testing.T) {
 	t.Parallel()

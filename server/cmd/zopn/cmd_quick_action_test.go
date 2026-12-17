@@ -79,7 +79,7 @@ func newQuickActionTestServer(t *testing.T) *quickActionTestServer {
 			{"id": qaTestIDSquad, "name": "JSquad"},
 		},
 		issueByKey: map[string]string{
-			"MUL-42": qaTestIDIssue,
+			"ZOPN-42": qaTestIDIssue,
 		},
 	}
 
@@ -435,7 +435,7 @@ func TestQuickActionRunAndDryRun(t *testing.T) {
 
 	dryCmd := quickActionTestCmd()
 	_ = dryCmd.Flags().Set("dry-run", "true")
-	dryOut, err := captureStdout(t, func() error { return runQuickActionRun(dryCmd, []string{"Merge", "MUL-42"}) })
+	dryOut, err := captureStdout(t, func() error { return runQuickActionRun(dryCmd, []string{"Merge", "ZOPN-42"}) })
 	if err != nil {
 		t.Fatalf("dry-run: %v", err)
 	}
@@ -448,7 +448,7 @@ func TestQuickActionRunAndDryRun(t *testing.T) {
 	}
 
 	runCmd := quickActionTestCmd()
-	runOut, err := captureStdout(t, func() error { return runQuickActionRun(runCmd, []string{"Merge", "MUL-42"}) })
+	runOut, err := captureStdout(t, func() error { return runQuickActionRun(runCmd, []string{"Merge", "ZOPN-42"}) })
 	if err != nil {
 		t.Fatalf("run: %v", err)
 	}

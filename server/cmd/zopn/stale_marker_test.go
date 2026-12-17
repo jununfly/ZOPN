@@ -105,7 +105,7 @@ func requireLiveTaskMarkerRefusals(t *testing.T, markerPath, owner string) {
 	}
 }
 
-// TestLiveTaskMarkerUnderWorkspacesRootNotReportedAsLeftover is the MUL-8857
+// TestLiveTaskMarkerUnderWorkspacesRootNotReportedAsLeftover is the ZOPN-8857
 // regression test. A managed task workdir sits under the workspaces root, and a
 // process that lost the task's identity there is the task's own — a sandbox, or
 // a tool that strips ZOPN_* on purpose. Telling it to remove the marker turns
@@ -170,7 +170,7 @@ func TestLiveTaskMarkerUnderDevEnvNotReportedAsLeftover(t *testing.T) {
 }
 
 // TestLeftoverMarkerReportedIdenticallyOnEveryRefusalPath is the regression test
-// for the split the MUL-6132 reviews found: at first only the API path named the
+// for the split the ZOPN-6132 reviews found: at first only the API path named the
 // marker file, and after that requireTaskLocalConfigRoot was still left out, so
 // whether a user could act on the refusal depended on which command they
 // happened to run first. All three paths must point at the same file with the

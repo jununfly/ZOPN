@@ -27,7 +27,7 @@ var secretValuePatterns = []*regexp.Regexp{
 	regexp.MustCompile(`^AIza[0-9A-Za-z_\-]{35}$`),
 	regexp.MustCompile(`^ya29\.[0-9A-Za-z_\-]{20,}`),
 	regexp.MustCompile(`^eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,}`),
-	regexp.MustCompile(`^mul_[A-Za-z0-9]{20,}`),
+	regexp.MustCompile(`^zopn_[A-Za-z0-9]{20,}`),
 }
 
 // envVarName matches a value that names an environment variable (Codex's

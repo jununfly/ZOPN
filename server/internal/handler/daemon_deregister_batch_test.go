@@ -15,7 +15,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// The MUL-6788 batch rewrite collapsed the per-runtime GetAgentRuntime loop in
+// The ZOPN-6788 batch rewrite collapsed the per-runtime GetAgentRuntime loop in
 // DaemonDeregister into one GetAgentRuntimes read. These tests pin the two
 // behaviours the review called out: the success path still processes existing
 // ids and skips missing ones — resolving a differently-cased id to its row via

@@ -62,17 +62,17 @@ func TestRelativeWorkDir(t *testing.T) {
 		},
 		{
 			name:     "readable envRoot path strips workspaces root",
-			workDir:  "/Users/alice/zopn_workspaces/asset-feed-" + wsSeg + "/mul-6063-" + taskSeg + "/workdir",
+			workDir:  "/Users/alice/zopn_workspaces/asset-feed-" + wsSeg + "/zopn-6063-" + taskSeg + "/workdir",
 			wsID:     wsID,
 			taskID:   taskID,
-			expected: "asset-feed-" + wsSeg + "/mul-6063-" + taskSeg + "/workdir",
+			expected: "asset-feed-" + wsSeg + "/zopn-6063-" + taskSeg + "/workdir",
 		},
 		{
 			name:     "legacy readable envRoot keeps privacy-safe display",
-			workDir:  "/Users/alice/zopn_workspaces/asset-feed-a05b0e10/mul-6063-5c57b65b/workdir",
+			workDir:  "/Users/alice/zopn_workspaces/asset-feed-a05b0e10/zopn-6063-5c57b65b/workdir",
 			wsID:     wsID,
 			taskID:   taskID,
-			expected: "asset-feed-a05b0e10/mul-6063-5c57b65b/workdir",
+			expected: "asset-feed-a05b0e10/zopn-6063-5c57b65b/workdir",
 		},
 		{
 			name:     "legacy opaque envRoot keeps privacy-safe display",
@@ -243,9 +243,9 @@ func TestStableIDSuffixMatchesDaemon(t *testing.T) {
 		WorkspaceID:     workspaceID,
 		WorkspaceSlug:   "asset-feed",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	})
-	expected := workspacesRoot + "/asset-feed-" + taskDirSegment(workspaceID) + "/mul-6063-" + taskDirSegment(taskID)
+	expected := workspacesRoot + "/asset-feed-" + taskDirSegment(workspaceID) + "/zopn-6063-" + taskDirSegment(taskID)
 	if daemonRoot != expected {
 		t.Fatalf("daemon PredictRootDir = %q, handler-side suffix expectation = %q", daemonRoot, expected)
 	}

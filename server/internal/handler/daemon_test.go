@@ -87,7 +87,7 @@ func setHandlerTestWorkspaceRepos(t *testing.T, repos []map[string]string) {
 // real daemon is: with the runtime owner's user credential (PAT/JWT), i.e.
 // X-User-ID = testUserID and no daemon-token context. Every dbfx / handler
 // fixture runtime is owned by testUserID. Use newDaemonTokenRequest only for
-// tests about daemon-token (mdt_) semantics, which since MUL-8154 require the
+// tests about daemon-token (mdt_) semantics, which since ZOPN-8154 require the
 // target runtime's daemon_id to match the token.
 func newOwnerDaemonRequest(method, path string, body any) *http.Request {
 	return newRequest(method, path, body)
@@ -103,7 +103,7 @@ func newDaemonTokenRequest(method, path string, body any, workspaceID, daemonID 
 	// No X-User-ID — daemon tokens don't set it.
 	ctx := middleware.WithDaemonContext(req.Context(), workspaceID, daemonID)
 	// Production daemon tokens are bound to the runtime owner they were
-	// issued for (MUL-8154); fixture runtimes are owned by testUserID.
+	// issued for (ZOPN-8154); fixture runtimes are owned by testUserID.
 	ctx = middleware.WithDaemonTokenOwnerID(ctx, testUserID)
 	return req.WithContext(ctx)
 }
@@ -264,7 +264,7 @@ func claimChatIntroForTest(t *testing.T, runtimeID string) (string, bool, string
 	return resp.Task.ID, resp.Task.ChatIntro, w.Body.String()
 }
 
-// TestClaimTaskByRuntime_ChatIntroGateClearsAfterUserReplies pins the MUL-4259
+// TestClaimTaskByRuntime_ChatIntroGateClearsAfterUserReplies pins the ZOPN-4259
 // fix: an is_agent_intro session drives the self-introduction prompt only on
 // its first, message-less turn. Once the creator has replied, later turns on
 // the same (still is_agent_intro) session must claim with chat_intro=false so
@@ -615,7 +615,7 @@ func TestClaimTaskByRuntime_SkillBundleRefsAndResolve(t *testing.T) {
 // TestClaimTaskByRuntime_PopulatesWorkspaceContext verifies the claim
 // response carries workspace.context so the daemon can inject the
 // workspace-level system prompt into every agent brief. Regression coverage
-// for MUL-2542: before this fix the field was never plumbed through, so
+// for ZOPN-2542: before this fix the field was never plumbed through, so
 // even workspaces that had set a context got an empty brief.
 func TestClaimTaskByRuntime_PopulatesWorkspaceContext(t *testing.T) {
 	if testHandler == nil || testPool == nil {
@@ -740,7 +740,7 @@ func TestClaimTaskByRuntime_MissingRuntimeOwnerCancelsAndRejects(t *testing.T) {
 	agentID, issueID := createClaimReclaimAgentAndIssue(t, ctx, runtimeID, "Missing owner claim agent")
 	taskID := createDispatchedClaimFixtureTask(t, ctx, agentID, runtimeID, issueID, "120 seconds", false)
 
-	// MUL-8154: an ownerless runtime is never reachable by a user
+	// ZOPN-8154: an ownerless runtime is never reachable by a user
 	// credential, so nobody can claim it by PAT and nothing is touched.
 	userReq := newOwnerDaemonRequest("POST", "/api/daemon/runtimes/"+runtimeID+"/tasks/claim", nil)
 	userReq = withURLParam(userReq, "runtimeId", runtimeID)
@@ -1096,7 +1096,7 @@ func TestGetTaskStatus_WithDaemonToken_CrossWorkspace(t *testing.T) {
 		t.Fatalf("setup: get agent: %v", err)
 	}
 
-	// Since MUL-8154 a daemon token reaches only runtimes carrying its own
+	// Since ZOPN-8154 a daemon token reaches only runtimes carrying its own
 	// daemon_id, so bind the task to a runtime of "legit-daemon".
 	runtimeID = dbfx.Runtime(t, "daemon-auth-status runtime", testutil.Cols{"daemon_id": "legit-daemon"})
 	err = testPool.QueryRow(context.Background(), `
@@ -1706,7 +1706,7 @@ func TestGetDaemonWorkspaceRepos_VersionIgnoresOrderAndDescription(t *testing.T)
 //   - delete the stale old row so there's exactly one runtime per machine,
 //   - record the legacy daemon_id on the new row for traceability.
 //
-// This is the acceptance path from MUL-975: hostname drift must no longer
+// This is the acceptance path from ZOPN-975: hostname drift must no longer
 // orphan agents on stale runtime rows.
 func TestDaemonRegister_MergesLegacyDaemonIDRuntime(t *testing.T) {
 	if testHandler == nil {
@@ -2529,7 +2529,7 @@ func TestClaimTaskByRuntime_TaskWorkspaceMismatch_CancelsAndRejects(t *testing.T
 	}
 }
 
-// Regression test for MUL-1198: comment-triggered tasks that finish without
+// Regression test for ZOPN-1198: comment-triggered tasks that finish without
 // the agent posting any comment must still deliver a synthesized result
 // comment, threaded under the trigger. Before the fix, CompleteTask exempted
 // comment-triggered tasks from the auto-synthesis path, so a Claude Code /
@@ -2548,9 +2548,9 @@ func TestCompleteTask_CommentTriggered_SynthesizesCommentWhenAgentSilent(t *test
 		SELECT a.id, a.runtime_id FROM agent a WHERE a.workspace_id = $1 LIMIT 1
 	`, testWorkspaceID).Scan(&agentID, &runtimeID)
 
-	setWorkspaceIssuePrefixForTest(t, "MUL")
+	setWorkspaceIssuePrefixForTest(t, "ZOPN")
 
-	issueID := dbfx.Issue(t, "mul-3310 agent output fixture", testutil.Cols{
+	issueID := dbfx.Issue(t, "zopn-3310 agent output fixture", testutil.Cols{
 		"status": "in_progress",
 		"number": 3310,
 	})
@@ -2567,7 +2567,7 @@ func TestCompleteTask_CommentTriggered_SynthesizesCommentWhenAgentSilent(t *test
 	})
 
 	agentFinalOutput := fmt.Sprintf(
-		"sure, see MUL-3310, issue/MUL-3310, feature/MUL-3310, and [MUL-3310](mention://issue/%s)",
+		"sure, see ZOPN-3310, issue/ZOPN-3310, feature/ZOPN-3310, and [ZOPN-3310](mention://issue/%s)",
 		issueID,
 	)
 
@@ -2635,7 +2635,7 @@ func TestCompleteTask_CommentTriggered_SkipsSynthesisWhenAgentAlreadyCommented(t
 		SELECT a.id, a.runtime_id FROM agent a WHERE a.workspace_id = $1 LIMIT 1
 	`, testWorkspaceID).Scan(&agentID, &runtimeID)
 
-	issueID := dbfx.Issue(t, "mul-1198 dedup fixture", testutil.Cols{
+	issueID := dbfx.Issue(t, "zopn-1198 dedup fixture", testutil.Cols{
 		"status": "in_progress",
 		"number": 81199,
 	})
@@ -3144,7 +3144,7 @@ func TestClaimTask_IssuePriorSessionRuntimeGuard(t *testing.T) {
 	}
 }
 
-// TestClaimTask_ManualRetryReusesWorkdir is the MUL-4869 claim-layer contract: a
+// TestClaimTask_ManualRetryReusesWorkdir is the ZOPN-4869 claim-layer contract: a
 // manual retry (rerun_of_task_id set) ALWAYS hands back the source task's
 // workdir, and resumes the session only when the source failure did not poison
 // the conversation AND the source ran on the claiming runtime. The rerun row's
@@ -3292,7 +3292,7 @@ func createAutoRetryForTest(t *testing.T, ctx context.Context, parentID string) 
 	})
 }
 
-// TestClaimTask_AutoRetryFreshSessionReusesParentWorkdir is the MUL-7034
+// TestClaimTask_AutoRetryFreshSessionReusesParentWorkdir is the ZOPN-7034
 // claim-layer contract for an automatic retry of a conversation-poisoning
 // failure: a fresh session, the parent's workdir, and a disclosed continuity
 // gap. The retry row comes from the real CreateRetryTask so the query and the
@@ -3584,7 +3584,7 @@ func TestClaimTask_ChannelContextRevisionScopesProviderResume(t *testing.T) {
 }
 
 // TestClaimTask_ChatDeliversAllUnansweredUserMessages pins the fix for the
-// regression the MUL-2968 debounce exposed: when several user messages are
+// regression the ZOPN-2968 debounce exposed: when several user messages are
 // debounced into a single run, the agent must receive ALL of them, not just
 // the most recent. Before the fix the daemon prompt was the single latest
 // user message, so "看上海天气" then "还有青岛" answered only Qingdao.
@@ -4352,7 +4352,7 @@ func TestClaimTaskByRuntime_CommentTaskPopulatesNewCommentCount(t *testing.T) {
 	// A prior run establishes the "since" anchor (its started_at, in the past).
 	// It must be RESUMABLE — the delta is measured from the run whose session
 	// the claim hands back, so a prior run with no session is a cold start and
-	// reports no delta at all (MUL-7344).
+	// reports no delta at all (ZOPN-7344).
 	dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":   runtimeID,
 		"issue_id":     issueID,
@@ -4402,7 +4402,7 @@ func TestClaimTaskByRuntime_CommentTaskPopulatesNewCommentCount(t *testing.T) {
 // start, and an old server that never sends these fields. Only the checked zero
 // answers "has anything else been said here", and that is the only one allowed
 // to waive the daemon's mandatory comment scan, so the claim has to say which
-// zero this is (MUL-6984).
+// zero this is (ZOPN-6984).
 func TestClaimTaskByRuntime_CommentTaskMarksComputedZeroDelta(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")
@@ -4413,7 +4413,7 @@ func TestClaimTaskByRuntime_CommentTaskMarksComputedZeroDelta(t *testing.T) {
 
 	// A prior RESUMABLE run supplies the anchor, so the count query runs and
 	// returns 0. Without a session there would be nothing to resume, hence no
-	// delta to report (MUL-7344).
+	// delta to report (ZOPN-7344).
 	dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":   runtimeID,
 		"issue_id":     issueID,
@@ -4808,7 +4808,7 @@ func TestAckTaskCancelled(t *testing.T) {
 //   - an issue parked on a `done`-category custom status is never terminal, so
 //     its workdir is retained forever, and
 //   - `isKnownIssueStatus` rejects the raw key, silently disabling the
-//     GCCompletedTaskTTL full-cleanup path for that issue (MUL-7364).
+//     GCCompletedTaskTTL full-cleanup path for that issue (ZOPN-7364).
 func TestIssueGCChecksReportWireStatusNotRawCustomStatus(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")

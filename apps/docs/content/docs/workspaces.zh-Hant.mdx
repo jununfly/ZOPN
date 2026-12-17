@@ -24,7 +24,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 - **名稱**：展示給成員，之後可以修改。
 - **工作區 URL**：地址中的 slug，例如 `zopn.ai/my-team` 裡的 `my-team`。只能用小寫字母、數字和連字元，不能與已有工作區或保留地址重複，建立後不可修改。
-- **任務字首**：根據工作區 URL 自動填好，建立前可以改。字首為 `MUL` 時，任務編號顯示為 `MUL-1`、`MUL-2`，在工作區內獨立遞增。只能用大寫字母和數字，最多 10 位，之後也可以在設定裡修改。
+- **任務字首**：根據工作區 URL 自動填好，建立前可以改。字首為 `ZOPN` 時，任務編號顯示為 `ZOPN-1`、`ZOPN-2`，在工作區內獨立遞增。只能用大寫字母和數字，最多 10 位，之後也可以在設定裡修改。
 
 建立者自動成為 `owner`。
 
@@ -35,7 +35,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 ![工作區設定：名稱、上下文、slug、任務字首與危險區](/images/docs/workspace-settings.webp)
 
 <Callout type="warning">
-修改任務字首後，所有任務立即換用新編號（`MUL-5` 變為 `NEW-5`），但 PR、分支名和聊天記錄裡的舊編號不會更新。
+修改任務字首後，所有任務立即換用新編號（`ZOPN-5` 變為 `NEW-5`），但 PR、分支名和聊天記錄裡的舊編號不會更新。
 </Callout>
 
 ## 切換和離開

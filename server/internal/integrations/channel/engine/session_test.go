@@ -1453,7 +1453,7 @@ func TestAppendUserMessage_ReplyTargetSenderNullWhenAbsent(t *testing.T) {
 }
 
 // Channel media is never refused for storage; the server's hook only records
-// it, once the attachments are committed (MUL-9489).
+// it, once the attachments are committed (ZOPN-9489).
 func TestBindMediaRefs_RunsMediaStoredHookAfterCommit(t *testing.T) {
 	var stored []pgtype.UUID
 	var deadlines []bool

@@ -16,4 +16,4 @@ by [LICENSE](./LICENSE), not by the Zopn License.
 
 | Package | Feature |
 | --- | --- |
-| `projectfolder` | Project folders (MUL-9390) |
+| `projectfolder` | Project folders (ZOPN-9390) |

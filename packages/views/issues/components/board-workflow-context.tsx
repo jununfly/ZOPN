@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import type { IssueStatus, IssueWorkflow, Project } from "@zopn/core/types";
 
 /**
- * Workflow facts a board column needs (MUL-7420), provided once by BoardView
+ * Workflow facts a board column needs (ZOPN-7420), provided once by BoardView
  * so every column variant can read them without threading props.
  */
 export interface BoardWorkflowContextValue {

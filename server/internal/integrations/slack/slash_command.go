@@ -21,7 +21,7 @@ import (
 // deliberately separate from message-prefix commands: on Slack
 // a message whose first character is `/` is intercepted by the client as a
 // slash command and never delivered to the app, so the message-prefix form of
-// `/issue` cannot work here at all (MUL-3908). Registering `/issue` as a real
+// `/issue` cannot work here at all (ZOPN-3908). Registering `/issue` as a real
 // slash command in the app manifest is what makes it reach us — as an
 // `EventTypeSlashCommand` over the same Socket Mode connection.
 //

@@ -52,7 +52,7 @@ func (r *deregisterRecorder) reasonFor(id string) (RuntimeOfflineReason, bool) {
 
 // `installing` is a promise that this offline runtime comes back by itself, and
 // the server queues assignments and @mentions behind it instead of refusing
-// them (MUL-6164). The row carrying it is written exactly once, by the demotion
+// them (ZOPN-6164). The row carrying it is written exactly once, by the demotion
 // — which also drops the runtime from the index, so no later round has a
 // runtime to condemn and no later deregistration is sent.
 //

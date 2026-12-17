@@ -8,12 +8,12 @@ const index = vi.hoisted(() => ({
   searchDocs: vi.fn(),
 }));
 vi.mock("@zopn/core/search-index", () => index);
-vi.mock("@zopn/core/paths", () => ({ useCurrentWorkspace: () => ({ issue_prefix: "MUL" }) }));
+vi.mock("@zopn/core/paths", () => ({ useCurrentWorkspace: () => ({ issue_prefix: "ZOPN" }) }));
 
 import { DOC_SEARCH_DEBOUNCE_MS, useDocSearch } from "./use-doc-search";
 import { useServerSearch } from "./use-server-search";
 
-const issue = { id: "i1", identifier: "MUL-1", title: "Rotate keys" };
+const issue = { id: "i1", identifier: "ZOPN-1", title: "Rotate keys" };
 
 beforeEach(() => {
   vi.useFakeTimers();

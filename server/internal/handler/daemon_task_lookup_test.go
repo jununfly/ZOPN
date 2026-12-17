@@ -39,12 +39,12 @@ func (f *lookupFaultPool) QueryRow(ctx context.Context, query string, args ...an
 // status polling authorizes through the owning agent's workspace and never
 // follows optional issue / chat / autopilot links.
 func TestGetTaskStatus_DoesNotResolveSourceWorkspace(t *testing.T) {
-	runtimeID := dbfx.Runtime(t, "MUL-7259 lookup runtime")
-	agentID := dbfx.Agent(t, "MUL-7259 lookup agent", runtimeID)
-	issueID := dbfx.Issue(t, "MUL-7259 lookup issue")
+	runtimeID := dbfx.Runtime(t, "ZOPN-7259 lookup runtime")
+	agentID := dbfx.Agent(t, "ZOPN-7259 lookup agent", runtimeID)
+	issueID := dbfx.Issue(t, "ZOPN-7259 lookup issue")
 	chatID := dbfx.ChatSession(t, agentID)
 	apID := dbfx.Insert(t, "autopilot", testutil.Cols{
-		"workspace_id": testWorkspaceID, "title": "MUL-7259 lookup autopilot",
+		"workspace_id": testWorkspaceID, "title": "ZOPN-7259 lookup autopilot",
 		"assignee_id": agentID, "status": "paused", "created_by_type": "member", "created_by_id": testUserID,
 	})
 	runID := dbfx.Insert(t, "autopilot_run", testutil.Cols{"autopilot_id": apID, "source": "manual", "status": "running"})
@@ -79,8 +79,8 @@ func TestGetTaskStatus_DoesNotResolveSourceWorkspace(t *testing.T) {
 // TestGetTaskStatus_TaskRowPresenceContract distinguishes a genuinely missing
 // task from a surviving task whose optional source row has gone away.
 func TestGetTaskStatus_TaskRowPresenceContract(t *testing.T) {
-	runtimeID := dbfx.Runtime(t, "MUL-7259 absent runtime")
-	agentID := dbfx.Agent(t, "MUL-7259 absent agent", runtimeID)
+	runtimeID := dbfx.Runtime(t, "ZOPN-7259 absent runtime")
+	agentID := dbfx.Agent(t, "ZOPN-7259 absent agent", runtimeID)
 
 	t.Run("task row missing", func(t *testing.T) {
 		missing := uuid.NewString()
@@ -119,9 +119,9 @@ func TestGetTaskStatus_TaskRowPresenceContract(t *testing.T) {
 // splitting lookup failures out of the 404 must not turn a cross-workspace task
 // into a distinguishable response. A foreign task and a missing one look alike.
 func TestGetTaskStatus_ForeignWorkspace_Returns404(t *testing.T) {
-	runtimeID := dbfx.Runtime(t, "MUL-7259 foreign runtime")
-	agentID := dbfx.Agent(t, "MUL-7259 foreign agent", runtimeID)
-	issueID := dbfx.Issue(t, "MUL-7259 foreign issue")
+	runtimeID := dbfx.Runtime(t, "ZOPN-7259 foreign runtime")
+	agentID := dbfx.Agent(t, "ZOPN-7259 foreign agent", runtimeID)
+	issueID := dbfx.Issue(t, "ZOPN-7259 foreign issue")
 	taskID := dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id": runtimeID, "issue_id": issueID,
 		"status": "running", "started_at": testutil.Raw("now()"),
@@ -140,9 +140,9 @@ func TestGetTaskStatus_ForeignWorkspace_Returns404(t *testing.T) {
 // distinction at the service boundary, where the two callers now rely on it.
 func TestResolveTaskWorkspaceIDChecked_SeparatesAbsenceFromFailure(t *testing.T) {
 	ctx := context.Background()
-	runtimeID := dbfx.Runtime(t, "MUL-7259 resolver runtime")
-	agentID := dbfx.Agent(t, "MUL-7259 resolver agent", runtimeID)
-	issueID := dbfx.Issue(t, "MUL-7259 resolver issue")
+	runtimeID := dbfx.Runtime(t, "ZOPN-7259 resolver runtime")
+	agentID := dbfx.Agent(t, "ZOPN-7259 resolver agent", runtimeID)
+	issueID := dbfx.Issue(t, "ZOPN-7259 resolver issue")
 
 	t.Run("resolves", func(t *testing.T) {
 		taskID := dbfx.Task(t, agentID, testutil.Cols{"runtime_id": runtimeID, "issue_id": issueID})

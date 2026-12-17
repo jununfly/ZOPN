@@ -1,4 +1,4 @@
--- Issue status catalog (MUL-6243). Each workspace holds the 7 built-in
+-- Issue status catalog (ZOPN-6243). Each workspace holds the 7 built-in
 -- statuses plus custom ones, all stored in four lifecycle categories.
 
 -- name: SeedIssueStatusEntries :exec

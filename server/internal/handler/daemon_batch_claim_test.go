@@ -311,7 +311,7 @@ func TestClaimTasksByRuntime_CancelsTaskWhenRuntimeOwnerMissing(t *testing.T) {
 	agentID, issueID := createClaimReclaimAgentAndIssue(t, ctx, rtNull, "Ownerless agent")
 	taskID := seedQueuedIssueTask(t, ctx, agentID, rtNull, issueID)
 
-	// MUL-8154: a user credential never reaches an ownerless runtime — the
+	// ZOPN-8154: a user credential never reaches an ownerless runtime — the
 	// batch skips it without touching the task.
 	userW := postBatchClaim(t, testWorkspaceID, []string{rtNull}, 1)
 	if userW.Code != http.StatusOK || strings.Contains(userW.Body.String(), taskID) {
@@ -322,7 +322,7 @@ func TestClaimTasksByRuntime_CancelsTaskWhenRuntimeOwnerMissing(t *testing.T) {
 		t.Fatalf("task status after refused user claim = %q (%v), want queued", untouched, err)
 	}
 
-	// Daemon tokens are owner-bound as well (MUL-8154): this daemon's own
+	// Daemon tokens are owner-bound as well (ZOPN-8154): this daemon's own
 	// token cannot reach the ownerless runtime either.
 	w := httptest.NewRecorder()
 	testHandler.ClaimTasksByRuntime(w, newDaemonTokenRequest(http.MethodPost, "/api/daemon/tasks/claim",

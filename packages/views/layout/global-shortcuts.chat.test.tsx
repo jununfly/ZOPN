@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { useChatInputFocus } from "../chat/components/use-chat-input-focus";
 import { GlobalShortcuts } from "./global-shortcuts";
 
-// The floating chat overlay is reachable from the keyboard (MUL-5522). What
+// The floating chat overlay is reachable from the keyboard (ZOPN-5522). What
 // matters is not just "the chord calls toggle", but that it stays a no-op —
 // without swallowing the keypress — everywhere the overlay cannot exist.
 const h = vi.hoisted(() => ({
@@ -128,7 +128,7 @@ describe("chat toggle shortcut", () => {
     expect(openCreateIssueWithPreference).toHaveBeenCalledTimes(1);
   });
 
-  it("leaves C unclaimed for a guest, who cannot create issues (MUL-9420)", () => {
+  it("leaves C unclaimed for a guest, who cannot create issues (ZOPN-9420)", () => {
     h.guest = true;
     render(<GlobalShortcuts />);
     const event = new KeyboardEvent("keydown", { key: "c", bubbles: true, cancelable: true });

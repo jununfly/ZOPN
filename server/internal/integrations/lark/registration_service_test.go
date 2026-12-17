@@ -147,7 +147,7 @@ func TestRegistrationGetSessionNotFound(t *testing.T) {
 }
 
 // TestRegistrationGetSessionServesSessionOwnedByAnotherProcess is the
-// MUL-7340 regression at the unit level: the status read must resolve
+// ZOPN-7340 regression at the unit level: the status read must resolve
 // entirely from the shared store, with NOTHING in this process's session
 // map. When the map was the source of truth, a poll that landed on any
 // other replica 404'd and the dialog showed "安装会话已失效或丢失" about
@@ -281,7 +281,7 @@ func TestRandomSessionIDUnique(t *testing.T) {
 }
 
 // TestRegistrationServicePublishInstalledEmitsCreatedEvent pins the
-// MUL-3059 fix: a completed install must publish lark_installation:created
+// ZOPN-3059 fix: a completed install must publish lark_installation:created
 // at the row-write point so every workspace client refreshes its
 // connection badge without a page reload. The bug was that this event only
 // fired from the HTTP status-poll handler, so any surface that wasn't the

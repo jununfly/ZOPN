@@ -8,7 +8,7 @@ import (
 )
 
 // TestPrepareRollsBackSidecarsWhenPrepareFailsInPlace is the regression test for
-// MUL-6132: a local_directory Prepare that fails partway must not leave the
+// ZOPN-6132: a local_directory Prepare that fails partway must not leave the
 // daemon task marker (or any other sidecar) in the user's own repository.
 //
 // Before the fix, Prepare wrote the marker early and persisted the manifest that
@@ -79,9 +79,9 @@ func TestPrepareRollsBackSidecarsWhenPrepareFailsInPlace(t *testing.T) {
 // first act, then writes skills and project resources — either of which can
 // fail with the marker already on disk.
 //
-// The first version of the MUL-6132 fix armed the rollback only after
+// The first version of the ZOPN-6132 fix armed the rollback only after
 // writeContextFiles returned, so exactly these failures still stranded a marker
-// in the user's repository with nothing else beside it (MUL-6132 review). The
+// in the user's repository with nothing else beside it (ZOPN-6132 review). The
 // induced failure is a plain file where .agent_context must be a directory;
 // the task carries a skill because the default provider's skills tree
 // (.agent_context/skills) is now the only thing that opens that directory.

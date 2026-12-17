@@ -33,7 +33,7 @@ export type TimeRangeOption = (typeof TIME_RANGES)[number];
 /**
  * The ranges the dashboard offers. 365d follows the dashboard_history_365d
  * flag: on by default on servers that support it, and a kill switch should
- * the year-long queries be too slow for a deployment (MUL-9490).
+ * the year-long queries be too slow for a deployment (ZOPN-9490).
  */
 export function dashboardTimeRanges(allowYear: boolean): readonly TimeRangeOption[] {
   return allowYear ? TIME_RANGES : TIME_RANGES.filter((r) => r.days !== 365);
@@ -49,7 +49,7 @@ export type Dim = "daily" | "weekly";
  * The range is now the page-scoped filter and the dimension is card-scoped, so
  * the dependency runs one way only — a card offers whichever dimensions its
  * range allows, and nothing resets. A card-scoped control must never reach up
- * and change a page-scoped one (MUL-5759).
+ * and change a page-scoped one (ZOPN-5759).
  */
 export function dimsForDays(days: TimeRange): readonly Dim[] {
   return (

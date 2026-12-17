@@ -114,7 +114,7 @@ func TestIssuePropertiesBigramIndexBuildsOnlyWherePGBigmExists(t *testing.T) {
 // of what the data holds — so it cannot tell a needle matching 40 rows from one
 // matching 40,000. On a large table that estimate loses to a sequential scan
 // and the index it just built goes unused, which is the exact query class
-// MUL-6928 added it for and the shape a CJK contains filter has. The failure is
+// ZOPN-6928 added it for and the shape a CJK contains filter has. The failure is
 // invisible by every other signal: the index is present, valid and ready.
 //
 // The assertion is on the estimate rather than the chosen plan because the

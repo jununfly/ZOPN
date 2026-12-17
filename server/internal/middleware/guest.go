@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// Guests (MUL-9420) are deny-by-default: a workspace route answers a guest
+// Guests (ZOPN-9420) are deny-by-default: a workspace route answers a guest
 // only when it is listed here. Everything a listed route returns is still
 // narrowed to the guest's projects by projectaccess, so this list decides
 // which kinds of thing a guest may touch, not which rows.

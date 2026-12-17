@@ -13,7 +13,7 @@
  * web's raw-wire-value fallback would overflow the row.
  *
  * Lives in lib/ rather than inside run-row.tsx so the lookup is covered by
- * mobile's node-only vitest lane: the map spent from MUL-5370 to #7913 holding
+ * mobile's node-only vitest lane: the map spent from ZOPN-5370 to #7913 holding
  * copy that no run could reach, because AgentTaskSchema was erasing every
  * refined reason before the row ever looked one up. A map no test can see is
  * how that goes unnoticed.

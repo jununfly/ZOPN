@@ -82,7 +82,7 @@ Se alguma lógica aparece em ambos os aplicativos, ela DEVE ser extraída para u
 
 ### Nomes de exibição de runtimes
 
-`AgentRuntime.name` é o nome técnico bruto do daemon (ex.: `Codex (host)`); o apelido do usuário fica em `custom_name`. Textos visíveis ao usuário nunca devem renderizar `runtime.name` diretamente — use os helpers compartilhados para manter apelidos e provedores consistentes (MUL-5248, #5260):
+`AgentRuntime.name` é o nome técnico bruto do daemon (ex.: `Codex (host)`); o apelido do usuário fica em `custom_name`. Textos visíveis ao usuário nunca devem renderizar `runtime.name` diretamente — use os helpers compartilhados para manter apelidos e provedores consistentes (ZOPN-5248, #5260):
 
 - Rótulo de runtime isolado (listas, chips, diálogos de confirmação, títulos de documento): `runtimeDisplayLabel(runtime)` → apelido + provedor, com fallback para o nome do daemon.
 - Quando já existe um ícone/texto do provedor ao lado: `runtimeDisplayName(runtime)` → apenas apelido, sem duplicar o provedor.
@@ -93,7 +93,7 @@ Se alguma lógica aparece em ambos os aplicativos, ela DEVE ser extraída para u
 
 ### Chaves de tarefa
 
-Toda tarefa tem uma chave legível por humanos como `MUL-123`: `issue_prefix` do espaço de trabalho (letras maiúsculas e dígitos, normalmente 3 caracteres, no máximo 10) + número sequencial. Administradores do espaço de trabalho podem alterar o prefixo em Configurações → Geral; alterá-lo renumera todas as tarefas existentes, fazendo com que referências externas que incorporem o prefixo antigo (títulos de PR, nomes de branches, links na documentação e no chat) parem de resolver.
+Toda tarefa tem uma chave legível por humanos como `ZOPN-123`: `issue_prefix` do espaço de trabalho (letras maiúsculas e dígitos, normalmente 3 caracteres, no máximo 10) + número sequencial. Administradores do espaço de trabalho podem alterar o prefixo em Configurações → Geral; alterá-lo renumera todas as tarefas existentes, fazendo com que referências externas que incorporem o prefixo antigo (títulos de PR, nomes de branches, links na documentação e no chat) parem de resolver.
 
 ### Comentários no código
 

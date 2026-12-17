@@ -91,7 +91,7 @@ func TestOmpExecuteDefaultsToOmpBinary(t *testing.T) {
 	// Real omp reads the piped prompt to EOF before emitting events, so the
 	// fake has to drain stdin too: one that exits without reading closes the
 	// read end while the backend is still writing, and the EPIPE surfaces as
-	// "omp prompt write failed: broken pipe" (MUL-7244). It must drain with a
+	// "omp prompt write failed: broken pipe" (ZOPN-7244). It must drain with a
 	// shell builtin, not `cat` — PATH is replaced with fakeDir below so the
 	// backend has to resolve "omp" by name, which leaves no external command
 	// on PATH for the fixture to call. A `cat` drain here fails silently with
@@ -516,7 +516,7 @@ func levelValues(thinking *ModelThinking) []string {
 
 // TestOmpThinkingFromCatalogEntry pins omp's own rules for what a catalog entry
 // means, verified against can1357/oh-my-pi v18.2.0. Two of them are easy to get
-// backwards, and both produce the silent mismatch MUL-7412 exists to remove:
+// backwards, and both produce the silent mismatch ZOPN-7412 exists to remove:
 // `reasoning: true` with no effort array means "no controllable dial" (not
 // "assume the usual levels"), and `off` is honoured for every reasoning model
 // even though it is never a member of the effort array.
@@ -638,7 +638,7 @@ func TestOmpThinkingFromCatalogEntry(t *testing.T) {
 // TestParseOmpModelsCarriesThinkingCatalog is the end-to-end catalog assertion:
 // a real `omp models --json` payload must reach Model.Thinking, because that is
 // what the picker renders and what the daemon's per-model guard validates
-// against before injecting --thinking (MUL-7412).
+// against before injecting --thinking (ZOPN-7412).
 func TestParseOmpModelsCarriesThinkingCatalog(t *testing.T) {
 	t.Parallel()
 	sample := `{"models":[` +
@@ -669,7 +669,7 @@ func TestParseOmpModelsCarriesThinkingCatalog(t *testing.T) {
 // TestOmpAdvertisedLevelsArePersistable pins the catalog → API contract for omp:
 // every level discovery can advertise must survive the server's Create/Update
 // enum gate. Otherwise the picker offers a level the server 400s on save, which
-// is the mirror image of the MUL-7412 defect.
+// is the mirror image of the ZOPN-7412 defect.
 func TestOmpAdvertisedLevelsArePersistable(t *testing.T) {
 	t.Parallel()
 	for _, value := range piThinkingLevelOrder {
@@ -678,7 +678,7 @@ func TestOmpAdvertisedLevelsArePersistable(t *testing.T) {
 		}
 	}
 	if IsKnownThinkingValue("omp", "auto") {
-		t.Error("omp must not accept `auto`: it is deliberately not exposed (MUL-7412)")
+		t.Error("omp must not accept `auto`: it is deliberately not exposed (ZOPN-7412)")
 	}
 }
 
@@ -687,7 +687,7 @@ func TestOmpAdvertisedLevelsArePersistable(t *testing.T) {
 // time omp resolves its own default role model and clamps the level to what
 // THAT model supports — so passing a level because some other catalog entry
 // advertises it would let a user save `max` and silently run lower, which is
-// the mismatch MUL-7412 exists to remove.
+// the mismatch ZOPN-7412 exists to remove.
 func TestValidateThinkingLevelOmpEmptyModel(t *testing.T) {
 	t.Parallel()
 	load := func() (Catalog, error) {

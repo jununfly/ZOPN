@@ -17,8 +17,8 @@ describe("batchUpdateIssues", () => {
     const fetch = respond({
       updated: 1,
       results: [
-        { issue_id: "a", identifier: "MUL-1", outcome: "updated" },
-        { issue_id: "b", identifier: "MUL-2", outcome: "skipped", code: "not_found", message: "issue not found" },
+        { issue_id: "a", identifier: "ZOPN-1", outcome: "updated" },
+        { issue_id: "b", identifier: "ZOPN-2", outcome: "skipped", code: "not_found", message: "issue not found" },
       ],
     });
     await expect(
@@ -26,8 +26,8 @@ describe("batchUpdateIssues", () => {
     ).resolves.toEqual({
       updated: 1,
       results: [
-        { issue_id: "a", identifier: "MUL-1", outcome: "updated" },
-        { issue_id: "b", identifier: "MUL-2", outcome: "skipped", code: "not_found", message: "issue not found" },
+        { issue_id: "a", identifier: "ZOPN-1", outcome: "updated" },
+        { issue_id: "b", identifier: "ZOPN-2", outcome: "skipped", code: "not_found", message: "issue not found" },
       ],
     });
     const [url, init] = fetch.mock.calls[0]!;

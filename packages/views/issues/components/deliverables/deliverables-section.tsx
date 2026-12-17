@@ -22,7 +22,7 @@ const RECENT_IMAGES = 3;
 const RECENT_FILES = 4;
 
 /**
- * "Deliverables" in the issue sidebar (MUL-7649): the files this issue's
+ * "Deliverables" in the issue sidebar (ZOPN-7649): the files this issue's
  * comments delivered, as a whole — not grouped by run; each comment still
  * shows its own files. Pull requests keep their own section above: linking
  * one and PR auto-complete are issue workflow, not output. Renders nothing

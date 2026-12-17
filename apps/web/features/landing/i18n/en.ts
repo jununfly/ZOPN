@@ -2014,7 +2014,7 @@ export function createEnDict(): LandingDict {
           "When WeCom cannot connect, the page now says whether it was refused or simply unreachable.",
         ],
         improvements: [
-          "Signing up now lands you on Mika's opening message right away.",
+          "Signing up now lands you on Zaku's opening message right away.",
           "A saved view can be sorted ascending or descending.",
           "The project tag on a new Issue clears in one click, and no longer remembers your last project.",
           "A bare /new or /issue in a channel now tells you exactly what happened.",
@@ -2071,11 +2071,11 @@ export function createEnDict(): LandingDict {
       {
         version: "0.4.20",
         date: "2026-08-06",
-        title: "DingTalk bots, a guided first run with Mika, and per-run token costs",
+        title: "DingTalk bots, a guided first run with Zaku, and per-run token costs",
         changes: [],
         features: [
           "Your agents can now live in DingTalk — DM them or @-mention them in a group.",
-          "Signing up now ends with Mika ready to talk, plus cards to start your first task.",
+          "Signing up now ends with Zaku ready to talk, plus cards to start your first task.",
           "The execution log shows what each run cost, and the whole Issue's total.",
           "Muting comment notifications no longer hides messages that @-mention you.",
           "Chat on a phone opens full screen and the composer rides above the keyboard.",
@@ -2659,7 +2659,7 @@ export function createEnDict(): LandingDict {
         changes: [],
         features: [
           "You can now run your agents on the new Codex gpt-5.6 models — Sol, Terra, and Luna.",
-          "Type or paste an issue key like MUL-123 and it turns into a clickable issue link on its own.",
+          "Type or paste an issue key like ZOPN-123 and it turns into a clickable issue link on its own.",
           "When you upload an avatar, you can now crop, zoom, and rotate it before saving.",
           "When an agent ends without a text reply, chat now shows a clear no-reply note instead of a blank message.",
           "Mention a busy agent across several separate comment threads and each thread now gets its own answer.",
@@ -2770,7 +2770,7 @@ export function createEnDict(): LandingDict {
           "The Codex agent's MCP settings are applied correctly again.",
           "The Pi agent's task result now shows only the final answer — intermediate thinking is hidden.",
           "Autopilots no longer accidentally run the same Issue twice in a row when a run takes longer than expected.",
-          "An Issue's PR list only shows PRs that really target that Issue — PRs that just mention the key in passing (\"Related to MUL-…\") no longer appear.",
+          "An Issue's PR list only shows PRs that really target that Issue — PRs that just mention the key in passing (\"Related to ZOPN-…\") no longer appear.",
           "The Issue action menu's nested \"More\" item is now called \"Relations\", so you can tell what's inside without opening it.",
           "Every attachment upload button — chat, Issue creation, Issue description, feedback — now lets you pick multiple files at once from the system file dialog.",
         ],
@@ -2867,7 +2867,7 @@ export function createEnDict(): LandingDict {
           "Slack channels can backfill their conversation history into Zopn, so an agent has the prior context the moment it joins.",
           "Slack messages show a 👀 reaction while an agent is preparing its reply, and the reaction is always cleared on the way out.",
           "Skill bundles can be installed from a local .skill or .zip archive.",
-          "zopn issue commands no longer accept short UUID prefixes — use the issue key (MUL-123) or the full UUID.",
+          "zopn issue commands no longer accept short UUID prefixes — use the issue key (ZOPN-123) or the full UUID.",
           "The Agents page is now usable on mobile.",
         ],
         improvements: [
@@ -3488,7 +3488,7 @@ export function createEnDict(): LandingDict {
         title: "Smarter Welcome, Live Work Signals & Safer Collaboration",
         changes: [],
         features: [
-          "New users now enter a guided Mika conversation that helps them complete one real first task and add specialists only when needed",
+          "New users now enter a guided Zaku conversation that helps them complete one real first task and add specialists only when needed",
           "Issue lists now show when agents are actively working, with per-Issue indicators, hover details, and a quick filter for work in progress",
           "When a child Issue is finished, the parent Issue now receives a platform-generated update and can notify the right parent owner without creating loops",
           "The public site now includes a Contact Sales flow with a business-email form and submission protection",
@@ -3799,7 +3799,7 @@ export function createEnDict(): LandingDict {
           "New `zopn daemon disk-usage` CLI surfaces per-task and per-workspace disk footprint",
           "Skill picker in agent settings has a search box for fast lookup",
           "Daemon GC extends to chat, autopilot, and quick-create tasks",
-          "Issue detail breadcrumb now shows the MUL-xxxx identifier for quick reference",
+          "Issue detail breadcrumb now shows the ZOPN-xxxx identifier for quick reference",
         ],
         improvements: [
           "Timeline page size bumped to 50, with per-pool keyset cursors for comments and activities",
@@ -4321,7 +4321,7 @@ export function createEnDict(): LandingDict {
         ],
         improvements: [
           "Sidebar redesign — Personal / Workspace grouping, user profile footer, ⌘K search input",
-          "Search ranking — case-insensitive matching, identifier search (MUL-123), multi-word support",
+          "Search ranking — case-insensitive matching, identifier search (ZOPN-123), multi-word support",
           "Search result keyword highlighting",
           "Daily token usage chart with cleaner Y-axis and per-category tooltip",
           "Master Agent multiline input support",

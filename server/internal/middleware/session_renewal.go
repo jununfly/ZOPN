@@ -33,7 +33,7 @@ func SessionRenewed(r *http.Request) bool {
 //     disagreeing about when the session ends. Those clients call
 //     POST /api/auth/refresh instead.
 //   - Safe methods only. Re-issuing the cookie changes the value the CSRF
-//     token is checked against for pre-MUL-7436 cookies, so confining it to
+//     token is checked against for pre-ZOPN-7436 cookies, so confining it to
 //     methods that carry no CSRF check means a rotation can never invalidate
 //     the very request that triggered it.
 //   - Inside the renewal window. Outside it there is nothing to do, and

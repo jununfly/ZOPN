@@ -494,7 +494,7 @@ function BoardViewImpl({
     anchors: ReturnType<typeof getMoveAnchors>;
   } | null>(null);
 
-  // Project workflows (MUL-7420): a card can only move to a status its
+  // Project workflows (ZOPN-7420): a card can only move to a status its
   // project's workflow lists, and a project board names each step's handler.
   const { workflows } = useIssueWorkflows(boardWsId);
   const { data: workspaceProjects } = useQuery(projectListOptions(boardWsId));
@@ -509,7 +509,7 @@ function BoardViewImpl({
     [workflows, workspaceProjects],
   );
   // Which statuses a card may move to: its project's workflow, or Default
-  // outside a project, where nothing hands off. (MUL-8250)
+  // outside a project, where nothing hands off. (ZOPN-8250)
   const statusWorkflowOfIssue = useCallback(
     (issue: Issue | null | undefined) => (issue ? issueStatusWorkflow(workflows, workspaceProjects, issue) : null),
     [workflows, workspaceProjects],
@@ -592,7 +592,7 @@ function BoardViewImpl({
   // #6700: drag empty board background with the left button to pan horizontally
   // (Trello/Linear). Card drags start on `[data-board-card]` and are ignored.
   const pan = useBoardDragPan<HTMLDivElement>();
-  // Tab-session scroll restoration (MUL-4741) for the horizontal column
+  // Tab-session scroll restoration (ZOPN-4741) for the horizontal column
   // strip; each column's own vertical offset is restored by BoardColumn.
   const restoreScrollRef = useRestoredScrollRef("board");
   const attachScroller = useCallback(
@@ -728,7 +728,7 @@ function BoardViewImpl({
 
       // Entering a step that hands the issue off is confirmed first: who it
       // goes to, the previous agent's run, and the brief. The card returns to
-      // its column until then. (MUL-7420)
+      // its column until then. (ZOPN-7420)
       const handoffTarget =
         finalGroup.status &&
         movingWorkflow &&
@@ -835,7 +835,7 @@ function BoardViewImpl({
   // An aborted drag (pointercancel, window resize, tab hide, Escape) fires
   // onDragCancel instead of onDragEnd. Releasing the drag lock here keeps the
   // column mirror resyncing with the cache afterwards — see the same handler in
-  // list-view for the touch path that makes this routine (MUL-6240).
+  // list-view for the touch path that makes this routine (ZOPN-6240).
   const handleDragCancel = useCallback(() => {
     skipDropAnimationRef.current = true;
     isDraggingRef.current = false;

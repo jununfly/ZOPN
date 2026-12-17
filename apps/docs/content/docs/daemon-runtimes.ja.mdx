@@ -292,7 +292,7 @@ Codex のネイティブサブエージェントも既定でオフです。Zopn 
 
 ### シークレット管理ツール経由の起動 [#secrets-managers]
 
-`doppler run -- claude` のように、シークレット管理ツール経由でエージェントを起動するチームもあります。シークレット管理ツールはデーモンの後に起動し、シークレットプロジェクトの値でエージェントの環境を組み直します。そのプロジェクトに `ZOPN_TOKEN`（スクリプト用の個人 `mul_` トークンなど）も保存されていると作業トークンが上書きされ、作業内の Zopn CLI 呼び出しはすべて `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token` で失敗します。`ZOPN_TASK_ID` と一緒に `mul_` トークンを検出すると、CLI のエラーはこのセクションを案内します。
+`doppler run -- claude` のように、シークレット管理ツール経由でエージェントを起動するチームもあります。シークレット管理ツールはデーモンの後に起動し、シークレットプロジェクトの値でエージェントの環境を組み直します。そのプロジェクトに `ZOPN_TOKEN`（スクリプト用の個人 `zopn_` トークンなど）も保存されていると作業トークンが上書きされ、作業内の Zopn CLI 呼び出しはすべて `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token` で失敗します。`ZOPN_TASK_ID` と一緒に `zopn_` トークンを検出すると、CLI のエラーはこのセクションを案内します。
 
 デーモンが注入した値を優先させてください。
 

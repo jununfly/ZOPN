@@ -1,4 +1,4 @@
--- MUL-8472: membership of a private project. Rows only matter while the
+-- ZOPN-8472: membership of a private project. Rows only matter while the
 -- project is private; a workspace-visible project keeps its rows so flipping
 -- it back to private restores the same list.
 --

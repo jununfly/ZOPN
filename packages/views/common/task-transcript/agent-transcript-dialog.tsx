@@ -1056,7 +1056,7 @@ export function AgentTranscriptDialog({
             )}
 
             <div className="flex shrink-0 items-center gap-0.5">
-              {/* What the agent was handed (MUL-9013). Renders nothing for
+              {/* What the agent was handed (ZOPN-9013). Renders nothing for
                   runs whose daemon predates the receipt. */}
               <ContextReceiptButton taskId={task.id} open={open} />
               {hasRunDetails && (

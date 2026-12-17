@@ -40,7 +40,7 @@ func sameScopes(a, b []string) bool {
 }
 
 // Deleted private issues and pull requests linked to private issues
-// (MUL-8472) used to keep workspace fanout, handing their ids to members
+// (ZOPN-8472) used to keep workspace fanout, handing their ids to members
 // outside the project.
 func TestRegisterListeners_PrivateProjectAggregateEvents(t *testing.T) {
 	for _, tc := range []struct {

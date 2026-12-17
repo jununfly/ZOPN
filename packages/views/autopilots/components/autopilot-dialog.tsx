@@ -176,7 +176,7 @@ export function AutopilotDialog(props: AutopilotDialogProps) {
   // reflect, so anything it showed would be a proposal dressed as the
   // autopilot's state — and `scheduleDirty` below, comparing that proposal
   // against itself, then dropped the save on the floor under a success toast
-  // (MUL-5649). The schedule is asked for explicitly instead: until the user
+  // (ZOPN-5649). The schedule is asked for explicitly instead: until the user
   // adds one, the panel says the autopilot is manual, and once they do, Save
   // writes what it shows whether or not they touched the default.
   const [scheduleAdded, setScheduleAdded] = useState(false);
@@ -217,7 +217,7 @@ export function AutopilotDialog(props: AutopilotDialogProps) {
   const scheduleTriggerIdRef = useRef(existingSchedule?.id ?? null);
 
   // Only SCHEDULE rows can make this panel ambiguous, so only they are counted.
-  // Counting every kind locked a 1 schedule + 1 webhook autopilot (MUL-7478),
+  // Counting every kind locked a 1 schedule + 1 webhook autopilot (ZOPN-7478),
   // where `existingSchedule` above names exactly one row and the write below
   // has nowhere else to land. Two schedules is the real ambiguity: this editor
   // holds one `ScheduleConfig`, so it would show the first row as if it were
@@ -605,7 +605,7 @@ export function AutopilotDialog(props: AutopilotDialogProps) {
 
             <OutputModeSection mode={executionMode} onChange={setExecutionMode} />
 
-            {/* Shown for BOTH output modes (MUL-6681). The project is not only
+            {/* Shown for BOTH output modes (ZOPN-6681). The project is not only
                 issue routing: for a run_only autopilot it is the ONLY source of
                 project context the daemon has (there is no issue to inherit it
                 from), so it decides whether the run gets the project's

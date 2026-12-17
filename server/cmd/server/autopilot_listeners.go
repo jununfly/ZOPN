@@ -51,7 +51,7 @@ func registerAutopilotListeners(bus *events.Bus, svc *service.AutopilotService) 
 		// A custom status inherits its canonical behavior, but resolving
 		// that needs a catalog read, so non-built-in keys pass and
 		// SyncRunFromIssue normalizes the
-		// stored row. (MUL-6243)
+		// stored row. (ZOPN-6243)
 		if issuestatus.IsBuiltIn(status) &&
 			status != "done" && status != "in_review" &&
 			status != "cancelled" {

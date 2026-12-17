@@ -14,7 +14,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Saved issue views (MUL-4796): server-backed filter definitions with
+// Saved issue views (ZOPN-4796): server-backed filter definitions with
 // display defaults. `query` is the shared identity of a view; `display`
 // only seeds a member's first open. Both are opaque JSON to the server —
 // interpretation lives in the client definition_version contract.
@@ -520,7 +520,7 @@ func (h *Handler) DeleteIssueView(w http.ResponseWriter, r *http.Request) {
 }
 
 // visibleIssueViews drops project-scoped views on private projects the caller
-// cannot see (MUL-8472); a workspace-shared view would otherwise name one.
+// cannot see (ZOPN-8472); a workspace-shared view would otherwise name one.
 func (h *Handler) visibleIssueViews(w http.ResponseWriter, r *http.Request, wsUUID pgtype.UUID, views []db.IssueView) ([]db.IssueView, bool) {
 	hidden, ok := h.requestHiddenProjects(w, r, uuidToString(wsUUID))
 	if !ok {

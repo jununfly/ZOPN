@@ -26,7 +26,7 @@ const SUGGESTION_LIMIT = 6;
 const notDuplicate = (candidate: Issue) => !isDuplicateIssue(candidate);
 
 /**
- * Marks an issue as a duplicate of the picked one (MUL-7349). A duplicate is a
+ * Marks an issue as a duplicate of the picked one (ZOPN-7349). A duplicate is a
  * cancelled issue that remembers its original, so the write also cancels it.
  *
  * The picker opens with candidates instead of an empty search: issues whose

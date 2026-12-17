@@ -26,7 +26,7 @@ vi.mock("@zopn/core/auth", () => ({
     selector({ user: { id: "user-1" } }),
 }));
 vi.mock("@zopn/core/workspace/hooks", () => ({
-  useActorName: () => ({ getActorName: (_type: string, id: string) => (id === "mika" ? "Mika" : id) }),
+  useActorName: () => ({ getActorName: (_type: string, id: string) => (id === "zaku" ? "Zaku" : id) }),
 }));
 vi.mock("../../common/actor-avatar", () => ({
   ActorAvatar: () => <span data-testid="avatar" />,
@@ -96,8 +96,8 @@ function makeRuntime(id: string, overrides: Partial<AgentRuntime> = {}): AgentRu
 function makeTask(overrides: Partial<AgentTask> = {}): AgentTask {
   return {
     id: "task-1",
-    agent_id: "mika",
-    runtime_id: "rt-mika",
+    agent_id: "zaku",
+    runtime_id: "rt-zaku",
     issue_id: "issue-1",
     status: "queued",
     priority: 0,
@@ -114,7 +114,7 @@ function makeTask(overrides: Partial<AgentTask> = {}): AgentTask {
 
 function renderPicker(task: AgentTask, issueOverrides: Partial<Issue> = {}) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  const mika = makeAgent("mika", "Mika", { max_concurrent_tasks: 1 });
+  const zaku = makeAgent("zaku", "Zaku", { max_concurrent_tasks: 1 });
   const codex = makeAgent("codex", "Codex", { max_concurrent_tasks: 3 });
   const lambda = makeAgent("lambda", "Lambda", { max_concurrent_tasks: 1 });
   const offline = makeAgent("devbox", "DevBox");
@@ -132,9 +132,9 @@ function renderPicker(task: AgentTask, issueOverrides: Partial<Issue> = {}) {
       created_at: "2026-12-01T00:00:00Z",
     },
   ]);
-  qc.setQueryData(agentListOptions("ws-1").queryKey, [mika, codex, lambda, offline, archived]);
+  qc.setQueryData(agentListOptions("ws-1").queryKey, [zaku, codex, lambda, offline, archived]);
   qc.setQueryData(runtimeListOptions("ws-1").queryKey, [
-    makeRuntime("rt-mika"),
+    makeRuntime("rt-zaku"),
     makeRuntime("rt-codex"),
     makeRuntime("rt-lambda"),
     makeRuntime("rt-devbox", { status: "offline", last_seen_at: "2026-12-01T00:00:00Z" }),
@@ -147,7 +147,7 @@ function renderPicker(task: AgentTask, issueOverrides: Partial<Issue> = {}) {
     id: "issue-1",
     workspace_id: "ws-1",
     assignee_type: "agent",
-    assignee_id: "mika",
+    assignee_id: "zaku",
     ...issueOverrides,
   } as Issue);
 
@@ -184,7 +184,7 @@ describe("SwitchQueuedAgentPicker", () => {
     expect(screen.getByText("Lambda")).toBeInTheDocument();
     expect(screen.getByText("Busy 1/1")).toBeInTheDocument();
     expect(screen.getByText("DevBox")).toBeInTheDocument();
-    expect(screen.queryByText("Mika")).not.toBeInTheDocument();
+    expect(screen.queryByText("Zaku")).not.toBeInTheDocument();
     expect(screen.queryByText("OldAgent")).not.toBeInTheDocument();
     expect(screen.getByText("Switches only this queued run; comment and assignee stay unchanged.")).toBeInTheDocument();
 
@@ -207,7 +207,7 @@ describe("SwitchQueuedAgentPicker", () => {
     fireEvent.click(screen.getByRole("button", { name: "Switch agent" }));
     fireEvent.click(await screen.findByText("Codex"));
     await waitFor(() =>
-      expect(toastMock.info).toHaveBeenCalledWith("Mika already started running"),
+      expect(toastMock.info).toHaveBeenCalledWith("Zaku already started running"),
     );
   });
 
@@ -224,7 +224,7 @@ describe("SwitchQueuedAgentPicker", () => {
     first.unmount();
     rejectConflict(new ApiError("task is no longer queued", 409, "Conflict", { code: "task_no_longer_queued" }));
     await waitFor(() =>
-      expect(toastMock.info).toHaveBeenCalledWith("Mika already started running"),
+      expect(toastMock.info).toHaveBeenCalledWith("Zaku already started running"),
     );
 
     let resolveSuccess!: (res: unknown) => void;

@@ -1,4 +1,4 @@
-.PHONY: help makehelp dev server daemon cli zopn build test migrate-up migrate-down sqlc seed clean setup start stop check worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree remove-worktree db-up db-down db-drop db-reset selfhost selfhost-start selfhost-build selfhost-build-start selfhost-stop up down status list destroy gc env-exec web-prod api-dev web-dev collab-dev desktop-dev
+.PHONY: help makehelp dev server daemon cli zopn build test test-devtest migrate-up migrate-down sqlc seed clean setup start stop check worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree remove-worktree db-up db-down db-drop db-reset selfhost selfhost-start selfhost-build selfhost-build-start selfhost-stop up down status list destroy gc env-exec web-prod api-dev web-dev collab-dev desktop-dev
 
 MAIN_ENV_FILE ?= .env
 WORKTREE_ENV_FILE ?= .env.worktree
@@ -39,6 +39,17 @@ export
 ZOPN_ARGS ?= $(ARGS)
 
 COMPOSE := docker compose
+
+# Build tag that enables the dev-only test-account mechanism (server/internal/
+# handler/devtest_*.go, cmd/server/devtest_routes.go). It is added ONLY to the dev
+# `go run ./cmd/server` entry points below; the release `build` target deliberately
+# omits it, so a shipped server binary has no test-account code at all. Override
+# with `make api-dev DEV_GO_TAGS=` to run the dev server without it.
+# Related runtime knob (env, not a build flag): set ZOPN_TEST_ALLOWLIST=/abs/path
+# in the box's env file and the tagged api loads that on-disk allowlist instead of
+# the embedded testallowlist.yaml template — device churn on a long-lived test box
+# becomes a restart, not a rebuild. See docs/references/dev-test-accounts.md.
+DEV_GO_TAGS ?= zopntest
 
 define REQUIRE_ENV
 	@if [ ! -f "$(ENV_FILE)" ]; then \
@@ -205,7 +216,7 @@ web-prod: ## Serve this environment's web port from a production build, then res
 # The commit ldflag is what makes /health's identity useful: without it every
 # environment reports "unknown" and cannot prove which revision it is serving.
 api-dev: ## Run only the Go backend for the current env file
-	cd server && go run -ldflags "-X main.commit=$(COMMIT)" ./cmd/server
+	cd server && go run -tags $(DEV_GO_TAGS) -ldflags "-X main.commit=$(COMMIT)" ./cmd/server
 
 web-dev: ## Run only the Next.js dev server for the current env file
 	pnpm dev:web
@@ -240,7 +251,7 @@ start: ## Start backend and frontend for the current checkout and run migrations
 	cd server && go run ./cmd/migrate up
 	@echo "Starting backend and frontend..."
 	@trap 'kill 0' EXIT; \
-		(cd server && go run ./cmd/server) & \
+		(cd server && go run -tags $(DEV_GO_TAGS) ./cmd/server) & \
 		pnpm dev:web & \
 		wait
 
@@ -337,7 +348,7 @@ dev: ## Bootstrap this checkout end-to-end: create env if needed, ensure DB, mig
 server: ## Run only the Go server for the current checkout
 	$(REQUIRE_ENV)
 	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
-	cd server && go run ./cmd/server
+	cd server && go run -tags $(DEV_GO_TAGS) ./cmd/server
 
 daemon: ## Restart the local agent daemon using the CLI's stored auth/session
 	@$(MAKE) zopn ZOPN_ARGS="daemon restart --profile local"
@@ -374,6 +385,16 @@ test: ## Run Go tests after ensuring the target DB exists and migrations are app
 	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
 	cd server && go run ./cmd/migrate up
 	bash scripts/test-go.sh --race
+
+# The devtest files are //go:build zopntest, so they only compile with the tag.
+# Run just those tests under the tag (the route-inventory integration tests are
+# filtered out by -run), so the default suite above stays exactly the release code
+# path. Mirrors how the repo isolates the agentintegration tagged suite.
+test-devtest: ## Run the dev-only test-account tests (needs -tags zopntest + DB)
+	$(REQUIRE_ENV)
+	@bash scripts/ensure-postgres.sh "$(ENV_FILE)"
+	cd server && go run ./cmd/migrate up
+	cd server && go test -tags $(DEV_GO_TAGS) -run 'DevTest' ./internal/handler/ ./cmd/server/
 
 # Database
 ##@ Database

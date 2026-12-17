@@ -1,7 +1,7 @@
 import type { SearchIssuesResponse, SearchProjectsResponse } from "../types";
 import type { IssueSearchParams } from "./engine";
 
-/** Messages between a tab and the search index worker (MUL-7754). */
+/** Messages between a tab and the search index worker (ZOPN-7754). */
 
 export interface IndexTarget {
   userId: string;

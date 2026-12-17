@@ -1,4 +1,4 @@
-/** Wire shapes of the Connected Apps API (MUL-8516). Mirrors the response
+/** Wire shapes of the Connected Apps API (ZOPN-8516). Mirrors the response
  * types in `server/internal/handler/connected_apps.go`. New backend fields
  * must stay optional here so older desktop builds keep parsing. */
 

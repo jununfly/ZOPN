@@ -2,7 +2,7 @@ package taskfailure
 
 import "testing"
 
-// kiroDispatchFailureErr is verbatim from failed Kiro runs (MUL-8314): the AWS
+// kiroDispatchFailureErr is verbatim from failed Kiro runs (ZOPN-8314): the AWS
 // SDK's DispatchFailure, wrapped in ACP's -32603 "Internal error".
 const kiroDispatchFailureErr = `kiro session/prompt failed: session/prompt: Internal error (code=-32603, data=Encountered an error in the response stream: An unknown error occurred: dispatch failure)`
 

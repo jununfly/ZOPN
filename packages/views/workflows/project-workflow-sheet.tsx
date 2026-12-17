@@ -36,7 +36,7 @@ import { useProjectWorkflowSwitch, WorkflowChoiceItems } from "./project-workflo
 import { stepHandlerActor, useStepHandlerLabel } from "./step-handler";
 
 /**
- * The project title menu's one Workflow item (MUL-7420, MUL-8941): it opens
+ * The project title menu's one Workflow item (ZOPN-7420, ZOPN-8941): it opens
  * the project's flow panel, where everything else about the workflow lives.
  */
 export function ProjectWorkflowMenuItem({ project, onOpen }: { project: Project; onOpen: () => void }) {
@@ -59,10 +59,10 @@ export function ProjectWorkflowMenuItem({ project, onOpen }: { project: Project;
 }
 
 /**
- * The project's whole flow in one panel (MUL-7420): every column, who it
+ * The project's whole flow in one panel (ZOPN-7420): every column, who it
  * hands to, and the same handoff form the column header opens. Switching
  * workflows and the way to settings live in its header, so the project page
- * offers each exactly once (MUL-8941). Handoffs belong to the workflow, so
+ * offers each exactly once (ZOPN-8941). Handoffs belong to the workflow, so
  * only its owner and admins edit them here.
  */
 export function ProjectWorkflowSheet({

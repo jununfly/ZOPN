@@ -106,7 +106,7 @@ describe("BatchMenuItems delete", () => {
   });
 });
 
-describe("BatchMenuItems for a guest (MUL-9883)", () => {
+describe("BatchMenuItems for a guest (ZOPN-9883)", () => {
   it.each(["more", "context"] as const)("keeps only Copy links and Clear selection in the %s menu", (variant) => {
     renderMenu([issue("a"), issue("b")], { editable: false, offersDelete: false, variant });
     expect(screen.getAllByRole("menuitem").map((item) => item.textContent?.trim())).toEqual([

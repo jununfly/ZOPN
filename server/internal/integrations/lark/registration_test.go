@@ -215,7 +215,7 @@ func TestRegistrationClient_Begin_RegionFeishuBeginsOnFeishu(t *testing.T) {
 }
 
 func TestRegistrationClient_Begin_HonorsExpiresInWireField(t *testing.T) {
-	// MUL-7340: the wire field accounts.feishu.cn and
+	// ZOPN-7340: the wire field accounts.feishu.cn and
 	// accounts.larksuite.com actually send is `expires_in` (RFC 8628
 	// §3.2), currently 3600 — NOT the `expire_in` spelling the upstream
 	// Go SDK types. Parsing only `expire_in` made every real begin

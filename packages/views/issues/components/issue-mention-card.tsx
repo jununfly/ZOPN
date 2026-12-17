@@ -26,7 +26,7 @@ function isPeekClick(event: React.MouseEvent) {
 
 interface IssueMentionCardProps {
   issueId: string;
-  /** Fallback text when issue is not in store (e.g. "MUL-7") */
+  /** Fallback text when issue is not in store (e.g. "ZOPN-7") */
   fallbackLabel?: string;
 }
 

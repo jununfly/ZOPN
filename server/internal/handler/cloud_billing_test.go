@@ -437,7 +437,7 @@ func TestCreateCloudWorkspaceSubscriptionCheckoutInjectsAuthoritativeWorkspaceAn
 }
 
 // An upgrade started from a full invite dialog buys a seat for the invitation
-// it holds back (MUL-9488). The count is forwarded within bounds; a plain
+// it holds back (ZOPN-9488). The count is forwarded within bounds; a plain
 // checkout sends none.
 func TestCreateCloudWorkspaceSubscriptionCheckoutForwardsAdditionalSeats(t *testing.T) {
 	withFeatureFlag(t, testHandler, featureflags.BillingWorkspaceSubscriptions, true)

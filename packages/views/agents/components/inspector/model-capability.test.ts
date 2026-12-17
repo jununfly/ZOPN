@@ -43,7 +43,7 @@ describe("model capability lookup", () => {
     ).toBeUndefined();
   });
 
-  // MUL-6961: discovery reports what the CLI actually runs, so a catalog id can
+  // ZOPN-6961: discovery reports what the CLI actually runs, so a catalog id can
   // now carry the tag itself. Both sides need normalizing — matching only the
   // query side would hide the effort picker for the model the user just picked.
   it("matches a tagged catalog entry from either spelling", () => {

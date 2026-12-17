@@ -58,7 +58,7 @@ describe("runFailureBadgeLabel", () => {
     );
   });
 
-  it("keeps the pre-MUL-1949 coarse values readable", () => {
+  it("keeps the pre-ZOPN-1949 coarse values readable", () => {
     expect(runFailureBadgeLabel("agent_error", tEn)).toBe("Agent error");
     expect(runFailureBadgeLabel("manual", tEn)).toBe("Manual");
     expect(runFailureBadgeLabel("manual", tZhHans)).toBe("手动取消");

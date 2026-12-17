@@ -89,10 +89,10 @@ Changer ou retirer le responsable n’arrête généralement pas une exécution 
 ## Utiliser le CLI
 
 ```bash
-zopn issue assign MUL-42 --to "Agent name"
-zopn issue assign MUL-42 --to-id <agent-uuid> --no-start
-zopn issue status MUL-42 in_progress --no-start
-zopn issue assign MUL-42 --unassign
+zopn issue assign ZOPN-42 --to "Agent name"
+zopn issue assign ZOPN-42 --to-id <agent-uuid> --no-start
+zopn issue status ZOPN-42 in_progress --no-start
+zopn issue assign ZOPN-42 --unassign
 ```
 
 Dans les scripts, utilisez `--to-id <uuid>` pour éviter de cibler un mauvais objet portant le même nom. Retrouvez les UUID avec `zopn agent list --output json` ou `zopn workspace member list --output json`.

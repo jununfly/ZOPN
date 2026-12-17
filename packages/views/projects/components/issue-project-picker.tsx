@@ -10,7 +10,7 @@ import { WorkflowHandoffConfirmDialog } from "../../workflows/handoff-confirm-di
 import { ProjectPicker } from "./project-picker";
 
 /**
- * The project picker of a single issue (MUL-7420). Moving the issue into a
+ * The project picker of a single issue (ZOPN-7420). Moving the issue into a
  * project whose workflow hands off the column it lands on first confirms the
  * handoff, like a status change would; the write then enters that column.
  * Create and batch surfaces use the plain picker, where a move stays

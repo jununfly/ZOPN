@@ -6,7 +6,7 @@
 // It deliberately does NOT wrap the SDK in another HTTP client — it composes
 // *sdk.Client directly through the SDK interface so tests can drop in a fake.
 //
-// MVP scope (MUL-3720): toolkits are discovered dynamically. The
+// MVP scope (ZOPN-3720): toolkits are discovered dynamically. The
 // toolkit→auth-config mapping is resolved at request time from Composio's
 // /auth_configs endpoint (cached briefly), so a toolkit becomes connectable the
 // moment an auth config is enabled for it in the Composio dashboard — no env
@@ -224,7 +224,7 @@ type MCPSession struct {
 // exactly the fields the Settings UI renders plus a Connectable flag.
 //
 // Connectable means the project has an enabled auth config for the toolkit, so
-// BeginConnect would succeed. Since MUL-4009 ListToolkits only returns
+// BeginConnect would succeed. Since ZOPN-4009 ListToolkits only returns
 // connectable toolkits, so this is always true on the wire; the field is
 // retained for backward compatibility with older desktop clients that branch on
 // it (removing it would make them treat every entry as non-connectable).
@@ -626,7 +626,7 @@ func rowToConnection(row db.UserComposioConnection) Connection {
 // connect: those with an enabled auth config, a Composio-managed app, or a
 // credential each member enters themselves (API key, token, Basic), for which
 // ensureAuthConfig registers a config on first connect. The rest are filtered
-// out entirely (MUL-4009): a card the user can't act on is noise. It fetches
+// out entirely (ZOPN-4009): a card the user can't act on is noise. It fetches
 // all pages (capped by maxToolkitPages) so the UI gets the complete
 // connectable list in one call; the catalog is under two thousand entries,
 // well within a single JSON response. Every returned entry has Connectable ==

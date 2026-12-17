@@ -1,4 +1,4 @@
--- The workspace Default workflow becomes a real, editable row (MUL-7420).
+-- The workspace Default workflow becomes a real, editable row (ZOPN-7420).
 -- Projects without a workflow_id use it. Before the row exists, Default is
 -- the built-in statuses plus the custom statuses no other workflow lists;
 -- the row is created from that snapshot the first time workflows are read

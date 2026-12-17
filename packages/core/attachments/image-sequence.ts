@@ -1,6 +1,6 @@
 /**
  * Attachment sequence — the ordered list of attachments one surface exposes
- * to the preview viewer's prev / next navigation (MUL-5752, MUL-7642).
+ * to the preview viewer's prev / next navigation (ZOPN-5752, ZOPN-7642).
  *
  * `collectAttachmentSequence` takes the inclusion rule from the caller: web /
  * desktop page through every previewable kind (images, PDFs, video, Markdown,
@@ -101,7 +101,7 @@ function matchesAttachmentURL(
  * for the download click and another for the sequence):
  *
  *   1. id extracted from the stable `/api/attachments/<id>/download` shape
- *      that every post-MUL-3130 body persists. Survives a host swap and any
+ *      that every post-ZOPN-3130 body persists. Survives a host swap and any
  *      incidental query / fragment.
  *   2. full-URL equality against `url` / `download_url` / `markdown_url`, for
  *      legacy bodies and CDN markdown that never got the stable shape.
@@ -153,7 +153,7 @@ export function selectStandaloneAttachments(
 }
 
 /**
- * How a standalone attachment is laid out under its body (MUL-7649): images
+ * How a standalone attachment is laid out under its body (ZOPN-7649): images
  * at full size, everything else — HTML included — as file cards.
  */
 export type StandaloneAttachmentGroup = "image" | "file";
@@ -165,7 +165,7 @@ export function standaloneAttachmentGroup(
 }
 
 /**
- * The order a surface renders its standalone attachments in (MUL-7649):
+ * The order a surface renders its standalone attachments in (ZOPN-7649):
  * images first (each at full size), then everything else (a grid of file
  * cards). Stable within each group. The sequence builder walks standalone
  * attachments in this same order, so paging through the viewer follows the
@@ -383,12 +383,12 @@ export interface ImageSequenceItem {
   /**
    * The body references this as an image (`![]()` / `<img>`), so it renders
    * as one whatever `filename` says — for such a reference `filename` is the
-   * markdown caption, which is prose with no extension to read (MUL-7518).
+   * markdown caption, which is prose with no extension to read (ZOPN-7518).
    */
   imageByConstruction: boolean;
   /**
    * `id` of the block the item first appeared in, when the caller named its
-   * blocks — lets a viewer say where a file came from (MUL-7649).
+   * blocks — lets a viewer say where a file came from (ZOPN-7649).
    */
   blockId?: string;
 }

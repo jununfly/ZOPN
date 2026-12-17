@@ -2,7 +2,7 @@ import type { WorkspacePlanLimits } from "@zopn/core/types";
 import { TIME_RANGES, type TimeRange, type TimeRangeOption } from "./components/dashboard-shared";
 
 /**
- * Plan-limited dashboard ranges (MUL-9490).
+ * Plan-limited dashboard ranges (ZOPN-9490).
  *
  * `maxDays` is the enforced history limit, null for none. A range longer than
  * it is locked in the menu, and the page reads the longest range that fits.

@@ -58,7 +58,7 @@ vi.mock("../actions/use-issue-actions", () => ({
 }));
 
 function issue(id: string): Issue {
-  return { id, identifier: `MUL-${id}`, title: id, status: "todo", priority: "none", project_id: null } as Issue;
+  return { id, identifier: `ZOPN-${id}`, title: id, status: "todo", priority: "none", project_id: null } as Issue;
 }
 
 describe("BatchActionToolbar — batch context menu", () => {

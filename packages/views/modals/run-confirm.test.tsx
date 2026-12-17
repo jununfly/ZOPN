@@ -126,7 +126,7 @@ const single = {
 
 // Promoting a parked issue out of backlog starts the run on its own, so it
 // confirms through this same dialog — one behaviour for built-in `todo` and
-// every custom Todo-category status alike (MUL-6463).
+// every custom Todo-category status alike (ZOPN-6463).
 const promote = {
   issueIds: ["issue-1"],
   mode: "promote" as const,
@@ -137,7 +137,7 @@ const promote = {
 
 describe("RunConfirmModal", () => {
   it("is fully operable on the first frame — no preview request, no spinner", () => {
-    // The MUL-5010 core: opening the dialog fires nothing and blocks nothing.
+    // The ZOPN-5010 core: opening the dialog fires nothing and blocks nothing.
     const { container } = render(<RunConfirmModal onClose={vi.fn()} data={single} />);
     expect(screen.queryByTestId("spinner")).not.toBeInTheDocument();
     expect(confirmButton()).not.toBeDisabled();
@@ -232,7 +232,7 @@ describe("RunConfirmModal", () => {
     expect(mockToast.success).not.toHaveBeenCalled();
   });
 
-  // --- Send chord (MUL-5694) ------------------------------------------------
+  // --- Send chord (ZOPN-5694) ------------------------------------------------
   // The chord is bound on the dialog, not on a single control, so it confirms
   // wherever focus happens to be.
 
@@ -307,7 +307,7 @@ describe("RunConfirmModal", () => {
     expect(mockToast.success).not.toHaveBeenCalled();
   });
 
-  it("runs onApplied only after the write succeeds (MUL-8179)", async () => {
+  it("runs onApplied only after the write succeeds (ZOPN-8179)", async () => {
     const onApplied = vi.fn();
     mockBatch.mockRejectedValueOnce(new Error("boom"));
     render(

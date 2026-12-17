@@ -152,7 +152,7 @@ export function scrollToTimelineComment({
       // Look the anchor up again every frame. A commit between frames can
       // unmount or replace it (Virtuoso re-ranging rows while a realtime update
       // lands); a detached node measures as zero, which would scroll the
-      // timeline to the top and pass for a settled landing (MUL-9068).
+      // timeline to the top and pass for a settled landing (ZOPN-9068).
       const current = findAnchor();
       if (!current || current.dataset.virtualThreadMounted === "false") {
         if (++frames >= 30) { finish(); return; }

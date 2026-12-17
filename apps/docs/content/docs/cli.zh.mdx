@@ -102,28 +102,28 @@ zopn workspace member invite admin@example.com --role admin
 ```bash
 # 查看和搜索
 zopn issue list
-zopn issue get MUL-123
+zopn issue get ZOPN-123
 zopn issue search "登录失败"
 
 # 创建和修改
 zopn issue create --title "修复登录失败"
-zopn issue status MUL-123 in_progress
-zopn issue assign MUL-123 --to "Backend Agent"
+zopn issue status ZOPN-123 in_progress
+zopn issue assign ZOPN-123 --to "Backend Agent"
 
 # 评论和执行记录
-zopn issue comment list MUL-123
-zopn issue comment add MUL-123 --content "请先检查回归测试"
+zopn issue comment list ZOPN-123
+zopn issue comment add ZOPN-123 --content "请先检查回归测试"
 zopn issue comment update <comment-id> --expected-revision 2 --content "请检查回归测试和发布说明"
 zopn issue comment pin <comment-id>
 zopn issue comment unpin <comment-id>
-zopn issue runs MUL-123
+zopn issue runs ZOPN-123
 ```
 
 长描述或评论从 stdin 读取，避免处理换行和引号：
 
 ```bash
 zopn issue create --title "升级说明" --description-stdin < notes.md
-zopn issue comment add MUL-123 --content-stdin < review.md
+zopn issue comment add ZOPN-123 --content-stdin < review.md
 zopn issue comment update <comment-id> --expected-revision 2 --content-file revised-review.md
 ```
 
@@ -132,24 +132,24 @@ zopn issue comment update <comment-id> --expected-revision 2 --content-file revi
 查看某次运行的消息、停止运行或重试：
 
 ```bash
-zopn issue run-messages <task-id> --issue MUL-123
-zopn issue cancel-task <task-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123 --fresh
+zopn issue run-messages <task-id> --issue ZOPN-123
+zopn issue cancel-task <task-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123 --fresh
 ```
 
 把评论插话到仍在进行中的运行，而不是排队一个后续运行（仅限支持插话的运行；你的评论能启动哪个智能体，就能向它插话）：
 
 ```bash
-zopn issue comment add MUL-123 --content-file note.md --steer <task-id>
-zopn issue comment add MUL-123 --content-file note.md --steer-active
+zopn issue comment add ZOPN-123 --content-file note.md --steer <task-id>
+zopn issue comment add ZOPN-123 --content-file note.md --steer-active
 ```
 
 评论正文中单独的 `@名称` 是纯文本。CLI 会在 stderr 输出警告，但不会解析名称、修改评论或让命令失败。要提及智能体、成员或小队，请使用包含目标类型和 ID 的规范链接，例如 `[@名称](mention://agent/<id>)`。代码、链接、电子邮件地址以及包名或路径不在此诊断范围内。
 
 如果 `issue comment add` 超时或连接中断，评论可能已经保存。在智能体运行中，直接重新执行同一条命令是安全的：CLI 会根据运行、任务、父评论、内容和附件生成幂等键，服务器会返回已保存的评论，不会再发一条。在其他场景下，每次尝试都传同一个 `--idempotency-key <key>` 即可获得同样的保护。旧版服务器会忽略这个键。
 
-同一项目、同一父任务下已有标题相同（不区分大小写，忽略多余空格）且未关闭的任务时，`issue create` 会拒绝创建并给出那个任务。确实要再建一个，加 `--allow-duplicate`；要把一个任务标为另一个的重复，用 `zopn issue status MUL-124 cancelled --duplicate-of MUL-123`。
+同一项目、同一父任务下已有标题相同（不区分大小写，忽略多余空格）且未关闭的任务时，`issue create` 会拒绝创建并给出那个任务。确实要再建一个，加 `--allow-duplicate`；要把一个任务标为另一个的重复，用 `zopn issue status ZOPN-124 cancelled --duplicate-of ZOPN-123`。
 
 一个任务要依次提交多个 PR 时，用 `issue create --title "..." --pr-auto-complete off` 或 `issue update <id> --pr-auto-complete off`，让这个任务在 PR 合并后保持原状态。用 `--pr-auto-complete on` 恢复工作区规则，从下一次 PR 事件起生效。`issue pull-requests <id>` 会显示任务开关、工作区开关、目标状态和判断结果，没有关联 PR 时也会显示。支持该字段的服务端会在创建事务内保存开关；旧服务端会补调一次 PUT，失败时 CLI 会给出已创建的任务 ID 和重试用的 update 命令，请勿重复创建。
 
@@ -158,9 +158,9 @@ zopn issue comment add MUL-123 --content-file note.md --steer-active
 把相同修改应用到多条任务，也可用 `--ids-stdin` 从标准输入逐行读取任务编号或 UUID：
 
 ```bash
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA --dry-run
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA
-zopn issue batch update MUL-123 MUL-124 --property "Severity=High" --unset-property Reviewer
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA --dry-run
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA
+zopn issue batch update ZOPN-123 ZOPN-124 --property "Severity=High" --unset-property Reviewer
 ```
 
 `--add-label` 和 `--remove-label` 不影响其他标签；`--clear-labels` 会先清空标签，再执行添加。`--property` 设置属性，`--unset-property` 清空属性；多值属性会整体替换。也支持状态、负责人、项目、日期、父任务和阶段。加上 `--no-start` 可应用修改而不启动智能体运行。
@@ -172,8 +172,8 @@ zopn issue batch update MUL-123 MUL-124 --property "Severity=High" --unset-prope
 删除一条任务，或传入多个任务编号、完整 UUID 批量删除：
 
 ```bash
-zopn issue delete MUL-123
-zopn issue delete MUL-123 MUL-124 --yes --output json
+zopn issue delete ZOPN-123
+zopn issue delete ZOPN-123 ZOPN-124 --yes --output json
 ```
 
 删除无法撤销：评论和附件会被移除，进行中的运行会被取消，关联的自动化运行会被标记为失败，指向这些任务的重复标记会被清除；子任务会解除关联，但不会被删除。确认前会先解析所有 ID；遇到不存在或无权访问的任务时，命令会中止，不执行删除。
@@ -183,7 +183,7 @@ zopn issue delete MUL-123 MUL-124 --yes --output json
 `--dry-run` 会检查拟删除的任务和删除权限，不写入数据，也不要求确认：
 
 ```bash
-zopn issue delete MUL-123 MUL-124 --dry-run --output json
+zopn issue delete ZOPN-123 ZOPN-124 --dry-run --output json
 ```
 
 ### 时间线
@@ -191,9 +191,9 @@ zopn issue delete MUL-123 MUL-124 --dry-run --output json
 `issue get` 给出任务现在的状态；`issue timeline` 按时间顺序列出状态、优先级、负责人、标题、日期的改动和运行结果，并混排评论，用来回答"什么时候进入 in_review""卡在当前状态多久了"：
 
 ```bash
-zopn issue timeline MUL-123 --action status_changed
-zopn issue timeline MUL-123 --activity-only --output json
-zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
+zopn issue timeline ZOPN-123 --action status_changed
+zopn issue timeline ZOPN-123 --activity-only --output json
+zopn issue timeline ZOPN-123 --since 2026-08-19T00:00:00Z
 ```
 
 `--activity-only` 去掉评论，保留全部活动记录；`--action` 只返回指定的动作，可重复，并隐含 `--activity-only`。服务器读取的历史有上限，被截断时 stderr 会打印警告，这时不要据此推算停留时长。
@@ -203,8 +203,8 @@ zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
 评论多的任务，智能体逐条读取很费 token。先扫一遍线程，再展开需要的那一个：
 
 ```bash
-zopn issue comment list MUL-123 --roots-only --summary --output json --compact
-zopn issue comment list MUL-123 --thread <comment-id> --tail 5 --output json --compact
+zopn issue comment list ZOPN-123 --roots-only --summary --output json --compact
+zopn issue comment list ZOPN-123 --thread <comment-id> --tail 5 --output json --compact
 ```
 
 - `--roots-only` 只返回顶层评论，每条附带回复数和最近活动时间。
@@ -230,14 +230,14 @@ zopn issue list --updated-since 2026-11-05T10:00:00Z \
 
 ```bash
 zopn issue wakeup events
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --event comment.created --filter-actor-type member --filter-actor-id <user-id> \
   --instruction "对方回复后，按回复内容更新报价单"
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --kind every --every 1h --expires-in 72h \
   --instruction "检查供应商是否回信"
-zopn issue wakeup list MUL-123
-zopn issue wakeup runs MUL-123 <wakeup-id>
+zopn issue wakeup list ZOPN-123
+zopn issue wakeup runs ZOPN-123 <wakeup-id>
 ```
 
 在终端里以成员身份创建时需要 `--agent-id`；智能体在自己的运行中创建时默认唤醒它自己。
@@ -248,7 +248,7 @@ zopn issue wakeup runs MUL-123 <wakeup-id>
 
 ```bash
 zopn chat wakeup create --title "Review ready" \
-  --until-issue MUL-123 --state in_review --expires-in 48h \
+  --until-issue ZOPN-123 --state in_review --expires-in 48h \
   --instruction "Summarize the result in this conversation"
 zopn chat wakeup create --title "Check back in two hours" \
   --after 2h --instruction "Remind the user to review the result"
@@ -441,7 +441,7 @@ zopn autopilot trigger-update <autopilot-id> <trigger-id> --clear-event-filters
 
 ## ID 和输出格式
 
-任务使用 `MUL-123` 这样的 key 或完整 UUID，不接受 UUID 短前缀。
+任务使用 `ZOPN-123` 这样的 key 或完整 UUID，不接受 UUID 短前缀。
 
 其他资源的 `list` 命令通常显示可复制的短 ID，并支持 `--full-id` 输出完整 UUID。短 ID 不唯一时，CLI 会要求增加字符或改用完整 UUID。运行的短 ID 还需要通过 `--issue` 指明所属任务。
 

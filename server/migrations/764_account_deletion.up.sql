@@ -1,4 +1,4 @@
--- Self-service account deletion (MUL-10578).
+-- Self-service account deletion (ZOPN-10578).
 --
 -- A deleted account keeps its "user" row as a tombstone: the id stays so the
 -- issues, comments and docs it authored keep a valid author, while every

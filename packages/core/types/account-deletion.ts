@@ -1,4 +1,4 @@
-// Self-service account deletion (MUL-10578): GET /api/me/deletion/preflight,
+// Self-service account deletion (ZOPN-10578): GET /api/me/deletion/preflight,
 // POST /api/me/deletion/code, POST /api/me/deletion.
 
 export interface AccountDeletionWorkspace {

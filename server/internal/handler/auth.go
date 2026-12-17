@@ -99,7 +99,7 @@ type UserResponse struct {
 }
 
 // MaxProfileDescriptionLen caps the user-supplied profile_description body.
-// Picked at 2000 chars per MUL-2406: enough room for role / stack / a few
+// Picked at 2000 chars per ZOPN-2406: enough room for role / stack / a few
 // preferences, short enough that injecting it into every agent brief
 // doesn't move the needle on prompt cost.
 const MaxProfileDescriptionLen = 2000
@@ -217,7 +217,7 @@ func (h *Handler) issueJWT(user db.User) (string, error) {
 	// copies it forward, so it stays put while `exp` moves. The CSRF token is
 	// bound to it rather than to the token string, which is what lets the
 	// auth cookie be re-issued mid-session without invalidating CSRF tokens
-	// other tabs are already holding (MUL-7436).
+	// other tabs are already holding (ZOPN-7436).
 	sid, err := auth.NewSessionID()
 	if err != nil {
 		return "", err
@@ -882,7 +882,7 @@ func (h *Handler) GoogleLogin(w http.ResponseWriter, r *http.Request) {
 // that can be handed off to the CLI via the cli_callback redirect.
 //
 // Machine credentials (mat_ task tokens) are refused
-// here as well as at the router (MUL-8154), so a route refactor cannot turn
+// here as well as at the router (ZOPN-8154), so a route refactor cannot turn
 // a scoped agent credential into a long-lived session.
 func (h *Handler) IssueCliToken(w http.ResponseWriter, r *http.Request) {
 	if isMachineCredentialActor(r) {

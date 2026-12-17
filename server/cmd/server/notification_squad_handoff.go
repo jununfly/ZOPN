@@ -12,13 +12,13 @@ import (
 const maxSquadLineageHops = 8
 
 // isSquadHandoff reports whether a comment is one agent of a squad handing
-// work to another (MUL-10008): the leader dispatching with an @agent or @squad
+// work to another (ZOPN-10008): the leader dispatching with an @agent or @squad
 // mention, or a worker reporting back. A member's inbox drops these rows when
 // they mute inbox.SquadHandoffsPref.
 //
 // The squad is the one whose leader run the comment's run descends from, so a
 // squad called in with an @squad mention on an issue it is not assigned to
-// counts too (MUL-10054). Without such a run it is the squad the issue is
+// counts too (ZOPN-10054). Without such a run it is the squad the issue is
 // assigned to.
 //
 // A worker is a roster agent of the squad, or any agent whose run the squad's

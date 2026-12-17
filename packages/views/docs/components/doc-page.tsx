@@ -302,7 +302,7 @@ function DocEditor({ doc, restoreScroll }: { doc: Doc; restoreScroll: boolean })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solo, !!live]);
   // The body reaches the draft after a pause in typing: writing it on every
-  // keystroke serialized the whole doc and stored it each time (MUL-10424).
+  // keystroke serialized the whole doc and stored it each time (ZOPN-10424).
   // Whatever needs the draft whole first hands it over: a page closed or
   // reloaded inside that pause, and loading the latest copy after a conflict,
   // which would otherwise leave the editor holding text the draft never got.

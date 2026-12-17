@@ -144,7 +144,7 @@ func setup(t *testing.T) *harness {
 			if h.issueBody != "" {
 				io.WriteString(w, h.issueBody)
 			} else {
-				io.WriteString(w, `{"identifier":"MUL-7"}`)
+				io.WriteString(w, `{"identifier":"ZOPN-7"}`)
 			}
 		case r.URL.Path == "/api/issues/issue-1/comments" && r.Method == http.MethodPost:
 			var c map[string]any
@@ -414,7 +414,7 @@ func TestQuickCreateRunCreatesIssue(t *testing.T) {
 			t.Fatalf("issue %s = %v, want %v (%#v)", k, h.issue[k], v, h.issue)
 		}
 	}
-	if !strings.Contains(fmt.Sprint(h.complete["output"]), "MUL-7") {
+	if !strings.Contains(fmt.Sprint(h.complete["output"]), "ZOPN-7") {
 		t.Fatalf("result: %#v", h.complete)
 	}
 }

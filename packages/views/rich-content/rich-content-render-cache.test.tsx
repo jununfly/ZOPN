@@ -1,7 +1,7 @@
 /**
  * A comment remounts whenever it scrolls back into a virtualized timeline or
  * its issue reopens. Settled content is parsed once and its rendered tree
- * reused; streaming content is never cached (MUL-9538).
+ * reused; streaming content is never cached (ZOPN-9538).
  */
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";

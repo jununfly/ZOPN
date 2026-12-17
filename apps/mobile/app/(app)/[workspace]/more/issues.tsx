@@ -88,7 +88,7 @@ export default function IssuesPage() {
   );
 
   // Only the active-filter chips need the catalog — sections group on the
-  // category the server already resolved onto each issue. (MUL-6243)
+  // category the server already resolved onto each issue. (ZOPN-6243)
   const catalog = useIssueStatuses();
 
   // Scope pre-filter — mirrors web `issues-page.tsx:90-94`. Applied before

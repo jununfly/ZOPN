@@ -181,7 +181,7 @@ expect_exit 1
 [ ! -f "$work/out-unknown-ref/comparison.md" ] || fail "an aborted run left the previous summary in place"
 grep -q "comparison aborted\|error" "$comparison" || fail "the aborted run does not record why"
 
-# Core scenarios (MUL-9539) run against a real local API instead of synthetic
+# Core scenarios (ZOPN-9539) run against a real local API instead of synthetic
 # HTTP. Outside `make env-exec` there is none, and the script says so up front.
 SCENARIO=core-paths
 case=core-without-api-env

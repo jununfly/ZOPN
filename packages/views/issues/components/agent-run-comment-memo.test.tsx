@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AgentTask, TimelineEntry } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 
-// MUL-9426: the timeline rebuilds an agent reply's `commentProps` on every
+// ZOPN-9426: the timeline rebuilds an agent reply's `commentProps` on every
 // render. A sidebar toggle re-renders the visible rows each animation frame,
 // and every agent reply on screen used to re-render with them.
 
@@ -38,7 +38,7 @@ vi.mock("../../navigation", () => ({
   }),
 }));
 
-// The composer asks whether the viewer is a guest (MUL-9420); these tests
+// The composer asks whether the viewer is a guest (ZOPN-9420); these tests
 // render as a member without an auth store.
 vi.mock("@zopn/core/permissions", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@zopn/core/permissions")>()),

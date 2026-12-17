@@ -4,7 +4,7 @@ import { isDeletedComment } from "@zopn/core/issues/comment-deletion";
 
 /**
  * Comments that arrived while the reader was away from the latest entry
- * (MUL-8951), oldest first, so "Jump to latest" can say how many landed and
+ * (ZOPN-8951), oldest first, so "Jump to latest" can say how many landed and
  * take the reader to the first of them.
  *
  * The comments present once the timeline has loaded are the baseline; only

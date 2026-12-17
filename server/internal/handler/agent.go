@@ -59,7 +59,7 @@ type AgentResponse struct {
 	WorkspaceID string `json:"workspace_id"`
 	// RuntimeID is the empty string when the agent is unbound — it kept its
 	// configuration and history when its runtime was deleted, and needs a new
-	// runtime before it can run again (MUL-5559). The wire type stays a string
+	// runtime before it can run again (ZOPN-5559). The wire type stays a string
 	// so installed clients keep parsing; RuntimeBound is the explicit signal.
 	RuntimeID string `json:"runtime_id"`
 	// RuntimeBound is false exactly when the agent has no runtime. UI should
@@ -81,7 +81,7 @@ type AgentResponse struct {
 	// ConversationStarters are optional, agent-specific first-turn suggestions. An
 	// empty list tells clients to render their localized fallback prompts.
 	ConversationStarters []AgentConversationStarter `json:"conversation_starters"`
-	// SystemKey identifies a product-defined agent (e.g. "mika"). Empty for
+	// SystemKey identifies a product-defined agent (e.g. "zaku"). Empty for
 	// every user- or template-created agent. The UI keys "this is maintained
 	// by Zopn" off this rather than off the display name, which owners may
 	// change.
@@ -100,7 +100,7 @@ type AgentResponse struct {
 	// the UI can show "N variables configured" without dragging secrets
 	// across the API surface. Reading values requires the dedicated, audited
 	// `GET /api/agents/{id}/env` endpoint; writing requires `PUT` to the
-	// same path. agent-actor tokens are denied there. See MUL-2600.
+	// same path. agent-actor tokens are denied there. See ZOPN-2600.
 	HasCustomEnv      bool `json:"has_custom_env"`
 	CustomEnvKeyCount int  `json:"custom_env_key_count"`
 	McpConfigRedacted bool `json:"mcp_config_redacted"`
@@ -108,7 +108,7 @@ type AgentResponse struct {
 	// replaced by "****" for this caller (same gate as mcp_config).
 	CustomArgsRedacted bool   `json:"custom_args_redacted,omitempty"`
 	Visibility         string `json:"visibility"`
-	// PermissionMode is the invocation-permission mode (MUL-3963):
+	// PermissionMode is the invocation-permission mode (ZOPN-3963):
 	// "private" (owner only) or "public_to" (allow-list in InvocationTargets).
 	// Replaces Visibility as the authorization source; Visibility is kept as a
 	// derived legacy field so old clients never see a permission widening.
@@ -122,7 +122,7 @@ type AgentResponse struct {
 	Model              string                     `json:"model"`
 	// ThinkingLevel is the runtime-native reasoning/effort token persisted
 	// for this agent (empty = use runtime default). The picker is per-runtime
-	// per-model; the API never normalizes across providers. See MUL-2339.
+	// per-model; the API never normalizes across providers. See ZOPN-2339.
 	ThinkingLevel string `json:"thinking_level"`
 	// ServiceTier is the runtime-native Codex execution tier persisted for
 	// this agent (empty = inherit local Codex configuration).
@@ -130,7 +130,7 @@ type AgentResponse struct {
 	// ComposioToolkitAllowlist is the subset of Composio toolkit slugs this
 	// agent is allowed to mount as MCP at task dispatch — for ANY run that
 	// passes the agent's invocation permission, using the agent OWNER's
-	// Composio connection (MUL-3963; no longer gated on originator == owner).
+	// Composio connection (ZOPN-3963; no longer gated on originator == owner).
 	// NULL or empty = no overlay. Like mcp_config, this is
 	// owner-only data: the slugs themselves are not secret, but the
 	// "this is what {agent owner} is willing to surface" view is — surfacing
@@ -351,7 +351,7 @@ type ConnectedAppData = runtimeapps.ConnectedApp
 const taskIssueStatusCap = 30
 
 // TaskIssueStatusData is one active CUSTOM workspace status on the claim wire
-// (MUL-6460). Only the fields an agent needs to choose and write the status
+// (ZOPN-6460). Only the fields an agent needs to choose and write the status
 // travel: key is the CLI argument, name is what users call it in instructions,
 // category uses the legacy wire enum for installed daemons (presentation only,
 // not inherited platform behavior), and description is the
@@ -367,7 +367,7 @@ type TaskIssueStatusData struct {
 }
 
 // TaskProjectWorkflowData is the workflow of the project a task's issue
-// belongs to (MUL-7420), sent only when that workflow says more than the
+// belongs to (ZOPN-7420), sent only when that workflow says more than the
 // runtime's status rules: a named workflow, or a Default that hands off.
 // Brief is the server-rendered text (issueworkflow.Brief); the daemon puts it
 // in the per-turn prompt, never in the cached runtime brief.
@@ -401,7 +401,7 @@ type TaskCancellationActor struct {
 
 type AgentTaskResponse struct {
 	// Restricted marks a run on an issue in a private project the caller
-	// cannot see (MUL-8472): only identity, status, timing and usage remain.
+	// cannot see (ZOPN-8472): only identity, status, timing and usage remain.
 	Restricted bool `json:"restricted,omitempty"`
 
 	StartClaimSupported      bool                   `json:"start_claim_supported,omitempty"`
@@ -434,7 +434,7 @@ type AgentTaskResponse struct {
 	// regardless of issue / chat / autopilot / quick-create — sees the same
 	// shared context. Empty when the workspace owner hasn't set it.
 	WorkspaceContext string `json:"workspace_context,omitempty"`
-	// IssueStatuses is the workspace's ACTIVE CUSTOM status catalog (MUL-6460),
+	// IssueStatuses is the workspace's ACTIVE CUSTOM status catalog (ZOPN-6460),
 	// injected into the agent brief so agents can see and use statuses beyond
 	// the seven built-ins. Built-ins are omitted: their keys, names, and
 	// semantics are locked (is_system rows cannot be renamed or archived), so
@@ -448,7 +448,7 @@ type AgentTaskResponse struct {
 	// presenting a truncated catalog as the whole one.
 	IssueStatusesOmitted int `json:"issue_statuses_omitted,omitempty"`
 	// ProjectWorkflow is the issue's project workflow, when it has one other
-	// than the Default (MUL-7420). Absent keeps the brief unchanged.
+	// than the Default (ZOPN-7420). Absent keeps the brief unchanged.
 	ProjectWorkflow    *TaskProjectWorkflowData `json:"project_workflow,omitempty"`
 	ThreadName         string                   `json:"thread_name,omitempty"` // semantic title for provider-native session/thread history
 	Status             string                   `json:"status"`
@@ -465,7 +465,7 @@ type AgentTaskResponse struct {
 	MaxAttempts        int32                    `json:"max_attempts"`
 	ParentTaskID       *string                  `json:"parent_task_id,omitempty"`
 	IsLeaderTask       bool                     `json:"is_leader_task,omitempty"`
-	LeaderRoleResolved bool                     `json:"leader_role_resolved,omitempty"` // claim-only capability, always true here: IsLeaderTask/SquadID authoritatively answer "is this a leader run", so the daemon must not infer the role from briefing text. Servers predating it make no such promise — before #4951 they sent no is_leader_task at all, after it they sent the flag without guaranteeing a briefing — so a daemon seeing no capability keeps the legacy inference. Never rendered into a prompt; see daemon.taskIsSquadLeader (MUL-5811). Mirror field: internal/daemon/types.go, same JSON name
+	LeaderRoleResolved bool                     `json:"leader_role_resolved,omitempty"` // claim-only capability, always true here: IsLeaderTask/SquadID authoritatively answer "is this a leader run", so the daemon must not infer the role from briefing text. Servers predating it make no such promise — before #4951 they sent no is_leader_task at all, after it they sent the flag without guaranteeing a briefing — so a daemon seeing no capability keeps the legacy inference. Never rendered into a prompt; see daemon.taskIsSquadLeader (ZOPN-5811). Mirror field: internal/daemon/types.go, same JSON name
 	DocsEnabled        bool                     `json:"docs_enabled,omitempty"`         // always true: this server serves Docs. The daemon writes the `zopn doc` and mention://doc lines into the agent brief only when true, so agents of an older server that gated Docs are not pointed at an API that answers 403. Mirror field: internal/daemon/types.go, same JSON name
 	Agent              *TaskAgentData           `json:"agent,omitempty"`
 	ConnectedApps      []ConnectedAppData       `json:"connected_apps,omitempty"` // daemon-claim only: per-run app capabilities mounted through runtime MCP overlays
@@ -484,11 +484,11 @@ type AgentTaskResponse struct {
 	// providers.
 	ModelOverride string `json:"model_override,omitempty"`
 	// PriorSessionResumeUnavailable is set when a more recent Codex session was
-	// withheld because its rollout was missing (MUL-5305); PriorSessionID (if
+	// withheld because its rollout was missing (ZOPN-5305); PriorSessionID (if
 	// any) is then an older fallback, and the daemon surfaces the continuity gap
 	// in the brief even when that older session resumes cleanly. It is also set
 	// when an automatic retry continues in its parent's workdir under a fresh
-	// session (MUL-7034). omitempty keeps it off the wire for the common
+	// session (ZOPN-7034). omitempty keeps it off the wire for the common
 	// (no-gap) case and for old daemons.
 	PriorSessionResumeUnavailable bool   `json:"prior_session_resume_unavailable,omitempty"`
 	WorkDir                       string `json:"work_dir,omitempty"` // local working directory pinned for this task; populated once the daemon reports it
@@ -517,8 +517,8 @@ type AgentTaskResponse struct {
 	// partial work, and that is when the pointer matters most.
 	BranchName            string                 `json:"branch_name,omitempty"`
 	TriggerCommentID      *string                `json:"trigger_comment_id,omitempty"`    // comment that triggered this task
-	CoalescedCommentIDs   []string               `json:"coalesced_comment_ids,omitempty"` // MUL-4195: earlier comments folded into this run when it had not yet started, so a single run still covers every deliberate comment; trigger_comment_id is the newest. Surfaced so the UI can show which comments a run covered. omitempty so old clients ignore it
-	CoalescedComments     []CoalescedCommentData `json:"coalesced_comments,omitempty"`    // MUL-4195: full detail (thread_id/author/created_at/content) of the folded comments, so the daemon prompt can address each without assuming they share the triggering thread. omitempty so old clients ignore it
+	CoalescedCommentIDs   []string               `json:"coalesced_comment_ids,omitempty"` // ZOPN-4195: earlier comments folded into this run when it had not yet started, so a single run still covers every deliberate comment; trigger_comment_id is the newest. Surfaced so the UI can show which comments a run covered. omitempty so old clients ignore it
+	CoalescedComments     []CoalescedCommentData `json:"coalesced_comments,omitempty"`    // ZOPN-4195: full detail (thread_id/author/created_at/content) of the folded comments, so the daemon prompt can address each without assuming they share the triggering thread. omitempty so old clients ignore it
 	DeliveredCommentIDs   []string               `json:"delivered_comment_ids"`           // always present: [] is an authoritative empty receipt, while field absence identifies responses from legacy servers
 	SupplementCapability  string                 `json:"supplement_capability,omitempty"`
 	SupplementCommentIDs  []string               `json:"supplement_comment_ids,omitempty"`
@@ -533,7 +533,7 @@ type AgentTaskResponse struct {
 
 	ProcessCleanupCapability string `json:"process_cleanup_capability,omitempty"`
 
-	// MUL-8218: set only when the trigger comment was edited AFTER the run
+	// ZOPN-8218: set only when the trigger comment was edited AFTER the run
 	// whose session this claim resumes had started, so that session's history
 	// may still hold an earlier version of the text. EditedAt is RFC3339;
 	// Revision is the comment's current revision. omitempty so old daemons
@@ -547,7 +547,7 @@ type AgentTaskResponse struct {
 	// prior run, and an old server that never sends these fields all produce
 	// the same zero. Only the first of those answers "has anything else been
 	// said on this issue", so only the first may waive the workflow's comment
-	// scan. Absent on old servers, which is the safe reading (MUL-6984).
+	// scan. Absent on old servers, which is the safe reading (ZOPN-6984).
 	NewCommentsDeltaKnown bool `json:"new_comments_delta_known,omitempty"`
 	// IssueStateDeltaKnown is the same contract as NewCommentsDeltaKnown, for
 	// the ISSUE record rather than its comments: the server compared this
@@ -557,7 +557,7 @@ type AgentTaskResponse struct {
 	// start, no prior snapshot, a read error, a shape-version mismatch, or an
 	// old server — and a daemon must then keep telling the agent to read the
 	// issue. An empty IssueChangedFields is only "unchanged" alongside this
-	// flag; on its own it is indistinguishable from "nobody looked" (MUL-7344).
+	// flag; on its own it is indistinguishable from "nobody looked" (ZOPN-7344).
 	IssueStateDeltaKnown     bool                 `json:"issue_state_delta_known,omitempty"`
 	IssueChangedFields       []string             `json:"issue_changed_fields,omitempty"`        // subset of title,description in that order; empty alongside IssueStateDeltaKnown means unchanged. Fields outside that set (status, assignee, priority, labels, parent, due date, stage, project, metadata) are NOT compared and must never be reported as checked. Status and assignee are out because IssueStatus / IssueAssigneeType / IssueAssigneeID ship their current values on every claim, so no comparison is needed to learn them; priority is out because it does not change what the agent does
 	IssueStatus              string               `json:"issue_status,omitempty"`                // the issue's status key at claim time. Sent whether or not the delta is known: the agent needs it to decide workflow step 3 ("already in progress?") without a read
@@ -581,7 +581,7 @@ type AgentTaskResponse struct {
 	AutopilotDescription     string               `json:"autopilot_description,omitempty"`       // autopilot description used as task prompt
 	AutopilotSource          string               `json:"autopilot_source,omitempty"`            // manual, schedule, webhook, or api
 	AutopilotTriggerPayload  json.RawMessage      `json:"autopilot_trigger_payload,omitempty"`   // optional trigger payload for webhook/api runs
-	DocID                    string               `json:"doc_id,omitempty"`                      // doc discussion runs (MUL-9933): the doc
+	DocID                    string               `json:"doc_id,omitempty"`                      // doc discussion runs (ZOPN-9933): the doc
 	DocThreadID              string               `json:"doc_thread_id,omitempty"`               // the discussion's first comment
 	DocCommentID             string               `json:"doc_comment_id,omitempty"`              // the comment that triggered the run
 	DocTitle                 string               `json:"doc_title,omitempty"`                   // claim only: the doc's title
@@ -600,7 +600,7 @@ type AgentTaskResponse struct {
 	SquadID                  string               `json:"squad_id,omitempty"`                // for quick-create tasks where the picker was a squad; Agent is still the resolved leader
 	SquadName                string               `json:"squad_name,omitempty"`              // display name for the picker squad
 	ParentIssueID            string               `json:"parent_issue_id,omitempty"`         // for quick-create tasks opened from "Add sub issue" — UUID of the parent issue the new issue should be filed under
-	ParentIssueIdentifier    string               `json:"parent_issue_identifier,omitempty"` // human-readable identifier (e.g. MUL-123) of the quick-create parent issue, resolved on claim for prompt context
+	ParentIssueIdentifier    string               `json:"parent_issue_identifier,omitempty"` // human-readable identifier (e.g. ZOPN-123) of the quick-create parent issue, resolved on claim for prompt context
 	// ParentIssue is the parent of the issue this run works on, for issue-bound
 	// runs on a sub-issue. Unrelated to ParentIssueID above, which is where a
 	// quick-create run must file the issue it is about to create. Omitted when
@@ -620,14 +620,14 @@ type AgentTaskResponse struct {
 	// names, they are not necessarily the direct trigger author; that actor is
 	// represented by trigger_author_* for comment runs. Empty when no
 	// originator exists. The daemon renders this per-turn as ## On Behalf Of;
-	// credentials remain scoped to the runtime owner. See MUL-2645, GH-8674.
+	// credentials remain scoped to the runtime owner. See ZOPN-2645, GH-8674.
 	InitiatorType  string `json:"initiator_type,omitempty"`  // "member" when an originator exists
 	InitiatorID    string `json:"initiator_id,omitempty"`    // originator user UUID
 	InitiatorName  string `json:"initiator_name,omitempty"`  // originator display name
 	InitiatorEmail string `json:"initiator_email,omitempty"` // originator email
 	Kind           string `json:"kind"`                      // source discriminator: "comment" | "autopilot" | "chat" | "quick_create" | "doc_comment" | "direct" — quick-create remains stable after its result issue is linked
 	// Attribution is the resolved accountable-human provenance for this run
-	// (MUL-4302 §9): the source label + precise flag, the initiator (accountable)
+	// (ZOPN-4302 §9): the source label + precise flag, the initiator (accountable)
 	// and originator refs, the evidence pointer, and lineage. Always present (the
 	// pure taskToResponse builds the labels + raw ids); initiator/originator names
 	// are hydrated from the global user table only on user-facing surfaces.
@@ -650,7 +650,7 @@ type AgentTaskResponse struct {
 	// agent process cannot use it to read another agent's secrets via the
 	// env-management endpoint. Claim fails closed when the runtime has no
 	// owning user; the daemon must not fall back to its own credential. See
-	// MUL-3292.
+	// ZOPN-3292.
 	AuthToken string `json:"auth_token,omitempty"`
 
 	// ChatFeishuSource is the Feishu ids of the message this task answers,
@@ -659,7 +659,7 @@ type AgentTaskResponse struct {
 }
 
 // TaskAttribution is the wire shape of a run's accountable-human provenance
-// (MUL-4302 §9). Source/Precise/Evidence/lineage come straight from the row (pure);
+// (ZOPN-4302 §9). Source/Precise/Evidence/lineage come straight from the row (pure);
 // Initiator/Originator carry the raw user id always and the display name/email/avatar
 // only after hydration on a user-facing surface.
 type TaskAttribution struct {
@@ -807,7 +807,7 @@ type ChatAttachmentMeta struct {
 }
 
 // CoalescedCommentData carries the full detail of a comment that was folded
-// into a not-yet-started run (MUL-4195) so the daemon can embed it directly in
+// into a not-yet-started run (ZOPN-4195) so the daemon can embed it directly in
 // the prompt. The earlier merge path only shipped comment IDs plus a
 // "they are in the triggering thread" hint, which is WRONG when the folded
 // comments span multiple threads (an issue's assignee can be triggered from
@@ -823,7 +823,7 @@ type CoalescedCommentData struct {
 	AuthorName string `json:"author_name,omitempty"`
 	Content    string `json:"content"`
 	CreatedAt  string `json:"created_at,omitempty"`
-	// MUL-8218: set when this comment was edited after the run whose session
+	// ZOPN-8218: set when this comment was edited after the run whose session
 	// this claim resumes had started (see triggerCommentEditedSince). omitempty
 	// so old daemons ignore both.
 	EditedAt string `json:"edited_at,omitempty"`
@@ -998,7 +998,7 @@ func taskToResponse(t db.AgentTaskQueue, workspaceID string) AgentTaskResponse {
 		DocCommentID:   uuidToString(t.DocCommentID),
 		Kind:           computeTaskKind(t),
 		// Attribution labels + evidence + lineage + raw user ids (pure). Names are
-		// hydrated separately on user-facing surfaces (MUL-4302 §9).
+		// hydrated separately on user-facing surfaces (ZOPN-4302 §9).
 		Attribution: taskAttributionBase(t),
 	}
 }
@@ -1213,7 +1213,7 @@ func (h *Handler) loadAgentRuntimeAvailability(ctx context.Context, agents []db.
 	// Read directly rather than through RuntimeLookup: this resolves rows for a
 	// list of agents instead of resolving a runtime a caller asked for, so it
 	// has no honest source label on zopn_agent_runtime_lookup_total yet. See
-	// the exception noted on service.RuntimeLookup (MUL-6884).
+	// the exception noted on service.RuntimeLookup (ZOPN-6884).
 	runtimes, err := h.Queries.GetAgentRuntimes(ctx, runtimeIDs)
 	if err != nil {
 		return nil, err
@@ -1303,7 +1303,7 @@ func (h *Handler) ListAgents(w http.ResponseWriter, r *http.Request) {
 	// mcp_config still uses the workspace-level always-redact setting and
 	// the per-row owner/admin gate — secrets in MCP server configs follow
 	// the same exposure rules as custom_env used to. custom_env itself is
-	// never serialized on agent resources anymore (MUL-2600); see the
+	// never serialized on agent resources anymore (ZOPN-2600); see the
 	// AgentResponse comment.
 	ws, err := h.Queries.GetWorkspace(r.Context(), parseUUID(workspaceID))
 	if err != nil {
@@ -1347,7 +1347,7 @@ func (h *Handler) ListAgents(w http.ResponseWriter, r *http.Request) {
 		// PAT would normally satisfy the owner/admin role gate. Otherwise an
 		// agent running under an owner's daemon could read other agents'
 		// MCP configs (which routinely embed third-party API tokens) — the
-		// same lateral-movement vector MUL-2600 closed for custom_env.
+		// same lateral-movement vector ZOPN-2600 closed for custom_env.
 		if actsAsAgent(r, actorType) || alwaysRedact || !canViewAgentSecrets(a, userID, member.Role) {
 			redactMcpConfig(&resp)
 		}
@@ -1357,7 +1357,7 @@ func (h *Handler) ListAgents(w http.ResponseWriter, r *http.Request) {
 		// confuses non-owners who cannot actually edit it. Workspace
 		// owner/admin do NOT bypass this gate (unlike mcp_config): the overlay
 		// uses the OWNER's connection and follows invocation permission
-		// (MUL-3963), so surfacing the slugs to admins gives them nothing
+		// (ZOPN-3963), so surfacing the slugs to admins gives them nothing
 		// actionable. Agent actors are also redacted (same A2A
 		// lateral-movement reasoning as mcp_config).
 		if !h.composioMCPAppsEnabled(r.Context()) {
@@ -1414,7 +1414,7 @@ func (h *Handler) GetAgent(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// mcp_config redaction (custom_env was removed from this response shape
-	// in MUL-2600; secrets are now fetched via GET /api/agents/{id}/env).
+	// in ZOPN-2600; secrets are now fetched via GET /api/agents/{id}/env).
 	if err := h.redactAgentSecretsForViewer(r, agent, actorType, userID, &resp); err != nil {
 		slog.Warn("GetWorkspace failed for redact check", "workspace_id", uuidToString(agent.WorkspaceID), "error", err)
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal error"})
@@ -1478,7 +1478,7 @@ type CreateAgentRequest struct {
 	McpConfig            json.RawMessage            `json:"mcp_config"`
 	Visibility           string                     `json:"visibility"`
 	// PermissionMode + InvocationTargets are the new invocation-permission
-	// inputs (MUL-3963). When permission_mode is present it is authoritative
+	// inputs (ZOPN-3963). When permission_mode is present it is authoritative
 	// and Visibility is ignored; when absent, legacy Visibility is mapped
 	// (private -> private, workspace -> public_to+workspace target). On create
 	// only the caller can be the owner, so targets are accepted unconditionally.
@@ -1488,7 +1488,7 @@ type CreateAgentRequest struct {
 	Model              string                     `json:"model"`
 	ThinkingLevel      string                     `json:"thinking_level"`
 	ServiceTier        string                     `json:"service_tier"`
-	// ComposioToolkitAllowlist seeds the per-task overlay gate (MUL-3869). On
+	// ComposioToolkitAllowlist seeds the per-task overlay gate (ZOPN-3869). On
 	// create only the calling user can be the owner, so we accept the field
 	// unconditionally here; the cross-owner permission gate lives on PUT.
 	// Nil = leave column NULL (no overlay). Empty slice = explicit `{}` (no
@@ -1600,7 +1600,7 @@ func (h *Handler) CreateAgent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Resolve invocation permission (MUL-3963). permission_mode is
+	// Resolve invocation permission (ZOPN-3963). permission_mode is
 	// authoritative when present; otherwise the legacy visibility value is
 	// mapped. On create the caller is always the owner, so targets are
 	// accepted unconditionally.
@@ -1652,7 +1652,7 @@ func (h *Handler) CreateAgent(w http.ResponseWriter, r *http.Request) {
 	// thinking_level validation: fixed-enum providers reject unknown literals;
 	// dynamic-catalog providers (Codex/OpenCode) reject malformed tokens here.
 	// Pi has a fixed token universe and a daemon-discovered per-model subset.
-	// Per-model gaps are enforced by the daemon at execution time (MUL-2339):
+	// Per-model gaps are enforced by the daemon at execution time (ZOPN-2339):
 	// combination-invalid values are logged and omitted from the invocation.
 	if !agent.IsKnownThinkingValue(runtime.Provider, req.ThinkingLevel) {
 		writeError(w, http.StatusBadRequest, thinkingLevelRejection(runtime.Provider, req.ThinkingLevel))
@@ -1674,7 +1674,7 @@ func (h *Handler) CreateAgent(w http.ResponseWriter, r *http.Request) {
 	// An effort with no pinned model is not storable for runtimes that resolve
 	// their own default model out of sight — it would save cleanly, show as set,
 	// and then run at a different level. Reject it here instead of letting the
-	// daemon drop it silently at launch (MUL-7412).
+	// daemon drop it silently at launch (ZOPN-7412).
 	if agent.ThinkingLevelRejectedWithoutModel(runtime.Provider) &&
 		req.ThinkingLevel != "" && strings.TrimSpace(req.Model) == "" {
 		writeError(w, http.StatusBadRequest, thinkingNeedsExplicitModelRejection(runtime.Provider))
@@ -1916,12 +1916,12 @@ type UpdateAgentRequest struct {
 	// caller never believes they rotated a secret when the value is
 	// actually unchanged, and so a client that round-tripped a
 	// previously-returned masked map cannot silently overwrite real
-	// secret values with literal `****`. See MUL-2600.
+	// secret values with literal `****`. See ZOPN-2600.
 	CustomArgs *[]string        `json:"custom_args"`
 	McpConfig  *json.RawMessage `json:"mcp_config"`
 	Visibility *string          `json:"visibility"`
 	// PermissionMode + InvocationTargets are the invocation-permission inputs
-	// (MUL-3963). Owner-only writes (like composio_toolkit_allowlist): a
+	// (ZOPN-3963). Owner-only writes (like composio_toolkit_allowlist): a
 	// non-owner admin passing them is silently ignored, because the invoke
 	// gate is owner/allow-list based and an admin-authored allow-list would
 	// confuse the owner about who can run their agent. permission_mode is
@@ -1931,7 +1931,7 @@ type UpdateAgentRequest struct {
 	Status             *string                     `json:"status"`
 	MaxConcurrentTasks *int32                      `json:"max_concurrent_tasks"`
 	Model              *string                     `json:"model"`
-	// ThinkingLevel is treated as a tri-state per-MUL-2339:
+	// ThinkingLevel is treated as a tri-state per-ZOPN-2339:
 	//   - field omitted → no change (leave existing value alone)
 	//   - field present with "" → explicit clear (use runtime default)
 	//   - field present with non-empty value → set (validated server-side)
@@ -1949,7 +1949,7 @@ type UpdateAgentRequest struct {
 	//   - field present with non-empty → store deduped lowercase slugs
 	// The decode-time raw fields map disambiguates "omitted" from "explicit
 	// null" (a *[]string can't, because a nil pointer is the same wire
-	// representation as both). MUL-3869.
+	// representation as both). ZOPN-3869.
 	ComposioToolkitAllowlist *[]string `json:"composio_toolkit_allowlist"`
 	// ToolDetailsVisibility is "everyone" or "restricted". Only a person may
 	// change it: it decides who reads the agent's tool calls, so neither the
@@ -1962,7 +1962,7 @@ type UpdateAgentRequest struct {
 // `mcp_config`) on read responses, regardless of the caller's role.
 //
 // The legacy JSON key is still `always_redact_env` for backwards-
-// compatibility with workspaces that flipped the setting before MUL-2600
+// compatibility with workspaces that flipped the setting before ZOPN-2600
 // shipped. The setting no longer affects `custom_env` because that field
 // is never serialized on agent resources anymore — secrets there are
 // fetched exclusively through `GET /api/agents/{id}/env` with audit
@@ -1984,7 +1984,7 @@ func workspaceAlwaysRedactSecrets(settings []byte) bool {
 // see the agent's secret-bearing fields (currently `mcp_config`). Only
 // the agent owner or workspace owner/admin qualify; for everyone else
 // the response is redacted. `custom_env` is no longer part of an agent
-// resource response (see MUL-2600), so this predicate is shared only by
+// resource response (see ZOPN-2600), so this predicate is shared only by
 // the remaining mcp_config redaction path.
 func canViewAgentSecrets(agent db.Agent, userID string, memberRole string) bool {
 	if roleAllowed(memberRole, "owner", "admin") {
@@ -2110,7 +2110,7 @@ func normaliseComposioToolkitAllowlist(in []string) []string {
 // (create/update/archive/restore) must apply the same rule, otherwise
 // an agent with a host owner/admin token can do an unrelated mutation
 // (e.g. flip max_concurrent_tasks) on a target agent and harvest the
-// target's mcp_config from the mutation response. MUL-2600.
+// target's mcp_config from the mutation response. ZOPN-2600.
 //
 // composio_toolkit_allowlist is redacted under the same logic: an agent
 // runs with its host owner's PAT, so a mutation against a sibling agent
@@ -2390,7 +2390,7 @@ func (h *Handler) UpdateAgent(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	// Invocation permission (MUL-3963). OWNER-ONLY write: access is the one
+	// Invocation permission (ZOPN-3963). OWNER-ONLY write: access is the one
 	// agent property a workspace admin may NOT change (only the owner decides
 	// who can run their agent — the overlay uses the owner's own Composio
 	// connection, so admin-authored access would be confusing and unsafe).
@@ -2470,7 +2470,7 @@ func (h *Handler) UpdateAgent(w http.ResponseWriter, r *http.Request) {
 		params.Model = pgtype.Text{String: "", Valid: true}
 	}
 
-	// thinking_level handling (MUL-2339). Tri-state semantics:
+	// thinking_level handling (ZOPN-2339). Tri-state semantics:
 	//   - field omitted  → leave column alone (COALESCE narg), but if a
 	//     runtime change in this same request would make the *existing*
 	//     value invalid for the new provider's fixed enum or token syntax,
@@ -2546,7 +2546,7 @@ func (h *Handler) UpdateAgent(w http.ResponseWriter, r *http.Request) {
 	// actually lands on: a cleared model with a carried-over effort, or a new
 	// effort on an agent that never had a model, are both the invalid pair. The
 	// caller can always recover by pinning a model or clearing the level, so
-	// this cannot lock an agent out of editing (MUL-7412).
+	// this cannot lock an agent out of editing (ZOPN-7412).
 	if effectiveThinking := effectiveThinkingLevel(params, existing, shouldClearThinkingLevel); effectiveThinking != "" &&
 		strings.TrimSpace(effectiveModelValue(params, existing)) == "" {
 		provider := targetProvider
@@ -2604,13 +2604,13 @@ func (h *Handler) UpdateAgent(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// composio_toolkit_allowlist handling (MUL-3869). Tri-state semantics
+	// composio_toolkit_allowlist handling (ZOPN-3869). Tri-state semantics
 	// mirror thinking_level (see above): omitted → no change, null →
 	// ClearAgentComposioToolkitAllowlist, slice → wholesale replace.
 	//
 	// Owner-only WRITE. The caller is already past canManageAgent, which lets
 	// workspace owner/admins through alongside the agent owner — but the
-	// Composio overlay uses the agent OWNER's connection (MUL-3963), so an
+	// Composio overlay uses the agent OWNER's connection (ZOPN-3963), so an
 	// admin editing someone else's allowlist would silently reshape what the
 	// OWNER exposes through their own connected apps, confusing the owner
 	// about what their agent surfaces. Keep it owner-only.
@@ -2800,7 +2800,7 @@ func (h *Handler) UpdateAgent(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Invocation targets (MUL-3963): replace wholesale when the owner touched
+	// Invocation targets (ZOPN-3963): replace wholesale when the owner touched
 	// permission. Done after the row update so a permission_mode flip and its
 	// targets land together.
 	if replacePermissionTargets {
@@ -2923,7 +2923,7 @@ func effectiveThinkingLevel(params db.UpdateAgentParams, existing db.Agent, clea
 // thinking_level. Two different failures used to share one sentence: a token
 // the runtime's catalog doesn't list, and a runtime with no reasoning control
 // at all. The second one made "high" look like a spelling mistake and sent
-// users hunting for a value that does not exist for that runtime (MUL-5770),
+// users hunting for a value that does not exist for that runtime (ZOPN-5770),
 // so it now names the capability gap instead.
 func thinkingLevelRejection(provider, value string) string {
 	if !agent.ThinkingControlSupported(provider) {
@@ -3085,10 +3085,10 @@ func (h *Handler) ArchiveAgent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Mika is the one product-defined agent a workspace may archive; the Mika
+	// Zaku is the one product-defined agent a workspace may archive; the Zaku
 	// bootstrap refuses to provision past an archived one. Other system agents
 	// are runtime infrastructure with no lifecycle of their own.
-	if agent.SystemKey.Valid && agent.SystemKey.String != "" && agent.SystemKey.String != service.MikaSystemKey {
+	if agent.SystemKey.Valid && agent.SystemKey.String != "" && agent.SystemKey.String != service.ZakuSystemKey {
 		writeError(w, http.StatusBadRequest, "this agent is built into Zopn and cannot be archived")
 		return
 	}
@@ -3463,7 +3463,7 @@ func (h *Handler) ListWorkspaceWorkingAgents(w http.ResponseWriter, r *http.Requ
 	}
 
 	// A project, or a parent issue's project, that is private and that the
-	// caller cannot see (MUL-8472) is answered like one with nobody working,
+	// caller cannot see (ZOPN-8472) is answered like one with nobody working,
 	// so its agents and run count stay hidden.
 	hidden, ok := h.requestHiddenProjects(w, r, workspaceID)
 	if !ok {
@@ -3514,7 +3514,7 @@ func (h *Handler) ListWorkspaceWorkingAgents(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
-	// Issues in private projects the caller cannot see (MUL-8472) are left
+	// Issues in private projects the caller cannot see (ZOPN-8472) are left
 	// out of issue_ids; the agent and its running count stay, as on the
 	// redacted run list.
 	var issueIDs []pgtype.UUID
@@ -3650,7 +3650,7 @@ func (h *Handler) GetWorkspaceAgentActivity30d(w http.ResponseWriter, r *http.Re
 // Per-agent filtering happens in the front-end against this snapshot.
 //
 // The outcome half is deliberately still served here so shipped desktop builds
-// keep working; MUL-5436 tracks moving it to a dedicated lazy endpoint.
+// keep working; ZOPN-5436 tracks moving it to a dedicated lazy endpoint.
 func (h *Handler) ListWorkspaceAgentTaskSnapshot(w http.ResponseWriter, r *http.Request) {
 	workspaceID := h.resolveWorkspaceID(r)
 	member, ok := h.workspaceMember(w, r, workspaceID)

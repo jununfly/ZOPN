@@ -7,7 +7,7 @@ import (
 )
 
 // EventAccountDeleted is the user-scope frame that ends every realtime
-// connection of an account deleted by its owner (MUL-10578). It travels the
+// connection of an account deleted by its owner (ZOPN-10578). It travels the
 // ordinary user fanout, so the relay carries it to every node.
 const EventAccountDeleted = "account:deleted"
 

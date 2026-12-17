@@ -11,7 +11,7 @@ import {
 } from "react";
 
 /**
- * Pull-based scroll restoration channel (MUL-4741 state-restoration
+ * Pull-based scroll restoration channel (ZOPN-4741 state-restoration
  * protocol).
  *
  * The platform (desktop tab host) captures scroll offsets when a view is

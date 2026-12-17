@@ -64,8 +64,8 @@ function makeRuntime(id: string, overrides: Partial<AgentRuntime> = {}): AgentRu
 function makeTask(id: string, overrides: Partial<AgentTask> = {}): AgentTask {
   return {
     id,
-    agent_id: "mika",
-    runtime_id: "rt-mika",
+    agent_id: "zaku",
+    runtime_id: "rt-zaku",
     issue_id: "issue-1",
     status: "queued",
     priority: 0,
@@ -96,8 +96,8 @@ describe("canSwitchQueuedTask", () => {
 
 describe("willSwitchUpdateIssueAssignee", () => {
   it("updates assignee only for direct-assign queued tasks matching current assignee", () => {
-    const direct = makeTask("t1", { agent_id: "mika" });
-    expect(willSwitchUpdateIssueAssignee(direct, { assignee_type: "agent", assignee_id: "mika" })).toBe(true);
+    const direct = makeTask("t1", { agent_id: "zaku" });
+    expect(willSwitchUpdateIssueAssignee(direct, { assignee_type: "agent", assignee_id: "zaku" })).toBe(true);
     expect(willSwitchUpdateIssueAssignee(direct, { assignee_type: "agent", assignee_id: "other" })).toBe(false);
     expect(
       willSwitchUpdateIssueAssignee(
@@ -107,14 +107,14 @@ describe("willSwitchUpdateIssueAssignee", () => {
     ).toBe(true);
     expect(
       willSwitchUpdateIssueAssignee(
-        makeTask("t3", { agent_id: "mika", trigger_comment_id: "c-1" }),
-        { assignee_type: "agent", assignee_id: "mika" },
+        makeTask("t3", { agent_id: "zaku", trigger_comment_id: "c-1" }),
+        { assignee_type: "agent", assignee_id: "zaku" },
       ),
     ).toBe(false);
     expect(
       willSwitchUpdateIssueAssignee(
-        makeTask("t4", { agent_id: "mika", wakeup_id: "w-1" }),
-        { assignee_type: "agent", assignee_id: "mika" },
+        makeTask("t4", { agent_id: "zaku", wakeup_id: "w-1" }),
+        { assignee_type: "agent", assignee_id: "zaku" },
       ),
     ).toBe(false);
   });
@@ -123,7 +123,7 @@ describe("willSwitchUpdateIssueAssignee", () => {
 describe("classifySwitchCandidates", () => {
   it("groups candidates into available, busy (agent/runtime/same-issue), and offline", () => {
     const sharedRuntime = makeRuntime("rt-shared", { max_concurrent_tasks: 1 });
-    const mika = makeAgent("mika", "Mika");
+    const zaku = makeAgent("zaku", "Zaku");
     const codex = makeAgent("codex", "Codex", { max_concurrent_tasks: 3 });
     const claude = makeAgent("claude", "Claude", { max_concurrent_tasks: 2 });
     const lambda = makeAgent("lambda", "Lambda", { max_concurrent_tasks: 1 });
@@ -132,7 +132,7 @@ describe("classifySwitchCandidates", () => {
     const offline = makeAgent("devbox", "DevBox");
 
     const runtimes = [
-      makeRuntime("rt-mika"),
+      makeRuntime("rt-zaku"),
       makeRuntime("rt-codex"),
       makeRuntime("rt-claude"),
       makeRuntime("rt-lambda"),
@@ -149,11 +149,11 @@ describe("classifySwitchCandidates", () => {
     ];
 
     const grouped = classifySwitchCandidates({
-      agents: [mika, claude, codex, lambda, emacs, sameIssue, offline],
+      agents: [zaku, claude, codex, lambda, emacs, sameIssue, offline],
       runtimes,
       snapshot,
       issueTasks: [snapshot[3]!],
-      currentAgentId: "mika",
+      currentAgentId: "zaku",
       issueId: "issue-1",
       now: NOW,
     });
@@ -191,7 +191,7 @@ describe("deriveQueuedWaitKind", () => {
       deriveQueuedWaitKind({
         task: queued,
         presence: { availability: "online", workload: "queued", runningCount: 0, queuedCount: 1, capacity: 2 },
-        runtime: makeRuntime("rt-mika", { max_concurrent_tasks: 2 }),
+        runtime: makeRuntime("rt-zaku", { max_concurrent_tasks: 2 }),
         runtimeActiveCount: 2,
       }),
     ).toBe("runtime_full");

@@ -432,7 +432,7 @@ describe("SlashCommandList keyboard handling", () => {
     expect(command).toHaveBeenCalledWith(selectableItems[0]);
   });
 
-  // MUL-5495: same Ctrl aliases the command bar (cmdk) accepts, so the slash
+  // ZOPN-5495: same Ctrl aliases the command bar (cmdk) accepts, so the slash
   // picker navigates like every other list in the product.
   it("navigates with Ctrl+N/J and Ctrl+P/K, and leaves the bare letters alone", () => {
     const ref = createRef<SlashCommandListRef>();
@@ -486,7 +486,7 @@ describe("SlashCommandList keyboard handling", () => {
     expect(command).toHaveBeenCalledWith(selectableItems[0]);
   });
 
-  // MUL-3685: plain Tab accepts the highlighted item like Enter; Shift+Tab and
+  // ZOPN-3685: plain Tab accepts the highlighted item like Enter; Shift+Tab and
   // modifier+Tab fall through so reverse focus / OS switching are preserved.
   it("accepts the highlighted item on plain Tab, ignoring Shift/modifier+Tab", () => {
     const ref = createRef<SlashCommandListRef>();

@@ -82,7 +82,7 @@ describe("onInboxIssueDeleted", () => {
   });
 
   it("refreshes the unread summary, which the dropped rows can change", async () => {
-    // The badge reads the server summary, not these lists (MUL-6967). Deletion
+    // The badge reads the server summary, not these lists (ZOPN-6967). Deletion
     // arrives as an `issue:*` event, so no `inbox:*` handler runs to refresh
     // it, and the summary query is staleTime: Infinity with no refetch on
     // focus — without this the badge stays lit over an empty inbox.
@@ -102,7 +102,7 @@ describe("onInboxIssueDeleted", () => {
 describe("onInboxInvalidate", () => {
   it("invalidates the workspace prefix, covering both the main and archived lists", async () => {
     // Every inbox event can move an item across the two lists, so they are
-    // always refreshed together (MUL-3736).
+    // always refreshed together (ZOPN-3736).
     const qc = new QueryClient();
     const spy = vi.spyOn(qc, "invalidateQueries");
 
@@ -129,7 +129,7 @@ describe("onInboxInvalidate", () => {
 describe("onInboxInvalidate ordering", () => {
   it("cancels the in-flight list request BEFORE invalidating", async () => {
     // Same reason as the summary: a change during the list's first load must
-    // not be answered by the request already on the wire. See the MUL-6967
+    // not be answered by the request already on the wire. See the ZOPN-6967
     // regression at the bottom of this file for the end-to-end sequence.
     const qc = new QueryClient();
     const calls: string[] = [];
@@ -161,7 +161,7 @@ describe("onInboxSummaryInvalidate", () => {
     // (`Query.fetch` guards it on `state.data !== undefined`) and hands back
     // the request already on the wire, whose success then clears
     // `isInvalidated` — so invalidating without cancelling first can be
-    // answered by a pre-change response and never asked again (MUL-6967).
+    // answered by a pre-change response and never asked again (ZOPN-6967).
     const qc = new QueryClient();
     const calls: string[] = [];
     vi.spyOn(qc, "cancelQueries").mockImplementation(async () => {
@@ -344,7 +344,7 @@ describe.each([
   });
 });
 
-// MUL-6967 regression: the inbox list must pick up a change that happens while
+// ZOPN-6967 regression: the inbox list must pick up a change that happens while
 // its FIRST load is still in flight. Plain invalidation cannot do that —
 // TanStack only cancels an in-flight request on invalidation once the query
 // holds data, and otherwise answers the refetch with the request already on
@@ -398,7 +398,7 @@ describe("inbox list refresh during the first load", () => {
 // The delete mutations call onInboxIssuesDeleted directly — their WS echo is a
 // backstop, not the plan — so it owes the same discipline as the update
 // writes: cancel before pruning, and re-read a list whose request the cancel
-// interrupted (MUL-7286).
+// interrupted (ZOPN-7286).
 describe("onInboxIssuesDeleted", () => {
   it("removes all inbox items referencing any deleted issue, from both lists", async () => {
     const qc = new QueryClient();

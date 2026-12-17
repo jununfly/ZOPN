@@ -201,13 +201,13 @@ describe("cacheEffectSummary", () => {
 
 describe("issueIdsForKey", () => {
   it("resolves an issue key through events and cached issues that carry both", () => {
-    const events = [event({ issueId: "issue-1", issueKey: "MUL-1" })];
-    const cached = [{ id: "issue-9", identifier: "mul-1" }, { id: "issue-2", identifier: "MUL-2" }, null, []];
-    expect(issueIdsForKey(" mul-1 ", events, cached)).toEqual(["issue-1", "issue-9"]);
+    const events = [event({ issueId: "issue-1", issueKey: "ZOPN-1" })];
+    const cached = [{ id: "issue-9", identifier: "zopn-1" }, { id: "issue-2", identifier: "ZOPN-2" }, null, []];
+    expect(issueIdsForKey(" zopn-1 ", events, cached)).toEqual(["issue-1", "issue-9"]);
   });
 
   it("does nothing for a search that is not an issue key", () => {
-    expect(issueIdsForKey("issue:updated", [event({ issueId: "issue-1", issueKey: "MUL-1" })], [])).toEqual([]);
+    expect(issueIdsForKey("issue:updated", [event({ issueId: "issue-1", issueKey: "ZOPN-1" })], [])).toEqual([]);
   });
 });
 
@@ -218,11 +218,11 @@ describe("eventMatches", () => {
     expect(eventMatches(comment, "COMMENT:", [])).toBe(true);
     expect(eventMatches(comment, "issue-1", [])).toBe(true);
     expect(eventMatches(comment, "looks good", [])).toBe(true);
-    expect(eventMatches(comment, "MUL-1", [])).toBe(false);
+    expect(eventMatches(comment, "ZOPN-1", [])).toBe(false);
   });
 
   it("matches an issue key through the IDs it resolved to", () => {
-    expect(eventMatches(comment, "MUL-1", ["issue-1"])).toBe(true);
+    expect(eventMatches(comment, "ZOPN-1", ["issue-1"])).toBe(true);
   });
 });
 

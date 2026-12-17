@@ -33,7 +33,7 @@ export function RetryRunButton({ task, issueId }: { task: AgentTask; issueId: st
       // (reassignment, squad worker, or a one-off @-mention agent).
       await api.rerunIssue(issueId, task.id);
     } catch (e) {
-      // A rerun is re-gated on the operator's invoke permission (MUL-4525): a
+      // A rerun is re-gated on the operator's invoke permission (ZOPN-4525): a
       // structured 403 means the agent can't be triggered, not a transient
       // failure — localize it instead of echoing the server's generic message.
       toast.error(

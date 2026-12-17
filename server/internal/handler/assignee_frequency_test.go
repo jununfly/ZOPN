@@ -8,7 +8,7 @@ import (
 )
 
 // The endpoint stays for clients from before the local FIFO assignee ordering
-// (MUL-9724): same route and query parameters, 200 with a JSON array, but no
+// (ZOPN-9724): same route and query parameters, 200 with a JSON array, but no
 // database work. The handler has no Queries or DB pool, so any query would
 // panic.
 func TestGetAssigneeFrequencyReturnsEmptyListWithoutDB(t *testing.T) {

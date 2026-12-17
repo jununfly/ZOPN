@@ -14,7 +14,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Remote MCP apps (MUL-9792): apps such as Mobbin whose own MCP server
+// Remote MCP apps (ZOPN-9792): apps such as Mobbin whose own MCP server
 // Zopn connects to over OAuth. They sit in the same catalog, accounts and
 // agent apps as Composio apps; only connecting and executing differ.
 

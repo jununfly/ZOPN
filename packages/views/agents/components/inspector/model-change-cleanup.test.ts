@@ -52,7 +52,7 @@ const ZCODE_GLM: RuntimeModel = {
   },
 };
 
-describe("buildModelChangeUpdate (MUL-5390)", () => {
+describe("buildModelChangeUpdate (ZOPN-5390)", () => {
   it("clears overrides the new model does not advertise", () => {
     expect(
       buildModelChangeUpdate({

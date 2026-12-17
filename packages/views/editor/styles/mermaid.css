@@ -33,7 +33,7 @@
 .rich-text-editor .mermaid-diagram-frame {
   border: 0;
   display: block;
-  /* The size is the zoom (MUL-7766): the component sets it, and the flex
+  /* The size is the zoom (ZOPN-7766): the component sets it, and the flex
      parent must not shrink it back to the column, or zooming in would squash
      the diagram instead of scrolling it. */
   flex: none;
@@ -41,7 +41,7 @@
      past natural size, which would only coarsen a small diagram.
      Centered with auto margins, not `justify-content: center` on the
      scroller: that pushes an oversized diagram's left part past the scroll
-     origin, where it is cut off and cannot be scrolled to (MUL-7733). Auto
+     origin, where it is cut off and cannot be scrolled to (ZOPN-7733). Auto
      margins never go negative, so a wide diagram starts at its left edge. */
   margin-inline: auto;
   /* The iframe cannot forward clicks to this document, so it would swallow
@@ -81,7 +81,7 @@
   opacity: 1;
 }
 
-/* Inside a DynamicBlock (MUL-7649) the frame draws the border, background and
+/* Inside a DynamicBlock (ZOPN-7649) the frame draws the border, background and
    chrome; the diagram sits directly on the frame's surface. */
 .rich-text-editor .mermaid-diagram[data-framed] {
   background: transparent;

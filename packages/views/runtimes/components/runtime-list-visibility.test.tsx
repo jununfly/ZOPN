@@ -80,7 +80,7 @@ const rowOf = (name: string) =>
   screen.getAllByRole("row").find((row) => within(row).queryByText(name))!;
 const trigger = (label: string) => screen.getByRole("button", { name: `Visibility: ${label}` });
 
-describe("RuntimeList visibility (MUL-10200)", () => {
+describe("RuntimeList visibility (ZOPN-10200)", () => {
   beforeEach(() => {
     authUser.id = "owner";
     api.listMembers.mockResolvedValue(MEMBERS);

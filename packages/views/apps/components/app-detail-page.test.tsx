@@ -68,7 +68,7 @@ beforeEach(() => {
           tool_slug: "NOTION_SEARCH", action_class: "read", outcome: "ok", error: null,
           created_at: "2026-11-17T11:00:00Z" }],
   }) as never);
-  vi.mocked(api.getIssue).mockResolvedValue({ id: "i1", identifier: "MUL-7" } as never);
+  vi.mocked(api.getIssue).mockResolvedValue({ id: "i1", identifier: "ZOPN-7" } as never);
   vi.mocked(api.updateAgentApps).mockImplementation(async (agentId, body) => {
     overview = {
       ...overview,
@@ -184,7 +184,7 @@ describe("AppDetailPage", () => {
   it("shows members only their own activity, and admins the team's too", async () => {
     const first = renderPage();
     expect(await screen.findByText("Create page")).toBeInTheDocument();
-    await waitFor(() => expect(screen.getByRole("link", { name: "MUL-7" })).toHaveAttribute("href", "/acme/issues/MUL-7"));
+    await waitFor(() => expect(screen.getByRole("link", { name: "ZOPN-7" })).toHaveAttribute("href", "/acme/issues/ZOPN-7"));
     expect(screen.queryByText("Search")).not.toBeInTheDocument();
     expect(api.listAppActivity).toHaveBeenCalledTimes(1);
     first.unmount();

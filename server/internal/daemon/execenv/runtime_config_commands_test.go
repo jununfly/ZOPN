@@ -36,7 +36,7 @@ var availableCommandsKinds = map[string]TaskContextForEnv{
 	"squad-leader": {IssueID: "issue-1", IsSquadLeader: true, AgentID: "a-1", AgentName: "Eve"},
 }
 
-// TestAvailableCommandsKeepsCompressedContracts pins what MUL-8292 kept when it
+// TestAvailableCommandsKeepsCompressedContracts pins what ZOPN-8292 kept when it
 // moved command detail out of the brief and into `--help` and the
 // zopn-platform references. Each entry is a behaviour the agent needs at
 // the moment it reaches for the command, not something it can look up after
@@ -135,7 +135,7 @@ func TestShellSafetyKeepsGitRulesOutOfTheCommandReference(t *testing.T) {
 					"`git config --worktree user.name` / `user.email`",
 					"plain or `--local` config can leak into a shared cache",
 					"never change the global identity",
-					// Stash: the list is shared across checkouts (MUL-8989), so
+					// Stash: the list is shared across checkouts (ZOPN-8989), so
 					// the prohibition and both safe alternatives stay here.
 					"share a single `git stash` list",
 					"never use `git stash` / `git stash pop` there",

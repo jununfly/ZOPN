@@ -33,7 +33,7 @@ import (
 // N+1 cutoff makes the leaderboard and the Run time / Tasks KPIs cover one
 // calendar day more than the chart and the Cost / Tokens KPIs beside them —
 // at 1D that let a single agent's row read higher than the workspace total
-// (MUL-5551). Keep the two halves of each pair on matching windows.
+// (ZOPN-5551). Keep the two halves of each pair on matching windows.
 //
 // Cost is computed client-side from a per-model pricing table — the model
 // dimension is intentionally preserved on the wire (same convention as the
@@ -43,7 +43,7 @@ import (
 // failures/daily) carry no agent dimension and need workspace membership only —
 // token spend / run time / failure volume are workspace-level operational
 // metrics. The three per-AGENT rollups additionally apply per-agent visibility:
-// see foldRestrictedAgents. Runs in private projects (MUL-8472) stay in all six
+// see foldRestrictedAgents. Runs in private projects (ZOPN-8472) stay in all six
 // workspace totals, which never shrink for a viewer; only the project_id filter
 // refuses a project the viewer cannot see (dashboardProjectVisible).
 
@@ -173,7 +173,7 @@ func parseSquadScopeParam(w http.ResponseWriter, r *http.Request) (string, pgtyp
 }
 
 // dashboardProjectVisible guards the project_id filter: a private project
-// (MUL-8472) the request may not see is answered like one that does not exist,
+// (ZOPN-8472) the request may not see is answered like one that does not exist,
 // with an empty rollup, and false.
 func (h *Handler) dashboardProjectVisible(w http.ResponseWriter, r *http.Request, workspaceID string, projectID pgtype.UUID) bool {
 	hidden, ok := h.requestHiddenProjects(w, r, workspaceID)
@@ -339,7 +339,7 @@ func (h *Handler) GetDashboardUsageByAgent(w http.ResponseWriter, r *http.Reques
 	// carrying no date cannot be trimmed that way. On the N+1 cutoff this
 	// leaderboard covered one calendar day more than the Tokens/Cost KPI and
 	// the chart directly above it, so at 1D a single agent's row could read
-	// higher than the workspace total (MUL-5551).
+	// higher than the workspace total (ZOPN-5551).
 	tz := h.resolveViewingTZ(r)
 	window := h.dashboardCutoff(w, r, workspaceID, tz, 1)
 	since := window.since
@@ -588,7 +588,7 @@ func (h *Handler) GetDashboardAgentRunTime(w http.ResponseWriter, r *http.Reques
 	// the extra calendar day `parseSinceParamInTZ` returns. This response
 	// feeds BOTH the leaderboard's Time/Tasks columns and the Run time /
 	// Tasks KPI tiles, so the N+1 cutoff put those two tiles on a wider
-	// window than the Cost / Tokens tiles beside them (MUL-5551).
+	// window than the Cost / Tokens tiles beside them (ZOPN-5551).
 	tz := h.resolveViewingTZ(r)
 	window := h.dashboardCutoff(w, r, workspaceID, tz, 1)
 	since := window.since

@@ -48,7 +48,7 @@ const (
 // selection entirely — agent.ModelSelectionSupported is the single
 // source of truth, and it names qwenpaw, zeroclaw and museapp. Hermes is NOT in
 // that set: it honours opts.Model through the ACP `session/set_model`
-// RPC, so do not "align" this list by adding it (MUL-6606 — an earlier
+// RPC, so do not "align" this list by adding it (ZOPN-6606 — an earlier
 // version of this comment said hermes, which would have cost Hermes its
 // model picker outright). The UI uses this to disable its dropdown
 // rather than silently accepting a value the backend will drop.
@@ -70,7 +70,7 @@ type ModelListRequest struct {
 	UpdatedAt         time.Time               `json:"updated_at"`
 	RunStartedAt      *time.Time              `json:"-"`
 	// Cached marks a response answered from the server-side catalog cache
-	// instead of a live daemon round trip (MUL-5444). Purely informational —
+	// instead of a live daemon round trip (ZOPN-5444). Purely informational —
 	// Status is already "completed" and Models is already populated, so a client
 	// that ignores this field behaves exactly as before. CachedAt carries the
 	// snapshot's capture time for clients that want to surface freshness.
@@ -87,7 +87,7 @@ type ModelListRequest struct {
 //
 // `Thinking` carries the per-model reasoning-effort catalog discovered
 // by the daemon for runtimes that support it (claude, codex — see
-// MUL-2339). nil means "no picker for this model"; the UI hides the
+// ZOPN-2339). nil means "no picker for this model"; the UI hides the
 // thinking_level selector. Older daemons (pre-2026-05) won't send this
 // field, which is fine: the UI hides the selector and the agent runs
 // with the runtime default.
@@ -107,7 +107,7 @@ type ModelEntry struct {
 // UnavailableModelEntry is a model the runtime named but will not run on that
 // host — Claude Code reports one needing a newer CLI this way. `Reason` is the
 // runtime's own upgrade hint, shown so the gap reads as "your CLI is behind"
-// rather than "Zopn does not support this model" (MUL-6961).
+// rather than "Zopn does not support this model" (ZOPN-6961).
 //
 // INVARIANT: these never appear in `models`. A client that does not know this
 // field is an installed desktop build predating it, and such a client must not
@@ -549,7 +549,7 @@ func (h *Handler) ReportModelListResult(w http.ResponseWriter, r *http.Request) 
 		// Fallback marks a completed report whose models are a static
 		// stand-in the provider substituted after discovery failed, not the
 		// runtime's real catalog. Older daemons omit it; absent means "this
-		// daemon cannot tell us", which stays the pre-MUL-5549 behaviour.
+		// daemon cannot tell us", which stays the pre-ZOPN-5549 behaviour.
 		Fallback                  bool `json:"fallback"`
 		EffortDiscoveryIncomplete bool `json:"effort_discovery_incomplete"`
 	}
@@ -582,7 +582,7 @@ func (h *Handler) ReportModelListResult(w http.ResponseWriter, r *http.Request) 
 			return
 		}
 		// Warm the catalog cache so the next picker open renders instantly
-		// (MUL-5444). A cache write failure is not the daemon's problem — the
+		// (ZOPN-5444). A cache write failure is not the daemon's problem — the
 		// report itself succeeded — so it is logged, not surfaced.
 		//
 		// A completed-but-uncacheable result (empty catalog, or a runtime that
@@ -595,7 +595,7 @@ func (h *Handler) ReportModelListResult(w http.ResponseWriter, r *http.Request) 
 		// A fallback report is a failed report wearing a completed label: the
 		// models are a static stand-in, so they are neither fresh truth to
 		// store nor grounds to discard a real catalog we already hold. Treat it
-		// like a failure and leave the cache untouched (MUL-5549).
+		// like a failure and leave the cache untouched (ZOPN-5549).
 		if h.ModelCatalogCache != nil {
 			if partialEffort {
 				// Store only this report's evidence so a refresh cannot extend

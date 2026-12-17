@@ -245,7 +245,7 @@ func TestActivityIssueUpdated_AssigneeChanged(t *testing.T) {
 }
 
 // TestActivityIssueUpdated_WorkflowHandoff pins the merged timeline entry for
-// a workflow handoff (MUL-7420): one status row carrying who the issue went
+// a workflow handoff (ZOPN-7420): one status row carrying who the issue went
 // to and the brief, and no separate assignee row repeating it.
 func TestActivityIssueUpdated_WorkflowHandoff(t *testing.T) {
 	queries := db.New(testPool)
@@ -470,7 +470,7 @@ func TestActivityTaskFailed(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
-// Duplicate marks (MUL-7349) log on both issues. Every publisher of a mark
+// Duplicate marks (ZOPN-7349) log on both issues. Every publisher of a mark
 // change carries both ends of it, the way UpdateIssue does, and the mark row
 // stands in for the status row the same write would otherwise log.
 // ---------------------------------------------------------------------------
@@ -566,7 +566,7 @@ func TestActivityIssueUpdated_DuplicateMarked(t *testing.T) {
 	queries := db.New(testPool)
 	bus, duplicateID, originalID := newDuplicateTestIssues(t, queries)
 
-	bus.Publish(duplicateMarkEvent(duplicateID, "MUL-7624", "cancelled", nil, &originalID, map[string]any{
+	bus.Publish(duplicateMarkEvent(duplicateID, "ZOPN-7624", "cancelled", nil, &originalID, map[string]any{
 		"status_changed": true,
 		"prev_status":    "todo",
 	}))
@@ -579,7 +579,7 @@ func TestActivityIssueUpdated_DuplicateMarked(t *testing.T) {
 		t.Fatalf("original_identifier = %q, want %q", marked["original_identifier"], want)
 	}
 	added := activityDetails(t, queries, originalID, "duplicate_added")
-	if added["duplicate_id"] != duplicateID || added["duplicate_identifier"] != "MUL-7624" {
+	if added["duplicate_id"] != duplicateID || added["duplicate_identifier"] != "ZOPN-7624" {
 		t.Fatalf("duplicate_added details = %v", added)
 	}
 	if got := activityActions(t, queries, duplicateID); len(got) != 1 {
@@ -593,7 +593,7 @@ func TestActivityIssueUpdated_DuplicateUnmarked(t *testing.T) {
 	queries := db.New(testPool)
 	bus, duplicateID, originalID := newDuplicateTestIssues(t, queries)
 
-	bus.Publish(duplicateMarkEvent(duplicateID, "MUL-7624", "todo", &originalID, nil, map[string]any{
+	bus.Publish(duplicateMarkEvent(duplicateID, "ZOPN-7624", "todo", &originalID, nil, map[string]any{
 		"status_changed": true,
 		"prev_status":    "cancelled",
 	}))
@@ -622,7 +622,7 @@ func TestActivityIssueUpdated_DuplicateRepointed(t *testing.T) {
 		cleanupTestIssue(t, secondID)
 	})
 
-	bus.Publish(duplicateMarkEvent(duplicateID, "MUL-7624", "cancelled", &firstID, &secondID, nil))
+	bus.Publish(duplicateMarkEvent(duplicateID, "ZOPN-7624", "cancelled", &firstID, &secondID, nil))
 
 	unmarked := activityDetails(t, queries, duplicateID, "duplicate_unmarked")
 	if unmarked["original_id"] != firstID || unmarked["to"] != "" {
@@ -642,12 +642,12 @@ func TestActivityIssueUpdated_DuplicateOriginalDeleted(t *testing.T) {
 	bus, duplicateID, _ := newDuplicateTestIssues(t, queries)
 	gone := "00000000-0000-4000-8000-00000000dead"
 
-	bus.Publish(duplicateMarkEvent(duplicateID, "MUL-7624", "cancelled", &gone, nil, map[string]any{
-		"prev_duplicate_of_identifier": "MUL-7349",
+	bus.Publish(duplicateMarkEvent(duplicateID, "ZOPN-7624", "cancelled", &gone, nil, map[string]any{
+		"prev_duplicate_of_identifier": "ZOPN-7349",
 	}))
 
 	unmarked := activityDetails(t, queries, duplicateID, "duplicate_unmarked")
-	if unmarked["original_identifier"] != "MUL-7349" || unmarked["reason"] != "original_deleted" || unmarked["to"] != "" {
+	if unmarked["original_identifier"] != "ZOPN-7349" || unmarked["reason"] != "original_deleted" || unmarked["to"] != "" {
 		t.Fatalf("duplicate_unmarked details = %v", unmarked)
 	}
 }
@@ -657,7 +657,7 @@ func TestActivityIssueUpdated_DuplicateUnchanged(t *testing.T) {
 	bus, duplicateID, originalID := newDuplicateTestIssues(t, queries)
 
 	// Re-marking the same original is a no-op on the server and must not log.
-	bus.Publish(duplicateMarkEvent(duplicateID, "MUL-7624", "cancelled", &originalID, &originalID, nil))
+	bus.Publish(duplicateMarkEvent(duplicateID, "ZOPN-7624", "cancelled", &originalID, &originalID, nil))
 
 	if got := activityActions(t, queries, duplicateID); len(got) != 0 {
 		t.Fatalf("expected no activities on the duplicate, got %v", got)
@@ -673,7 +673,7 @@ func TestActivityIssueUpdated_PlainCancelKeepsStatusRow(t *testing.T) {
 	queries := db.New(testPool)
 	bus, issueID, _ := newDuplicateTestIssues(t, queries)
 
-	bus.Publish(duplicateMarkEvent(issueID, "MUL-7624", "cancelled", nil, nil, map[string]any{
+	bus.Publish(duplicateMarkEvent(issueID, "ZOPN-7624", "cancelled", nil, nil, map[string]any{
 		"status_changed": true,
 		"prev_status":    "todo",
 	}))
@@ -726,7 +726,7 @@ func TestActivityDuplicateMarkThroughUpdateIssue(t *testing.T) {
 	}
 }
 
-// A pointer an older server left behind is not a mark (MUL-7349). Servers
+// A pointer an older server left behind is not a mark (ZOPN-7349). Servers
 // from before the column existed reopened duplicates and deleted originals
 // without touching it; the writes that later clear it must not log a mark
 // being removed, and a real status move keeps its status row.

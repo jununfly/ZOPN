@@ -166,7 +166,7 @@ export function cacheEffectSummary(cache: DevCacheEffects): string {
 const ISSUE_KEY = /^[a-z][a-z0-9]*-\d+$/i;
 
 /**
- * IDs of the issue a search names by key, such as `MUL-12`. Most events carry
+ * IDs of the issue a search names by key, such as `ZOPN-12`. Most events carry
  * only an issue ID, so the key is resolved through events and cached issues
  * that carry both.
  */

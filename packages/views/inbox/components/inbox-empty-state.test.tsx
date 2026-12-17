@@ -40,8 +40,8 @@ const archivedEntry = {
   kind: "archived" as const,
   itemId: "n-1",
   key: "issue-1",
-  label: "MUL-9790",
-  href: "/acme/issues/MUL-9790",
+  label: "ZOPN-9790",
+  href: "/acme/issues/ZOPN-9790",
   clearedAt: Date.now(),
 };
 const pressZ = (target: Element = document.body) => fireEvent.keyDown(target, { key: "z", code: "KeyZ" });
@@ -149,8 +149,8 @@ describe("InboxEmptyState", () => {
           kind: "archived",
           itemId: "n-1",
           key: "issue-1",
-          label: "MUL-9790",
-          href: "/acme/issues/MUL-9790",
+          label: "ZOPN-9790",
+          href: "/acme/issues/ZOPN-9790",
           clearedAt: Date.now(),
         },
       },
@@ -158,13 +158,13 @@ describe("InboxEmptyState", () => {
     });
 
     const { nav } = renderEmpty();
-    expect(screen.getByText("Just archived MUL-9790")).toBeInTheDocument();
+    expect(screen.getByText("Just archived ZOPN-9790")).toBeInTheDocument();
 
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     });
     expect(spies.restoreInbox).toHaveBeenCalledWith("n-1", { quiet: true });
-    expect(nav.push).toHaveBeenCalledWith("/acme/issues/MUL-9790");
+    expect(nav.push).toHaveBeenCalledWith("/acme/issues/ZOPN-9790");
     expect(useInboxSelectionStore.getState().lastClearedByWorkspace.ws).toBeUndefined();
   });
 
@@ -208,8 +208,8 @@ describe("InboxEmptyState", () => {
           kind: "archived",
           itemId: "n-1",
           key: "issue-1",
-          label: "MUL-9790",
-          href: "/acme/issues/MUL-9790",
+          label: "ZOPN-9790",
+          href: "/acme/issues/ZOPN-9790",
           clearedAt: Date.now(),
         },
       },
@@ -234,7 +234,7 @@ describe("InboxEmptyState", () => {
 
     await act(async () => pressZ());
     expect(spies.restoreInbox).toHaveBeenCalledWith("n-1", { quiet: true });
-    expect(nav.push).toHaveBeenCalledWith("/acme/issues/MUL-9790");
+    expect(nav.push).toHaveBeenCalledWith("/acme/issues/ZOPN-9790");
     expect(useInboxSelectionStore.getState().lastClearedByWorkspace.ws).toBeUndefined();
   });
 
@@ -284,12 +284,12 @@ describe("InboxEmptyState", () => {
     useInboxSelectionStore.setState({ lastClearedByWorkspace: { ws: archivedEntry } });
     const { nav } = renderEmpty({ totalActiveCount: 3, hasActiveFilters: true });
     expect(
-      screen.getByRole("button", { name: "Undo MUL-9790" }).querySelector('[data-slot="shortcut-keycaps"]'),
+      screen.getByRole("button", { name: "Undo ZOPN-9790" }).querySelector('[data-slot="shortcut-keycaps"]'),
     ).not.toBeNull();
 
     await act(async () => pressZ());
     expect(spies.restoreInbox).toHaveBeenCalledWith("n-1", { quiet: true });
-    expect(nav.push).toHaveBeenCalledWith("/acme/issues/MUL-9790");
+    expect(nav.push).toHaveBeenCalledWith("/acme/issues/ZOPN-9790");
   });
 
   it("does not answer Z in the archived view", async () => {

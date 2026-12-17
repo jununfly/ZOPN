@@ -634,7 +634,7 @@ export function MembersTab() {
   const shareableProjects = useShareableProjects(wsId);
   const projectTitles = new Map(shareableProjects.map((project) => [project.id, project.title]));
   const guestCount = members.filter((m) => m.role === "guest").length;
-  // Each paid seat includes a number of guests (MUL-10513). Like the member
+  // Each paid seat includes a number of guests (ZOPN-10513). Like the member
   // limit, only an enforced limit is shown.
   const guestLimit = useQuery({
     ...guestLimitOptions(wsId),

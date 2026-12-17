@@ -1,4 +1,4 @@
--- Attachment storage limit (MUL-9489): the workspace's used bytes are summed
+-- Attachment storage limit (ZOPN-9489): the workspace's used bytes are summed
 -- on demand rather than kept in a counter, so cascade deletes are reflected at
 -- once and nothing needs a backfill. Carrying size_bytes in the index lets the
 -- sum run as an index-only scan. It also serves every query the plain

@@ -6,8 +6,8 @@
  *
  * Keyed by the raw wire value rather than a closed enum, same as the web map:
  * `failure_reason` is an open string that grows as classifier rules land, and
- * an installed build will meet reasons it predates. Before MUL-5370 this was a
- * `Record<TaskFailureReason, string>` holding only the six pre-MUL-1949 coarse
+ * an installed build will meet reasons it predates. Before ZOPN-5370 this was a
+ * `Record<TaskFailureReason, string>` holding only the six pre-ZOPN-1949 coarse
  * values, so every refined `agent_error.*` the backend has written since
  * missed the lookup and rendered a bare "Failed".
  *

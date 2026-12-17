@@ -446,7 +446,7 @@ func TestInboxListsProjectCurrentIssueTitle(t *testing.T) {
 
 // Inbox rows carry the issue identifier so clients link to the canonical issue
 // URL; opening `/issues/<uuid>` rewrites the address and remounts the page
-// (MUL-9538). Every read that hands a client a row carries it.
+// (ZOPN-9538). Every read that hands a client a row carries it.
 func TestInboxItemsCarryIssueIdentifier(t *testing.T) {
 	workspaceID := dbfx.Workspace(t, "Inbox identifiers", "inbox-identifier-"+uuid.NewString(),
 		testutil.Cols{"issue_prefix": "IDN"})

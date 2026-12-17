@@ -28,7 +28,7 @@ storybook-static
 !apps/desktop/.env.production
 # Desktop staging config is public (staging API/web URLs) — track it so
 # `pnpm dev:desktop:staging` works from a fresh checkout instead of relying
-# on a hand-written local env file (MUL-5025: a misnamed VITE_ var there
+# on a hand-written local env file (ZOPN-5025: a misnamed VITE_ var there
 # silently broke copy-link URLs).
 !apps/desktop/.env.staging
 # Mobile staging config is public (staging API URL) — track it so a fresh
@@ -49,6 +49,12 @@ server/tmp/
 server/migrate
 server/daemon
 server/zopn
+# Scratch Go build cache used inside the sandbox when the host GOCACHE is not
+# writable; regenerable, never commit it.
+server/.gotmp-*/
+# Per-box disk-loaded dev-test allowlist (referenced by ZOPN_TEST_ALLOWLIST).
+# Contains this machine's volatile device ids; deployment config, not repo data.
+server/dev-test-allowlist.local.yaml
 
 # Test artifacts
 test-results/
@@ -85,3 +91,12 @@ __pycache__/
 perf-report/
 # The production example is a tracked template; `.env*` above would hide it.
 !apps/mobile/.env.production.example
+
+# zj-dp-driven process fuel — the .sqlite carrier, its lock/event sidecars, and
+# the regenerable .mmd/.html views are transient (deleted at closeout). Only the
+# .md corpus (e.g. findings.md) in these dirs is durable and tracked.
+docs/plans/dp-driven/**/*.sqlite
+docs/plans/dp-driven/**/*.sqlite.lock
+docs/plans/dp-driven/**/*.events.jsonl
+docs/plans/dp-driven/**/*.mmd
+docs/plans/dp-driven/**/*.html

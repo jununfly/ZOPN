@@ -999,7 +999,7 @@ describe("BillingTab", () => {
       }
     });
 
-    it("shows attachment storage against the plan's limit (MUL-9489)", () => {
+    it("shows attachment storage against the plan's limit (ZOPN-9489)", () => {
       mocks.storageUsage = { action: "observe", usedBytes: 23_400_000_000, limitBytes: 120_000_000_000, reached: null };
       renderWithI18n(<BillingTab />);
 
@@ -1049,7 +1049,7 @@ describe("BillingTab", () => {
       expect(mocks.invalidateQueries).toHaveBeenCalledWith({ queryKey: ["workspace-storage-usage", expect.any(String)] });
     });
 
-    it("shows this month's app calls against the plan's limit, for every person (MUL-10047)", () => {
+    it("shows this month's app calls against the plan's limit, for every person (ZOPN-10047)", () => {
       const names = ["Ada", "Ben", "Cy", "Di", "Ed", "Flo"];
       mocks.members = names.map((name) => ({ user_id: `user-${name}`, name }));
       mocks.appCallUsage = {

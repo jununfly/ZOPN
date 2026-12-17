@@ -115,7 +115,7 @@ import {
 import { settingsHref } from "./settings-navigation";
 
 /**
- * Workspace issue status catalog management (MUL-6243).
+ * Workspace issue status catalog management (ZOPN-6243).
  *
  * The page is organised by CATEGORY rather than as one flat list, because a
  * category is the stable lifecycle group users scan. Concrete built-ins keep
@@ -125,7 +125,7 @@ import { settingsHref } from "./settings-navigation";
  * Every active status can be ordered within its category. Built-in definitions
  * remain locked; moving their display position does not change automation.
  *
- * The chrome is deliberately thin (MUL-6422): one bordered workflow list,
+ * The chrome is deliberately thin (ZOPN-6422): one bordered workflow list,
  * muted group headers, and row-level actions revealed only where available.
  */
 
@@ -150,7 +150,7 @@ const EMPTY_DRAFT: StatusDraft = {
 
 /**
  * The status library. Rendered as its own settings tab, or `embedded` under
- * Settings → Workflows (MUL-7420), where each row also says how many
+ * Settings → Workflows (ZOPN-7420), where each row also says how many
  * workflows use the status.
  */
 export function IssueStatusesTab({
@@ -180,7 +180,7 @@ export function IssueStatusesTab({
     return members.find((m) => m.user_id === currentUser.id)?.role ?? null;
   }, [members, currentUser]);
   const isAdmin = myRole === "owner" || myRole === "admin";
-  // The status a merge moves issues to is set on the Code page (MUL-7726);
+  // The status a merge moves issues to is set on the Code page (ZOPN-7726);
   // its row carries a badge linking there.
   const mergeTarget = derivePRMergeStatus(useCurrentWorkspace());
   const mergeSettingsHref = settingsHref(navigation.pathname, navigation.searchParams, "code", {
@@ -686,7 +686,7 @@ function StatusEditorDialog({
           // The key is derived server-side and is the only handle the API and
           // the CLI accept, so creation has to say what it minted. A name with
           // no ASCII to slug gets one that cannot be guessed back from the name
-          // — "客户确认" becomes `started_2` (MUL-6749) — so staying silent
+          // — "客户确认" becomes `started_2` (ZOPN-6749) — so staying silent
           // would leave the admin no way to learn it short of reopening the
           // row. The dialog is already closing; a toast is the one surface
           // still visible.
@@ -738,7 +738,7 @@ function StatusEditorDialog({
                   status does not move it — so it has to be readable somewhere.
                   Here, not as a chip on every row: the list is for scanning
                   names, and a slug beside each one is what turned it into a
-                  table of internals. (MUL-6422) */}
+                  table of internals. (ZOPN-6422) */}
               {status && (
                 <p className="text-caption text-muted-foreground">
                   {t(($) => $.issue_statuses.editor.key_hint, { key: status.key })}

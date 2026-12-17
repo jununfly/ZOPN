@@ -64,7 +64,7 @@ export function InboxListItem({
   const timeAgo = useTimeAgo();
   const typeLabels = useTypeLabels();
   // Inbox is a cross-workspace surface, so the catalog is read against the
-  // item's OWN workspace rather than the route's. (MUL-6243)
+  // item's OWN workspace rather than the route's. (ZOPN-6243)
   const { categoryOf: statusCategoryOf, colorOf: statusColorOf, iconOf: statusIconOf } =
     useIssueStatuses(item.workspace_id);
   const statusLabelOf = useStatusLabel(item.workspace_id);
@@ -94,7 +94,7 @@ export function InboxListItem({
   // The glyph is per CATEGORY, so it alone cannot tell "In Review" from a
   // custom "Human Review" — moving between two statuses of the same category
   // left this row pixel-identical and read as "the inbox never updated"
-  // (MUL-6395). Colour is what carries a custom status's own identity, exactly
+  // (ZOPN-6395). Colour is what carries a custom status's own identity, exactly
   // as the status-changed detail label already renders it. `colorOf` returns
   // null for a built-in, which keeps it on its semantic token.
   const statusColor = item.issue_status ? statusColorOf(item.issue_status) : null;
@@ -201,7 +201,7 @@ export function InboxListItem({
             <InboxDetailLabel item={item} />
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
-            {/* Badge only, no hover card (MUL-5189). "An agent is on this"
+            {/* Badge only, no hover card (ZOPN-5189). "An agent is on this"
                 is worth showing while triaging; the card behind it adds only
                 elapsed time, which does not change whether you open the row.
                 The row already carries the ActorAvatar hover card on the

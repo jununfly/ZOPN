@@ -213,7 +213,7 @@ func (h *Handler) dispatchIssueRun(ctx context.Context, issue db.Issue, trigger 
 	switch trigger.AssigneeType {
 	case "agent":
 		// The member who performed this assign/promote is the accountable human
-		// for the run (MUL-4302 §4). An agent actor is not a human, so only a
+		// for the run (ZOPN-4302 §4). An agent actor is not a human, so only a
 		// member actor is threaded; otherwise attribution falls back to the chain.
 		_, err := h.TaskService.EnqueueTaskForIssueWithHandoff(ctx, issue, handoffNote, memberActorUserID(actorType, actorID))
 		if err == nil {
@@ -251,7 +251,7 @@ func issueEnqueueFailure(issue db.Issue, agentID pgtype.UUID, err error) (Dispat
 // memberActorUserID returns the acting member's user id as a pgtype.UUID when the
 // actor is a member, and an invalid UUID otherwise (an agent actor id is not a
 // human and must never become an accountable human). Used to thread the
-// assign/promote actor into the attribution resolver (MUL-4302 §4).
+// assign/promote actor into the attribution resolver (ZOPN-4302 §4).
 func memberActorUserID(actorType, actorID string) pgtype.UUID {
 	if actorType != "member" {
 		return pgtype.UUID{}
@@ -276,7 +276,7 @@ type IssueTriggerPreviewRequest struct {
 	AssigneeID   *string `json:"assignee_id"`
 	Status       *string `json:"status"`
 	// ProjectID places a create preview in a project, so its workflow's
-	// starting status and starting-step handoff apply. (MUL-7420)
+	// starting status and starting-step handoff apply. (ZOPN-7420)
 	ProjectID *string `json:"project_id,omitempty"`
 }
 
@@ -300,7 +300,7 @@ type IssueTriggerPreviewResponse struct {
 // returns the runs that would start, without any side effect. It is the single
 // authority the four entry points (create / single assign / single status /
 // batch) consult so the frontend never re-implements the enqueue rule
-// (MUL-3375). Mirrors PreviewCommentTriggers.
+// (ZOPN-3375). Mirrors PreviewCommentTriggers.
 func (h *Handler) PreviewIssueTrigger(w http.ResponseWriter, r *http.Request) {
 	userID, ok := requireUserID(w, r)
 	if !ok {
@@ -321,7 +321,7 @@ func (h *Handler) PreviewIssueTrigger(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "too many issue_ids")
 		return
 	}
-	// MUL-8472: an issue or project the caller cannot see previews like an
+	// ZOPN-8472: an issue or project the caller cannot see previews like an
 	// unknown one.
 	hidden, ok := h.requestHiddenProjects(w, r, workspaceID)
 	if !ok {
@@ -376,7 +376,7 @@ func (h *Handler) PreviewIssueTrigger(w http.ResponseWriter, r *http.Request) {
 			AssigneeID:   newAssigneeID,
 		}
 		// Mirror CreateIssue's workflow handling: the starting column's
-		// handoff when no assignee was picked. (MUL-7420)
+		// handoff when no assignee was picked. (ZOPN-7420)
 		if req.ProjectID != nil && *req.ProjectID != "" {
 			if projectUUID, err := util.ParseUUID(*req.ProjectID); err == nil && hidden.CanSeeProject(projectUUID) {
 				if def, project, err := issueworkflow.ForProject(r.Context(), h.Queries, wsUUID, projectUUID); err == nil && def != nil {
@@ -420,7 +420,7 @@ func (h *Handler) PreviewIssueTrigger(w http.ResponseWriter, r *http.Request) {
 			post.Status = *req.Status
 			in.StatusChanged = loaded.Status != *req.Status
 			// A status that enters a workflow handoff step reassigns the
-			// issue, exactly as UpdateIssue will. (MUL-7420)
+			// issue, exactly as UpdateIssue will. (ZOPN-7420)
 			if !hasNewAssignee {
 				params := db.UpdateIssueParams{
 					ProjectID:    loaded.ProjectID,

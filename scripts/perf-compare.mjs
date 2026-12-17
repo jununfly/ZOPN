@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Run the comment-typing performance scenario against two refs and report the
- * difference (MUL-7227).
+ * difference (ZOPN-7227).
  *
  * Each ref is checked out, installed and built on its own, then measured once,
  * sequentially, on this machine — one build must never be measured while the
@@ -15,10 +15,10 @@
  *   node scripts/perf-compare.mjs --base <ref> --head <ref> [--out <dir>] [--scenario <name>]
  *
  * `--scenario` picks the measurement: `typing-under-live-runs` (default) or
- * `image-thread` (MUL-8182). Both write the same report path, so one run
+ * `image-thread` (ZOPN-8182). Both write the same report path, so one run
  * measures exactly one of them.
  *
- * `core-paths`, `core-issue` and `core-inbox` (MUL-9539) run the core-path
+ * `core-paths`, `core-issue` and `core-inbox` (ZOPN-9539) run the core-path
  * benchmark, which needs a real local API instead of synthetic HTTP. Run the
  * script inside the API's environment so both builds talk to it and share
  * its seeded dataset:
@@ -47,12 +47,12 @@ const outDir = resolve(flag("out", join(repoRoot, "perf-report")));
 const buildCache = join(repoRoot, ".turbo", "perf-build-cache");
 const SCENARIOS = {
   "typing-under-live-runs": {
-    title: "Comment typing under live runs (MUL-7227)",
+    title: "Comment typing under live runs (ZOPN-7227)",
     spec: "typing-under-live-runs.spec.ts",
     metrics: [],
   },
   "image-thread": {
-    title: "Comment typing beside an image-heavy thread (MUL-8182)",
+    title: "Comment typing beside an image-heavy thread (ZOPN-8182)",
     spec: "image-heavy-thread.spec.ts",
     metrics: [
       ["layout_shift", "Layout shift (sum)"],
@@ -65,9 +65,9 @@ const SCENARIOS = {
     ],
   },
   ...Object.fromEntries([
-    ["core-paths", "Core paths: big issues and Inbox switching (MUL-9539)"],
-    ["core-issue", "Core paths: big issues (MUL-9539)"],
-    ["core-inbox", "Core paths: Inbox switching (MUL-9539)"],
+    ["core-paths", "Core paths: big issues and Inbox switching (ZOPN-9539)"],
+    ["core-issue", "Core paths: big issues (ZOPN-9539)"],
+    ["core-inbox", "Core paths: Inbox switching (ZOPN-9539)"],
   ].map(([name, title]) => [name, { title, spec: "core-paths.spec.ts", core: true }])),
 };
 const scenarioName = flag("scenario", "typing-under-live-runs");

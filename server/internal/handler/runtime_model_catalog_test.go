@@ -19,7 +19,7 @@ func sampleCatalog() []ModelEntry {
 }
 
 // TestInMemoryModelCatalogCache_RoundTrip is the happy path behind the
-// stale-while-revalidate fast path (MUL-5444): a completed discovery is
+// stale-while-revalidate fast path (ZOPN-5444): a completed discovery is
 // remembered so the next picker open answers without a daemon round trip.
 func TestInMemoryModelCatalogCache_RoundTrip(t *testing.T) {
 	ctx := context.Background()
@@ -197,7 +197,7 @@ func TestInMemoryModelCatalogCache_ExpiresAndInvalidates(t *testing.T) {
 }
 
 // TestModelCatalogServeWindow_ServesDayOldSnapshotAndRevalidates pins the
-// day-scale serve window (MUL-5444). Nothing keeps a snapshot warm in the
+// day-scale serve window (ZOPN-5444). Nothing keeps a snapshot warm in the
 // background and the browser's own react-query cache dies with the tab, so a
 // minutes-scale window turned every first-open-of-the-day into a cold daemon
 // round trip — the multi-second wait this cache exists to remove. Freshness is
@@ -453,7 +453,7 @@ func TestCacheableModelCatalog(t *testing.T) {
 	if cacheableModelCatalog([]ModelEntry{}, true, false) {
 		t.Error("an empty (non-nil) catalog is not cacheable either")
 	}
-	// The MUL-5549 hole: a fallback catalog is non-empty and `supported`, so
+	// The ZOPN-5549 hole: a fallback catalog is non-empty and `supported`, so
 	// both checks above pass it. Only the fallback flag keeps a static
 	// stand-in out of the 24h serve window.
 	if cacheableModelCatalog(sampleCatalog(), true, true) {
@@ -462,7 +462,7 @@ func TestCacheableModelCatalog(t *testing.T) {
 }
 
 // TestInMemoryModelCatalogCache_RoundTripsUnavailableModels covers the advisory
-// list (MUL-6961). Without it, a warm cache hit would silently drop the greyed
+// list (ZOPN-6961). Without it, a warm cache hit would silently drop the greyed
 // "needs a newer CLI" rows for the whole serve window, so the same runtime would
 // explain the missing model on a cold open and stay silent on every open after.
 func TestInMemoryModelCatalogCache_RoundTripsUnavailableModels(t *testing.T) {

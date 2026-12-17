@@ -1606,7 +1606,7 @@ func TestChannelTaskDeliveryIsImmutableAfterCreation(t *testing.T) {
 }
 
 // newDeliveryTaskID mints a task id to hang a channel_task_delivery off.
-// channel_task_delivery carries no foreign keys (MUL-3515 §4), so the row
+// channel_task_delivery carries no foreign keys (ZOPN-3515 §4), so the row
 // under test needs no agent_task_queue peer — only its own cleanup.
 func newDeliveryTaskID(t *testing.T, pool *pgxpool.Pool) pgtype.UUID {
 	t.Helper()

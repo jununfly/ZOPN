@@ -1,4 +1,4 @@
--- Per-run context receipt (MUL-9013): which context sources the daemon handed
+-- Per-run context receipt (ZOPN-9013): which context sources the daemon handed
 -- a run, with sizes, short hashes, delivery and load evidence. Metadata only;
 -- the daemon never sends source content. One row per task, replaced when the
 -- daemon re-reports for a fresh-session retry.

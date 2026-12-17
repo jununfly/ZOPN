@@ -9,7 +9,7 @@ import type { IssueWorkflow, Project } from "@zopn/core/types";
 /**
  * Who may change what in project workflows, mirroring the server: any member
  * creates workflows; a workflow's owner and workspace admins edit it and its
- * handoffs (MUL-8120); admins and a project's member lead switch the workflow
+ * handoffs (ZOPN-8120); admins and a project's member lead switch the workflow
  * the project uses. Default has no owner, so only admins edit it.
  */
 export function useWorkflowPermissions(

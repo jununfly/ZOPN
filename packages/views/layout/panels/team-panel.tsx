@@ -115,7 +115,7 @@ function AgentAvatar({ agent, detail }: { agent: Agent; detail: AgentPresenceDet
   );
 }
 
-/** "MUL-8317 Redesign the sidebar" for the issue the agent is running, if any. */
+/** "ZOPN-8317 Redesign the sidebar" for the issue the agent is running, if any. */
 function useRunningIssue(wsId: string, task: AgentTask | undefined) {
   const issueId = task?.issue_id ?? "";
   const { data: issue } = useQuery({ ...issueDetailOptions(wsId, issueId), enabled: !!issueId });

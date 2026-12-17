@@ -141,7 +141,7 @@ function findList(node: unknown): Element | undefined {
 
 function open(entries: TimelineEntry[], nonce = "tap-1") {
   const tree = runner.render(TimelineList, {
-    issue: { id: "issue-1", identifier: "MUL-1", description: "" } as Issue,
+    issue: { id: "issue-1", identifier: "ZOPN-1", description: "" } as Issue,
     entries,
     timelineLoading: false,
     refreshing: false,

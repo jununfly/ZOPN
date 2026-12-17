@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AutopilotExecutionMode } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 
-// Regression cover for MUL-6681 (GH #7550): the dialog rendered the Project
+// Regression cover for ZOPN-6681 (GH #7550): the dialog rendered the Project
 // section only for create_issue autopilots and sent `project_id: null` for
 // run_only ones. A run_only autopilot could therefore never be bound to a
 // project from the UI, and editing anything else on one — a title, a cron —

@@ -107,7 +107,7 @@ func (s *triageMigrationSandbox) reservationExists(t *testing.T, ctx context.Con
 	return exists
 }
 
-// The reservation of the `triage` status key is withdrawn (MUL-7400). What it
+// The reservation of the `triage` status key is withdrawn (ZOPN-7400). What it
 // protected — `status = 'triage'` meaning "in Triage" — ended when migration
 // 483 gave Triage a column of its own, so 475-477 are emptied rather than
 // shipped: no CHECK, and above all no rewrite of a workspace's status keys,

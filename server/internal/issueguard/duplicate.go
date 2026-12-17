@@ -28,7 +28,7 @@ func DuplicateMessage(identifier, title, status string) string {
 // so it must not block anyone filing the same work; a duplicate there is
 // resolved by merging it out of Triage. That is not expressible here because
 // Triage is not a status: the duplicate queries carry `triage_state IS NULL`
-// instead (MUL-7189 §2.6).
+// instead (ZOPN-7189 §2.6).
 func inactiveStatusKeys(ctx context.Context, q *db.Queries, workspaceID pgtype.UUID) ([]string, error) {
 	return issuestatus.ExpandCategories(ctx, q, workspaceID, []string{
 		issuestatus.CategoryDone,

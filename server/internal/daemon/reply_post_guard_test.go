@@ -10,8 +10,8 @@ import (
 
 // TestNoHandWrittenReplyPost keeps every reply-posting command on
 // execenv.gatedReplyPost, the one place that renders the Windows variants
-// (PowerShell 5.1 has no `&&`). Doc discussion replies (MUL-9933) and wakeup
-// deliveries (MUL-10271) each shipped a hand-written bash one-liner that
+// (PowerShell 5.1 has no `&&`). Doc discussion replies (ZOPN-9933) and wakeup
+// deliveries (ZOPN-10271) each shipped a hand-written bash one-liner that
 // PowerShell agents could not run; a new run type that builds its own command
 // fails here instead.
 func TestNoHandWrittenReplyPost(t *testing.T) {

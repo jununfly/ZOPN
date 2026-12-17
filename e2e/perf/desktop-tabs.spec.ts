@@ -1,5 +1,5 @@
 /**
- * Desktop benchmark (MUL-9609): switching between tabs, and opening issues
+ * Desktop benchmark (ZOPN-9609): switching between tabs, and opening issues
  * from the Work panel's Inbox, in the real Electron app on the "large
  * workspace" dataset of the core-path benchmark.
  *

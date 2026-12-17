@@ -4,7 +4,7 @@
  *
  * A dangling export can still resolve from the source tree during typecheck,
  * then fail only when a consuming application is bundled. This regressed in
- * MUL-4922, so validate the filesystem boundary rather than mirroring an
+ * ZOPN-4922, so validate the filesystem boundary rather than mirroring an
  * individual package.json entry.
  */
 import { describe, expect, it } from "vitest";

@@ -16,7 +16,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Duplicate marks (MUL-7349). A duplicate is an ordinary cancelled issue that
+// Duplicate marks (ZOPN-7349). A duplicate is an ordinary cancelled issue that
 // remembers which issue it duplicates: there is no duplicate status. Setting
 // the mark goes through UpdateIssue as a status write, and any status change
 // away from cancelled clears it in SQL (UpdateIssue / UpdateIssueStatus).
@@ -75,7 +75,7 @@ func parseDuplicateMark(w http.ResponseWriter, req *UpdateIssueRequest, rawField
 }
 
 // requireDuplicateTarget answers a target that is missing, in another
-// workspace, or in a private project the caller cannot see (MUL-8472) with
+// workspace, or in a private project the caller cannot see (ZOPN-8472) with
 // the same 400, before any other field of the request is validated. Checking
 // visibility alone is not enough: a missing target would pass it and fail on
 // a later field (an invalid assignee, say), while a hidden one stops here, so

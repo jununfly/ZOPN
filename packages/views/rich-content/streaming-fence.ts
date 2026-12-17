@@ -3,7 +3,7 @@ import type { Root, RootContent, Code } from "mdast";
 import { parseFenceTitle } from "../editor/utils/fence-title";
 
 /**
- * Fenced-code closedness gate for streaming RichContent (MUL-4922).
+ * Fenced-code closedness gate for streaming RichContent (ZOPN-4922).
  *
  * A Mermaid diagram or sandboxed HTML iframe must never be instantiated from a
  * fence the author is still typing: mid-stream the source is syntactically
@@ -14,7 +14,7 @@ import { parseFenceTitle } from "../editor/utils/fence-title";
  * This module answers one question — "which fenced code blocks in this source
  * are closed?" — and returns their offsets. Since it holds the only parse that
  * still sees a fence's info string, it also reads the block title from it
- * (```html title="Weekly p95", MUL-7649): rehype-raw rebuilds the tree and
+ * (```html title="Weekly p95", ZOPN-7649): rehype-raw rebuilds the tree and
  * drops the `meta` the code renderer would otherwise have received. It
  * deliberately does NOT render.
  * Rendering stays in the single ReactMarkdown pipeline; a gate that rendered

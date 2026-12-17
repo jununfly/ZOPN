@@ -30,7 +30,7 @@ type AgentRuntimeResponse struct {
 	WorkspaceID string  `json:"workspace_id"`
 	DaemonID    *string `json:"daemon_id"`
 	Name        string  `json:"name"`
-	// CustomName is the user-set display override (MUL-4217); null when the
+	// CustomName is the user-set display override (ZOPN-4217); null when the
 	// runtime still uses its daemon-proposed Name. Clients show
 	// CustomName ?? Name and seed the rename field from this raw value.
 	CustomName   *string `json:"custom_name"`
@@ -47,7 +47,7 @@ type AgentRuntimeResponse struct {
 	Visibility string   `json:"visibility"`
 	SharedWith []string `json:"shared_with"`
 	// ProfileID is set when this runtime is an instance of a custom
-	// runtime_profile (MUL-3284); null for built-in runtimes.
+	// runtime_profile (ZOPN-3284); null for built-in runtimes.
 	ProfileID *string `json:"profile_id"`
 	// MaxConcurrentTasks caps tasks running at once across every agent bound
 	// to this runtime (GitHub #9626); null means no runtime-wide cap.
@@ -485,7 +485,7 @@ type UpdateAgentRuntimeRequest struct {
 	// SharedWith replaces explicit workspace user grants while visibility is private.
 	SharedWith    *[]string `json:"shared_with,omitempty"`
 	sharedWithIDs []pgtype.UUID
-	// CustomName sets or clears a user-facing display override (MUL-4217).
+	// CustomName sets or clears a user-facing display override (ZOPN-4217).
 	// An empty / whitespace-only string clears it (revert to the
 	// daemon-proposed name). Owner / workspace admin only.
 	CustomName *string `json:"custom_name,omitempty"`
@@ -526,7 +526,7 @@ const maxRuntimeCustomNameLen = 100
 // is editable; the request shape is open-ended so future fields (display
 // name, description) can be added without a route change.
 // Workspace-membership-checked; write access is gated by canEditRuntime, and
-// `visibility` carries the narrower owner-only gate on top (MUL-6126).
+// `visibility` carries the narrower owner-only gate on top (ZOPN-6126).
 func (h *Handler) UpdateAgentRuntime(w http.ResponseWriter, r *http.Request) {
 	runtimeID := chi.URLParam(r, "runtimeId")
 	rt, member, ok := h.loadRuntimeForRequest(w, r, obsmetrics.RuntimeLookupSourceRuntimeAPI, runtimeID)
@@ -725,7 +725,7 @@ func (h *Handler) canEditRuntime(r *http.Request, member db.Member, rt db.AgentR
 }
 
 // getAgentRuntime reads one agent_runtime row by id and attributes the read to
-// source, which labels zopn_agent_runtime_lookup_total (MUL-6884). Pick the
+// source, which labels zopn_agent_runtime_lookup_total (ZOPN-6884). Pick the
 // obsmetrics.RuntimeLookupSource* constant that names the product behaviour
 // driving the read, not the file the call happens to live in: a poll loop
 // counted as generic API traffic is exactly the confusion the metric exists to
@@ -735,7 +735,7 @@ func (h *Handler) getAgentRuntime(ctx context.Context, source string, id pgtype.
 }
 
 // getAgentRuntimes is the batch sibling of getAgentRuntime: one query for many
-// ids, attributed to source the same way (MUL-6788). It returns the rows keyed
+// ids, attributed to source the same way (ZOPN-6788). It returns the rows keyed
 // by canonical UUID string and surfaces the read error so batch callers fail
 // closed instead of treating a failed read as "no rows exist".
 func (h *Handler) getAgentRuntimes(ctx context.Context, source string, ids []pgtype.UUID) (map[string]db.AgentRuntime, error) {
@@ -934,7 +934,7 @@ func (h *Handler) loadRuntimeByUUIDForRequest(w http.ResponseWriter, r *http.Req
 // 404 for that case prevents a known runtime ID from becoming an oracle.
 //
 // source names the product behaviour behind the read for
-// zopn_agent_runtime_lookup_total (MUL-6884). It matters here more than
+// zopn_agent_runtime_lookup_total (ZOPN-6884). It matters here more than
 // anywhere else: this one gate serves both a rarely-opened usage tab and
 // several 500ms browser poll loops, and counting them together would hide the
 // polling the metric exists to measure.
@@ -953,7 +953,7 @@ func (h *Handler) requireRuntimeReadAccess(w http.ResponseWriter, r *http.Reques
 
 // runtimeLiveProfile returns the custom runtime profile that owns rt, if that
 // profile still exists in the same workspace. A profile-backed instance whose
-// profile is gone is an orphan and stays directly deletable (MUL-4158).
+// profile is gone is an orphan and stays directly deletable (ZOPN-4158).
 //
 // The profile row itself — not just "one exists" — is what the caller needs:
 // the refusal it writes names the profile, so the user can tell which shared
@@ -992,7 +992,7 @@ func (h *Handler) runtimeLiveProfile(ctx context.Context, rt db.AgentRuntime) (d
 // retention GC applies; known is false when that read failed. They decide two
 // things. Whether the promise of automatic cleanup is one this server can keep
 // at all — GC skips a runtime that still has a bound agent — and, when it is
-// not, which of those blockers the user can actually do anything about. Mika is
+// not, which of those blockers the user can actually do anything about. Zaku is
 // a user-kind agent that can be neither archived nor moved, so "reassign or
 // archive them" is not a universal instruction here either.
 func profileInstanceDeleteRefusal(rt db.AgentRuntime, profile db.RuntimeProfile, blockers profileInstanceBlockers) map[string]any {
@@ -1591,7 +1591,7 @@ type unbindAgentsAndDeleteRuntimeRequest struct {
 // delete the runtime row — all inside a single transaction so a partial failure
 // never leaves a runtime half-torn-down.
 //
-// Before MUL-5559 this archived those agents and then hard-deleted the rows,
+// Before ZOPN-5559 this archived those agents and then hard-deleted the rows,
 // destroying every conversation with them; the dialog said "archive", so what
 // the user agreed to was not what happened. Now nothing of the user's is
 // destroyed: the agents survive unbound and need a new runtime to run again.

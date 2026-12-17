@@ -106,7 +106,7 @@ func TestClaudeEffortHelpFromText(t *testing.T) {
 }
 
 // Without discovery, every static model offers what `claude --help` lists —
-// there is no per-model table narrowing it (MUL-7691) — and the catalog
+// there is no per-model table narrowing it (ZOPN-7691) — and the catalog
 // carries the binary's own vocabulary for the daemon to enforce.
 func TestClaudeStaticCatalogOffersHelpSupersetOnEveryModel(t *testing.T) {
 	if runtime.GOOS == "windows" {
@@ -505,7 +505,7 @@ exit 1
 }
 
 // A fallback catalog is a picker affordance, not an answer: whatever the static
-// list says about a model, a saved level passes through to the CLI (MUL-7691).
+// list says about a model, a saved level passes through to the CLI (ZOPN-7691).
 func TestValidateThinkingLevelCodexFallbackCatalogPassesThrough(t *testing.T) {
 	t.Parallel()
 	for _, tc := range []struct{ model, level string }{
@@ -525,7 +525,7 @@ func TestValidateThinkingLevelCodexFallbackCatalogPassesThrough(t *testing.T) {
 // an empty catalog both mean "unknown", for every provider alike: the value
 // passes through with errUnverifiedCatalog whether or not the stand-in happens
 // to list the model, and an empty model no longer borrows the stand-in's
-// Default entry (MUL-7691).
+// Default entry (ZOPN-7691).
 func TestValidateCapabilitiesPassThroughUnverifiedCatalog(t *testing.T) {
 	t.Parallel()
 	listed := Model{ID: "listed", Default: true, Thinking: &ModelThinking{SupportedLevels: []ThinkingLevel{{Value: "low"}}}}
@@ -739,7 +739,7 @@ func TestIsKnownThinkingValue(t *testing.T) {
 		{"omp", "minimal", true},
 		{"omp", "max", true},
 		// omp's --thinking accepts `auto`, but it picks an effort rather than
-		// being one, so Zopn deliberately does not expose it (MUL-7412).
+		// being one, so Zopn deliberately does not expose it (ZOPN-7412).
 		{"omp", "auto", false},
 		{"omp", "future-level", false},
 		{"kimi", "", true},
@@ -977,7 +977,7 @@ func TestValidateThinkingLevel_ExplicitModel(t *testing.T) {
 	}
 }
 
-// TestValidateThinkingLevel_CodexEmptyModelFailsClosed pins the MUL-4347
+// TestValidateThinkingLevel_CodexEmptyModelFailsClosed pins the ZOPN-4347
 // fix: an explicit codex model is validated against its own per-model
 // catalog, but an EMPTY model (follow config.toml, which can resolve to any
 // installed model) must NOT borrow the flagged Default entry's catalog. The
@@ -1280,7 +1280,7 @@ func TestThinkingCacheKeyDistinct(t *testing.T) {
 	assertLevel("C", c, "c")
 }
 
-// ── Shared injection fixture (Trump's MUL-2339 constraint) ───────────
+// ── Shared injection fixture (Trump's ZOPN-2339 constraint) ───────────
 //
 // The three Codex injection points (thread/start.config,
 // thread/resume.config, turn/start.effort) must encode the same
@@ -1569,7 +1569,7 @@ func argIndexOf(slice []string, target string) int {
 // list does not name (a release newer than this daemon) and an empty model both
 // carry their saved level through to the CLI — the list needs no update for
 // either. Only a level outside the binary's own `--effort` vocabulary is
-// dropped (MUL-7691).
+// dropped (ZOPN-7691).
 func TestValidateThinkingLevel_ClaudeFallbackPassesSavedLevelThrough(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("shell-script fake binary requires a POSIX shell")

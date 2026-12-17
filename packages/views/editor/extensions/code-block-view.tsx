@@ -34,7 +34,7 @@ function CodeBlockView(props: NodeViewProps) {
 
 /**
  * ```html and ```mermaid in the editor: the same dynamic block the read-only
- * renderers draw (MUL-9760) — title bar, content height, collapse past 480px —
+ * renderers draw (ZOPN-9760) — title bar, content height, collapse past 480px —
  * with ProseMirror's editable `<pre>` as its source view and a title that
  * renames in place.
  */

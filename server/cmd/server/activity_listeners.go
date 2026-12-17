@@ -65,7 +65,7 @@ func registerActivityListeners(bus *events.Bus, queries *db.Queries) {
 		statusChanged, _ := payload["status_changed"].(bool)
 		// A duplicate mark change is a status change with a better name: the
 		// duplicate row names the other issue and where the status went, so
-		// the generic status row would only repeat it (MUL-7349). Only a row
+		// the generic status row would only repeat it (ZOPN-7349). Only a row
 		// that was actually written stands in for it; when the original is
 		// gone there is no duplicate row and the status row still records
 		// the move.
@@ -76,7 +76,7 @@ func registerActivityListeners(bus *events.Bus, queries *db.Queries) {
 		assigneeChanged, _ := payload["assignee_changed"].(bool)
 		descriptionChanged, _ := payload["description_changed"].(bool)
 
-		// A workflow handoff (MUL-7420) rides on the status row: entering the
+		// A workflow handoff (ZOPN-7420) rides on the status row: entering the
 		// step is what moved the issue to its handler, so the timeline shows
 		// one entry and the separate assignee row would only repeat it.
 		handoff, _ := payload["workflow_handoff"].(map[string]string)
@@ -93,7 +93,7 @@ func registerActivityListeners(bus *events.Bus, queries *db.Queries) {
 			for k, v := range handoff {
 				detailsMap["handoff_"+k] = v
 			}
-			// PR auto-complete (MUL-7429): say why the status moved, so the
+			// PR auto-complete (ZOPN-7429): say why the status moved, so the
 			// timeline explains the change without a hidden rule.
 			if source, _ := payload["source"].(string); source == "pr_automation" {
 				detailsMap["source"] = source
@@ -396,7 +396,7 @@ func publishActivityEvent(bus *events.Bus, original events.Event, activity db.Ac
 }
 
 // recordDuplicateMarkActivities logs a duplicate mark change on both issues
-// (MUL-7349): duplicate_marked / duplicate_unmarked on the duplicate and
+// (ZOPN-7349): duplicate_marked / duplicate_unmarked on the duplicate and
 // duplicate_added / duplicate_removed on its original. Every publisher of a
 // mark change carries both ends as duplicate_of_issue_id and
 // prev_duplicate_of_issue_id. Details name the other issue by id, for

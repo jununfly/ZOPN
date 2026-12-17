@@ -2,7 +2,7 @@ import { expect, test, type Locator } from "@playwright/test";
 import { loginAsDefault } from "./helpers";
 
 /**
- * MUL-7296: the sort-direction toggle became a text label inside a row sized
+ * ZOPN-7296: the sort-direction toggle became a text label inside a row sized
  * for an icon, so "Newest first" rendered past the Display popover's edge and
  * squeezed the field select down to "Created c".
  */

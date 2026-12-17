@@ -28,7 +28,7 @@ import { useViewingTimezone } from "../../common/use-viewing-timezone";
 import { ObjectSectionCard, ObjectSectionEmpty } from "../../layout/object-page";
 import { CollectionEmptyValue } from "../../layout/collection-list";
 
-// Runtime rate limits (MUL-9427): the plan windows of the account the
+// Runtime rate limits (ZOPN-9427): the plan windows of the account the
 // runtime's agent CLI runs under, as the CLI last reported them while a task
 // ran. The detail page shows every window; the runtime list shows the window
 // closest to its limit.

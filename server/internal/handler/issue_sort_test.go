@@ -191,7 +191,7 @@ func TestListIssuesSortsByStatusAndUpdatedAt(t *testing.T) {
 
 // TestListIssuesStatusSortFollowsCatalogOrder pins that `sort=status` ranks by
 // the CONCRETE status key in catalog order, not by lifecycle category
-// (MUL-7379).
+// (ZOPN-7379).
 //
 // Sibling test TestListIssuesSortsByStatusAndUpdatedAt cannot catch the
 // regression this guards: it uses one issue per lifecycle category, so a

@@ -11,7 +11,7 @@ import (
 )
 
 // TestDetectBuiltinRuntimes_ProbesRunConcurrently proves the registration
-// version probes fan out instead of running serially (MUL-5119). Each stubbed
+// version probes fan out instead of running serially (ZOPN-5119). Each stubbed
 // `--version` probe blocks until a second probe is in flight alongside it, and
 // records the peak number of in-flight probes. The parallel path overlaps them
 // and releases every probe at once; a serial loop never exceeds 1 and pays the

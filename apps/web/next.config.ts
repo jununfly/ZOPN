@@ -48,7 +48,7 @@ const nextConfig: NextConfig = {
     // Workspace pages are client components over TanStack Query, so a route's
     // RSC payload is the same on every visit. Reusing a visited or prefetched
     // one for 30s lets a click (an Inbox notification, back to an issue just
-    // read) render without a server round trip first (MUL-9538).
+    // read) render without a server round trip first (ZOPN-9538).
     staleTimes: { dynamic: 30 },
   },
   ...(allowedDevOrigins && allowedDevOrigins.length > 0

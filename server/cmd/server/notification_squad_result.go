@@ -14,7 +14,7 @@ import (
 // deliverSquadResult runs when an agent run completes. A squad leader run that
 // a handoff woke, and that neither posted a comment, started another agent run
 // nor left a wakeup waiting on its issue, is where the squad stopped passing
-// the work on: the handoff that woke it is the squad's result (MUL-10054).
+// the work on: the handoff that woke it is the squad's result (ZOPN-10054).
 // Members who muted squad handoffs never received it, so it is delivered to
 // them now as a new_comment row marked inbox.SquadResultDetail; Deliver keeps
 // it from everyone else, who already have the handoff's own row.

@@ -13,7 +13,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Agent invocation permission model (MUL-3963).
+// Agent invocation permission model (ZOPN-3963).
 //
 // Two distinct questions, previously conflated in canAccessPrivateAgent:
 //
@@ -52,7 +52,7 @@ import (
 func (h *Handler) canInvokeAgent(ctx context.Context, agent db.Agent, actorType, actorID, originatorUserID, workspaceID string) bool {
 	allowed := h.invokeAgentDecision(ctx, agent, actorType, actorID, originatorUserID, workspaceID)
 	if !allowed && actorType != "member" && originatorUserID == "" {
-		// MUL-6490: the wire reason stays the deliberately generic
+		// ZOPN-6490: the wire reason stays the deliberately generic
 		// invocation_not_allowed (dispatch/reason.go — it must not reveal whether a
 		// target exists), which leaves the one denial a workspace CAN fix looking
 		// identical to a plain permission error. Name the root cause here, where
@@ -95,7 +95,7 @@ func (h *Handler) invokeAgentDecision(ctx context.Context, agent db.Agent, actor
 		if err != nil {
 			return false
 		}
-		// Guests never run agents (MUL-9420), not even one they owned
+		// Guests never run agents (ZOPN-9420), not even one they owned
 		// before becoming a guest.
 		if projectaccess.IsGuestRole(m.Role) {
 			return false
@@ -121,7 +121,7 @@ func (h *Handler) invokeAgentDecision(ctx context.Context, agent db.Agent, actor
 
 	// Agents and system triggers are workspace-internal principals: a
 	// workspace target admits them even when no human originator resolved.
-	// This is a DELIBERATE, product-approved exception (MUL-3963): webhook /
+	// This is a DELIBERATE, product-approved exception (ZOPN-3963): webhook /
 	// system / workspace-wide automation must be able to trigger a
 	// `public_to workspace` agent even though there is no human at the top of
 	// the chain. It is scoped tightly — it ONLY relaxes the *workspace* target.
@@ -228,11 +228,11 @@ func memberAllowedToViewAgent(agent db.Agent, targets []db.AgentInvocationTarget
 // TaskService.resolveOriginatorFromTriggerComment. Returns "" when no human
 // can be attributed — canInvokeAgent then fails closed for member/team targets.
 //
-// A TERMINAL task lends nothing (MUL-6951, Elon review). A run represents its
+// A TERMINAL task lends nothing (ZOPN-6951, Elon review). A run represents its
 // human only while it is live: once the task is completed / failed / cancelled,
 // the work that human authorized is over. Task-token revocation at the terminal
 // transition is the primary guard, but it is best-effort and explicitly non-fatal
-// on failure (TaskService, MUL-2600) with a 24h token expiry behind it, so a
+// on failure (TaskService, ZOPN-2600) with a 24h token expiry behind it, so a
 // revocation that fails would otherwise leave a window in which a finished run
 // keeps spending a member's invoke rights. This check closes that window at the
 // authorization boundary rather than the auth boundary, so a terminal task can
@@ -258,7 +258,7 @@ func (h *Handler) invokeOriginatorFromRequest(r *http.Request, actorType, actorI
 }
 
 // requestRepresentsUser reports whether a request may reach data private to
-// userID. Human credentials (JWT, mul_ PAT) carry no X-Actor-Source and always
+// userID. Human credentials (JWT, zopn_ PAT) carry no X-Actor-Source and always
 // do. A task token carries its runtime owner's user id whoever triggered the
 // run, so it qualifies only for a live task that this same user started, with
 // an agent they own, on a runtime they still own.
@@ -321,12 +321,12 @@ func isTerminalTaskStatus(status string) bool {
 // server-trusted X-Task-ID header), else an invalid UUID. This is the exact
 // lineage CreateComment stamps onto source_task_id, so an edit re-stamps what a
 // fresh authoring of the same content would have stamped and the two resolvers
-// can never disagree (MUL-6490).
+// can never disagree (ZOPN-6490).
 //
 // The task is NOT required to be running on the edited comment's issue: the
 // stamp records "which run wrote this", and a run may legitimately write on
 // another issue. That is safe for the invoke gate because the gate keys on the
-// task's own originator (MUL-6951) — a human who already holds those rights —
+// task's own originator (ZOPN-6951) — a human who already holds those rights —
 // rather than on a same-issue binding standing in for one.
 func (h *Handler) commentSourceTaskID(r *http.Request) pgtype.UUID {
 	task, ok := h.taskFromRequestHeader(r)

@@ -11,7 +11,7 @@ import type { RuntimeUnavailableModel } from "@zopn/core/types";
  * list would tell the user Zopn does not support the model when the truth is
  * that their CLI does not yet — with the fix one `claude update` away. The
  * reason is the runtime's own copy ("Update to 2.1.255+ to use Fable 5.1"), so
- * the guidance stays correct without Zopn tracking version floors (MUL-6961).
+ * the guidance stays correct without Zopn tracking version floors (ZOPN-6961).
  *
  * Rendered as plain text, never as a control: nothing here is selectable, and
  * the component takes no click handler so no caller can make it one. That is

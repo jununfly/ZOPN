@@ -13,7 +13,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// Shared helpers for the Business paid features wired in MUL-9491:
+// Shared helpers for the Business paid features wired in ZOPN-9491:
 // agent_invocation_members, runtime_member_sharing and team_app_accounts.
 
 // usePaidFeatureOn points h at a stub that returns decision for feature in

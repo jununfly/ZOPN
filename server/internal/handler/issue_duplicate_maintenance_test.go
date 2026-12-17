@@ -10,7 +10,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Expand step for duplicate marks (MUL-7349). Nothing writes
+// Expand step for duplicate marks (ZOPN-7349). Nothing writes
 // duplicate_of_issue_id in this release, so these tests seed it the way the
 // release that enables marking will write it, and check that this server keeps
 // it correct: a reopened issue loses its mark, cancelling it again does not

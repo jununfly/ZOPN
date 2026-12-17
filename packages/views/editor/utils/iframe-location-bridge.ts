@@ -1,5 +1,5 @@
 /**
- * Address bridge for the HTML attachment preview's address bar (MUL-7737).
+ * Address bridge for the HTML attachment preview's address bar (ZOPN-7737).
  *
  * The preview mounts the document as `<iframe sandbox="allow-scripts"
  * srcdoc>`, so its URL is `about:srcdoc` and `location.search` is always

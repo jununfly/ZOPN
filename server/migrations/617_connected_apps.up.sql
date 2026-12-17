@@ -1,4 +1,4 @@
--- MUL-8516: Connected Apps v2 (workspace team accounts, personal accounts,
+-- ZOPN-8516: Connected Apps v2 (workspace team accounts, personal accounts,
 -- per-agent levels, per-action rules, confirmation requests, activity).
 --
 -- A personal account stays in user_composio_connection (one row per user,

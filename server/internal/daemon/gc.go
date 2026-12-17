@@ -139,7 +139,7 @@ func (d *Daemon) runGC(ctx context.Context) {
 
 	// Reclaim per-issue Codex session stores idle past their TTL. These live
 	// under the shared ~/.codex home (outside WorkspacesRoot) so resume survives
-	// the task GC, which means they need their own bounded lifecycle (MUL-4424).
+	// the task GC, which means they need their own bounded lifecycle (ZOPN-4424).
 	if storesRemoved, storeBytes := execenv.PruneCodexSessionStores(d.cfg.Profile, d.cfg.GCCodexSessionTTL, time.Now(), d.reserveStoreForDeletion, d.logger); storesRemoved > 0 {
 		stats.storesReclaimed += storesRemoved
 		stats.bytesReclaimed += storeBytes
@@ -702,7 +702,7 @@ func (d *Daemon) gcDecisionIssueResult(taskDir string, meta *execenv.GCMeta, res
 // values cover a workspace's custom statuses too, so a `closed`-category custom
 // status is terminal here without this binary knowing the key exists.
 //
-// A missing or unrecognized category — a server predating MUL-7364, a
+// A missing or unrecognized category — a server predating ZOPN-7364, a
 // malformed response, a lifecycle value newer than this daemon — falls back to
 // the legacy seven-value `status` enum, which the server keeps populated for
 // exactly this reason and which fails closed on its own. Full cleanup is
@@ -715,7 +715,7 @@ func issueGCLifecycle(result IssueGCCheckResult) (terminal, recognized bool) {
 		isKnownIssueStatus(result.Status)
 }
 
-// isKnownIssueStatus is the pre-MUL-7364 fallback vocabulary: the seven
+// isKnownIssueStatus is the pre-ZOPN-7364 fallback vocabulary: the seven
 // built-in status keys, which is all the `status` field of a gc-check response
 // may ever contain.
 //

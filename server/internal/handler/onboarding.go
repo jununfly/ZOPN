@@ -38,7 +38,7 @@ const (
 //
 // `workspace_id` is retained for analytics enrichment. The handler itself
 // does not create agents; current runtime-connected clients create their
-// Mika onboarding chat before calling this endpoint. The explicit no-runtime
+// Zaku onboarding chat before calling this endpoint. The explicit no-runtime
 // path still seeds one setup guide from the frontend.
 type completeOnboardingRequest struct {
 	CompletionPath string `json:"completion_path,omitempty"`
@@ -63,7 +63,7 @@ var validCompletionPaths = map[string]struct{}{
 // counts honest first-completion.
 //
 // Current clients have no in-handler agent-creation side effect. The
-// runtime-connected flow creates Mika and starts its onboarding chat first,
+// runtime-connected flow creates Zaku and starts its onboarding chat first,
 // while the explicit no-runtime path may create a setup-guide issue after
 // navigation. This handler itself does one thing: flip the field.
 func (h *Handler) CompleteOnboarding(w http.ResponseWriter, r *http.Request) {
@@ -198,7 +198,7 @@ func (q questionnaireAnswers) useCaseResolved() bool {
 const questionnaireSchemaVersion = 2
 
 // complete covers the IN-FLOW questionnaire only: role + use_case.
-// Source moved out of the onboarding flow (MUL-5159) — it is collected
+// Source moved out of the onboarding flow (ZOPN-5159) — it is collected
 // later by the workspace backfill prompt, and its resolution is
 // tracked by the separate `onboarding_source_submitted` emission in
 // PatchOnboarding. Requiring source here would stall the funnel's

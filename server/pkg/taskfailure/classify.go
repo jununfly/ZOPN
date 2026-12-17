@@ -8,14 +8,14 @@ import (
 // providerHTTP5xxRe matches a 3-digit number starting with 5 (5xx HTTP
 // status code) that isn't embedded in a longer run of digits OR letters.
 // Adapted from the SQL regex `(^|[^0-9])5[0-9][0-9]([^0-9]|$)` from
-// MUL-1949 (with the boundary widened below) — keeps phrases like
+// ZOPN-1949 (with the boundary widened below) — keeps phrases like
 // "1500ms" or "1.5.0" from accidentally landing in
 // provider_server_error.
 //
 // The boundary excludes letters as well as digits (#9146): workspace and
 // task IDs are hex, so a path like "...c429f4b/worktree" embeds "429"
 // between letters, and the digit-only guard let it fire. Any offline
-// backfill SQL regenerated from MUL-1949 needs the same widened boundary
+// backfill SQL regenerated from ZOPN-1949 needs the same widened boundary
 // (`[^0-9a-z]`) to stay in lock-step.
 //
 // Compiled at package init: the classifier is on the in-flight write
@@ -34,9 +34,9 @@ var providerHTTP5xxRe = regexp.MustCompile(`(^|[^0-9a-z])5[0-9][0-9]([^0-9a-z]|$
 // (A misfire here still can't cause a spurious retry: the auth / quota /
 // capacity buckets these regexes guard are all non-retryable. The only
 // agent_error.* reason on internal/service/task.go's retryableReasons
-// allowlist is provider_network — MUL-4910 — and these regexes never route
+// allowlist is provider_network — ZOPN-4910 — and these regexes never route
 // into it.) The 5xx bucket was already anchored for exactly this reason
-// (MUL-1949); these codes were not. #9146 widened every boundary from
+// (ZOPN-1949); these codes were not. #9146 widened every boundary from
 // digits-only to alphanumerics because hex workspace IDs put these digit runs
 // between letters ("...c429f4b...").
 var (
@@ -115,7 +115,7 @@ func explicitContextOverflow(lower string) bool {
 // Reason; falls back to ReasonAgentUnknown when no rule matches and for
 // empty input.
 //
-// The rule order mirrors the SQL CASE expression in MUL-1949
+// The rule order mirrors the SQL CASE expression in ZOPN-1949
 // (db-boy's offline backfill query). The SQL is the source of truth:
 // when the two diverge, this Go classifier is wrong and should be
 // updated to match. Keeping them in lock-step is required so that
@@ -281,7 +281,7 @@ func classifyAgentErrorText(lower string) Reason {
 	//     error, reset, I/O timeout). Kiro surfaces it through ACP as a JSON-RPC
 	//     -32603 "Internal error", and that wrapper phrase alone would send it to
 	//     rule 6 (provider_server_error), which is not retryable — so a dropped
-	//     connection mid-turn ended long tasks outright (MUL-8314). It belongs
+	//     connection mid-turn ended long tasks outright (ZOPN-8314). It belongs
 	//     in provider_network: retryable, and resume-safe. Checked after the
 	//     auth / quota / capacity rules so real provider evidence still wins,
 	//     and only before rule 6 because of that wrapper.
@@ -307,13 +307,13 @@ func classifyAgentErrorText(lower string) Reason {
 	//    ("API Error: Connection closed mid-response. ...") so a transient cut
 	//    lands in the retryable provider_network bucket (with session resume)
 	//    instead of falling through to agent_error.unknown / process_failure
-	//    and terminating the task (MUL-4910). Checked before rule 13 so the
+	//    and terminating the task (ZOPN-4910). Checked before rule 13 so the
 	//    "... exited with error: exit status N ..." variant still routes here.
 	//
 	//    "deadline exceeded" covers every Go-side context deadline that
 	//    reaches the classifier as text — `context deadline exceeded` from a
 	//    cancelled request, and net/http's `Client.Timeout exceeded while
-	//    awaiting headers` variant. Before MUL-5370 these all landed in
+	//    awaiting headers` variant. Before ZOPN-5370 these all landed in
 	//    agent_error.unknown, which is not on the retry allowlist, so a
 	//    transient stall became a terminal failure with no usable label.
 	//    Note this only catches deadlines that arrive as a bare string;
@@ -338,7 +338,7 @@ func classifyAgentErrorText(lower string) Reason {
 	//    retry (BHD-135). isPiProviderNetworkError matches only the exact bare
 	//    messages and the stable Pi/OMP exit composite, rather than treating
 	//    the same broad substrings from local tools or MCP servers as retryable.
-	//    Mirror these Pi message shapes into the MUL-1949 offline backfill SQL.
+	//    Mirror these Pi message shapes into the ZOPN-1949 offline backfill SQL.
 	//    Cursor reports connect ETIMEDOUT and mid-stream RetriableError:
 	//    Connection stalled failures. Keep those failed resumes network-safe
 	//    instead of letting the exit-status wrapper trigger a fresh-session retry.
@@ -397,7 +397,7 @@ func classifyAgentErrorText(lower string) Reason {
 	// 11. Runner CLI binary missing, or present but not runnable on this
 	//     machine — the npm placeholder stub left behind when a package's
 	//     postinstall was blocked passes every "is it installed" check and
-	//     only fails at execve (MUL-6164). Operationally the two are the same
+	//     only fails at execve (ZOPN-6164). Operationally the two are the same
 	//     verdict: this host has no usable CLI, and re-running cannot fix it.
 	case containsAny(lower,
 		"executable not found",
@@ -480,7 +480,7 @@ func ProviderUnconfigured(errText string) bool {
 // Each is an unambiguous witness on its own, which is what lets
 // NormalizeDaemonReason reuse them to upgrade an older daemon's catchall
 // server-side. Matched against pre-lowercased text.
-// Mirror these substrings into the MUL-1949 offline backfill SQL.
+// Mirror these substrings into the ZOPN-1949 offline backfill SQL.
 //
 // terminal_reason=prompt_too_long joins them for GH #6402: it is the structured
 // enum value Claude Code puts on the result frame when the turn ended because
@@ -496,7 +496,7 @@ var contextWindowExceededWitnesses = []string{
 	TerminalReasonPromptTooLong,
 }
 
-// legacySkillBundlePrefix is the exact wrapper a pre-MUL-5370 daemon put on a
+// legacySkillBundlePrefix is the exact wrapper a pre-ZOPN-5370 daemon put on a
 // failed skill-bundle download. It is an unambiguous witness: no other code
 // path ever produced it, and a current daemon writes "skill bundle
 // unavailable: ..." instead.
@@ -506,7 +506,7 @@ const legacySkillBundlePrefix = "resolve skill bundles:"
 // could land that failure in. All three mean "we only knew it was some
 // transport fault": agent_error.unknown from a daemon predating the deadline
 // rule, agent_error.provider_network from one that has it, and the
-// pre-MUL-1949 coarse agent_error. None of them carries information that
+// pre-ZOPN-1949 coarse agent_error. None of them carries information that
 // upgrading would discard.
 var legacySkillBundleReasons = map[string]bool{
 	string(ReasonAgentUnknown):         true,
@@ -517,7 +517,7 @@ var legacySkillBundleReasons = map[string]bool{
 // legacyContextOverflowReasons are the buckets an older daemon lands the
 // response-side context overflow in: agent_error.unknown from its own
 // classifier (its rule 1 predates contextWindowExceededWitnesses) and the
-// pre-MUL-1949 coarse agent_error.
+// pre-ZOPN-1949 coarse agent_error.
 //
 // Deliberately narrower than legacySkillBundleReasons. A refined reason means
 // the old daemon matched an earlier rule on the same text — process_failure on
@@ -543,7 +543,7 @@ var legacyOpenclawCLITimeoutWitnesses = []string{
 // legacyOpenclawCLITimeoutReasons are the buckets an older daemon lands that
 // timeout in. provider_network is what its own rule 7 produces from
 // "deadline exceeded" text, and agent_error / agent_error.unknown cover the
-// coarser pre-MUL-1949 shapes.
+// coarser pre-ZOPN-1949 shapes.
 //
 // Worth upgrading at the server rather than waiting for the fleet: the stale
 // label is not merely imprecise, it is actively harmful — it puts a
@@ -710,7 +710,7 @@ const (
 // legacyOpencodeStreamEndedReasons are the buckets a daemon predating rule 7's
 // entry lands these errors in: process_failure for the two "terminal signal"
 // variants, whose word "signal" its rule 13 matches by accident, unknown for
-// anything its rules miss, and the pre-MUL-1949 coarse agent_error.
+// anything its rules miss, and the pre-ZOPN-1949 coarse agent_error.
 //
 // Wider than legacyContextOverflowReasons on purpose, and the witness is why.
 // That rule leaves refined reasons alone because a phrase appearing somewhere
@@ -727,7 +727,7 @@ var legacyOpencodeStreamEndedReasons = map[string]bool{
 // legacyBunFetchTransportReasons are the buckets a daemon predating
 // isBunFetchTransportFailure lands Bun's EPROTO / ECONNRESET text in: unknown
 // for the bare message, process_failure once the CLI's exit-status wrapper is
-// appended, and the pre-MUL-1949 coarse agent_error.
+// appended, and the pre-ZOPN-1949 coarse agent_error.
 var legacyBunFetchTransportReasons = map[string]bool{
 	string(ReasonAgentProcessFailure): true,
 	string(ReasonAgentUnknown):        true,
@@ -777,7 +777,7 @@ var legacyTokenRateLimitReasons = map[string]bool{
 // onto the taxonomy this server understands, using the raw error text as the
 // witness. It returns the reason unchanged when nothing applies.
 //
-// Why this exists (MUL-5370): installed daemons upgrade on their own cadence,
+// Why this exists (ZOPN-5370): installed daemons upgrade on their own cadence,
 // so a fix that only labels a failure correctly on the daemon side reaches
 // nobody until every host updates. The daemon reports a non-empty reason, so
 // FailTask's "classify when empty" guard does not fire, and the server would
@@ -855,7 +855,7 @@ func NormalizeDaemonReason(reason, rawError string) Reason {
 		isCursorProviderNetworkError(lowerError) && Classify(rawError) == ReasonAgentProviderNetwork {
 		return ReasonAgentProviderNetwork
 	}
-	// MUL-8314: same mixed-version gap for Kiro's dispatch failure. Classify
+	// ZOPN-8314: same mixed-version gap for Kiro's dispatch failure. Classify
 	// must still agree, so a co-occurring auth / quota / capacity signal keeps
 	// the more specific reason.
 	if legacyKiroDispatchFailureReasons[reason] && isKiroDispatchFailure(lowerError) &&
@@ -906,7 +906,7 @@ func NormalizeDaemonReason(reason, rawError string) Reason {
 	if isAgentSideReason(reason) && hasAnyPrefix(lowerError, legacyEnvironmentPrepareWitnesses...) {
 		return ReasonEnvironmentPrepareFailed
 	}
-	// MUL-9665: a daemon predating ReasonLocalDirectoryMissing reports a
+	// ZOPN-9665: a daemon predating ReasonLocalDirectoryMissing reports a
 	// deleted or moved project folder as the generic local_directory_error,
 	// which tells the user nothing about what to fix.
 	if reason == legacyLocalDirectoryReason && strings.HasPrefix(lowerError, legacyLocalDirectoryMissingPrefix) {
@@ -951,7 +951,7 @@ func hasAnyPrefix(s string, prefixes ...string) bool {
 }
 
 // isAgentSideReason reports whether a wire value blames the agent process —
-// any refined agent_error.* sub-reason, or the pre-MUL-1949 coarse bucket they
+// any refined agent_error.* sub-reason, or the pre-ZOPN-1949 coarse bucket they
 // were split out of. Used by normalization rules whose witness proves the run
 // never reached an agent, so that every such label is known to be wrong
 // without enumerating them.

@@ -9,10 +9,10 @@ import (
 	"github.com/jununfly/zopn/server/internal/runtimeapps"
 )
 
-// This file holds the runtime brief assembler — the post-MUL-3560 path
+// This file holds the runtime brief assembler — the post-ZOPN-3560 path
 // that `buildMetaSkillContent` delegates to. It used to be one of two
 // paths gated by the `runtime_brief_slim` feature flag against a legacy
-// verbose brief; the flag was retired in MUL-4297 and this is now the
+// verbose brief; the flag was retired in ZOPN-4297 and this is now the
 // only brief.
 //
 // Layout:
@@ -34,7 +34,7 @@ import (
 //     Comment Formatting, Always Use CLI, Background Task Safety,
 //     Repositories, Output are all tightened. Test-asserted phrases either
 //     survive verbatim or are renegotiated to new semantic anchors in the
-//     same PR (MUL-5442 established that discipline); no assertion is
+//     same PR (ZOPN-5442 established that discipline); no assertion is
 //     dropped without a replacement.
 //
 // Background Task Safety is emitted by `writeBackgroundTaskSafetySlim`
@@ -129,7 +129,7 @@ func writeRequestingUser(b *strings.Builder, ctx TaskContextForEnv) {
 
 // BuildOnBehalfOfBlock renders the run's authorization human in per-turn
 // context. This value can change between runs on a resumed issue, so keeping
-// it out of the runtime brief preserves the prompt-cache prefix (MUL-5377).
+// it out of the runtime brief preserves the prompt-cache prefix (ZOPN-5377).
 // Returns "" when the server could not resolve a display name.
 func BuildOnBehalfOfBlock(name, email string) string {
 	safeName := sanitizeNameForBriefMarkdown(name)
@@ -162,7 +162,7 @@ func writeWorkspaceContext(b *strings.Builder, ctx TaskContextForEnv) {
 // BuildConnectedAppsBlock renders the Connected Apps block for the per-turn
 // user message. The app set is per-run state (runtime MCP overlays are
 // resolved at enqueue time), so it cannot live in the runtime brief without
-// breaking prompt-cache prefix stability across resumes (MUL-5377).
+// breaking prompt-cache prefix stability across resumes (ZOPN-5377).
 // Returns "" when no app resolves.
 func BuildConnectedAppsBlock(apps []runtimeapps.ConnectedApp) string {
 	if len(apps) == 0 {
@@ -258,7 +258,7 @@ func sanitizeBriefCodeToken(s string) string {
 }
 
 // writeAvailableCommands emits the slim Available Commands section.
-// MUL-8292 cut it from ~4.4k back to ~3.4k bytes: each bullet keeps the
+// ZOPN-8292 cut it from ~4.4k back to ~3.4k bytes: each bullet keeps the
 // signature and the behaviour needed at the call site, and points to
 // `--help` / the zopn-platform references for the rest (wakeup condition
 // catalogue, PR snapshot mechanics, actor filters, repeated file rules).
@@ -270,13 +270,13 @@ func sanitizeBriefCodeToken(s string) string {
 // agent loop and common issue create/update tasks" intro phrase, and
 // `zopn issue comment add --help`.
 //
-// MUL-6966 retired the three `issue metadata` discovery lines: the brief
+// ZOPN-6966 retired the three `issue metadata` discovery lines: the brief
 // no longer teaches the KV bag anywhere, so advertising the commands here
 // would be the last thing still recruiting writes to a surface we are
 // winding down. The CLI itself is untouched and still reachable via
 // `zopn issue --help`.
 //
-// The fold-aware `--full` flag from MUL-3555 is documented inline on the
+// The fold-aware `--full` flag from ZOPN-3555 is documented inline on the
 // comment-list bullet so the slim brief preserves the same agent
 // behaviour as the legacy brief on that path.
 func writeAvailableCommands(b *strings.Builder, ctx TaskContextForEnv) {
@@ -300,11 +300,11 @@ func writeAvailableCommands(b *strings.Builder, ctx TaskContextForEnv) {
 	b.WriteString("- `zopn repo checkout <url> [--ref <branch-or-sha>] [--fresh]` — repository checkout on a dedicated branch; re-running it keeps a checkout that has uncommitted or unpushed work, or is already on this task's branch, and only fetches; a clean, fully pushed checkout on another branch starts over on a new branch. `--fresh` discards uncommitted and untracked files for a new branch; commits stay on the old branch, so push any you still need first.\n\n")
 	// Squad maintenance is squad-leader surface: an agent that leads no squad
 	// has no squad to change roles in, so this shipped to every run as dead
-	// weight (MUL-5442). IsSquadLeader is a PER-TASK role (the daemon derives
+	// weight (ZOPN-5442). IsSquadLeader is a PER-TASK role (the daemon derives
 	// it from the claim's is_leader_task / squad_id), so gating brief content
 	// on it does cost byte-stability across runs of one session whenever the
 	// role flips. That is an owner-accepted tradeoff, not an open action item;
-	// the decision is recorded in MUL-5811.
+	// the decision is recorded in ZOPN-5811.
 	if ctx.IsSquadLeader {
 		b.WriteString("### Squad maintenance\n")
 		b.WriteString("- `zopn squad member set-role <squad-id> --member-id <id> --member-type <agent|member> --role <role> [--output json]` — change role in place (use this instead of remove+add).\n\n")
@@ -327,7 +327,7 @@ func writeShellSafety(b *strings.Builder, kind taskKind) {
 	}
 	b.WriteString("Commits use the user's configured Git identity; keep it unless asked. For a requested override in a managed checkout use `git config --worktree user.name` / `user.email` — plain or `--local` config can leak into a shared cache; never change the global identity.\n\n")
 	// refs/stash belongs to the shared repository cache, not to a worktree, so
-	// every agent checkout of one repo pushes and pops the same list (MUL-8989:
+	// every agent checkout of one repo pushes and pops the same list (ZOPN-8989:
 	// a `git stash pop` applied another agent's edits).
 	b.WriteString(sharedStashRule)
 }
@@ -336,7 +336,7 @@ func writeShellSafety(b *strings.Builder, kind taskKind) {
 // names the two ways to set changes aside that stay inside one checkout.
 const sharedStashRule = "Managed checkouts of one repo share a single `git stash` list, so `git stash pop` can apply another agent's changes: never use `git stash` / `git stash pop` there. To set changes aside, make a temporary commit, or keep the SHA from `git stash create` and restore it with `git stash apply <sha>`.\n\n"
 
-// duplicateOfCommandLine teaches the duplicate mark (MUL-7821). Without it
+// duplicateOfCommandLine teaches the duplicate mark (ZOPN-7821). Without it
 // agents cancel duplicates with a plain status change plus a comment, which
 // leaves the original's duplicates list empty.
 const duplicateOfCommandLine = "- `zopn issue status <id> cancelled --duplicate-of <original>` — mark a duplicate so the original lists it; a plain cancel leaves no link.\n"
@@ -361,7 +361,7 @@ var briefStatusCategoryOrder = issuestatus.Categories()
 // both a lifecycle category and a built-in key. Backticking the group label
 // the way the settable keys beside it are backticked therefore invited
 // `zopn issue status <id> started`, which is a 400, so only keys are
-// backticked here (MUL-7379).
+// backticked here (ZOPN-7379).
 //
 // Name and description ride along because instructions and users refer to
 // statuses by display name ("move it to Human Review"), and the description is
@@ -377,7 +377,7 @@ func writeIssueStatusCommand(b *strings.Builder, ctx TaskContextForEnv) {
 	// per-turn [Project workflow] block; listing any keys here would only
 	// compete with it — built-ins the workflow may reject included. The line
 	// stays as the command's reference for other issues, and is fixed text so
-	// the cache prefix splits only on whether a workflow is present (MUL-8145).
+	// the cache prefix splits only on whether a workflow is present (ZOPN-8145).
 	if ctx.HasProjectWorkflow && ctx.ProjectWorkflowStatusMap {
 		b.WriteString("- `zopn issue status <id> <status>` — flip status. This issue's status map is in `[Project workflow]`; for other issues, an invalid status errors with the full valid list.\n")
 		return
@@ -438,7 +438,7 @@ func writeAvailableCommandsQuickCreate(b *strings.Builder) {
 	b.WriteString("## Available Commands\n\n")
 	b.WriteString("**Use `--output json` for structured data.** For anything beyond `issue create`, run `zopn --help` or `zopn <command> --help`.\n\n")
 	b.WriteString("### Core\n")
-	b.WriteString("- `zopn issue create --title \"...\" [--description \"...\" | --description-file <path> | --description-stdin] [--priority X] [--status X] [--assignee X | --assignee-id <uuid> | --assignee-picker] [--parent <issue-id>] [--stage N] [--project <project-id>] [--due-date <YYYY-MM-DD>] [--attachment <path>]` — Create a new issue; `--attachment` may be repeated. Inline `--description \"...\"` is only for a short single-line body with no code, quotes, backticks or `$()`. Anything multi-line, or carrying code snippets / file paths / quotes / backticks / `$()` — which quick-create descriptions usually are — MUST go to a file, because the shell rewrites or truncates rich text passed inline (MUL-2904). Prefer `--description-file <path>` over `--description-stdin` (flags after a HEREDOC terminator can be silently swallowed, #4182). Write that file inside your working directory (e.g. `./description.md`), never `/tmp` or shared paths, and treat a failed write as fatal — never run `--description-file` against a file whose write did not succeed. The CLI rejects a path outside the workdir so a stale file from another run can't leak in (MUL-4252).\n\n")
+	b.WriteString("- `zopn issue create --title \"...\" [--description \"...\" | --description-file <path> | --description-stdin] [--priority X] [--status X] [--assignee X | --assignee-id <uuid> | --assignee-picker] [--parent <issue-id>] [--stage N] [--project <project-id>] [--due-date <YYYY-MM-DD>] [--attachment <path>]` — Create a new issue; `--attachment` may be repeated. Inline `--description \"...\"` is only for a short single-line body with no code, quotes, backticks or `$()`. Anything multi-line, or carrying code snippets / file paths / quotes / backticks / `$()` — which quick-create descriptions usually are — MUST go to a file, because the shell rewrites or truncates rich text passed inline (ZOPN-2904). Prefer `--description-file <path>` over `--description-stdin` (flags after a HEREDOC terminator can be silently swallowed, #4182). Write that file inside your working directory (e.g. `./description.md`), never `/tmp` or shared paths, and treat a failed write as fatal — never run `--description-file` against a file whose write did not succeed. The CLI rejects a path outside the workdir so a stale file from another run can't leak in (ZOPN-4252).\n\n")
 }
 
 // writeIssueBodyFormatting emits the default Markdown hierarchy for issue
@@ -467,11 +467,11 @@ const commentReceiptRule = "For final-result comments, use `--output table` to c
 func writeCommentFormatting(b *strings.Builder) {
 	b.WriteString("## Comment Formatting\n\n")
 	if runtimeGOOS == "windows" {
-		b.WriteString("On Windows, **always write the comment body to a UTF-8 file with your file-write tool first, then post it with `--content-file <path>`** — do NOT pipe via `--content-stdin` (Windows PowerShell 5.1's `$OutputEncoding` may replace non-ASCII characters with `?`). Never use inline `--content` for agent-authored comments. Write the file inside your working directory, never `/tmp` or shared paths (MUL-4252). Keep the same `--parent` value from the trigger comment when replying. Delete the temp file (`Remove-Item ./reply.md` in PowerShell, `rm ./reply.md` in Git Bash) only after the post succeeded; do not rely on `\\n` escapes.\n\n")
+		b.WriteString("On Windows, **always write the comment body to a UTF-8 file with your file-write tool first, then post it with `--content-file <path>`** — do NOT pipe via `--content-stdin` (Windows PowerShell 5.1's `$OutputEncoding` may replace non-ASCII characters with `?`). Never use inline `--content` for agent-authored comments. Write the file inside your working directory, never `/tmp` or shared paths (ZOPN-4252). Keep the same `--parent` value from the trigger comment when replying. Delete the temp file (`Remove-Item ./reply.md` in PowerShell, `rm ./reply.md` in Git Bash) only after the post succeeded; do not rely on `\\n` escapes.\n\n")
 		b.WriteString(commentReceiptRule)
 		return
 	}
-	b.WriteString("For issue comments, **always write the comment body to a UTF-8 file with your file-write tool first, then post it with `--content-file <path>`**. Never use inline `--content` for agent-authored comments (MUL-2904); never use `--content-stdin` HEREDOCs alongside other flags (#4182). Write the file inside your working directory, never `/tmp` or shared paths (MUL-4252). Keep the same `--parent` value from the trigger comment when replying; delete the temp file (`rm ./reply.md`) only after the post succeeded; do not rely on `\\n` escapes.\n\n")
+	b.WriteString("For issue comments, **always write the comment body to a UTF-8 file with your file-write tool first, then post it with `--content-file <path>`**. Never use inline `--content` for agent-authored comments (ZOPN-2904); never use `--content-stdin` HEREDOCs alongside other flags (#4182). Write the file inside your working directory, never `/tmp` or shared paths (ZOPN-4252). Keep the same `--parent` value from the trigger comment when replying; delete the temp file (`rm ./reply.md`) only after the post succeeded; do not rely on `\\n` escapes.\n\n")
 	b.WriteString(commentReceiptRule)
 }
 
@@ -588,7 +588,7 @@ func writeProjectContext(b *strings.Builder, ctx TaskContextForEnv) {
 // forbid. It and workflow step 3 were added together in #3802 and each carried
 // its own list; the lists then disagreed — this one named status changes, the
 // step named issue create/update and delegation, and neither contained the
-// other. MUL-5442 merges them here so adding an action type is a one-place
+// other. ZOPN-5442 merges them here so adding an action type is a one-place
 // edit. Step 4 keeps only what this section cannot express: the delegation-only
 // role's "stop once the delegation is delivered" rule.
 func writeInstructionPrecedence(b *strings.Builder) {
@@ -639,7 +639,7 @@ func writeWorkflowHeader(b *strings.Builder) {
 //
 // Room shape is run context rather than an agent/provider invariant, so it is
 // emitted by daemon.BuildPrompt instead of fragmenting this cached brief across
-// group, direct, and unknown-audience chat sessions (MUL-5377, MUL-5442).
+// group, direct, and unknown-audience chat sessions (ZOPN-5377, ZOPN-5442).
 func writeWorkflowChat(b *strings.Builder) {
 	b.WriteString("**You are in chat mode.**\n\n")
 	b.WriteString("- Respond conversationally and helpfully to the user's message\n")
@@ -653,7 +653,7 @@ func writeWorkflowChat(b *strings.Builder) {
 }
 
 // writeWorkflowDocComment emits the stable rules of a doc discussion run
-// (MUL-9933). The doc, the discussion and the reply command change per turn
+// (ZOPN-9933). The doc, the discussion and the reply command change per turn
 // and travel in the per-turn user message.
 func writeWorkflowDocComment(b *strings.Builder) {
 	b.WriteString("**You were asked for in a discussion on a Zopn doc.** There is no Zopn issue for this run; the per-turn user message names the doc, the discussion and the comment to answer.\n\n")
@@ -670,14 +670,14 @@ func writeWorkflowQuickCreate(b *strings.Builder) {
 	b.WriteString("Hard guardrails:\n")
 	fmt.Fprintf(b, "- Run exactly one `%s issue create --output json` invocation, then exit. Do not retry for any reason, even on a non-zero exit — the issue may already exist, and a second attempt would create a duplicate.\n", zopnCLICommand())
 	b.WriteString("- Do NOT call `zopn issue get`, `zopn issue status`, or `zopn issue comment add` for this task — there is no issue to query, transition, or comment on. The platform writes the user's success/failure inbox notification automatically based on whether `zopn issue create` succeeded.\n")
-	b.WriteString("- On success, read the created issue's `identifier` (preferred) or `id` (fallback) from the JSON response, then print exactly one line and exit: `Created <identifier-or-id>: <title>`. No commentary, no follow-up tool calls. Do not scrape human-readable output, and never assume a workspace issue prefix such as `MUL-` — workspaces can set their own.\n")
+	b.WriteString("- On success, read the created issue's `identifier` (preferred) or `id` (fallback) from the JSON response, then print exactly one line and exit: `Created <identifier-or-id>: <title>`. No commentary, no follow-up tool calls. Do not scrape human-readable output, and never assume a workspace issue prefix such as `ZOPN-` — workspaces can set their own.\n")
 	b.WriteString("- On a CLI error or a JSON parse error, exit with that error as the only output. Do not retry.\n\n")
 }
 
 // AutopilotIssueCommandsGuard is the run-only autopilot issue-command boundary,
 // shared verbatim by the runtime brief (writeWorkflowAutopilot) and the
 // per-turn prompt (daemon.buildAutopilotPrompt). Both land in the same context
-// window; MUL-5696 found the two hand-maintained copies had drifted into an
+// window; ZOPN-5696 found the two hand-maintained copies had drifted into an
 // unconditional ban on one surface and a conditional one on the other.
 const AutopilotIssueCommandsGuard = "Do not run `zopn issue get`, `zopn issue comment add`, or `zopn issue status` for this run unless the autopilot instructions explicitly tell you to create or update an issue"
 
@@ -688,9 +688,9 @@ const AutopilotIssueCommandsGuard = "Do not run `zopn issue get`, `zopn issue co
 // by daemon.buildAutopilotPrompt in the per-turn user message. They used to be
 // rendered here as well, which put two hand-maintained copies of the same data
 // in one context window and broke this file's own contract that no per-run
-// value may reach the cache prefix (MUL-5377). MUL-5696 already caught the two
+// value may reach the cache prefix (ZOPN-5377). ZOPN-5696 already caught the two
 // copies drifting on the issue-command guard and fixed that one sentence with
-// the shared constant below; MUL-6984 removed the duplicated data itself.
+// the shared constant below; ZOPN-6984 removed the duplicated data itself.
 func writeWorkflowAutopilot(b *strings.Builder) {
 	b.WriteString("**This task was triggered by an Autopilot in run-only mode.** There is no assigned Zopn issue for this run.\n\n")
 	b.WriteString("- The per-turn user message carries this run's autopilot instructions and its identifiers. Complete those instructions directly.\n")
@@ -710,7 +710,7 @@ func writeWorkflowAutopilot(b *strings.Builder) {
 // The opening reads are independent once the per-turn message names the issue
 // and the triggering thread, so the brief asks for them in one turn: each
 // extra read issued on its own costs a full LLM round trip before work starts
-// (MUL-9919). Parallel calls are preferred over one chained command, and output
+// (ZOPN-9919). Parallel calls are preferred over one chained command, and output
 // truncation is ruled out: cold-run transcripts showed agents cutting the
 // combined output with `head -c` and then spending a turn re-reading it.
 //
@@ -770,13 +770,13 @@ func writeWorkflowIssue(b *strings.Builder, ctx TaskContextForEnv) {
 // issueStatusClosedRule and issueStatusNoWriteRule are the status rules an
 // issue follows with or without a project workflow: a closed-category status
 // is how an agent records that the work will not be done, whichever status
-// list it picks from (MUL-9913). Category names stay plain text, as in
-// writeIssueStatusCommand (MUL-7379); the duplicate mark's full command is
+// list it picks from (ZOPN-9913). Category names stay plain text, as in
+// writeIssueStatusCommand (ZOPN-7379); the duplicate mark's full command is
 // duplicateOfCommandLine in the command list.
 //
 // A duplicate is not a closed status that fits: the CLI and the server accept
 // --duplicate-of only with `cancelled`, so a custom `duplicate` / `wont_fix`
-// status would be rejected or leave no link (MUL-10467). The status-map form
+// status would be rejected or leave no link (ZOPN-10467). The status-map form
 // picks from the map's (closed) entries, because writeIssueStatusCommand lists
 // no catalog there and "no custom statuses" cannot be told.
 const (
@@ -787,7 +787,7 @@ const (
 )
 
 // writeIssueStatusRulesForWorkflow replaces the built-in status rules for an
-// issue whose project workflow came with the claim (MUL-8145). The workflow
+// issue whose project workflow came with the claim (ZOPN-8145). The workflow
 // may list neither `in_progress` nor `in_review` — the server rejects a status
 // outside it — and entering a step that hands off reassigns the issue, so a
 // built-in "set in_progress first" can hand the issue away. The per-turn
@@ -808,7 +808,7 @@ func writeIssueStatusRulesForWorkflow(b *strings.Builder, ctx TaskContextForEnv)
 }
 
 // writeIssueStatusRulesForStatusMap states the rules for an issue whose
-// [Project workflow] block is a status map (MUL-9913): the block says what
+// [Project workflow] block is a status map (ZOPN-9913): the block says what
 // each status means and who entering it hands off to, and the agent sets the
 // one that matches where the issue stands. These rules stay here, as fixed
 // text, so the per-turn block carries only the map and the cache prefix
@@ -829,14 +829,14 @@ func writeIssueStatusRulesForStatusMap(b *strings.Builder, ctx TaskContextForEnv
 
 // writeSubIssueCreation emits the Sub-issue Creation section.
 //
-// MUL-5442 demotes the full todo/backlog/stage playbook to the zopn-platform
+// ZOPN-5442 demotes the full todo/backlog/stage playbook to the zopn-platform
 // built-in skill: the semantics are only needed at the moment an agent is about
 // to create sub-issues, and that moment is exactly what triggers the skill. The
 // brief keeps the one-line map so the flags remain discoverable without it.
 //
 // The when-to-split rule stays in the brief rather than the skill: agents split
 // work without ever reaching for the skill, so a rule that only lives there is
-// read too late (MUL-8441).
+// read too late (ZOPN-8441).
 func writeSubIssueCreation(b *strings.Builder, ctx TaskContextForEnv) {
 	b.WriteString("## Sub-issue Creation\n\n")
 	b.WriteString("Default to one issue, one PR. Split only when each piece can be merged and verified on its own — another repository, separate code, or a different owner such as a human step or another agent — and slice by user-visible behavior, never by layer: a backend / frontend split of one feature loses the discussion behind it and cannot be verified end to end until every piece lands. A PR that is large to review is not a reason to split; organize it into commits and give reviewers a guide in its description.\n\n")
@@ -945,8 +945,8 @@ func writeTraecliSkills(b *strings.Builder, skills []SkillContextForEnv) {
 func writeMentions(b *strings.Builder, docsEnabled bool) {
 	b.WriteString("## Mentions\n\n")
 	b.WriteString("Mention links are **side-effecting actions**:\n\n")
-	b.WriteString("- `[MUL-123](mention://issue/<issue-id>)` — clickable link (no side effect)\n")
-	// Projects have no `MUL-123`-style identifier to autolink, so unless the
+	b.WriteString("- `[ZOPN-123](mention://issue/<issue-id>)` — clickable link (no side effect)\n")
+	// Projects have no `ZOPN-123`-style identifier to autolink, so unless the
 	// agent writes this form (or pastes the project URL, which the reader's
 	// client unfurls into the same chip) a project reference stays dead text.
 	b.WriteString("- `[Project Name](mention://project/<project-id>)` — clickable link (no side effect)\n")
@@ -955,7 +955,7 @@ func writeMentions(b *strings.Builder, docsEnabled bool) {
 	}
 	b.WriteString("- `[@Name](mention://member/<user-id>)` — **notifies a human**\n")
 	b.WriteString("- `[@Name](mention://agent/<agent-id>)` — **enqueues a new run for that agent**\n\n")
-	// No prescriptive default here (MUL-6417): the mention syntax hides its
+	// No prescriptive default here (ZOPN-6417): the mention syntax hides its
 	// semantics — it reads like a free social gesture but is a spawn/notify
 	// operation — so what this paragraph must supply is the facts that
 	// invalidate the human-@-culture prior (cc-for-visibility, thanks-@X),
@@ -963,7 +963,7 @@ func writeMentions(b *strings.Builder, docsEnabled bool) {
 	// notifying followers who already see the comment (completion wakes are
 	// platform-owned too), courtesy (a thank-you run whose only reply is
 	// another thank-you run), or reference — the @-form used merely to write
-	// someone's name (MUL-6528: an agent attributing a product decision to
+	// someone's name (ZOPN-6528: an agent attributing a product decision to
 	// "@Steve Jobs" in prose enqueued a run for the agent it was crediting).
 	// The notify caveat is scoped to FOLLOWERS on
 	// purpose — for a human who does not follow the issue, a mention is
@@ -979,7 +979,7 @@ func writeMentions(b *strings.Builder, docsEnabled bool) {
 func writeAttachments(b *strings.Builder) {
 	b.WriteString("## Attachments\n\n")
 	b.WriteString("Fetch issue/comment attachments via the authenticated CLI (`zopn attachment --help`); never open Zopn resource URLs directly.\n")
-	// Closes the inbound half of the MUL-4899 loop: an attachment the agent
+	// Closes the inbound half of the ZOPN-4899 loop: an attachment the agent
 	// just downloaded is the most tempting local path to echo back, because it
 	// came from the conversation and *feels* shared. It is not — the download
 	// landed in this run's private workdir.
@@ -996,7 +996,7 @@ func writeAlwaysUseCLI(b *strings.Builder) {
 // writeDeliveryInvariant emits the always-on delivery contract, shared by every
 // task kind.
 //
-// MUL-4899: agents were writing runtime-local paths into deliverables as
+// ZOPN-4899: agents were writing runtime-local paths into deliverables as
 // clickable links (`[screenshot](/Users/agent/work/shot.png)`). Two things were
 // wrong with that and the brief stated neither: the link is dead for every
 // reader (the path exists only on the machine that ran the agent), and on
@@ -1013,7 +1013,7 @@ func writeDeliveryInvariant(b *strings.Builder) {
 }
 
 // writeInlineBlocksPolicy tells a surface that renders the reply as rich text
-// where a chart or diagram goes (MUL-7649). A fenced `html` / `mermaid` block
+// where a chart or diagram goes (ZOPN-7649). A fenced `html` / `mermaid` block
 // renders in place as a dynamic block; an attachment, HTML included, is a file
 // and shows as a card. Agents that uploaded report.html expecting an inline
 // chart now get a card, and the platform skill's reference is only opened on
@@ -1028,7 +1028,7 @@ func writeInlineBlocksPolicy(b *strings.Builder) {
 }
 
 // writeDocsBoundary states the boundary between Workspace Docs (the team's
-// enduring knowledge base) and task-scoped deliverables (MUL-10692). Without
+// enduring knowledge base) and task-scoped deliverables (ZOPN-10692). Without
 // it, agents obeying "Keep comments concise" treated `zopn doc create` as
 // the default overflow bucket for research reports, drafts, and checklists.
 // Emitted inside writeOutput (briefSegmentRules) so on-demand command-reference
@@ -1065,7 +1065,7 @@ func writeOutput(b *strings.Builder, kind taskKind, ctx TaskContextForEnv) {
 		b.WriteString("**Delivering files here:** a doc reply carries no attachments. Describe what you produced in words; do not link its path.\n")
 	case kindChat:
 		b.WriteString("This is a chat session. Your reply is delivered directly to the chat window the user is reading.\n\n")
-		// Two-layer channel policy (MUL-4899). This is the DELIVERY layer, and
+		// Two-layer channel policy (ZOPN-4899). This is the DELIVERY layer, and
 		// the brief answers only the half that is stable for the whole session.
 		//
 		// `attachment upload` binds a file to the Zopn chat reply whatever
@@ -1073,7 +1073,7 @@ func writeOutput(b *strings.Builder, kind taskKind, ctx TaskContextForEnv) {
 		// of the deployment — its object storage, and whether the server is new
 		// enough to report the hop at all. Both change under a session that
 		// resumes across the change, and this file is the prompt-cache prefix
-		// (MUL-5377), so rendering the verdict here made one resumed chat
+		// (ZOPN-5377), so rendering the verdict here made one resumed chat
 		// produce two different briefs. The verdict therefore lives in the
 		// per-turn chat prompt, which carries both branches
 		// (daemon.buildChatPrompt), and the copy below points at it.
@@ -1108,9 +1108,9 @@ func writeOutput(b *strings.Builder, kind taskKind, ctx TaskContextForEnv) {
 	writeDeliveryInvariant(b)
 }
 
-// buildMetaSkillContentSlim is the post-MUL-3560 brief assembler.
+// buildMetaSkillContentSlim is the post-ZOPN-3560 brief assembler.
 // Called from buildMetaSkillContent (runtime_config.go). The
-// `runtime_brief_slim` flag that once gated it was retired in MUL-4297.
+// `runtime_brief_slim` flag that once gated it was retired in ZOPN-4297.
 //
 // The Section × Kind matrix encoded below (skip = elide section, keep
 // = always emit, △ = data-driven inside the helper):
@@ -1177,7 +1177,7 @@ func buildMetaSkillSegments(provider string, ctx TaskContextForEnv) (string, []b
 	// Connected Apps used to be rendered here. They are per-run values, so
 	// emitting them into this file broke prompt-cache prefix stability on
 	// every resume; they now travel in the per-turn user message
-	// (daemon.BuildPrompt) instead. See MUL-5377.
+	// (daemon.BuildPrompt) instead. See ZOPN-5377.
 	writeHeader(&b)
 	writeBackgroundTaskSafetySlim(&b, provider)
 	mark(briefSegmentIdentity)
@@ -1233,7 +1233,7 @@ func buildMetaSkillSegments(provider string, ctx TaskContextForEnv) (string, []b
 
 	// Every kind, quick-create included. Quick-create used to be skipped here
 	// and carried its own names-only index in the workdir sidecar instead;
-	// that sidecar is gone (MUL-6984) and the brief is the single index.
+	// that sidecar is gone (ZOPN-6984) and the brief is the single index.
 	writeSkills(&b, provider, ctx)
 
 	if taskKind == kindIssue {

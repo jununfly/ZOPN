@@ -17,7 +17,7 @@ import (
 // them to the UI without hard-coding (and getting wrong) what's installed
 // locally.
 //
-// MUL-2339: we deliberately do not flatten Claude's `low|medium|high|
+// ZOPN-2339: we deliberately do not flatten Claude's `low|medium|high|
 // xhigh|max` and Codex's `none|minimal|low|medium|high|xhigh|max|ultra`
 // onto a shared enum. OpenCode exposes provider-specific model variants through
 // `opencode run --variant`, and those names can be extended by local
@@ -86,7 +86,7 @@ func resetThinkingCacheForTests() {
 // is deliberately no per-model table — a fallback catalog is a picker
 // affordance, not something the daemon validates against, so narrowing it per
 // model would only be one more list to keep in step with new models
-// (MUL-7691).
+// (ZOPN-7691).
 
 // claudeEffortRe matches the help line emitted by `claude --help`:
 //
@@ -578,7 +578,7 @@ var codebuddyFlagEffortValues = map[string]bool{
 // annotateCodebuddyThinkingFromACP fills in each model's effort catalog from the
 // `thought_level` config option carried by the SAME `session/new` response the
 // models came from — so the effort catalog costs no extra process at all. It
-// replaces a second regex pass over `codebuddy --help` (MUL-5549).
+// replaces a second regex pass over `codebuddy --help` (ZOPN-5549).
 //
 // CodeBuddy advertises one effort set for the whole CLI rather than per model,
 // so every entry shares it. Levels the `--effort` flag would reject are dropped,
@@ -656,7 +656,7 @@ func catalogLoader(ctx context.Context, providerType string, cmd Command) func()
 //     file's Codex header for why that's avoided), so an empty codex model
 //     fails closed: the daemon drops the level rather than injecting one that
 //     may not fit. Users who need a specific effort must pick an explicit
-//     model. (MUL-4347 review.)
+//     model. (ZOPN-4347 review.)
 //   - other providers: empty model resolves to the catalog's Default entry
 //     so a default-model task with a valid thinking_level isn't misjudged as
 //     "unknown model → reject" (the misjudgement flagged in an earlier
@@ -694,8 +694,8 @@ func ValidateThinkingLevel(ctx context.Context, providerType string, cmd Command
 // qualification and both capability checks share one discovery round. That
 // matters because discovery is a CLI subprocess with a 15-30s ceiling and
 // cachedDiscovery deliberately does not memoize an empty or fallback result
-// (#3729, MUL-5549), so each read costs the ceiling again on a logged-out or
-// timing-out runtime (MUL-6471 review).
+// (#3729, ZOPN-5549), so each read costs the ceiling again on a logged-out or
+// timing-out runtime (ZOPN-6471 review).
 func ValidateThinkingLevelWith(loadCatalog func() (Catalog, error), providerType, model, value string) (bool, error) {
 	check, err := CheckThinkingLevelWith(loadCatalog, providerType, model, value)
 	return check.Valid, err
@@ -777,7 +777,7 @@ func CheckThinkingLevelWith(loadCatalog func() (Catalog, error), providerType, m
 		// the context-window tag (`claude-opus-5[1m]`), while target has
 		// already had it stripped. Comparing raw IDs would miss every tagged
 		// entry and fail the level closed, silently dropping the user's
-		// --effort (MUL-6961).
+		// --effort (ZOPN-6961).
 		if modelIDForCapabilityLookup(providerType, m.ID) != target {
 			continue
 		}
@@ -812,12 +812,12 @@ var errUnverifiedCatalog = errors.New("model discovery could not verify the capa
 //
 //   - codex: the effective model comes from the local config.toml and can be any
 //     installed model, so borrowing the catalog's Default entry would green-light
-//     levels the configured model may not support (MUL-4347).
+//     levels the configured model may not support (ZOPN-4347).
 //   - omp: its `models --json` catalog marks no default at all and sorts by
 //     provider/id, so no entry here is the one that would run. At task time omp
 //     resolves its own default role model and clamps the requested level to what
 //     THAT model supports, so a level validated against any other entry is not
-//     the level that runs (MUL-7412).
+//     the level that runs (ZOPN-7412).
 //
 // Both are checked before any catalog read, so discovery failing cannot turn
 // into "pass the level through".
@@ -838,7 +838,7 @@ func ThinkingRequiresExplicitModel(providerType string) bool {
 // effort alongside an empty model, and 400ing that combination would block
 // unrelated edits to them, so codex stays grandfathered and the daemon keeps
 // dropping the level. omp has no such history — persisting an effort at all was
-// impossible before MUL-7412 — so it is strict from the start and the invalid
+// impossible before ZOPN-7412 — so it is strict from the start and the invalid
 // combination never reaches storage.
 func ThinkingLevelRejectedWithoutModel(providerType string) bool {
 	return providerType == "omp"
@@ -975,7 +975,7 @@ var providerThinkingEnums = map[string]map[string]bool{
 	// inherits pi's fixed CLI vocabulary; discoverOmpModels narrows it to each
 	// model's advertised efforts before execution. `auto` is deliberately absent
 	// even though omp's --thinking accepts it — see ompThinkingFromCatalogEntry
-	// (MUL-7412).
+	// (ZOPN-7412).
 	"omp": {
 		"off":     true,
 		"minimal": true,
@@ -1048,7 +1048,7 @@ var acpCatalogThinkingProviders = map[string]bool{
 	//     catalog, no picker, and no set_config_option call. Re-verified
 	//     against v0.20.0 on 2026-08-11: session/new still returns only
 	//     `_meta`, `models`, `modes`, `sessionId` — unchanged from the v0.18.2
-	//     finding in MUL-5770.
+	//     finding in ZOPN-5770.
 	//
 	// That split is why this feature is catalog-driven rather than gated on a
 	// version string: one provider, two binaries, and the session answers the

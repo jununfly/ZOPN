@@ -102,28 +102,28 @@ zopn workspace member invite admin@example.com --role admin
 ```bash
 # 表示と検索
 zopn issue list
-zopn issue get MUL-123
+zopn issue get ZOPN-123
 zopn issue search "ログイン失敗"
 
 # 作成と更新
 zopn issue create --title "ログイン失敗を修正"
-zopn issue status MUL-123 in_progress
-zopn issue assign MUL-123 --to "Backend Agent"
+zopn issue status ZOPN-123 in_progress
+zopn issue assign ZOPN-123 --to "Backend Agent"
 
 # コメントと実行履歴
-zopn issue comment list MUL-123
-zopn issue comment add MUL-123 --content "まず回帰テストを確認してください"
+zopn issue comment list ZOPN-123
+zopn issue comment add ZOPN-123 --content "まず回帰テストを確認してください"
 zopn issue comment update <comment-id> --expected-revision 2 --content "回帰テストとリリースノートを確認してください"
 zopn issue comment pin <comment-id>
 zopn issue comment unpin <comment-id>
-zopn issue runs MUL-123
+zopn issue runs ZOPN-123
 ```
 
 長い説明やコメントは stdin から読み込むと、改行や引用符の扱いに悩まずに済みます:
 
 ```bash
 zopn issue create --title "アップグレードメモ" --description-stdin < notes.md
-zopn issue comment add MUL-123 --content-stdin < review.md
+zopn issue comment add ZOPN-123 --content-stdin < review.md
 zopn issue comment update <comment-id> --expected-revision 2 --content-file revised-review.md
 ```
 
@@ -132,24 +132,24 @@ zopn issue comment update <comment-id> --expected-revision 2 --content-file revi
 1 回の実行のメッセージを表示、実行を停止、または再試行する:
 
 ```bash
-zopn issue run-messages <task-id> --issue MUL-123
-zopn issue cancel-task <task-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123 --fresh
+zopn issue run-messages <task-id> --issue ZOPN-123
+zopn issue cancel-task <task-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123 --fresh
 ```
 
 後続の実行をキューに入れる代わりに、進行中の実行にコメントを追加する（追加メッセージを受け付ける実行のみ。コメントで起動できるエージェントに限る）:
 
 ```bash
-zopn issue comment add MUL-123 --content-file note.md --steer <task-id>
-zopn issue comment add MUL-123 --content-file note.md --steer-active
+zopn issue comment add ZOPN-123 --content-file note.md --steer <task-id>
+zopn issue comment add ZOPN-123 --content-file note.md --steer-active
 ```
 
 コメント本文の単独の `@名前` は通常のテキストです。CLI は名前を解決したり、コメントを変更したり、コマンドを失敗させたりせず、stderr に警告を表示します。エージェント、メンバー、スクワッドをメンションするには、`[@名前](mention://agent/<id>)` のように、対象の種類と ID を含む正規のリンクを使ってください。コード、リンク、メールアドレス、パッケージ名やパスはこの診断の対象外です。
 
 `issue comment add` がタイムアウトしたり接続が切れたりした場合でも、コメントはすでに保存されている可能性があります。エージェントの実行中であれば、同じコマンドをそのまま再実行して問題ありません。CLI は実行、issue、親コメント、内容、添付ファイルから冪等キーを生成し、サーバーは保存済みのコメントを返して二重に投稿しません。それ以外の場面では、毎回同じ `--idempotency-key <key>` を渡すと同じ保護が得られます。古いサーバーはこのキーを無視します。
 
-同じプロジェクト・同じ親タスクの下に、タイトルが同じ（大文字小文字と余分な空白は区別しない）未完了のタスクがすでにあると、`issue create` は作成を拒否してそのタスクを示します。それでも作る場合は `--allow-duplicate` を付けます。あるタスクを別のタスクの重複にするには `zopn issue status MUL-124 cancelled --duplicate-of MUL-123` を使います。
+同じプロジェクト・同じ親タスクの下に、タイトルが同じ（大文字小文字と余分な空白は区別しない）未完了のタスクがすでにあると、`issue create` は作成を拒否してそのタスクを示します。それでも作る場合は `--allow-duplicate` を付けます。あるタスクを別のタスクの重複にするには `zopn issue status ZOPN-124 cancelled --duplicate-of ZOPN-123` を使います。
 
 複数の PR を順番に作成するタスクでは、`issue create --title "..." --pr-auto-complete off` または `issue update <id> --pr-auto-complete off` で、マージ時も状態を維持できます。`--pr-auto-complete on` はワークスペースのルールを復元し、次の PR イベントから有効になります。`issue pull-requests <id>` は、PR が未関連付けでもタスクとワークスペースの設定、移行先の状態、判定結果を表示します。対応サーバーは作成トランザクション内で設定を保存し、旧サーバーには追加の PUT を送ります。失敗時は作成済み ID と再試行用の update コマンドが表示されるため、create を繰り返さないでください。
 
@@ -158,9 +158,9 @@ zopn issue comment add MUL-123 --content-file note.md --steer-active
 複数のタスクに同じ変更を適用できます。`--ids-stdin` ではタスク番号または UUID を標準入力から1行ずつ読み取ります。
 
 ```bash
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA --dry-run
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA
-zopn issue batch update MUL-123 MUL-124 --property "Severity=High" --unset-property Reviewer
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA --dry-run
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA
+zopn issue batch update ZOPN-123 ZOPN-124 --property "Severity=High" --unset-property Reviewer
 ```
 
 `--add-label` と `--remove-label` は他のラベルを変えません。`--clear-labels` は追加の前に全ラベルを消します。`--property` で値を設定し、`--unset-property` で消します。複数値のプロパティは値全体を置き換えます。ステータス、担当者、プロジェクト、日付、親タスク、ステージも変更できます。`--no-start` を付けるとエージェントの実行を開始せずに変更を適用します。
@@ -172,8 +172,8 @@ zopn issue batch update MUL-123 MUL-124 --property "Severity=High" --unset-prope
 1 件のタスクを削除するか、複数のタスク番号または完全な UUID を渡して一括削除します。
 
 ```bash
-zopn issue delete MUL-123
-zopn issue delete MUL-123 MUL-124 --yes --output json
+zopn issue delete ZOPN-123
+zopn issue delete ZOPN-123 ZOPN-124 --yes --output json
 ```
 
 削除は元に戻せません。コメントと添付ファイルが削除され、進行中の実行はキャンセルされ、関連する自動化の実行は失敗扱いになります。削除したタスクを参照する重複マークは解除されます。サブタスクは親との関連が外れますが、削除されません。確認の前にすべての ID を解決し、存在しないタスクやアクセスできないタスクがあれば、削除せずにコマンドを中止します。
@@ -183,7 +183,7 @@ zopn issue delete MUL-123 MUL-124 --yes --output json
 `--dry-run` は削除権限を含めて削除予定を確認します。書き込みや確認プロンプトはありません。
 
 ```bash
-zopn issue delete MUL-123 MUL-124 --dry-run --output json
+zopn issue delete ZOPN-123 ZOPN-124 --dry-run --output json
 ```
 
 ### タイムライン
@@ -191,9 +191,9 @@ zopn issue delete MUL-123 MUL-124 --dry-run --output json
 `issue get` はタスクの現在の状態を返します。`issue timeline` はステータス、優先度、担当者、タイトル、日付の変更と実行結果を時系列に並べ、コメントも混ぜて表示します。「いつ in_review に移ったか」「今のステータスにどれだけ留まっているか」を調べるときに使います。
 
 ```bash
-zopn issue timeline MUL-123 --action status_changed
-zopn issue timeline MUL-123 --activity-only --output json
-zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
+zopn issue timeline ZOPN-123 --action status_changed
+zopn issue timeline ZOPN-123 --activity-only --output json
+zopn issue timeline ZOPN-123 --since 2026-08-19T00:00:00Z
 ```
 
 `--activity-only` はコメントを除き、すべてのアクティビティ記録を残します。`--action` は指定したアクションだけを返し、繰り返し指定でき、`--activity-only` を含意します。サーバーが読み込む履歴には上限があり、切り詰められた場合は stderr に警告が出ます。その結果から滞在時間を推定しないでください。
@@ -203,8 +203,8 @@ zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
 コメントの多いタスクを 1 件ずつ読むと、エージェントは多くのトークンを使います。まずスレッドをざっと見て、必要なものだけを開きます。
 
 ```bash
-zopn issue comment list MUL-123 --roots-only --summary --output json --compact
-zopn issue comment list MUL-123 --thread <comment-id> --tail 5 --output json --compact
+zopn issue comment list ZOPN-123 --roots-only --summary --output json --compact
+zopn issue comment list ZOPN-123 --thread <comment-id> --tail 5 --output json --compact
 ```
 
 - `--roots-only` はトップレベルのコメントだけを返し、それぞれに返信数と最終アクティビティ時刻が付きます。
@@ -230,14 +230,14 @@ zopn issue list --updated-since 2026-11-05T10:00:00Z \
 
 ```bash
 zopn issue wakeup events
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --event comment.created --filter-actor-type member --filter-actor-id <user-id> \
   --instruction "返信が来たら、その内容で見積書を更新する"
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --kind every --every 1h --expires-in 72h \
   --instruction "仕入れ先から返信が来ているか確認する"
-zopn issue wakeup list MUL-123
-zopn issue wakeup runs MUL-123 <wakeup-id>
+zopn issue wakeup list ZOPN-123
+zopn issue wakeup runs ZOPN-123 <wakeup-id>
 ```
 
 ターミナルからメンバーとして作成するときは `--agent-id` が必要です。エージェントが自分の実行の中で作成した場合は、既定でそのエージェント自身を起こします。
@@ -248,7 +248,7 @@ zopn issue wakeup runs MUL-123 <wakeup-id>
 
 ```bash
 zopn chat wakeup create --title "Review ready" \
-  --until-issue MUL-123 --state in_review --expires-in 48h \
+  --until-issue ZOPN-123 --state in_review --expires-in 48h \
   --instruction "Summarize the result in this conversation"
 zopn chat wakeup create --title "Check back in two hours" \
   --after 2h --instruction "Remind the user to review the result"
@@ -441,7 +441,7 @@ zopn autopilot trigger-update <autopilot-id> <trigger-id> --clear-event-filters
 
 ## ID と出力形式
 
-タスクには `MUL-123` のようなキーまたは完全な UUID を使います。UUID の短いプレフィックスは受け付けません。
+タスクには `ZOPN-123` のようなキーまたは完全な UUID を使います。UUID の短いプレフィックスは受け付けません。
 
 その他のリソースの `list` コマンドは通常、コピーできる短い ID を表示し、`--full-id` で完全な UUID を出力できます。短い ID が一意に定まらない場合、CLI は文字の追加か完全な UUID への切り替えを求めます。実行の短い ID は、所属するタスクを `--issue` で指定する必要もあります。
 

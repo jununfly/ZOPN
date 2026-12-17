@@ -11,7 +11,7 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 **Self-hosted Zopn only.** This integration is available only when you run Zopn yourself; it is not offered on Zopn Cloud. You usually self-host Zopn so it can reach a Git instance on your own network. The server must enable `ZOPN_VCS_INTEGRATION_ENABLED=true` and set `ZOPN_VCS_SECRET_KEY`; otherwise the row does not appear in **Settings → Code**.
 </Callout>
 
-Zopn connects to a self-hosted Git provider per workspace: Forgejo, Gitea, or GitLab. Once connected, any pull request (GitLab: merge request) whose branch name or title contains an issue identifier (for example `MUL-123`), or whose body names one after a closing keyword (`Closes MUL-123`), is auto-linked to that [issue](/issues) and appears under **Pull requests** in the issue sidebar. When every PR linked to the issue is merged, the issue moves to the status the workspace chose (**Done** by default). CI for the head commit shows as a checks bar on the card.
+Zopn connects to a self-hosted Git provider per workspace: Forgejo, Gitea, or GitLab. Once connected, any pull request (GitLab: merge request) whose branch name or title contains an issue identifier (for example `ZOPN-123`), or whose body names one after a closing keyword (`Closes ZOPN-123`), is auto-linked to that [issue](/issues) and appears under **Pull requests** in the issue sidebar. When every PR linked to the issue is merged, the issue moves to the status the workspace chose (**Done** by default). CI for the head commit shows as a checks bar on the card.
 
 These providers run alongside GitHub, and a workspace can connect several of them.
 

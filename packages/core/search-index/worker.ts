@@ -1,4 +1,4 @@
-// Entry point of the local search index worker (MUL-7754). Loaded as a
+// Entry point of the local search index worker (ZOPN-7754). Loaded as a
 // SharedWorker where the platform supports one, otherwise as a dedicated
 // Worker per tab; both speak the protocol in ./protocol.
 import { SearchIndexHost, type PortLike } from "./host";

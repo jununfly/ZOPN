@@ -102,7 +102,7 @@ export function splitFenceInfo(info: string | null | undefined): {
 
 /**
  * Languages whose block renders in place — a preview in the shared dynamic
- * block frame — instead of as highlighted code (MUL-7649, MUL-9760).
+ * block frame — instead of as highlighted code (ZOPN-7649, ZOPN-9760).
  */
 export function isDynamicBlockLanguage(language: unknown): language is "html" | "mermaid" {
   return language === "html" || language === "mermaid";

@@ -82,7 +82,7 @@ Si une logique apparaît dans les deux applications, elle DOIT être extraite da
 
 ### Noms d'affichage des runtimes
 
-`AgentRuntime.name` est le nom technique brut du daemon (par ex. `Codex (host)`) ; l'alias de l'utilisateur se trouve dans `custom_name`. Un texte visible par l'utilisateur ne doit jamais afficher `runtime.name` directement — utilisez les helpers partagés pour que les alias et le fournisseur restent cohérents (MUL-5248, #5260) :
+`AgentRuntime.name` est le nom technique brut du daemon (par ex. `Codex (host)`) ; l'alias de l'utilisateur se trouve dans `custom_name`. Un texte visible par l'utilisateur ne doit jamais afficher `runtime.name` directement — utilisez les helpers partagés pour que les alias et le fournisseur restent cohérents (ZOPN-5248, #5260) :
 
 - Libellé de runtime autonome (listes, chips, boîtes de dialogue de confirmation, titres de document) : `runtimeDisplayLabel(runtime)` → alias + fournisseur, avec repli sur le nom du daemon.
 - Lorsqu'une icône ou un texte de fournisseur figure déjà à côté : `runtimeDisplayName(runtime)` → alias seul, sans répéter le fournisseur.
@@ -93,7 +93,7 @@ Le `runtime.name` brut n'est autorisé que pour l'identité interne — parsing 
 
 ### Clés de tâche
 
-Chaque tâche possède une clé lisible comme `MUL-123` : le `issue_prefix` de l'espace de travail (lettres majuscules et chiffres, généralement 3 caractères, 10 au maximum) + un numéro de séquence. Les administrateurs de l'espace de travail peuvent modifier le préfixe dans Paramètres → Général ; ce changement renumérote toutes les tâches existantes, si bien que les références externes qui contiennent l'ancien préfixe (titres de PR, noms de branche, liens dans la documentation et les messageries) ne se résolvent plus.
+Chaque tâche possède une clé lisible comme `ZOPN-123` : le `issue_prefix` de l'espace de travail (lettres majuscules et chiffres, généralement 3 caractères, 10 au maximum) + un numéro de séquence. Les administrateurs de l'espace de travail peuvent modifier le préfixe dans Paramètres → Général ; ce changement renumérote toutes les tâches existantes, si bien que les références externes qui contiennent l'ancien préfixe (titres de PR, noms de branche, liens dans la documentation et les messageries) ne se résolvent plus.
 
 ### Commentaires dans le code
 

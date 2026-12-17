@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Inline media re-sign (MUL-3254).
+ * Inline media re-sign (ZOPN-3254).
  *
  * Extracted from editor/attachment.tsx so the preview modal can run the same
- * upgrade: gallery navigation (MUL-5752) hands the modal an attachment the
+ * upgrade: gallery navigation (ZOPN-5752) hands the modal an attachment the
  * user never clicked, so the modal can no longer rely on the inline renderer
  * having already resolved a loadable URL for it.
  */
@@ -254,7 +254,7 @@ export function useAttachmentThumbnailURL(
 // viewer opens, so whatever URL the attachment record carries is used for the
 // first time here — and records live in caches that never go stale, while the
 // signed `download_url` in them expires after 30 minutes. Handing that to
-// `<video>` on a page that has been open a while plays nothing (MUL-8892).
+// `<video>` on a page that has been open a while plays nothing (ZOPN-8892).
 //
 // So for these kinds the viewer always asks the authenticated metadata
 // endpoint for a fresh signature, the same exchange the Download button makes.

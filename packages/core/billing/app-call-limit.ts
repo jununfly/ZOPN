@@ -3,7 +3,7 @@ import { api } from "../api";
 import type { AppCallMemberUsage, AppCallUsage } from "../types";
 
 /**
- * Monthly app call limit (MUL-10047).
+ * Monthly app call limit (ZOPN-10047).
  *
  * The calls agents send to connected apps each month are limited per
  * workspace. When the workspace runs out, the gateway refuses further calls

@@ -314,7 +314,7 @@ describe("useTabStore actions", () => {
     );
   });
 
-  describe("openTab insertion position (MUL-5860)", () => {
+  describe("openTab insertion position (ZOPN-5860)", () => {
     const urls = () =>
       useTabStore.getState().byWorkspace.acme.tabs.map((t) => t.url);
 
@@ -791,13 +791,13 @@ describe("navigateActiveSession", () => {
     store.navigateActiveSession("/acme/issues/issue-1");
     const active = getActiveTab(useTabStore.getState())!;
 
-    store.updateTab(active.id, { title: "MUL-1: Fix history" });
+    store.updateTab(active.id, { title: "ZOPN-1: Fix history" });
 
     expect(
       useTabStore.getState().byWorkspace.acme.browsingHistoryTitles,
     ).toEqual({
       "/acme/issues": "Issues",
-      "/acme/issues/issue-1": "MUL-1: Fix history",
+      "/acme/issues/issue-1": "ZOPN-1: Fix history",
     });
   });
 
@@ -1314,7 +1314,7 @@ describe("bulk tab closing", () => {
   });
 });
 
-describe("closeTab activation order (MUL-5665)", () => {
+describe("closeTab activation order (ZOPN-5665)", () => {
   // Tabs are appended at the end of the strip, so the tab you opened from a
   // list is rarely that list's neighbour. Landing on a positional neighbour
   // dropped users on a page they hadn't looked at in a while.
@@ -1630,7 +1630,7 @@ describe("migrateV2ToV3", () => {
   });
 });
 
-describe("migrateV3ToV4 (legacy view-state import, MUL-4741)", () => {
+describe("migrateV3ToV4 (legacy view-state import, ZOPN-4741)", () => {
   it("converts path→url and seeds identity, history, and memento", () => {
     const v3 = {
       activeWorkspaceSlug: "acme",
@@ -1722,7 +1722,7 @@ describe("migrateV4ToV5", () => {
   });
 });
 
-describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
+describe("mergePersistedTabs (rehydration, ZOPN-4370)", () => {
   const emptyState = (): {
     activeWorkspaceSlug: string | null;
     byWorkspace: Record<string, WorkspaceTabGroup>;
@@ -1880,7 +1880,7 @@ describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
             activeTabId: "t1",
             tabs: [
               persistedTab("/acme/issues/issue-1", {
-                title: "MUL-1: Fix history",
+                title: "ZOPN-1: Fix history",
               }),
             ],
             browsingHistory: [
@@ -1888,7 +1888,7 @@ describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
               "/acme/projects",
             ],
             browsingHistoryTitles: {
-              "/acme/issues/issue-1": "MUL-1: Fix history",
+              "/acme/issues/issue-1": "ZOPN-1: Fix history",
               "/acme/projects": "Projects",
               "/other/issues/issue-2": "Other workspace",
               "/acme/agents": 7,
@@ -1900,7 +1900,7 @@ describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
     );
 
     expect(result.byWorkspace.acme.browsingHistoryTitles).toEqual({
-      "/acme/issues/issue-1": "MUL-1: Fix history",
+      "/acme/issues/issue-1": "ZOPN-1: Fix history",
       "/acme/projects": "Projects",
     });
   });
@@ -1914,7 +1914,7 @@ describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
             activeTabId: "t1",
             tabs: [
               persistedTab("/acme/issues/issue-1", {
-                title: "MUL-1: Fix history",
+                title: "ZOPN-1: Fix history",
               }),
             ],
             browsingHistory: ["/acme/issues/issue-1"],
@@ -1925,7 +1925,7 @@ describe("mergePersistedTabs (rehydration, MUL-4370)", () => {
     );
 
     expect(result.byWorkspace.acme.browsingHistoryTitles).toEqual({
-      "/acme/issues/issue-1": "MUL-1: Fix history",
+      "/acme/issues/issue-1": "ZOPN-1: Fix history",
     });
   });
 });

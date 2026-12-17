@@ -288,7 +288,7 @@ describe("IssueDetailSkeleton embedded layouts", () => {
         type: "new_comment",
         severity: "info",
         issue_id: "issue-42",
-        issue_identifier: "MUL-42",
+        issue_identifier: "ZOPN-42",
         title: "Keep Inbox chrome steady",
         body: null,
         issue_status: "in_review",
@@ -302,7 +302,7 @@ describe("IssueDetailSkeleton embedded layouts", () => {
 
     const view = renderWithI18n(
       <QueryClientProvider client={qc}>
-        {wrapper({ children: <IssueDetailRoute routeId="MUL-42" /> })}
+        {wrapper({ children: <IssueDetailRoute routeId="ZOPN-42" /> })}
       </QueryClientProvider>,
     );
 

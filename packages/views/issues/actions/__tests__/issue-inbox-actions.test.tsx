@@ -490,14 +490,14 @@ describe("IssueInboxBar", () => {
   });
 
   it("moves to Inbox Zero and records undo context when archiving the last notification", async () => {
-    const nav = setup({ rows: [{ ...ROWS[0]!, issue_identifier: "MUL-9790" }] });
+    const nav = setup({ rows: [{ ...ROWS[0]!, issue_identifier: "ZOPN-9790" }] });
     fireEvent.click(screen.getByRole("button", { name: "Archive" }));
     expect(nav.push).toHaveBeenCalledWith("/acme/inbox");
     expect(useInboxSelectionStore.getState().lastClearedByWorkspace.ws).toMatchObject({
       kind: "archived",
       itemId: "n-1",
       key: "issue-1",
-      label: "MUL-9790",
+      label: "ZOPN-9790",
     });
     await waitFor(() => expect(state.archiveInbox).toHaveBeenCalledWith("n-1"));
   });
@@ -505,7 +505,7 @@ describe("IssueInboxBar", () => {
   it("says only that the last row was archived when it auto-archives in place, and moves to Inbox Zero on E", async () => {
     const until = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
     const nav = setup({
-      rows: [{ ...ROWS[0]!, issue_identifier: "MUL-9790" }],
+      rows: [{ ...ROWS[0]!, issue_identifier: "ZOPN-9790" }],
       snoozed: [{ issue_id: "issue-9", item_id: "n-9", snoozed_until: until, snoozed_at: SNOOZED_AT, updates: 0 }],
     });
     act(() => nav.qc.setQueryData(inboxListOptions("ws").queryKey, []));
@@ -521,7 +521,7 @@ describe("IssueInboxBar", () => {
     expect(useInboxSelectionStore.getState().lastClearedByWorkspace.ws).toMatchObject({
       kind: "archived",
       itemId: "n-1",
-      label: "MUL-9790",
+      label: "ZOPN-9790",
     });
   });
 

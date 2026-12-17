@@ -6,7 +6,7 @@ import (
 )
 
 // A project pins a repo to a branch because its work lives on that line
-// (MUL-7504). The daemon already checks the repo out there, so the two things
+// (ZOPN-7504). The daemon already checks the repo out there, so the two things
 // the BRIEF has to add are the ones the agent cannot infer from a working
 // directory: which line it is on, and that delivery goes back to the same one.
 //

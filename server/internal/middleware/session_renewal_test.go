@@ -107,7 +107,7 @@ func TestAuth_DoesNotRenewOutsideWindow(t *testing.T) {
 	}
 }
 
-// Rotating the auth cookie changes what a pre-MUL-7436 CSRF token is checked
+// Rotating the auth cookie changes what a pre-ZOPN-7436 CSRF token is checked
 // against. Confining renewal to methods that carry no CSRF check means a
 // rotation can never invalidate the request that triggered it.
 func TestAuth_DoesNotRenewOnStateChangingMethods(t *testing.T) {
@@ -194,7 +194,7 @@ func TestAuth_RenewsLegacySessionAndMintsSessionID(t *testing.T) {
 // no claims to copy forward and must pass through untouched.
 func TestAuth_DoesNotRenewOpaqueCredentials(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/issues", nil)
-	req.AddCookie(&http.Cookie{Name: auth.AuthCookieName, Value: "mul_0123456789abcdef0123456789abcdef01234567"})
+	req.AddCookie(&http.Cookie{Name: auth.AuthCookieName, Value: "zopn_0123456789abcdef0123456789abcdef01234567"})
 
 	rec, called := runAuth(t, req)
 	if called {

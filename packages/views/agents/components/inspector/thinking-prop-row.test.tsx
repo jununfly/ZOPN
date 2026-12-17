@@ -62,7 +62,7 @@ const NO_THINKING_MODEL: RuntimeModel = {
 
 // Codex flagship: flagged Default and advertises the widest catalog
 // (up to `ultra`). For an empty (follow-config) codex model the row must NOT
-// borrow this entry's levels — that's the MUL-4347 fix.
+// borrow this entry's levels — that's the ZOPN-4347 fix.
 const CODEX_DEFAULT_MODEL: RuntimeModel = {
   id: "gpt-5.6-sol",
   label: "GPT-5.6 Sol",
@@ -83,7 +83,7 @@ const CODEX_DEFAULT_MODEL: RuntimeModel = {
 // `omp models --json` sorts by provider/id — so no entry here is the one omp
 // would actually run for an empty model. It also clamps a requested level to
 // whichever model its own default role resolves to, which is why an empty omp
-// model must not preview any entry (MUL-7412).
+// model must not preview any entry (ZOPN-7412).
 const OMP_MODEL: RuntimeModel = {
   id: "devin/swe-2",
   label: "SWE-2",
@@ -294,7 +294,7 @@ describe("ThinkingPropRow", () => {
     expect((await screen.findAllByText("Follow CLI config")).length).toBeGreaterThan(0);
   });
 
-  it("hides the picker for an empty codex model — it must not borrow the Default's catalog (MUL-4347)", async () => {
+  it("hides the picker for an empty codex model — it must not borrow the Default's catalog (ZOPN-4347)", async () => {
     // Empty model on codex follows config.toml, which can resolve to any
     // installed model. Previewing gpt-5.6-sol's levels (the flagged Default,
     // the only one with `ultra`) would offer a level the real model may not
@@ -352,7 +352,7 @@ describe("ThinkingPropRow", () => {
     expect((await screen.findAllByText("Follow CLI config")).length).toBeGreaterThan(0);
   });
 
-  it("hides the picker for an empty omp model — no catalog entry is omp's real default (MUL-7412)", async () => {
+  it("hides the picker for an empty omp model — no catalog entry is omp's real default (ZOPN-7412)", async () => {
     // omp marks no Default and sorts by provider/id, so previewing any entry
     // would offer levels the model omp actually resolves may silently clamp.
     mockInitiateListModels.mockResolvedValue(listResult([OMP_MODEL]));

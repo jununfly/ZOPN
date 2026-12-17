@@ -121,7 +121,7 @@ describe("ApiClient edit guards", () => {
       id: "issue-1",
       workspace_id: "ws-1",
       number: 1,
-      identifier: "MUL-1",
+      identifier: "ZOPN-1",
       title: "Legacy issue",
       description: null,
       status: "todo",
@@ -188,10 +188,10 @@ describe("ApiClient pull-request response schema", () => {
     repo_owner: "acme",
     repo_name: "widget",
     number: 7,
-    title: "MUL-1: fix",
+    title: "ZOPN-1: fix",
     state: "open",
     html_url: "https://github.example/acme/widget/pull/7",
-    branch: "fix/mul-1",
+    branch: "fix/zopn-1",
     author_login: "octocat",
     author_avatar_url: null,
     merged_at: null,
@@ -449,11 +449,11 @@ describe("ApiClient Plugin surface bridge routes", () => {
 
     await new ApiClient("https://api.example.test").callPluginAction(
       "installation-1",
-      { method: "GET", path: "/context", issueId: "MUL-42" },
+      { method: "GET", path: "/context", issueId: "ZOPN-42" },
     );
 
     expect(fetchMock.mock.calls[0]?.[0]).toBe(
-      "https://api.example.test/api/plugin-bridge/v1/context?issue_id=MUL-42",
+      "https://api.example.test/api/plugin-bridge/v1/context?issue_id=ZOPN-42",
     );
     expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({
       method: "GET",
@@ -725,7 +725,7 @@ describe("ApiClient server Table query", () => {
                 parent: {
                   id: "parent-1",
                   number: 10,
-                  identifier: "MUL-10",
+                  identifier: "ZOPN-10",
                   title: "Parent",
                   status: "todo",
                 },
@@ -1078,7 +1078,7 @@ describe("ApiClient Inbox response schemas", () => {
 describe("ApiClient", () => {
   it("requests recursive issue history and tolerates malformed issue labels", async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([
-      { id: "child-run", issue_id: "child", issue_identifier: "MUL-2", issue_title: "Child", usage: [{ model: "test", input_tokens: 10 }] },
+      { id: "child-run", issue_id: "child", issue_identifier: "ZOPN-2", issue_title: "Child", usage: [{ model: "test", input_tokens: 10 }] },
       { id: "deep-run", issue_id: "grandchild", issue_identifier: 42, issue_title: { malformed: true } },
     ]), { status: 200, headers: { "Content-Type": "application/json" } }));
     vi.stubGlobal("fetch", fetchMock);
@@ -1086,7 +1086,7 @@ describe("ApiClient", () => {
     const tasks = await client.listTasksByIssue("parent", true);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("https://api.example.test/api/issues/parent/task-runs?scope=subtree");
     expect(tasks).toHaveLength(2);
-    expect(tasks[0]).toMatchObject({ issue_id: "child", issue_identifier: "MUL-2", issue_title: "Child" });
+    expect(tasks[0]).toMatchObject({ issue_id: "child", issue_identifier: "ZOPN-2", issue_title: "Child" });
     expect(tasks[0]?.usage?.[0]?.input_tokens).toBe(10);
     expect(tasks[1]?.issue_identifier).toBeUndefined();
     expect(tasks[1]?.issue_title).toBeUndefined();
@@ -2183,7 +2183,7 @@ describe("ApiClient", () => {
       expect(body.get("comment_id")).toBeNull();
     });
 
-    it("threads an AbortSignal into fetch so the coordinator can cancel it (MUL-5181)", async () => {
+    it("threads an AbortSignal into fetch so the coordinator can cancel it (ZOPN-5181)", async () => {
       const fetchMock = vi.fn().mockResolvedValue(
         new Response(JSON.stringify({ id: "att-1", url: "https://cdn/x" }), {
           status: 200,
@@ -2222,7 +2222,7 @@ describe("ApiClient", () => {
       ).rejects.toMatchObject({ name: "AbortError" });
     });
 
-    it("rejects a refused upload with an ApiError carrying the body's code (MUL-9489)", async () => {
+    it("rejects a refused upload with an ApiError carrying the body's code (ZOPN-9489)", async () => {
       const fetchMock = vi.fn().mockResolvedValue(
         new Response(
           JSON.stringify({
@@ -2356,9 +2356,9 @@ describe("ApiClient explicit workspace targeting", () => {
     return (init.headers as Record<string, string>)["X-Workspace-Slug"];
   }
 
-  it("sends the given slug on Mika creation", async () => {
+  it("sends the given slug on Zaku creation", async () => {
     const fetchMock = stubOk({ id: "agent-1" });
-    await new ApiClient("https://api.example.test").createMikaAgent(
+    await new ApiClient("https://api.example.test").createZakuAgent(
       { runtime_id: "runtime-1", language: "en" },
       "proxima-centauri",
     );
@@ -2514,7 +2514,7 @@ describe("ApiClient model discovery response schema", () => {
 });
 
 /**
- * Mixed-version contract for subtree unsubscribe (MUL-5483).
+ * Mixed-version contract for subtree unsubscribe (ZOPN-5483).
  *
  * Web/desktop staging deploys on merge while the backend is deployed by hand,
  * so this client routinely runs against an older server. Subtree unsubscribe
@@ -2578,7 +2578,7 @@ describe("ApiClient unsubscribe endpoints", () => {
   });
 });
 
-describe("ApiClient startMikaOnboarding", () => {
+describe("ApiClient startZakuOnboarding", () => {
   it("returns the opening a well-formed response reports", async () => {
     vi.stubGlobal(
       "fetch",
@@ -2595,7 +2595,7 @@ describe("ApiClient startMikaOnboarding", () => {
     );
 
     await expect(
-      new ApiClient("https://api.example.test").startMikaOnboarding("session-1", {
+      new ApiClient("https://api.example.test").startZakuOnboarding("session-1", {
         language: "en",
       }),
     ).resolves.toEqual({
@@ -2620,7 +2620,7 @@ describe("ApiClient startMikaOnboarding", () => {
     // already opened this conversation" and navigates, rather than acting on a
     // body it could not understand.
     await expect(
-      new ApiClient("https://api.example.test").startMikaOnboarding("session-1", {
+      new ApiClient("https://api.example.test").startZakuOnboarding("session-1", {
         language: "en",
       }),
     ).resolves.toEqual({ started: false });
@@ -2638,7 +2638,7 @@ describe("ApiClient startMikaOnboarding", () => {
     );
 
     await expect(
-      new ApiClient("https://api.example.test").startMikaOnboarding("session-1", {
+      new ApiClient("https://api.example.test").startZakuOnboarding("session-1", {
         language: "en",
       }),
     ).resolves.toEqual({ started: false });
@@ -3048,7 +3048,7 @@ describe("clientErrorMessage", () => {
   });
 
   it("withholds a 5xx message, which carries internal server detail", () => {
-    // MUL-6472: the pre-fix body for a failed autopilot trigger looked like
+    // ZOPN-6472: the pre-fix body for a failed autopilot trigger looked like
     // this, and it was rendered verbatim in the run-now toast.
     const leaky = new ApiError(
       'failed to trigger autopilot: create run: ERROR: duplicate key value violates unique constraint "autopilot_run_pkey" (SQLSTATE 23505)',
@@ -3066,7 +3066,7 @@ describe("clientErrorMessage", () => {
 });
 
 // The wiring this exercises is the one CoreProvider installs: the client's
-// 401 hook drives the auth store's session teardown. Before MUL-7028 the hook
+// 401 hook drives the auth store's session teardown. Before ZOPN-7028 the hook
 // only dropped the stored token, so the shell stayed mounted with a live
 // `user` and every following request came back "missing authorization" with
 // no way for the user to get to the login page.
@@ -3168,7 +3168,7 @@ describe("ApiClient sliding session renewal", () => {
   // The one case where a session renewal can invalidate a CSRF token another
   // tab is already holding: the first renewal of a session that predates the
   // session-bound binding. The cookie has already been replaced by then, so
-  // re-reading it and sending again is enough (MUL-7436).
+  // re-reading it and sending again is enough (ZOPN-7436).
   it("retries once when a CSRF token turns out to be stale", async () => {
     const fetchMock = vi
       .fn()
@@ -3332,10 +3332,10 @@ describe("ApiClient CSRF headers", () => {
 });
 
 // Desktop runs one ApiClient per window over one shared localStorage. Before
-// MUL-7436 each instance cached the bearer token, so a session renewed in one
+// ZOPN-7436 each instance cached the bearer token, so a session renewed in one
 // window left every other window sending the credential it happened to be
 // holding — until that one expired and took the whole session down with it,
-// clearing tabs and drafts on the way (MUL-7028).
+// clearing tabs and drafts on the way (ZOPN-7028).
 describe("ApiClient shared credential across windows", () => {
   function sharedStorage(initial: string | null) {
     let token = initial;

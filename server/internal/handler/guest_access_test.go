@@ -86,7 +86,7 @@ func TestGuestWorkspaceResponseOmitsConfiguration(t *testing.T) {
 }
 
 // A guest's grants on a private project are listed and changed only by those
-// who can see that project, owners and admins included (MUL-9284). Changing a
+// who can see that project, owners and admins included (ZOPN-9284). Changing a
 // guest's projects without seeing one of them leaves the guest in it.
 func TestGuestProjectGrantsFollowTheViewersProjects(t *testing.T) {
 	clearInvitationsForTestWorkspace(t)

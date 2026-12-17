@@ -12,7 +12,7 @@ import (
 )
 
 // Keep the large-roster/sparse-work case: array membership can dominate the
-// task scan when the planner prefers the global running index (MUL-7838).
+// task scan when the planner prefers the global running index (ZOPN-7838).
 // Measure the whole handler, including permission reads and snapshot setup.
 func BenchmarkIssueTableWorkingAgentsFacet(b *testing.B) {
 	for _, tc := range []struct {

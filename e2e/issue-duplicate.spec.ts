@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { loginAsDefault, createTestApi } from "./helpers";
 import type { TestApiClient } from "./fixtures";
 
-// Mark as duplicate (MUL-7349): the status picker's action cancels an issue
+// Mark as duplicate (ZOPN-7349): the status picker's action cancels an issue
 // and links it to its original; the original lists it; reopening removes it.
 test.describe("Mark as duplicate", () => {
   let api: TestApiClient;

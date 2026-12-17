@@ -1,14 +1,14 @@
-// Package projectaccess decides which private projects (MUL-8472) a viewer may
+// Package projectaccess decides which private projects (ZOPN-8472) a viewer may
 // see. It is the single source of the rule; handlers, the task service and the
 // realtime fanout all call into it instead of re-deriving visibility.
 //
 // The rule: a project with visibility "private" is visible to its
 // project_member rows and to nobody else. A workspace role grants no
 // visibility: an owner or admin sees a private project only as one of its
-// members (MUL-9284). Every other project is visible to every workspace
+// members (ZOPN-9284). Every other project is visible to every workspace
 // member. An issue's visibility is its project's.
 //
-// A guest (MUL-9420) sees only the projects it is a member of, whatever their
+// A guest (ZOPN-9420) sees only the projects it is a member of, whatever their
 // visibility, and nothing outside a project. Its hidden set therefore holds
 // every other project plus NoProject, which stands in for "no project" so the
 // same SQL predicates (COALESCE(project_id, NoProject)) hide project-less rows.

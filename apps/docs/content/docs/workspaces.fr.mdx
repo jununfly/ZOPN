@@ -24,7 +24,7 @@ La création d'un espace de travail demande trois informations :
 
 - **Nom de l'espace de travail** : affiché aux membres ; modifiable par la suite.
 - **URL de l'espace de travail** : l'identifiant dans l'adresse — le `my-team` de `zopn.ai/my-team`. Lettres minuscules, chiffres et tirets uniquement ; elle ne peut pas entrer en conflit avec un espace de travail existant ou une adresse réservée, et ne peut plus être modifiée après la création.
-- **Préfixe des tâches** : prérempli à partir de l'URL de l'espace de travail et modifiable avant la création — avec le préfixe `MUL`, les numéros de tâches apparaissent sous la forme `MUL-1`, `MUL-2`, et la numérotation progresse indépendamment dans l'espace de travail. Lettres majuscules et chiffres, jusqu'à 10 caractères ; il peut être modifié plus tard dans les paramètres.
+- **Préfixe des tâches** : prérempli à partir de l'URL de l'espace de travail et modifiable avant la création — avec le préfixe `ZOPN`, les numéros de tâches apparaissent sous la forme `ZOPN-1`, `ZOPN-2`, et la numérotation progresse indépendamment dans l'espace de travail. Lettres majuscules et chiffres, jusqu'à 10 caractères ; il peut être modifié plus tard dans les paramètres.
 
 Le créateur devient automatiquement `owner`.
 
@@ -35,7 +35,7 @@ Le créateur devient automatiquement `owner`.
 ![Paramètres de l'espace de travail : nom, contexte, identifiant d'URL, préfixe des tâches et zone de danger](/images/docs/workspace-settings.webp)
 
 <Callout type="warning">
-Après un changement de préfixe des tâches, chaque tâche passe immédiatement au nouveau numéro (`MUL-5` devient `NEW-5`), mais les anciens numéros figurant dans les PR, les noms de branches et l'historique des discussions ne sont pas mis à jour.
+Après un changement de préfixe des tâches, chaque tâche passe immédiatement au nouveau numéro (`ZOPN-5` devient `NEW-5`), mais les anciens numéros figurant dans les PR, les noms de branches et l'historique des discussions ne sont pas mis à jour.
 </Callout>
 
 ## Changer d'espace de travail et le quitter

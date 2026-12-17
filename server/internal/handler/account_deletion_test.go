@@ -129,7 +129,7 @@ func TestAccountDeletionEndToEnd(t *testing.T) {
 	dbfx.Insert(t, "pinned_item", testutil.Cols{
 		"workspace_id": shared, "user_id": userID, "item_type": "issue", "item_id": sharedIssue, "position": 1,
 	})
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{
 		"user_id": userID, "name": "deletion test", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12],
 	})
@@ -357,7 +357,7 @@ func TestAccountDeletionWrongCodeCountsTowardLockout(t *testing.T) {
 
 func TestAccountDeletionRequiresASession(t *testing.T) {
 	userID, email := newDeletionTestUser(t, "")
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{
 		"user_id": userID, "name": "deletion pat", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12],
 	})

@@ -27,7 +27,7 @@ import (
 //
 // REMOVING a field does not qualify and must not bump: the remaining fields are
 // still present in old rows and still mean the same thing, so the comparison
-// stays correct and the extra key is simply ignored. Dropping status (MUL-7344
+// stays correct and the extra key is simply ignored. Dropping status (ZOPN-7344
 // review) is that case, which is why this is still 1 even though rows written
 // by the previous shape already exist.
 const issueSnapshotVersion = 1
@@ -141,7 +141,7 @@ const taskStatusCompleted = "completed"
 // run. Measuring a delta against the newest run while resuming an older one
 // reports "unchanged" to an agent whose resumed memory predates the change —
 // the one failure mode this whole mechanism exists to avoid, and one with no
-// symptom at runtime (MUL-7344, found in review).
+// symptom at runtime (ZOPN-7344, found in review).
 //
 // A nil *resumedRunAnchor means this claim resumes nothing it can date, so
 // neither delta is computed and the daemon falls back to the reads it has
@@ -195,7 +195,7 @@ type commentCountScope struct {
 }
 
 // triggerCommentEditedSince reports whether comment c may have been edited
-// after a resumed run started (MUL-8218), i.e. whether that run's session may
+// after a resumed run started (ZOPN-8218), i.e. whether that run's session may
 // hold an earlier version of c's text.
 //
 // Time is the whole test: the comment must have existed before the run

@@ -90,7 +90,7 @@ export const BoardCardContent = memo(function BoardCardContent({
   const { entryOf } = useIssueStatuses(cardWsId);
   const openModal = useModalStore((s) => s.open);
   // Card pickers are single-issue writes like the right-click menu on this same
-  // card, so handing the issue to an agent confirms first (MUL-6463).
+  // card, so handing the issue to an agent confirms first (ZOPN-6463).
   const handleUpdate = useCallback(
     (updates: Partial<UpdateIssueRequest>) => {
       const intent = runConfirmIntent(issue, updates, { entryOf });
@@ -237,7 +237,7 @@ export const BoardCardContent = memo(function BoardCardContent({
 
       {/* Chip row: status + project + labels + PRs + custom property values.
           The status chip renders only for a CUSTOM status — the column header
-          already names the category. (MUL-6243) */}
+          already names the category. (ZOPN-6243) */}
       {(showCustomStatus || showProject || showLabels || showPullRequests || cardCustomProperties.length > 0) && (
         <div className="mt-1.5 flex items-center gap-1.5 flex-wrap">
           <CustomStatusChip status={issue.status} />

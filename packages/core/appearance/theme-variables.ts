@@ -293,7 +293,7 @@ const ISSUES: Entry[] = [
   ["issue-row-padding-x", "Side padding of an issue row.", "1rem"],
   ["issue-row-hover-background", "Issue row hover.", "var(--surface-hover)"],
   ["issue-row-selected-background", "Selected issue row.", "var(--surface-selected)"],
-  ["issue-row-identifier-color", "Issue identifier (MUL-123) in a row.", "var(--muted-foreground)"],
+  ["issue-row-identifier-color", "Issue identifier (ZOPN-123) in a row.", "var(--muted-foreground)"],
   ["issue-group-header-height", "Status group header in the list.", "2.5rem"],
   ["issue-group-header-radius", "Corners of a group header.", "var(--radius)"],
   ["issue-group-header-background", "Group header fill.", "var(--muted)"],

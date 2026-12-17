@@ -27,7 +27,7 @@ export interface StatusOption {
 
 /**
  * The statuses a user can pick or filter by, as one flat list in canonical
- * category order (MUL-6243, MUL-6399).
+ * category order (ZOPN-6243, ZOPN-6399).
  *
  * Category is carried per option rather than expressed as a heading. Shape
  * and color belong to the concrete status and convey no automation behavior.
@@ -91,13 +91,13 @@ const CATEGORY_RANK = new Map<IssueStatusCategory, number>(ALL_STATUSES.map((c, 
  * The statuses an issue in `projectId` may take: its project workflow's steps
  * in workflow order, or the whole catalog when the project has none. Every
  * single-issue status control offers this set, so a status the workflow
- * refuses is never on offer. (MUL-7420)
+ * refuses is never on offer. (ZOPN-7420)
  *
  * `projectId` is three-valued:
  * - a project id: that project's workflow;
  * - `null`: an issue outside any project. It offers the workspace Default
  *   workflow's statuses and nothing else, as a project on Default does and
- *   as the server enforces. (MUL-8121, MUL-8250) Default has no handoffs
+ *   as the server enforces. (ZOPN-8121, ZOPN-8250) Default has no handoffs
  *   here — the server applies none outside a project — so `workflow` stays
  *   null and `defaultScope` names the Default instead.
  * - `undefined`: a surface spanning projects; the whole catalog.

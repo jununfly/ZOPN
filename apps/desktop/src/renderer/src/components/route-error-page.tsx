@@ -29,7 +29,7 @@ export function createRouteErrorFeedbackContext({
  * rather than the failed URL. This is load-bearing, not stylistic: the routes
  * that land here most often are the ones whose first segment is not a workspace
  * at all. Deriving a slug from `/Users/me/shot.png` yields "Users" and a
- * "recovery" button pointing at `/Users/issues`, i.e. a second 404 (MUL-4899).
+ * "recovery" button pointing at `/Users/issues`, i.e. a second 404 (ZOPN-4899).
  * A pathname we already failed to route cannot be a source of truth about where
  * the user belongs.
  *
@@ -48,7 +48,7 @@ export function DesktopRouteErrorPage() {
   // and fully recoverable product state. It reaches this boundary because React
   // Router routes "no route matched" to the nearest errorElement, the same place
   // a thrown render error lands. Splitting them here is the whole point of
-  // MUL-4899: 8 of 18 desktop_route_error reports were users clicking an agent's
+  // ZOPN-4899: 8 of 18 desktop_route_error reports were users clicking an agent's
   // `/Users/...` link and being told the app broke and to report a bug.
   if (isRouteErrorResponse(error) && error.status === 404) {
     return <DesktopNotFoundPage />;
@@ -86,7 +86,7 @@ function DesktopNotFoundPage() {
             type="button"
             variant="outline"
             // Session mutation, not a router call: the Coordinator projects
-            // the new session URL into the router (MUL-4741 invariant 1).
+            // the new session URL into the router (ZOPN-4741 invariant 1).
             onClick={() =>
               useTabStore
                 .getState()
@@ -156,7 +156,7 @@ function DesktopUnexpectedErrorPage({ error }: { error: unknown }) {
             type="button"
             variant="outline"
             // Session mutation, not a router call: the Coordinator projects
-            // the new session URL into the router (MUL-4741 invariant 1).
+            // the new session URL into the router (ZOPN-4741 invariant 1).
             onClick={() =>
               useTabStore
                 .getState()

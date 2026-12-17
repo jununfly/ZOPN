@@ -79,7 +79,7 @@ func UnresumableHistory(errText string) bool {
 //
 //	first agent loop request should never fail: AgentLoopResponse(Custom("invalid conversation history received"))
 //
-// (MUL-8188). Unlike the empty-message shape this needs no second signal: the
+// (ZOPN-8188). Unlike the empty-message shape this needs no second signal: the
 // phrase itself names the transcript as the defect.
 //
 // Keep in sync with the GetLastTaskSession / GetLastChatTaskSession resume

@@ -65,7 +65,7 @@ func schedulePulseExampleDir(t *testing.T) string {
 }
 
 // TestSchedulePulseExampleManifestDrivesDurableRetry is the author-facing
-// proof for MUL-6582: the shipped example plugin, not a fixture, is installed
+// proof for ZOPN-6582: the shipped example plugin, not a fixture, is installed
 // and woken by two scheduler replicas. The first HTTP attempt writes workspace
 // storage and then drops the connection; the retry keeps the same delivery_id
 // and does not increment the pulse count.

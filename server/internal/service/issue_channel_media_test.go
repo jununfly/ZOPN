@@ -544,7 +544,7 @@ func TestHydrateDeferredChannelIssueTaskOverlayDoesNotOverwriteMergedCommentPlan
 // the media download gives others up to DefaultMediaTimeout to act on it. A
 // duplicate mark made in that window is on the row the snapshot reads, and
 // clients patch their cache with the snapshot, so it must carry the mark
-// rather than a null that erases it (MUL-7349).
+// rather than a null that erases it (ZOPN-7349).
 func TestPublishAttachmentsChangedKeepsDuplicateMark(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()

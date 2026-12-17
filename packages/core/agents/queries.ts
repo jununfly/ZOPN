@@ -48,7 +48,7 @@ export const agentRunCountsKeys = {
 //
 // Presence itself is derived from the active tasks only (see derive-presence.ts
 // and #1823). The one terminal row per agent is used solely for the Squad hover
-// card's "last activity" line; MUL-5436 tracks moving it to a dedicated lazy
+// card's "last activity" line; ZOPN-5436 tracks moving it to a dedicated lazy
 // endpoint so this hot query stops carrying history at all.
 //
 // The 30s staleTime is a safety net only; the primary freshness signal is
@@ -174,7 +174,7 @@ export const taskContextReceiptKeys = {
 };
 
 /**
- * A run's context receipt (MUL-9013). The daemon writes it once before the
+ * A run's context receipt (ZOPN-9013). The daemon writes it once before the
  * agent starts (and again for a fresh-session retry), so a finished run's
  * receipt never changes; a live run's is refetched whenever the dialog opens.
  */

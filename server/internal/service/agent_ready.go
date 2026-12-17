@@ -85,7 +85,7 @@ const runtimeOfflineCodeNotExecutable = "not_executable"
 
 // runtimeOfflineCodeDshProfile is the daemon's code for "this runtime's DSH
 // runtime profile is not installed" (daemon.RuntimeOfflineCodeDshProfile). Same
-// string-comparison rule as above, and the same MUL-6164 semantics: with no
+// string-comparison rule as above, and the same ZOPN-6164 semantics: with no
 // install configured the wait never resolves, so the trigger is refused.
 // runtimeOfflineReason.Installing is the exception — a daemon that is installing
 // the profile right now resolves it by itself.
@@ -93,7 +93,7 @@ const runtimeOfflineCodeDshProfile = "dsh_profile"
 
 // RuntimeBlockedNeedsNotice reports whether a blocked verdict's reason is one a
 // human has to repair on the runtime's machine, and therefore one that must
-// leave a durable explanation on the issue (MUL-6164).
+// leave a durable explanation on the issue (ZOPN-6164).
 //
 // A predicate rather than an inline comparison because three admission paths
 // ask it — the refused @mention, the refused assignment, and the refused
@@ -110,7 +110,7 @@ func RuntimeBlockedNeedsNotice(code dispatch.ReasonCode) bool {
 // what the caller should do when it cannot.
 //
 // The lookup carries the connection to read on plus the source label the
-// runtime read is attributed to (MUL-6884), so each admission path stays
+// runtime read is attributed to (ZOPN-6884), so each admission path stays
 // distinguishable in zopn_agent_runtime_lookup_total.
 //
 // err is non-nil only on DB lookup failure for the runtime row. Callers that
@@ -120,7 +120,7 @@ func RuntimeBlockedNeedsNotice(code dispatch.ReasonCode) bool {
 //
 // This is the single source of truth shared by:
 //   - service.shouldSkipDispatch (autopilot admission gate)
-//   - service.dispatchRunOnly    (squad-leader runtime check, MUL-2429)
+//   - service.dispatchRunOnly    (squad-leader runtime check, ZOPN-2429)
 //   - handler.isSquadLeaderReady (issue-assign / comment-trigger path)
 //   - the direct-agent trigger paths, which consult it for the BLOCKED verdict
 //     only: an offline machine still queues, because that wait ends by itself.

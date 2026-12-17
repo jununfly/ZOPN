@@ -185,7 +185,7 @@ describe("CommentCard — actions menu layout", () => {
     ]);
   });
 
-  // A guest (MUL-9420) is never a moderator and cannot create issues, so the
+  // A guest (ZOPN-9420) is never a moderator and cannot create issues, so the
   // issue page passes canModerate=false and no onCreateSubIssue.
   it("gives a guest Edit and Delete on its own comment, without Create sub-issue", async () => {
     renderThread(comment("root", null), [], { canCreateSubIssue: false });

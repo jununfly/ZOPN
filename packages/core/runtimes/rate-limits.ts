@@ -1,6 +1,6 @@
 import type { RuntimeRateLimitWindow } from "../types";
 
-// Runtime rate limits (MUL-9427): the plan windows (5-hour session, weekly)
+// Runtime rate limits (ZOPN-9427): the plan windows (5-hour session, weekly)
 // of the account a runtime's agent CLI runs under, as the CLI last reported
 // them. These helpers turn one reported window into what the UI shows: tone,
 // whether usage runs ahead of the time elapsed, and when it would run out.

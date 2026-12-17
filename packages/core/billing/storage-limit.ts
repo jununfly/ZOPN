@@ -3,7 +3,7 @@ import { api, type ApiError } from "../api";
 import type { StorageUsage } from "../types";
 
 /**
- * Attachment storage limit (MUL-9489).
+ * Attachment storage limit (ZOPN-9489).
  *
  * A workspace may hold a limited number of attachment bytes, shared by every
  * member. When it is full the server refuses new uploads with

@@ -10,7 +10,7 @@ import (
 )
 
 // These tests pin the authorization contract of RecordSquadLeaderEvaluation
-// after MUL-6622 / GH #7487. Two gates, in order: the caller owns the task, and
+// after ZOPN-6622 / GH #7487. Two gates, in order: the caller owns the task, and
 // the caller is still the squad's leader. The target issue's own assignee is
 // deliberately not consulted.
 

@@ -612,7 +612,7 @@ func TestInferCopilotProvider(t *testing.T) {
 
 func TestListModelsHermesWithoutBinary(t *testing.T) {
 	// Hermes reports discovery failures instead of swallowing them into an
-	// empty list, unlike the kiro / qoder cases below (MUL-6606). Those two
+	// empty list, unlike the kiro / qoder cases below (ZOPN-6606). Those two
 	// have a caller that substitutes something; hermes has no static catalog,
 	// so an empty list here would be indistinguishable from "this runtime
 	// genuinely has no models" and the picker would render it as an
@@ -1539,7 +1539,7 @@ func TestParseHermesSessionNewModelsGarbage(t *testing.T) {
 	}
 }
 
-// MUL-5239: kimi-code 0.29 dropped the `models` block and advertises the
+// ZOPN-5239: kimi-code 0.29 dropped the `models` block and advertises the
 // same catalog through ACP `configOptions`. Without this the picker showed
 // an empty catalog for an online kimi runtime.
 func TestParseACPSessionNewModelsFromConfigOptions(t *testing.T) {

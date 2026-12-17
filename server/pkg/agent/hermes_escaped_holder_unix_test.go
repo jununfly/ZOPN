@@ -72,7 +72,7 @@ func TestHermesEscapedPipeHolderHelper(t *testing.T) {
 // stdout/stderr and then left the process group, so the group-wide kill in
 // cmd.Cancel never reaches it and the daemon's readers never see EOF. Joining
 // them unconditionally wedged the turn until the user cancelled it by hand,
-// which is the MUL-5241 report. This fixture is the POSIX form of that — a
+// which is the ZOPN-5241 report. This fixture is the POSIX form of that — a
 // setsid descendant; on Windows the equivalent is a child running unowned
 // because startOwnedProcessTree failed open, since the Job Object this daemon
 // creates does not permit breakaway.

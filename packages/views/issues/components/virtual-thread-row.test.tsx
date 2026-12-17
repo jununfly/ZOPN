@@ -79,7 +79,7 @@ describe("shouldVirtualizeThreadRows", () => {
   });
 
   it("virtualizes a short thread once its replies carry a lot of Markdown", () => {
-    // MUL-9409: 28 replies, mostly 3-7k-character agent reports with tables.
+    // ZOPN-9409: 28 replies, mostly 3-7k-character agent reports with tables.
     expect(shouldVirtualizeThreadRows([2545, 390, 6672, 124, 6445])).toBe(true);
     expect(shouldVirtualizeThreadRows([400, 120, 900, 300])).toBe(false);
   });

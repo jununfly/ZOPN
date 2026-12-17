@@ -121,7 +121,7 @@ func TestPlatformSkillHintsFollowPreparedDirectories(t *testing.T) {
 }
 
 // TestPlatformSkillDomainsMatchDescription keeps the brief's recall hint and
-// the skill's description naming the same domains (MUL-9256). The description
+// the skill's description naming the same domains (ZOPN-9256). The description
 // is guarded against the skill's references in the service package; this
 // closes the last hop, so a reference added there reaches every runtime's brief.
 func TestPlatformSkillDomainsMatchDescription(t *testing.T) {

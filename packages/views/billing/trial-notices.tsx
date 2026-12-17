@@ -50,7 +50,7 @@ function formatDate(value: number, locale: string): string {
 }
 
 /**
- * The trial's one-time notices (MUL-9485), mounted at the top of the content
+ * The trial's one-time notices (ZOPN-9485), mounted at the top of the content
  * column so the reminder banner pushes the page down instead of covering it:
  *
  * - day 1: a welcome card in the corner, for everyone;

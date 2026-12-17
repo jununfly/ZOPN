@@ -14,7 +14,7 @@ import (
 // The two fixtures under testdata are verbatim stdout from a real
 // `claude --print --input-format stream-json --output-format stream-json`
 // answering our list_models control request. They are the whole point of
-// MUL-6961 and are captured, not written by hand:
+// ZOPN-6961 and are captured, not written by hand:
 //
 //   - 2.1.258 offers Fable 5.1 as a normal selectable row.
 //   - 2.1.246 — the build whose 400 opened the issue — does not offer it at
@@ -392,7 +392,7 @@ func TestDiscoverClaudeModels_ErrorPaths(t *testing.T) {
 
 // TestDiscoverClaudeCatalog_FallsBackToStatic covers the degrade path. The
 // Fallback flag is the load-bearing part: it is what stops the server caching a
-// discovery failure as this runtime's catalog for a day (MUL-5549).
+// discovery failure as this runtime's catalog for a day (ZOPN-5549).
 func TestDiscoverClaudeCatalog_FallsBackToStatic(t *testing.T) {
 	t.Parallel()
 	missing := filepath.Join(t.TempDir(), "definitely-not-installed")

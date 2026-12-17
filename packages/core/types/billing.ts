@@ -217,11 +217,11 @@ export interface WorkspaceSubscriptionEntitlements {
   seats: number;
   limits: {
     autopilotRuns: WorkspaceEntitlementLimit;
-    /** Attachment storage in bytes (MUL-9489); absent from older Cloud. */
+    /** Attachment storage in bytes (ZOPN-9489); absent from older Cloud. */
     storageBytes?: WorkspaceEntitlementLimit | null;
     /** Dashboard history range in days. Null when Cloud did not send it. */
     dashboardHistoryDays?: WorkspaceEntitlementLimit | null;
-    /** Monthly app calls (MUL-10047); absent from older Cloud. */
+    /** Monthly app calls (ZOPN-10047); absent from older Cloud. */
     appToolCalls?: WorkspaceEntitlementLimit | null;
   };
   currentPeriodEnd: string | null;
@@ -550,7 +550,7 @@ export interface CreateWorkspaceSubscriptionPortalResponse {
 }
 
 /**
- * Paid features (MUL-9482). The server evaluates each feature for the
+ * Paid features (ZOPN-9482). The server evaluates each feature for the
  * workspace: `available` means it can be used and extended, `locked` means
  * the plan does not include it, so existing configuration keeps working and
  * can be reduced, but nothing can be added. The server enforces on every
@@ -576,19 +576,19 @@ export interface WorkspaceFeatures {
 
 export interface WorkspaceFeatureLimits {
   /**
-   * How many calendar days back the dashboard can read (MUL-9490). Null when
+   * How many calendar days back the dashboard can read (ZOPN-9490). Null when
    * nothing is enforced: off, observed, or self-hosted.
    */
   dashboardHistoryDays: number | null;
 }
 
 /**
- * The plan's member limit (MUL-9488). `off` means no limit applies, which is
+ * The plan's member limit (ZOPN-9488). `off` means no limit applies, which is
  * also every self-hosted workspace; the counts are null then. Members and
  * pending invitations both take a slot; guests take none.
  */
 /**
- * The plan's attachment storage limit (MUL-9489). `off` means no limit
+ * The plan's attachment storage limit (ZOPN-9489). `off` means no limit
  * applies, which is also every self-hosted workspace; the figures are null
  * then. Bytes are counted across every attachment in the workspace.
  */
@@ -602,7 +602,7 @@ export interface StorageUsage {
 }
 
 /**
- * The plan's monthly app call limit (MUL-10047): calls agents send to
+ * The plan's monthly app call limit (ZOPN-10047): calls agents send to
  * connected apps, shared by the workspace. `off` means no limit applies,
  * which is also every self-hosted workspace; the figures are null then.
  */
@@ -630,7 +630,7 @@ export interface MemberLimit {
   pendingInvitations: number | null;
 }
 
-/** The plan's guest limit (MUL-10513), which grows with paid seats. */
+/** The plan's guest limit (ZOPN-10513), which grows with paid seats. */
 export interface GuestLimit {
   action: "off" | "observe" | "enforce";
   limit: number | null;

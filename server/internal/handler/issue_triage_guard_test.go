@@ -9,7 +9,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// Write protection for an issue in Triage (MUL-7189 §2.2).
+// Write protection for an issue in Triage (ZOPN-7189 §2.2).
 //
 // Triage lives in issue.triage_state, not in the status, so the only rule left
 // here is the one parent field a triager may not set. A Triage entry can only
@@ -47,7 +47,7 @@ func wantErrorCode(t *testing.T, resp *testutil.Response, code string) {
 	}
 }
 
-// `triage` is an ordinary status key again (MUL-7400). It was reserved while
+// `triage` is an ordinary status key again (ZOPN-7400). It was reserved while
 // the server read `status = 'triage'` as "in Triage"; since Triage moved to its
 // own column nothing reads the key that way, so a workspace may name a custom
 // status with it and issues may be moved onto it like any other.

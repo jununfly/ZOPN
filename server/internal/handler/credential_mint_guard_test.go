@@ -9,7 +9,7 @@ import (
 )
 
 // TestCredentialMintHandlers_RejectMachineCredentials pins the handler-level
-// backstop for MUL-8154: even if a route refactor drops RequireHumanActor,
+// backstop for ZOPN-8154: even if a route refactor drops RequireHumanActor,
 // IssueCliToken and CreatePersonalAccessToken must refuse machine actors and
 // must not write a PAT row.
 func TestCredentialMintHandlers_RejectMachineCredentials(t *testing.T) {
@@ -55,7 +55,7 @@ func TestCredentialMintHandlers_RejectMachineCredentials(t *testing.T) {
 }
 
 // TestCredentialMintHandlers_AllowHumanActors guards against the backstop
-// over-blocking: a request with no machine actor source (JWT / mul_ PAT)
+// over-blocking: a request with no machine actor source (JWT / zopn_ PAT)
 // still mints credentials.
 func TestCredentialMintHandlers_AllowHumanActors(t *testing.T) {
 	if testHandler == nil {

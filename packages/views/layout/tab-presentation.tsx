@@ -117,7 +117,7 @@ function useTabEntityData(subject: TabSubject, wsId: string, fetch: boolean): Re
   // already IS the issue id, and the hop through the list row was redundant.
   // Going direct means a restored tab resolves from the issue cache alone,
   // instead of silently depending on someone having fetched the whole Inbox
-  // first (MUL-6967). A key that is an issue-less notification's own id simply
+  // first (ZOPN-6967). A key that is an issue-less notification's own id simply
   // matches no issue, and falls through to the item branch below.
   const issueId =
     subject.kind === "issue"

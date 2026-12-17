@@ -13,7 +13,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Triage has no executor (MUL-7189 §2.3).
+// Triage has no executor (ZOPN-7189 §2.3).
 //
 // Nothing may derive one from the issue — the assignee, its squad's leader, a
 // retry. A member naming an agent by hand is a conversation, not an executor,
@@ -422,7 +422,7 @@ func retryableOnItsOwn(t db.AgentTaskQueue) bool {
 		t.Attempt < t.MaxAttempts && t.IssueID.Valid && !t.AutopilotRunID.Valid
 }
 
-// A triage run must not outlive Triage as something to repeat (MUL-7189 §5.6).
+// A triage run must not outlive Triage as something to repeat (ZOPN-7189 §5.6).
 //
 // This is the one path that survives accept: once the issue is runnable again
 // nothing above refuses it, and rerun resolves its session from the task the

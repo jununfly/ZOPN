@@ -332,9 +332,9 @@ func (s *IssueService) createOnce(ctx context.Context, p IssueCreateParams, opts
 		}
 	}
 
-	// Project workflow (MUL-7420): an issue created with a status its
+	// Project workflow (ZOPN-7420): an issue created with a status its
 	// workflow does not list — the project's, or the stored Default outside
-	// any project (MUL-8250) — starts on todo instead. The HTTP create path
+	// any project (ZOPN-8250) — starts on todo instead. The HTTP create path
 	// already rejects an explicit status outside the workflow; this keeps the
 	// other creators (channels, captured comments) inside it too. Resolved
 	// before the custom-status guard below so that guard checks the status
@@ -351,7 +351,7 @@ func (s *IssueService) createOnce(ctx context.Context, p IssueCreateParams, opts
 	// clean 400 but too early to be safe: an archive can commit in between.
 	// Re-checking under the lock is what makes the status provably active at
 	// the moment the row is written. Built-in statuses skip both — they can
-	// never be archived, so the common path is unchanged. (MUL-6243)
+	// never be archived, so the common path is unchanged. (ZOPN-6243)
 	if !issuestatus.IsBuiltIn(p.Status) {
 		if err := qtx.LockIssueStatusCatalogShared(ctx, p.WorkspaceID); err != nil {
 			return IssueCreateResult{}, err
@@ -926,7 +926,7 @@ func classifyOrigin(issue db.Issue, opts IssueCreateOpts) (source, taskID, autop
 	switch issue.OriginType.String {
 	case "quick_create", "agent_create":
 		// Both link the issue back to the agent_task_queue row that created it
-		// (agent_create is the ordinary agent `issue create` path, MUL-4305);
+		// (agent_create is the ordinary agent `issue create` path, ZOPN-4305);
 		// surface that task id and keep the manual source label.
 		return analytics.SourceManual, originID, ""
 	case "autopilot":
@@ -968,14 +968,14 @@ func (s *IssueService) maybeEnqueueOnAssign(ctx context.Context, issue db.Issue,
 	// explaining either. Custom unstarted statuses do not inherit parking.
 	//
 	// Triage refuses for a different reason and so returns just as quietly: the
-	// entry is not yet work anyone agreed to do (MUL-7189 §2.3).
+	// entry is not yet work anyone agreed to do (ZOPN-7189 §2.3).
 	if issue.TriageState.Valid || issuestatus.Effective(ctx, s.Queries, issue.WorkspaceID, issue.Status) == "backlog" {
 		return pgtype.UUID{}
 	}
 	verdict, admitted := agentAssigneeVerdict(ctx, s.runtimeLookup(s.Queries), issue)
 	if !admitted && RuntimeBlockedNeedsNotice(verdict.Reason) {
 		// Assignment has no response the assigner reads for this outcome, so the
-		// refusal explains itself on the issue instead of vanishing (MUL-6164).
+		// refusal explains itself on the issue instead of vanishing (ZOPN-6164).
 		// Only here, not in the create-with-assignee path above: that one runs
 		// inside the issue's transaction, and a notice about a machine has no
 		// business deciding whether the issue itself commits.
@@ -1011,7 +1011,7 @@ func (s *IssueService) maybeEnqueueOnAssign(ctx context.Context, issue db.Issue,
 // there is nothing to tell anyone yet.
 func (s *IssueService) shouldEnqueueAgentTaskWithQueries(ctx context.Context, q *db.Queries, issue db.Issue) bool {
 	// Resolved through q, not s.Queries: this runs inside the create
-	// transaction and must see the same snapshot as the rest of it. (MUL-6243)
+	// transaction and must see the same snapshot as the rest of it. (ZOPN-6243)
 	// That snapshot is also the only place a just-created Triage issue is
 	// visible, which is why the Triage check belongs on the same read.
 	if issue.TriageState.Valid || issuestatus.Effective(ctx, q, issue.WorkspaceID, issue.Status) == "backlog" {

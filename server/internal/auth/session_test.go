@@ -54,7 +54,7 @@ func signSession(t *testing.T, claims jwt.MapClaims) string {
 // The renewal window is the defining behaviour of a sliding session: too
 // eager and every response carries a Set-Cookie, too lazy and an active user
 // still gets logged out. Half the TTL is the contract Bohan approved on
-// MUL-7436, so pin both sides of the boundary.
+// ZOPN-7436, so pin both sides of the boundary.
 func TestShouldRenewSession_HalfTTLBoundary(t *testing.T) {
 	t.Setenv("AUTH_TOKEN_TTL", "720h") // 30 days
 	resetAuthTokenTTLForTest(t)
@@ -229,7 +229,7 @@ func TestRenewSessionToken_CarriesIdentityForward(t *testing.T) {
 	}
 }
 
-// Sessions that predate MUL-7436 carry no `sid`. They must still renew — this
+// Sessions that predate ZOPN-7436 carry no `sid`. They must still renew — this
 // is the migration path for everyone logged in when this ships — and the
 // renewed token has to acquire one so its CSRF binding becomes stable.
 func TestRenewSessionToken_MintsSessionIDForLegacyToken(t *testing.T) {
@@ -275,7 +275,7 @@ func TestRenewSessionToken_RejectsClaimsWithoutSubject(t *testing.T) {
 // a session.
 func TestParseSessionToken_RejectsNonSessionCredentials(t *testing.T) {
 	cases := map[string]string{
-		"personal access token": "mul_0123456789abcdef0123456789abcdef01234567",
+		"personal access token": "zopn_0123456789abcdef0123456789abcdef01234567",
 		"agent task token":      "mat_0123456789abcdef0123456789abcdef01234567",
 		"cloud node pat":        "mcn_0123456789abcdef0123456789abcdef01234567",
 		"empty":                 "",
@@ -317,7 +317,7 @@ func TestSessionIDFromToken(t *testing.T) {
 		t.Errorf("legacy token session id = %q, want empty", got)
 	}
 
-	if got := SessionIDFromToken("mul_deadbeef"); got != "" {
+	if got := SessionIDFromToken("zopn_deadbeef"); got != "" {
 		t.Errorf("PAT session id = %q, want empty", got)
 	}
 }

@@ -10,7 +10,7 @@ import { useAppForeground } from "../../common/use-app-foreground";
  * while it stays open, and after the socket reconnects (an `inbox:new` sent
  * while it was down is never replayed). The inbox already clears an issue's
  * Unread mark when it opens the issue, so with this, reading an issue in
- * either place reads it in both (MUL-8588). Nothing is read while the app is
+ * either place reads it in both (ZOPN-8588). Nothing is read while the app is
  * in the background.
  *
  * The inbox passes `enabled: false` for the issue it has open. It reads the

@@ -6,7 +6,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-// TestDelegatedSubscriber_AgentCreateInheritsHuman is the core MUL-5483 case:
+// TestDelegatedSubscriber_AgentCreateInheritsHuman is the core ZOPN-5483 case:
 // an agent files a sub-issue while running on a human's behalf, so that human
 // inherits visibility of it under the reduced 'delegated' tier.
 func TestDelegatedSubscriber_AgentCreateInheritsHuman(t *testing.T) {
@@ -108,9 +108,9 @@ func TestDelegatedSubscriber_UnknownOriginIsInert(t *testing.T) {
 	}
 }
 
-// TestDelegatedSubscriber_ArmedTriggerChainSubscribesNobody is MUL-7051. The
+// TestDelegatedSubscriber_ArmedTriggerChainSubscribesNobody is ZOPN-7051. The
 // originator is a real, valid member — the person who armed the schedule — and
-// before MUL-6951 no such value existed, so "there is a human here" was safe to
+// before ZOPN-6951 no such value existed, so "there is a human here" was safe to
 // read as "a human asked for this". It no longer is, and every issue the
 // autopilot's agent filed started subscribing that member: the exact outcome
 // TestDelegatedSubscriber_AutopilotExcluded forbids, one hop further down.
@@ -127,7 +127,7 @@ func TestDelegatedSubscriber_ArmedTriggerChainSubscribesNobody(t *testing.T) {
 
 // TestDelegatedSubscriber_UnknownRootIsInert is the origin-vocabulary guard
 // (TestDelegatedSubscriber_UnknownOriginIsInert) applied to the other open
-// vocabulary this rule now reads. MUL-7051 happened because a new root source
+// vocabulary this rule now reads. ZOPN-7051 happened because a new root source
 // turned the rule on for a population nobody had chosen; a whitelist means the
 // next one has to be chosen deliberately.
 //

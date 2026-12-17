@@ -17,7 +17,7 @@ import { useT } from "../../i18n";
 // The only place in the UI where an existing schedule can be changed. The
 // autopilot dialog's panel speaks for the autopilot's one schedule; a trigger
 // row speaks for itself, which is what an autopilot carrying several of them
-// needs (MUL-7478). Mounted per open so the editor always hydrates from the
+// needs (ZOPN-7478). Mounted per open so the editor always hydrates from the
 // row as it stands now — a stale snapshot here would write back a cron the
 // user never saw.
 export function EditScheduleTriggerDialog({
@@ -75,7 +75,7 @@ function EditScheduleTriggerDialogBody({
   // zoned row comes back carrying its `TZ=` prefix), so comparing against the
   // stored string would call an untouched schedule edited. Server-side that
   // reads as a substantive change — republishing the rule version and moving
-  // this trigger's accountability to whoever opened the dialog, which MUL-4302
+  // this trigger's accountability to whoever opened the dialog, which ZOPN-4302
   // settled must not happen on a label-only or no-op save.
   const baseline = useRef({
     cron: toCron(initialCfg),

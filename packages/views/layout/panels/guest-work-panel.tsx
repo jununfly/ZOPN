@@ -19,12 +19,12 @@ import { InboxSection, useInboxSectionRows } from "./inbox-section";
 const EMPTY_PROJECTS: Project[] = [];
 
 /**
- * The Work panel for a guest (MUL-9420): its Inbox, the issues it takes part
+ * The Work panel for a guest (ZOPN-9420): its Inbox, the issues it takes part
  * in, and the projects shared with it. Everything else in the workspace is
  * out of a guest's reach, so nothing else is listed.
  *
  * The Inbox section is the member one: on a wide screen the Inbox page shows
- * only the open notification, so its list has to live here (MUL-9855).
+ * only the open notification, so its list has to live here (ZOPN-9855).
  */
 export function GuestWorkPanel() {
   const { t } = useT("layout");

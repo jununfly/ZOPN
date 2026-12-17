@@ -25,7 +25,7 @@ import type { InboxItem, IssueAssigneeType, IssuePriority, IssueStatus } from ".
 //
 // Every inbox cache is refreshed through here — both lists and the unread
 // summary. They are rendered side by side (the badge next to the rows it
-// counts), so a hole in either one shows up as the two disagreeing (MUL-6967).
+// counts), so a hole in either one shows up as the two disagreeing (ZOPN-6967).
 async function refreshInboxQuery(qc: QueryClient, queryKey: QueryKey) {
   await qc.cancelQueries({ queryKey });
   await qc.invalidateQueries({ queryKey });
@@ -48,7 +48,7 @@ export async function onInboxNew(
 // An issue event only patches known rows; it cannot fulfill a pending inbox
 // refresh. setQueryData clears isInvalidated even when the updater returns the
 // same array. Preserve it so an inactive list still refetches on its next mount
-// (MUL-7286). Do not restart an active fetch or introduce a fetch per issue event.
+// (ZOPN-7286). Do not restart an active fetch or introduce a fetch per issue event.
 function patchInboxLists(
   qc: QueryClient,
   wsId: string,
@@ -155,7 +155,7 @@ export function onInboxIssueStatusChanged(
 // has to happen inside this updater and not at the call site: deletion is an
 // `issue:*` event, so no `inbox:*` handler runs to pick it up, and the summary
 // query is `staleTime: Infinity`, re-read only once invalidated — nothing else
-// would ever correct it, leaving the badge stuck above an empty inbox (MUL-6967).
+// would ever correct it, leaving the badge stuck above an empty inbox (ZOPN-6967).
 export async function onInboxIssueDeleted(
   qc: QueryClient,
   wsId: string,
@@ -237,7 +237,7 @@ export function isInboxListRequestInFlight(
 // the invalidation mark: TanStack reverts to its pre-fetch snapshot, and a
 // `setQueryData` during the fetch overwrites that snapshot with a
 // non-invalidated state. So a write that interrupted a request owes the lists
-// a re-read once the writes settle (MUL-7286). Writes that interrupt nothing
+// a re-read once the writes settle (ZOPN-7286). Writes that interrupt nothing
 // stay request-free.
 export function cancelInboxLists(qc: QueryClient, wsId: string): boolean {
   const interrupted = isInboxListRequestInFlight(qc, wsId);

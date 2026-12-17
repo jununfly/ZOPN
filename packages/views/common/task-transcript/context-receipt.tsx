@@ -16,7 +16,7 @@ import { providerDisplayName } from "@zopn/core/runtimes";
 import { useT } from "../../i18n";
 import { formatBytes } from "../format-bytes";
 
-// Per-run context receipt (MUL-9013): what the daemon handed this run, where
+// Per-run context receipt (ZOPN-9013): what the daemon handed this run, where
 // each piece went and how sure we are the runtime loaded it. The daemon only
 // reports metadata, so this view has sizes, short hashes and paths — never
 // the content itself.

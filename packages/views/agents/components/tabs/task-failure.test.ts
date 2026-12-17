@@ -219,7 +219,7 @@ describe("failureReasonLabel", () => {
     );
   });
 
-  // MUL-9665: a project's linked folder that was deleted used to read as the
+  // ZOPN-9665: a project's linked folder that was deleted used to read as the
   // generic "Local directory error", which never said the folder was gone.
   it("names a deleted project folder instead of a generic local directory error", () => {
     expect(failureReasonLabel("local_directory_missing", enT)).toBe(

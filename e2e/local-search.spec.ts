@@ -3,7 +3,7 @@ import { TestApiClient } from "./fixtures";
 import { createTestApi, loginAsDefault, openAccountMenu } from "./helpers";
 
 // Web search answers from the local search index once it has synced
-// (MUL-7754): results match server search, follow writes made elsewhere, and
+// (ZOPN-7754): results match server search, follow writes made elsewhere, and
 // no server search request is sent while typing.
 
 const SEARCH_PLACEHOLDER = "Search, or type what needs doing...";

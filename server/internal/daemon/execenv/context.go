@@ -129,7 +129,7 @@ func writeWorkspacesRootMarkerAtomic(path string, data []byte) error {
 // which the runtime brief and the per-turn user message already carry. No
 // provider read the file (nothing in either surface pointed at it), so it was
 // a third copy that had to be kept in sync with the two that agents actually
-// see, for no reader at all (MUL-6984).
+// see, for no reader at all (ZOPN-6984).
 //
 // Claude:      skills → {workDir}/.claude/skills/{name}/SKILL.md  (native discovery)
 // CodeBuddy:   skills → {workDir}/.codebuddy/skills/{name}/SKILL.md  (native discovery — CodeBuddy is a Claude Code fork but uses its own config directory, not .claude/; see https://www.codebuddy.ai/docs/cli/skills)
@@ -366,7 +366,7 @@ func skillsDirPath(workDir, provider string) string {
 		// under each match. Discovery is anchored at the task workdir via
 		// `opencode run --dir <workDir>` + PWD override in opencodeBackend —
 		// without those, OpenCode walks from the daemon's inherited PWD and
-		// misses .opencode/skills + AGENTS.md entirely (MUL-2416).
+		// misses .opencode/skills + AGENTS.md entirely (ZOPN-2416).
 		return filepath.Join(workDir, ".opencode", "skills")
 	case "codearts":
 		// CodeArts Agent discovers project skills from its provider-owned
@@ -384,7 +384,7 @@ func skillsDirPath(workDir, provider string) string {
 		// daemon pairs this with a per-task synthesized openclaw-config.json
 		// (see openclaw_config.go) that pins agents.defaults.workspace to
 		// workDir, so writing here is what the CLI actually scans. Before
-		// MUL-2219 this used to fall back to .agent_context/skills/, which
+		// ZOPN-2219 this used to fall back to .agent_context/skills/, which
 		// no openclaw scan path ever inspected.
 		return filepath.Join(workDir, "skills")
 	case "pi":
@@ -481,7 +481,7 @@ var nonAlphaNum = regexp.MustCompile(`[^a-z0-9]+`)
 // `name` is the one key Zopn must own. Runtimes disagree on which field
 // identifies a skill — Claude routes on the directory name, OpenCode on the
 // frontmatter `name` — so letting the two diverge gives a single skill two
-// different invocable names depending on where it runs (MUL-5529). The slug is
+// different invocable names depending on where it runs (ZOPN-5529). The slug is
 // authoritative because it is what lands on disk and the only value carrying a
 // uniqueness guarantee (allocateCollisionFreeSkillDir); a frontmatter `name` is
 // author-supplied and two imported skills may both claim the same one. Every
@@ -660,7 +660,7 @@ func frontmatterBodyStart(content string) (int, bool) {
 // absent). The invariant is key presence, not value presence — `"name":`,
 // `'name':`, and a valueless `name:` are all the key, and injecting a second
 // one above any of them yields a duplicate mapping key that strict loaders
-// reject, leaving the skill unloadable rather than healed (MUL-5529). Reading
+// reject, leaving the skill unloadable rather than healed (ZOPN-5529). Reading
 // a plain scalar like `name:value` as the key over-detects, and deliberately
 // so: the block is already unparseable, and re-synthesis is the route that
 // repairs it.

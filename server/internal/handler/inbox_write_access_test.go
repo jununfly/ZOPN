@@ -201,7 +201,7 @@ func TestDeleteInboxItemIsHumanOnly(t *testing.T) {
 	testutil.Call(t, serveInboxEndpoint((*Handler).DeleteInboxItem), endpoint.request(f, item, f.taskToken(t, testUserID))).Want(http.StatusForbidden)
 	requireInboxItemUntouched(t, item)
 
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{"user_id": testUserID, "name": "Inbox delete test", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12]})
 	testutil.Call(t, serveInboxEndpoint((*Handler).DeleteInboxItem), endpoint.request(f, item, pat)).Want(http.StatusOK)
 	var remaining int

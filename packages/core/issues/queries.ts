@@ -129,7 +129,7 @@ export const issueKeys = {
     [...issueKeys.sidebarAll(wsId), source, request, limit] as const,
   detail: (wsId: string, id: string) =>
     [...issueKeys.all(wsId), "detail", id] as const,
-  /** Resolve a bare issue identifier (e.g. "MUL-123") to an issue. */
+  /** Resolve a bare issue identifier (e.g. "ZOPN-123") to an issue. */
   identifier: (wsId: string, identifier: string) =>
     [...issueKeys.all(wsId), "identifier", identifier] as const,
   /** Prefix for every per-issue duplicate-relation query in a workspace. */
@@ -492,7 +492,7 @@ export function issueDetailOptions(wsId: string, id: string) {
 }
 
 /**
- * Resolve a bare issue identifier ("MUL-123") to its issue, or `null`.
+ * Resolve a bare issue identifier ("ZOPN-123") to its issue, or `null`.
  *
  * Backs the Linear-style autolink. This is an EXACT lookup, so it goes to
  * `GET /api/issues/{identifier}` — the server parses `PREFIX-NUMBER`, checks
@@ -505,7 +505,7 @@ export function issueDetailOptions(wsId: string, id: string) {
  * workspace-wide full-text query (title/description/comment `LIKE`, ranking,
  * and snippet subqueries) which is orders of magnitude more expensive than a
  * point read, and autolink resolution was the dominant caller of it
- * (MUL-6268).
+ * (ZOPN-6268).
  *
  * Server state → TanStack Query; the key includes `wsId` and the identifier,
  * so identical identifiers across the app share one request. Caller gates

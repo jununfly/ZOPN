@@ -55,7 +55,7 @@ export function shouldIgnoreGlobalShortcutEvent(event: KeyboardEvent): boolean {
 }
 
 /**
- * What a guest (MUL-9420) cannot do from the keyboard: it has only the Work
+ * What a guest (ZOPN-9420) cannot do from the keyboard: it has only the Work
  * pages (any other page sends it back to the Inbox) and edits no issue. Its
  * keys stay unclaimed, and the shortcut sheet leaves them out.
  */

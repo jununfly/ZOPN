@@ -14,12 +14,12 @@ import {
   runtimeDisplayLabel,
 } from "@zopn/core/runtimes";
 import type { AgentRuntime } from "@zopn/core/types";
-import { MikaIntro } from "../components/mika-intro";
+import { ZakuIntro } from "../components/zaku-intro";
 import {
   StepFooter,
 } from "../components/step-shell";
 import { useRuntimePicker } from "../components/use-runtime-picker";
-import { MikaRuntimeChoice } from "../../runtimes/components/mika-runtime-choice";
+import { ZakuRuntimeChoice } from "../../runtimes/components/zaku-runtime-choice";
 import { useT } from "../../i18n";
 
 /**
@@ -61,7 +61,7 @@ export function StepRuntimeConnect({
    *  have agent CLIs on this host that haven't finished registering yet.
    *  While true, the step keeps showing the scanning skeleton past the normal
    *  timeout instead of flashing the "no runtime found" empty state — that
-   *  empty state is a false negative when the daemon is mid-probe (MUL-5119).
+   *  empty state is a false negative when the daemon is mid-probe (ZOPN-5119).
    *  Web omits it and keeps the plain wall-clock timeout. */
   runtimesPending?: boolean;
 }) {
@@ -132,7 +132,7 @@ function FancyView({
   //     empty UNLESS `runtimesPending` says the platform (desktop daemon) is
   //     still booting or mid-probe — registration on a host with several CLIs
   //     can outlast the soft budget, and flashing "no runtime found" while the
-  //     daemon is still working is a false negative (MUL-5119).
+  //     daemon is still working is a false negative (ZOPN-5119).
   //   - hard (EMPTY_HARD_TIMEOUT_MS): an absolute ceiling so a wedged probe
   //     that never resolves `runtimesPending` back to false can't pin the step
   //     on the scanning skeleton forever.
@@ -203,7 +203,7 @@ function FancyView({
       setSkipping(false);
     }
   };
-  // Starting with Mika only makes sense when a runtime is selected.
+  // Starting with Zaku only makes sense when a runtime is selected.
   const canContinue = phase === "found" && selected !== null;
   const handleContinue = async () => {
     if (!canContinue || submitting) return;
@@ -236,7 +236,7 @@ function FancyView({
         key={phase}
         className="animate-onboarding-enter flex flex-col gap-8 pt-2 sm:pt-6"
       >
-        <MikaIntro />
+        <ZakuIntro />
 
         {phase === "scanning" && <ScanningView />}
         {phase === "found" && (
@@ -390,7 +390,7 @@ function FoundView({
       </div>
 
       <div className="mt-6 flex flex-col gap-4">
-        <MikaRuntimeChoice
+        <ZakuRuntimeChoice
           workspaceSlug={wsSlug}
           runtimes={runtimes}
           currentUserId={currentUserId}

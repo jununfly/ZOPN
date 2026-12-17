@@ -78,7 +78,7 @@ type BindUploaderDraftAttachmentsToIssueParams struct {
 
 // A comment edit's own drafts: attachments the editor uploaded that are not
 // bound to anything yet (a guest's uploads stay unbound until a comment takes
-// them, MUL-9420) join the comment's issue, so ReplaceCommentAttachments can
+// them, ZOPN-9420) join the comment's issue, so ReplaceCommentAttachments can
 // link them in the same transaction.
 func (q *Queries) BindUploaderDraftAttachmentsToIssue(ctx context.Context, arg BindUploaderDraftAttachmentsToIssueParams) (int64, error) {
 	result, err := q.db.Exec(ctx, bindUploaderDraftAttachmentsToIssue,
@@ -631,7 +631,7 @@ type LinkAttachmentsToCommentParams struct {
 }
 
 // An unbound upload is a draft and joins only its own uploader's comment
-// (MUL-9420): a guest's file taken off its comment must not be adoptable by
+// (ZOPN-9420): a guest's file taken off its comment must not be adoptable by
 // anyone else who learns its id.
 func (q *Queries) LinkAttachmentsToComment(ctx context.Context, arg LinkAttachmentsToCommentParams) error {
 	_, err := q.db.Exec(ctx, linkAttachmentsToComment,
@@ -1393,7 +1393,7 @@ type ReplaceCommentAttachmentsParams struct {
 }
 
 // A file removed from the comment stays an issue attachment, except a guest's
-// (MUL-9420): a guest attaches files only through its comments, so its file
+// (ZOPN-9420): a guest attaches files only through its comments, so its file
 // goes back to being its unbound draft rather than staying on the issue.
 func (q *Queries) ReplaceCommentAttachments(ctx context.Context, arg ReplaceCommentAttachmentsParams) (int64, error) {
 	result, err := q.db.Exec(ctx, replaceCommentAttachments, arg.CommentID, arg.IssueID, arg.AttachmentIds)
@@ -1409,7 +1409,7 @@ FROM attachment
 WHERE workspace_id = $1
 `
 
-// Attachment bytes a workspace holds, for its storage limit (MUL-9489). Every
+// Attachment bytes a workspace holds, for its storage limit (ZOPN-9489). Every
 // row counts, whatever owns it; thumbnails are not attachment rows. An
 // index-only scan on idx_attachment_workspace_size.
 func (q *Queries) SumWorkspaceAttachmentBytes(ctx context.Context, workspaceID pgtype.UUID) (int64, error) {

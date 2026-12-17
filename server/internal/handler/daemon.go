@@ -98,7 +98,7 @@ func (h *Handler) requireDaemonWorkspaceAccess(w http.ResponseWriter, r *http.Re
 	return ok
 }
 
-// daemonHiddenProjects is requestHiddenProjects for daemon routes (MUL-8472).
+// daemonHiddenProjects is requestHiddenProjects for daemon routes (ZOPN-8472).
 // A daemon token sees every project: a shared runtime runs private-project
 // tasks its owner cannot see, holds their workdirs, and must keep reading
 // their lifecycle, or GC treats a live workdir as an orphan. A member's own
@@ -111,7 +111,7 @@ func (h *Handler) daemonHiddenProjects(w http.ResponseWriter, r *http.Request, w
 }
 
 // daemonRuntimeBindingAllowed is the runtime-level half of daemon
-// authorization (MUL-8154). Workspace access alone is not enough: every
+// authorization (ZOPN-8154). Workspace access alone is not enough: every
 // member of a workspace can reach /api/daemon/* with their own PAT/JWT, and
 // without this check could claim another member's tasks (receiving the
 // agent's custom_env, MCP config and a task token minted for the runtime
@@ -219,7 +219,7 @@ func (h *Handler) requireDaemonTaskAccess(w http.ResponseWriter, r *http.Request
 // implementation; the simpler one is preserved for ergonomic call sites
 // that genuinely don't need workspace_id.
 //
-// Authorization is runtime-level (MUL-8154): the task must be bound to a
+// Authorization is runtime-level (ZOPN-8154): the task must be bound to a
 // runtime in the task's own workspace, and the caller must pass
 // daemonRuntimeBindingAllowed for that runtime. A task with no runtime
 // (runtime deleted; the task was unbound and kept as history) has no
@@ -257,7 +257,7 @@ func (h *Handler) requireDaemonTaskAccessWithScope(w http.ResponseWriter, r *htt
 	// completed and found nothing may produce it. A DB timeout resolving the
 	// issue / chat session / autopilot leaves us unable to tell whether the
 	// task is reachable, and "I don't know" must not be reported as "deleted"
-	// (MUL-7259 / GH #8272 — the branch #2127 hardened above, missed here).
+	// (ZOPN-7259 / GH #8272 — the branch #2127 hardened above, missed here).
 	scope, err := h.TaskService.ResolveTaskScopeChecked(r.Context(), task)
 	if err != nil {
 		slog.Warn("resolve task workspace failed", "task_id", taskID, "error", err)
@@ -349,7 +349,7 @@ type DaemonRegisterRequest struct {
 		Version     string `json:"version"` // agent CLI version (claude/codex)
 		Status      string `json:"status"`
 		// ProfileID, when non-empty, marks this as an instance of a custom
-		// runtime_profile (MUL-3284). Empty = built-in runtime (legacy path).
+		// runtime_profile (ZOPN-3284). Empty = built-in runtime (legacy path).
 		// Type carries the protocol family for both built-in and custom rows
 		// so task routing (agent.New) is unchanged.
 		ProfileID string `json:"profile_id"`
@@ -439,7 +439,7 @@ func normalizeProvider(s string) string {
 }
 
 // inheritMachineCustomName gives a freshly-inserted runtime the machine's
-// shared custom name (MUL-4217) when the machine is already named, so adding a
+// shared custom name (ZOPN-4217) when the machine is already named, so adding a
 // provider — or recording a failed custom-runtime profile — on a named machine
 // doesn't leave a custom_name = NULL row that makes the machine title revert to
 // its hostname. Both the normal runtime path and the failed-profile path write
@@ -484,7 +484,7 @@ var errRuntimeProfileMachine = errors.New("runtime profile belongs to another ma
 // enumerates runtime rows. This closes the stale-read window where deletion
 // could miss an instance inserted by a concurrently registering daemon.
 //
-// It runs on the caller's registration transaction (MUL-8154), so the profile
+// It runs on the caller's registration transaction (ZOPN-8154), so the profile
 // lock is held until the whole registration commits.
 func (h *Handler) upsertRuntimeWithProfile(
 	ctx context.Context,
@@ -572,7 +572,7 @@ func sharedDaemonCustomName(names []pgtype.Text) (string, bool) {
 // pre-check and every runtime write run in, after taking a transaction-scoped
 // advisory lock on (workspace_id, daemon_id). Registrations of the same daemon
 // therefore run one at a time and each pre-check sees what the previous one
-// committed (MUL-8154 review). Everything under the lock runs on this one
+// committed (ZOPN-8154 review). Everything under the lock runs on this one
 // connection, so a queue of waiting registrations cannot starve the holder of
 // pool connections.
 func (h *Handler) beginDaemonRegistration(ctx context.Context, workspaceID, daemonID string) (pgx.Tx, error) {
@@ -589,7 +589,7 @@ func (h *Handler) beginDaemonRegistration(ctx context.Context, workspaceID, daem
 
 // errRuntimeOwnedByAnotherUser reports that a user-credential registration
 // hit a runtime row (same workspace + daemon_id) that the caller does not own.
-// MUL-8154: re-registering a row used to rewrite owner_id to the caller, so
+// ZOPN-8154: re-registering a row used to rewrite owner_id to the caller, so
 // any member could take over another member's runtime.
 var errRuntimeOwnedByAnotherUser = errors.New("runtime is registered to another user")
 
@@ -642,7 +642,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 	// Qoder-managed daemon tokens are exempt from the owner binding below,
 	// so the exemption is granted only after the token is proven to belong to
 	// a live cloud_agent_connection — unconditionally, not just when the body
-	// declares a qoder_cloud runtime (MUL-8154 review round 4). Pre-upgrade
+	// declares a qoder_cloud runtime (ZOPN-8154 review round 4). Pre-upgrade
 	// tokens under this prefix were issued for ordinary runtimes and carry no
 	// such binding. The bridge only ever registers one built-in qoder_cloud
 	// runtime, so anything else under this namespace is refused too.
@@ -691,7 +691,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 
 	// Verify workspace access and resolve owner.
 	//   - User credential (PAT/JWT): membership check; the member is the owner.
-	//   - Non-Qoder daemon token: the owner the token is bound to (MUL-8154).
+	//   - Non-Qoder daemon token: the owner the token is bound to (ZOPN-8154).
 	//     The same pre-check and SQL fence apply, so a token issued for one
 	//     owner cannot rewrite a runtime another member re-registered under
 	//     this daemon_id. Unbound tokens (pre-588) are refused.
@@ -729,7 +729,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 
 		// The Qoder-managed namespace is reserved for the server's bridge
 		// and its daemon token, which is not owner-bound; a member must not
-		// be able to own a runtime that token would reach (MUL-8154).
+		// be able to own a runtime that token would reach (ZOPN-8154).
 		if isQoderManagedDaemonID(req.DaemonID) {
 			writeError(w, http.StatusForbidden, "reserved daemon_id")
 			return
@@ -743,7 +743,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// One transaction for the ownership pre-check and every runtime write,
-	// serialized per (workspace, daemon_id) for both auth paths (MUL-8154
+	// serialized per (workspace, daemon_id) for both auth paths (ZOPN-8154
 	// review). The pre-check and the per-provider / per-profile upserts hit
 	// different conflict keys, so without this two members registering
 	// different providers of the same daemon could both read "no rows" and
@@ -813,7 +813,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 		// Persist what this daemon advertised, so surfaces that cannot see the
 		// live request — the resource-save gate and the UI — decide from the
 		// same signal the claim path uses, instead of re-deriving it from a
-		// version string (MUL-5707).
+		// version string (ZOPN-5707).
 		metadata, _ := json.Marshal(map[string]any{
 			"version":      runtime.Version,
 			"cli_version":  req.CLIVersion,
@@ -967,7 +967,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 
 		// A brand-new runtime on an already-named machine inherits the machine's
 		// shared custom name so the machine title stays stable as providers come
-		// and go (MUL-4217). Shared with the failed-profile path below.
+		// and go (ZOPN-4217). Shared with the failed-profile path below.
 		registered = h.inheritMachineCustomName(r.Context(), qtx, registered, inserted)
 
 		// Inserted is false for normal daemon reconnects/upserts, so
@@ -1100,7 +1100,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		// Keep the failed-profile row consistent with the machine's name so it
-		// doesn't drag the machine title back to the hostname (MUL-4217).
+		// doesn't drag the machine title back to the hostname (ZOPN-4217).
 		h.inheritMachineCustomName(r.Context(), qtx, db.AgentRuntime{
 			ID:          prow.ID,
 			WorkspaceID: prow.WorkspaceID,
@@ -1156,7 +1156,7 @@ func (h *Handler) DaemonRegister(w http.ResponseWriter, r *http.Request) {
 // We also dedupe across legacy ids so overlapping candidates (e.g. `foo` and
 // `foo.local` both resolving to the same stored row) don't double-process.
 //
-// Authorization (MUL-8154): legacy_daemon_ids are client-supplied, so they are
+// Authorization (ZOPN-8154): legacy_daemon_ids are client-supplied, so they are
 // a lookup hint, never proof of ownership. callerOwnerID is the user the
 // registration was authenticated as; the merge only proceeds when it is set
 // and owns both rows (re-verified on the locked rows inside the merge
@@ -1231,7 +1231,7 @@ var errRuntimeMergeUnauthorized = errors.New("runtime merge refused: caller does
 // with no history looks like, and treating a fenced refusal as success would take
 // us straight to DeleteAgentRuntime below — where agent_task_queue's
 // ON DELETE CASCADE would delete the history this merge is supposed to carry
-// forward (MUL-5999 review).
+// forward (ZOPN-5999 review).
 //
 // One transaction, because the fence's workspace lock lives only as long as the
 // statement that took it. Run as four autocommit statements, the merge had two
@@ -1276,7 +1276,7 @@ func (h *Handler) mergeLegacyRuntime(ctx context.Context, newRuntimeID, oldRunti
 		return errRuntimeMergeFenced
 	}
 	// Ownership, checked on the rows we now hold FOR UPDATE so a concurrent
-	// owner change cannot slip in between check and move (MUL-8154).
+	// owner change cannot slip in between check and move (ZOPN-8154).
 	if !callerOwnerID.Valid || len(locked) != 2 || locked[0].WorkspaceID != locked[1].WorkspaceID {
 		return errRuntimeMergeUnauthorized
 	}
@@ -1355,7 +1355,7 @@ func (h *Handler) GetDaemonWorkspaceRepos(w http.ResponseWriter, r *http.Request
 
 // daemonCredentialSeesWorkspaceConfig reports whether a daemon request may
 // read the workspace's repositories and settings. They configure the
-// workspace, which a guest is not shown (MUL-9420), so the person the
+// workspace, which a guest is not shown (ZOPN-9420), so the person the
 // credential acts for (a PAT or JWT user, or the owner a daemon token is bound
 // to) must hold a non-guest role now. The membership cache cannot answer this:
 // it holds no role. Qoder-managed and pre-owner daemon tokens act for no
@@ -1392,7 +1392,7 @@ func (h *Handler) DaemonDeregister(w http.ResponseWriter, r *http.Request) {
 		RuntimeIDs []string `json:"runtime_ids"`
 		// OfflineReasons is optional and keyed by runtime id. Present only for
 		// causes the user must repair — a daemon shutting down sends none, so an
-		// older daemon simply keeps today's behaviour (MUL-6164).
+		// older daemon simply keeps today's behaviour (ZOPN-6164).
 		OfflineReasons map[string]json.RawMessage `json:"offline_reasons"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -1413,7 +1413,7 @@ func (h *Handler) DaemonDeregister(w http.ResponseWriter, r *http.Request) {
 	affectedWorkspaces := make(map[string]bool)
 
 	// Batch the runtime lookups instead of one GetAgentRuntime per id (N+1),
-	// while keeping the MUL-6884 per-source attribution: getAgentRuntimes
+	// while keeping the ZOPN-6884 per-source attribution: getAgentRuntimes
 	// records one zopn_agent_runtime_lookup_total result per requested id.
 	// A read error is NOT "the rows don't exist": fail closed with 500 (like
 	// ListRuntimesForClaim) so a transient blip can't report a successful
@@ -2153,7 +2153,7 @@ func parseRuntimeConnectedAppsForClaim(raw []byte, taskID pgtype.UUID) []runtime
 // repair (failure==nil) or a hard failure (failure!=nil, carrying the
 // status/message/outcome the per-runtime endpoint renders). handled=false means
 // proceed with a normal claim. Shared by the per-runtime and batch claim
-// handlers so the batch path can't silently drop surviving comments (MUL-4257).
+// handlers so the batch path can't silently drop surviving comments (ZOPN-4257).
 func (h *Handler) repairStaleCommentPlanIfNeeded(ctx context.Context, task *db.AgentTaskQueue, runtimeWorkspaceID string) (handled bool, failure *claimBuildFailure) {
 	if len(task.CoalescedCommentIds) == 0 {
 		return false, nil
@@ -2194,7 +2194,7 @@ func (h *Handler) repairStaleCommentPlanIfNeeded(ctx context.Context, task *db.A
 // daemon never asks for more than its free execution-slot count anyway.
 const claimBatchMaxTasksCap = 32
 
-// ClaimTasksByRuntime is the machine-level (MUL-4257) batch claim endpoint. A
+// ClaimTasksByRuntime is the machine-level (ZOPN-4257) batch claim endpoint. A
 // daemon posts every runtime_id it hosts plus its free execution-slot count and
 // receives up to max_tasks already-claimed tasks in ONE round trip — each
 // carrying its runtime_id so the daemon routes it to the matching runtime
@@ -2238,7 +2238,7 @@ func (h *Handler) ClaimTasksByRuntime(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Machine-level ownership (MUL-4257 review): the batch claim is scoped to a
+	// Machine-level ownership (ZOPN-4257 review): the batch claim is scoped to a
 	// single daemon. daemon_id is required so the server can reject any
 	// runtime_id that belongs to a different machine (guards against a stale /
 	// crossed runtime set claiming another daemon's tasks — which would land
@@ -2264,7 +2264,7 @@ func (h *Handler) ClaimTasksByRuntime(w http.ResponseWriter, r *http.Request) {
 		writeMeasuredJSON(w, http.StatusOK, response)
 	}
 
-	// max_tasks semantics (MUL-4257 review): a negative count is malformed; zero
+	// max_tasks semantics (ZOPN-4257 review): a negative count is malformed; zero
 	// is a valid "no free slots" poll that must claim nothing — never coerce to
 	// 1, which would dispatch a task the daemon cannot run and strand it until
 	// stale reclaim. Positive counts are capped so one request can't build an
@@ -2282,7 +2282,7 @@ func (h *Handler) ClaimTasksByRuntime(w http.ResponseWriter, r *http.Request) {
 		maxTasks = claimBatchMaxTasksCap
 	}
 
-	// Parse + de-dup requested ids with the NON-panicking parser (MUL-4257
+	// Parse + de-dup requested ids with the NON-panicking parser (ZOPN-4257
 	// review): the handler-local parseUUID panics on malformed input, which
 	// would turn a single bad id into a 500. Invalid ids are skipped, matching
 	// this endpoint's "unknown id skipped" semantics. Key by the canonical uuid
@@ -2309,7 +2309,7 @@ func (h *Handler) ClaimTasksByRuntime(w http.ResponseWriter, r *http.Request) {
 	// ids so a single stale runtime can't sink the whole batch.
 	//
 	// This read goes through RuntimeLookup like every other agent_runtime read
-	// by id (MUL-6884), so the claim path is attributed on
+	// by id (ZOPN-6884), so the claim path is attributed on
 	// zopn_agent_runtime_lookup_total instead of being invisible on it. That
 	// matters more here than on any other caller: both /tasks/claim and /claim
 	// route to this handler and the WebSocket claim RPC replays through it, so
@@ -2339,7 +2339,7 @@ func (h *Handler) ClaimTasksByRuntime(w http.ResponseWriter, r *http.Request) {
 			continue
 		}
 		// Workspace access plus runtime ownership / daemon binding
-		// (MUL-8154). For user credentials the body daemon_id is
+		// (ZOPN-8154). For user credentials the body daemon_id is
 		// caller-chosen, so the daemon_id check below is not an
 		// authorization boundary on its own.
 		if !h.verifyDaemonRuntimeAuthorized(r, rt) {
@@ -2796,7 +2796,7 @@ type claimBuildFailure struct {
 //   - The read FAILED (transient: DB blip, timeout, reset). Preserve the
 //     just-dispatched task for redelivery. The batch endpoint requeues
 //     omitted claims within its response budget; the singular endpoint
-//     retains stale-dispatch recovery, as for chat-input reads (MUL-4351).
+//     retains stale-dispatch recovery, as for chat-input reads (ZOPN-4351).
 //   - The row is GONE (ErrNoRows). Cancel: the task can never run, and
 //     preserving it would spin in the reclaim loop forever. Legacy FKs
 //     currently keep every one of these states from arising —
@@ -2909,7 +2909,7 @@ func remoteMCPDaemonTokenForClaim(resp AgentTaskResponse, runtime db.AgentRuntim
 		WorkspaceID: runtime.WorkspaceID,
 		DaemonID:    runtime.DaemonID.String,
 		ExpiresAt:   pgtype.Timestamptz{Time: time.Now().Add(24 * time.Hour), Valid: true},
-		// Owner binding (MUL-8154). FinalizeTaskClaim re-binds it to the
+		// Owner binding (ZOPN-8154). FinalizeTaskClaim re-binds it to the
 		// locked runtime owner inside the claim transaction.
 		OwnerID: runtime.OwnerID,
 	}}, nil
@@ -3037,7 +3037,7 @@ func chatSessionResumeFallbackNeeded(priorSessionID, priorWorkDir string) bool {
 // rerunSessionRetired reports whether a later run already retired the session
 // a manual retry would resume. The rerun path reads its exact source task, so
 // it bypasses the retired_sessions exclusion GetLastTaskSession applies; this
-// is that exclusion for the exact-source path (MUL-8188). A lookup error fails
+// is that exclusion for the exact-source path (ZOPN-8188). A lookup error fails
 // closed — starting fresh in the reused workdir costs conversation context,
 // resuming an undrivable session costs the whole run.
 func (h *Handler) rerunSessionRetired(ctx context.Context, agentID pgtype.UUID, sessionID string) bool {
@@ -3057,7 +3057,7 @@ func rerunSourceMatchesTaskScope(task, source db.AgentTaskQueue) bool {
 	if task.AgentID != source.AgentID {
 		return false
 	}
-	// A triage run is never a source to continue from (MUL-7189 §5.6). The
+	// A triage run is never a source to continue from (ZOPN-7189 §5.6). The
 	// exclusion GetLastTaskSession applies cannot reach this branch, which
 	// resolves the session from the task the user named rather than from the
 	// (agent, issue) lookup. RerunIssue already refuses a triage source, so this
@@ -3080,7 +3080,7 @@ func rerunSourceMatchesTaskScope(task, source db.AgentTaskQueue) bool {
 // the parent's failure poisoned the conversation (currently
 // codex_semantic_inactivity), and still copies the parent's work_dir onto the
 // child: a poisoned conversation says nothing about the files it left behind,
-// the same contract the manual-retry branch applies (MUL-4869, MUL-7034).
+// the same contract the manual-retry branch applies (ZOPN-4869, ZOPN-7034).
 //
 // The workdir is offered only to a daemon whose `zopn repo checkout` keeps
 // an existing checkout's work (DaemonCapabilityCheckoutKeepsWorkV1). The fresh
@@ -3130,7 +3130,7 @@ func claimResponseAgentIdentityMatches(resp AgentTaskResponse) bool {
 // single already-claimed task and computes the exact comment ids embedded in
 // it (deliveredCommentIDs). Shared by the per-runtime handler
 // (ClaimTaskByRuntime) and the machine-level batch handler
-// (ClaimTasksByRuntime, MUL-4257) so both build byte-identical payloads and
+// (ClaimTasksByRuntime, ZOPN-4257) so both build byte-identical payloads and
 // feed the same delivery receipt into FinalizeTaskClaim. A non-nil failure
 // means the task must not be dispatched; the builder has already cancelled it
 // where the failure semantics require it.
@@ -3180,7 +3180,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 	// wire (is_leader_task / squad_id), so the daemon must not re-derive it
 	// from the briefing text. Set unconditionally — on every claim, leader or
 	// not — because its absence is what tells an upgraded daemon it is talking
-	// to a server too old to have answered the question (MUL-5811).
+	// to a server too old to have answered the question (ZOPN-5811).
 	resp.LeaderRoleResolved = true
 	// Docs are always on now; installed daemons still leave the doc lines out
 	// of the brief unless the claim says so.
@@ -3417,8 +3417,8 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 	//
 	// Composing here covers every task kind, because this is the single
 	// place a claimed task's agent payload is assembled.
-	if agent.SystemKey.String == service.MikaSystemKey {
-		resp.Agent.Instructions = service.ComposeMikaInstructions(agent.Name, agent.Instructions)
+	if agent.SystemKey.String == service.ZakuSystemKey {
+		resp.Agent.Instructions = service.ComposeZakuInstructions(agent.Name, agent.Instructions)
 	}
 	if useSkillRefs {
 		_, skillRefs, err := h.TaskService.LoadAgentSkillBundles(r.Context(), task.AgentID, agent.SystemKey.String, legacySkillRedirects)
@@ -3487,7 +3487,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		resp.ThreadName = issue.Title
 		issueNumber = issue.Number
 
-		// Issue-state delta (MUL-7344). Every field below already sits on the
+		// Issue-state delta (ZOPN-7344). Every field below already sits on the
 		// `issue` row this claim loaded, so this costs one extra read — the
 		// PREVIOUS run's snapshot — and never a second GetIssue.
 		//
@@ -3527,7 +3527,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// started_at of the run whose session this claim resumes, whatever its
 		// status. Unlike resumeAnchor it is set for failed/cancelled sources
 		// too: a cancelled run's transcript is exactly where an edited comment's
-		// earlier text survives (MUL-8218).
+		// earlier text survives (ZOPN-8218).
 		var resumedRunStartedAt pgtype.Timestamptz
 
 		// Squad-leader briefing injection: keyed off the task being a
@@ -3536,7 +3536,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// enqueue time and is true for every ISSUE-BOUND path that routes
 		// work to a squad leader: direct assign-to-squad, comment
 		// @squad-mention (even when the issue itself is assigned to a
-		// plain agent — the MUL-3724 case), sub-issue done callback,
+		// plain agent — the ZOPN-3724 case), sub-issue done callback,
 		// autopilot squad-assignee, and retry-clone inheritance. The old
 		// issue.AssigneeType=="squad" gate missed the comment-mention
 		// path, so the leader booted with zero squad context and
@@ -3566,10 +3566,10 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// (No FK on squad_id — see migration 127.) We append (not replace)
 		// so per-agent instructions stay authoritative; the squad briefing
 		// stacks on top as task-specific squad context.
-		// Project workflow (MUL-7420): best-effort, like the status catalog
+		// Project workflow (ZOPN-7420): best-effort, like the status catalog
 		// below — a failure degrades to the workspace-wide status rules.
 		// Resolved before the leader briefing, which words the owning
-		// leader's status moves by it (MUL-8145).
+		// leader's status moves by it (ZOPN-8145).
 		legacyRuntimeRules := !requestHasClientCapability(r, protocol.DaemonCapabilityWorkflowStatusRulesV1)
 		stepCommands := !requestHasClientCapability(r, protocol.DaemonCapabilityWorkflowStatusMapV1)
 		projectWorkflow := h.claimProjectWorkflow(r.Context(), issue, task, legacyRuntimeRules, stepCommands)
@@ -3594,7 +3594,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 				}); err == nil && uuidToString(squad.LeaderID) == resp.Agent.ID {
 					// Parent-status authority is deliberately NARROWER than
 					// briefing injection. Injection is keyed off is_leader_task
-					// (see above) and therefore also fires on the MUL-3724 path,
+					// (see above) and therefore also fires on the ZOPN-3724 path,
 					// where the issue belongs to a plain agent and this squad was
 					// only @mentioned for help. Granting status ownership there
 					// would let a guest squad push someone else's in-flight issue
@@ -3622,7 +3622,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			// swapped after enqueue) leaves a task the daemon must NOT run
 			// as a leader: it has no roster to delegate to and no protocol
 			// to follow. The daemon derives its leader role from this flag
-			// (MUL-5811), so clearing it here is what keeps
+			// (ZOPN-5811), so clearing it here is what keeps
 			// "is_leader_task on the wire ⇔ briefing injected" true, and the
 			// run degrades to an ordinary agent turn exactly as it did when
 			// the daemon inferred the role from the briefing text itself.
@@ -3669,7 +3669,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// intentionally absent and remain eligible for reconciliation. A stable
 		// payload budget always keeps the primary trigger, then admits an oldest-
 		// first prefix of additional comments; overflow is reconciled later.
-		// Workspace-scoped load (MUL-4252) so a foreign comment UUID resolves to
+		// Workspace-scoped load (ZOPN-4252) so a foreign comment UUID resolves to
 		// "missing" instead of leaking another tenant's text into the prompt.
 		plannedCommentIDs := append([]pgtype.UUID{}, task.CoalescedCommentIds...)
 		if task.TriggerCommentID.Valid {
@@ -3725,13 +3725,13 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// harness instructions to avoid mention loops between agents.
 		effectiveTriggerUUID := task.TriggerCommentID
 		// The loaded trigger row, kept for the edit check that runs once the
-		// resumed session is known (MUL-8218).
+		// resumed session is known (ZOPN-8218).
 		var loadedTrigger *db.Comment
 		if effectiveTriggerUUID.Valid {
 			// Scope by the runtime's workspace so a task row carrying a foreign
 			// comment UUID can never pull another workspace's comment text into
 			// this agent's prompt. The task's issue workspace is asserted equal
-			// to runtime.WorkspaceID below, so this is the right tenant (MUL-4252).
+			// to runtime.WorkspaceID below, so this is the right tenant (ZOPN-4252).
 			// A deleted trigger's tombstone is treated like a removed row.
 			if comment, err := h.Queries.GetCommentInWorkspace(r.Context(), db.GetCommentInWorkspaceParams{
 				ID:          effectiveTriggerUUID,
@@ -3781,11 +3781,11 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 				// The count fields stay suppressed at zero — the daemon has no
 				// hint to render from a zero — but the daemon must still be able
 				// to tell a computed zero from a failed read, because only the
-				// computed one may waive the workflow's comment scan (MUL-6984).
+				// computed one may waive the workflow's comment scan (ZOPN-6984).
 				//
 				// The anchor is not known yet: it is the started_at of the run
 				// whose session this claim resumes, which is resolved further
-				// down (MUL-7344). Record what the count needs and run it there.
+				// down (ZOPN-7344). Record what the count needs and run it there.
 				commentDeltaScope = &commentCountScope{
 					AnchorID:    effectiveTriggerUUID,
 					IssueID:     comment.IssueID,
@@ -3816,7 +3816,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		if task.RerunOfTaskID.Valid && !service.IsFreshRerun(*task) {
 			// Manual retry: resume precisely from the source task the user
 			// clicked, NOT the most-recent (agent, issue) row — a parallel task
-			// on the same issue must never hijack the resume (MUL-4869). The
+			// on the same issue must never hijack the resume (ZOPN-4869). The
 			// workdir is reused unless fresh was explicitly requested; the session is
 			// resumed only when the source failure did not poison the
 			// conversation AND the source ran on this runtime.
@@ -3854,10 +3854,10 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 					// The deltas date from the run we actually resume, which on
 					// this path is the operator-chosen source — routinely NOT
 					// the newest run on the issue. nil unless that run proved it
-					// delivered its prompt to the provider (MUL-7344).
+					// delivered its prompt to the provider (ZOPN-7344).
 					resumeAnchor = newResumedRunAnchor(src.Status, src.StartedAt, src.IssueSnapshot)
 				}
-				// MUL-5305: if the source task withheld its Codex session because
+				// ZOPN-5305: if the source task withheld its Codex session because
 				// the rollout was missing, this rerun has nothing resumable from it
 				// — disclose the gap rather than silently starting fresh.
 				if src.SessionRolloutMissing {
@@ -3892,14 +3892,14 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 					// and retired sessions, so `prior` can be an older run than
 					// the newest one on the issue; it also accepts failed and
 					// cancelled rows, which keep the session resumable but prove
-					// nothing about delivery (MUL-7344).
+					// nothing about delivery (ZOPN-7344).
 					resumeAnchor = newResumedRunAnchor(prior.Status, prior.StartedAt, prior.IssueSnapshot)
 				}
 				if prior.WorkDir.Valid {
 					resp.PriorWorkDir = prior.WorkDir.String
 				}
 			}
-			// MUL-5305: if the most recent terminal task withheld its Codex
+			// ZOPN-5305: if the most recent terminal task withheld its Codex
 			// session because the rollout was missing, GetLastTaskSession fell
 			// back to an older session (or none). Disclose the continuity gap so
 			// the next run tells the user the most recent turn's context could not
@@ -3918,7 +3918,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			applyFreshSessionRetryWorkdir(*task, &resp, requestHasClientCapability(r, protocol.DaemonCapabilityCheckoutKeepsWorkV1))
 		}
 
-		// MUL-8218: a comment edit cancels the affected run and retriggers from
+		// ZOPN-8218: a comment edit cancels the affected run and retriggers from
 		// the edited comment, but the new run resumes that run's session, whose
 		// history still quotes the pre-edit text. Tell the agent which version
 		// is current so it does not keep reasoning from the withdrawn one.
@@ -3938,7 +3938,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			}
 		}
 
-		// Both deltas, now that the resume source is known (MUL-7344).
+		// Both deltas, now that the resume source is known (ZOPN-7344).
 		//
 		// resumeAnchor is non-nil only where a session was actually ADOPTED
 		// above, so the run being dated is the run whose context the agent will
@@ -3971,7 +3971,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			// NewCommentsDeltaKnown is set on the success path REGARDLESS of the
 			// count: it is the only thing separating "the server looked and
 			// there is nothing" from "the server could not look", and only the
-			// former may waive the workflow's comment scan (MUL-6984). The count
+			// former may waive the workflow's comment scan (ZOPN-6984). The count
 			// fields stay suppressed at zero — there is no hint to render from a
 			// zero, and the anchor would only invite a read returning nothing.
 			if commentDeltaScope != nil {
@@ -4008,11 +4008,11 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// Legacy compatibility: agent creation no longer creates intro chats,
 		// but historical is_agent_intro sessions can still be resumed. Such a
 		// session carries no user message on its opening turn, so flag it for
-		// the historical self-introduction prompt (MUL-4230). The column stays true for the
+		// the historical self-introduction prompt (ZOPN-4230). The column stays true for the
 		// session's whole life, so gate the intro prompt on the session still
 		// having zero human messages — otherwise every follow-up turn after the
 		// creator replies would re-run the "introduce yourself" prompt and the
-		// agent keeps repeating the same introduction (MUL-4259).
+		// agent keeps repeating the same introduction (ZOPN-4259).
 		if cs.IsAgentIntro {
 			if hasUser, herr := h.Queries.ChatSessionHasUserMessage(r.Context(), cs.ID); herr != nil {
 				slog.Warn("chat intro gate: has-user-message check failed",
@@ -4084,12 +4084,12 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// task (chat_input_task_id set) reads exactly the user messages
 		// tagged with its own input owner, so a message that arrived after
 		// this turn was sealed can never be absorbed here. Direct-chat
-		// tasks have owned their single message since MUL-4351; channel
+		// tasks have owned their single message since ZOPN-4351; channel
 		// (Slack/Lark) tasks now seal their trailing batch at enqueue too.
 		// Only legacy tasks created before that deploy carry a NULL owner
 		// and keep the trailing-message selector — the run of user messages
 		// after the last assistant row, which also covers a debounced burst
-		// (MUL-2968: "看上海天气" then "还有青岛" must both be delivered) —
+		// (ZOPN-2968: "看上海天气" then "还有青岛" must both be delivered) —
 		// so a rolling deploy never replays their history. Attachments are
 		// collected per included message so the agent can
 		// `zopn attachment download <id>` (the inline markdown URL is
@@ -4106,7 +4106,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// A read failure must NOT masquerade as "zero input". Preserve the
 		// just-dispatched task for batch recovery (or singular stale reclaim)
 		// and reject its payload, rather than cancelling a valid direct task
-		// on a transient DB error (MUL-4351 review).
+		// on a transient DB error (ZOPN-4351 review).
 		if inputLoadErr != nil {
 			slog.Error("chat claim: load chat input messages failed; preserving task for redelivery",
 				"task_id", uuidToString(task.ID),
@@ -4161,7 +4161,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 				}
 			}
 
-			// MUL-5305: continuity-gap disclosure is independent of whether
+			// ZOPN-5305: continuity-gap disclosure is independent of whether
 			// either pointer field needed fallback, so this query stays
 			// unconditional for non-force-fresh chat claims.
 			started := time.Now()
@@ -4200,7 +4200,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			// IDs are the agent's only handle for downloading user files, and
 			// batching widened the blast radius from one message's attachments to
 			// the whole turn's. Fail closed exactly like the chat-input load above
-			// (MUL-6788 review): preserve the just-dispatched task so the
+			// (ZOPN-6788 review): preserve the just-dispatched task so the
 			// stale-dispatched reclaim redelivers it, rather than starting the run
 			// with files silently missing.
 			if attErr != nil {
@@ -4266,7 +4266,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		// empty prompt. The send path creates the owning user message in the
 		// same transaction as the task, so this only fires on genuinely
 		// corrupt state — cancel the just-dispatched task and reject the claim
-		// rather than run the agent with nothing to answer (MUL-4351).
+		// rather than run the agent with nothing to answer (ZOPN-4351).
 		if task.ChatInputTaskID.Valid && !resp.ChatIntro && strings.TrimSpace(resp.ChatMessage) == "" {
 			slog.Error("chat claim: task-owned direct task has no user input; cancelling",
 				"task_id", uuidToString(task.ID),
@@ -4346,7 +4346,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		projectCtx.applyTo(&resp)
 	}
 
-	// Doc discussion run (MUL-9933): the workspace comes from the task
+	// Doc discussion run (ZOPN-9933): the workspace comes from the task
 	// context; the doc, discussion and resume session from their own rows.
 	if task.DocID.Valid {
 		if failure := h.applyDocCommentClaim(r, task, &resp, runtimeID, runtimeWorkspaceID); failure != nil {
@@ -4428,7 +4428,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 			// Parent-issue resolution for quick-create tasks opened from
 			// "Add sub issue". The handler already verified workspace
 			// membership at submit time; here we re-fetch to pull the
-			// human-readable identifier (e.g. MUL-123) the agent will
+			// human-readable identifier (e.g. ZOPN-123) the agent will
 			// reference in the prompt. If the parent was deleted between
 			// submit and claim we surface the UUID anyway — the agent
 			// still passes `--parent <uuid>` and the server-side create
@@ -4537,7 +4537,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 		)
 	}
 
-	// Workspace status catalog (MUL-6460): active CUSTOM statuses only, so the
+	// Workspace status catalog (ZOPN-6460): active CUSTOM statuses only, so the
 	// daemon can render them into the brief's status-command line. Read on every
 	// claim, like the agent row, so an admin's edit lands on the next task.
 	// Failure degrades to the built-in-only brief rather than failing the claim.
@@ -4670,7 +4670,7 @@ func (h *Handler) buildClaimedTaskResponse(r *http.Request, task *db.AgentTaskQu
 // in place, editing the working copy the user asked to isolate. Version strings
 // could not answer that reliably: the git-describe dev-build exemption that
 // keeps `make daemon` unblocked let a v0.4.23-era daemon straight through, and
-// two tasks silently ran in the user's own directory (MUL-5707).
+// two tasks silently ran in the user's own directory (ZOPN-5707).
 //
 // Only resources bound to the claiming runtime's own daemon are considered: a
 // project may carry one local_directory per machine, and another machine's
@@ -4800,7 +4800,7 @@ func (h *Handler) ClaimTaskByRuntime(w http.ResponseWriter, r *http.Request) {
 	// path on human-only endpoints (e.g. `/api/agents/{id}/env`). Runtime
 	// owner is required because task tokens are still bound to an owning user;
 	// without one, fail the claim explicitly instead of letting the daemon
-	// fall back to a member/owner credential. MUL-3292.
+	// fall back to a member/owner credential. ZOPN-3292.
 	// Token expires after the queue/runtime upper bound (24h) so it survives
 	// long-running tasks but cannot outlive a forgotten one.
 	if !runtime.OwnerID.Valid {
@@ -4984,7 +4984,7 @@ func (h *Handler) ResolveTaskSkillBundles(w http.ResponseWriter, r *http.Request
 // assistant message in a chronologically-ordered chat history — the set the
 // agent has NOT yet replied to. The agent resumes its prior session and only
 // learns of new input through the claim response's chat_message, so a single
-// run that covers a debounced burst (MUL-2968) must deliver every one of
+// run that covers a debounced burst (ZOPN-2968) must deliver every one of
 // these, not just the latest. Every completed or failed run writes an
 // assistant row, so the anchor advances one turn at a time; the result is the
 // whole slice on the first turn and exactly the new message(s) thereafter.
@@ -5271,7 +5271,7 @@ type TaskCompleteRequest struct {
 	// only pointer to where the changes went. Empty for every other task kind.
 	BranchName string `json:"branch_name,omitempty"`
 	// SessionRolloutMissing: the daemon withheld this task's Codex session
-	// because its rollout was missing (MUL-5305). Clear the resume pointer and
+	// because its rollout was missing (ZOPN-5305). Clear the resume pointer and
 	// flag the continuity gap for the next claim.
 	SessionRolloutMissing bool `json:"session_rollout_missing,omitempty"`
 	// RetiredSessionID: a session this run proved unresumable and abandoned
@@ -5341,7 +5341,7 @@ func (h *Handler) CompleteTask(w http.ResponseWriter, r *http.Request) {
 	// dead session pinned as the resume pointer, which is a permanently stuck
 	// (agent, issue) pair rather than a mislabelled row. Same argument, and the
 	// same shared classifier, as taskfailure.NormalizeDaemonReason on the fail
-	// boundary (MUL-5370). A current daemon classifies this before it ever calls
+	// boundary (ZOPN-5370). A current daemon classifies this before it ever calls
 	// /complete, so this branch is dead weight for it — by design.
 	if taskfailure.ContextExhaustedCompletion(req.Output) {
 		slog.Warn("complete task: output is a provider context-exhaustion notice, recording as failed",
@@ -5365,7 +5365,7 @@ func (h *Handler) CompleteTask(w http.ResponseWriter, r *http.Request) {
 	}
 
 	result, _ := json.Marshal(req)
-	// MUL-5305: SessionRolloutMissing is applied inside CompleteTask's terminal
+	// ZOPN-5305: SessionRolloutMissing is applied inside CompleteTask's terminal
 	// transaction (force session_id NULL + flag the row), so an auto-retry the
 	// same commit creates and wakes can never observe the withheld pointer or a
 	// missing continuity-gap flag.
@@ -5375,7 +5375,7 @@ func (h *Handler) CompleteTask(w http.ResponseWriter, r *http.Request) {
 		// assistant-outcome write), not a bad request: an already-finalized
 		// callback is treated as idempotent success and returns no error. Return
 		// 5xx so the daemon retries the terminal callback and the completion —
-		// including the single chat outcome row — lands exactly once (MUL-4351).
+		// including the single chat outcome row — lands exactly once (ZOPN-4351).
 		slog.Warn("complete task failed", "task_id", taskID, "error", err)
 		writeError(w, http.StatusInternalServerError, "failed to complete task")
 		return
@@ -5387,7 +5387,7 @@ func (h *Handler) CompleteTask(w http.ResponseWriter, r *http.Request) {
 
 	h.emitIssueExecutedOnFirstCompletion(r, task)
 
-	// MUL-4195: guarantee at-least-once processing. If a member posted a
+	// ZOPN-4195: guarantee at-least-once processing. If a member posted a
 	// deliberate comment while this run was executing (or one was merged into
 	// it after its context was built), schedule a single follow-up so the
 	// input is not silently dropped. Agent replays are restricted to explicit
@@ -5548,7 +5548,7 @@ func (h *Handler) reconcileCommentsOnCompletion(ctx context.Context, task *db.Ag
 		if c.ParentID.Valid {
 			// Scope to the issue's workspace; a comment's parent is always in the
 			// same workspace, so this only fails closed against a stray foreign
-			// UUID rather than changing behavior (MUL-4252).
+			// UUID rather than changing behavior (ZOPN-4252).
 			if parent, err := h.Queries.GetCommentInWorkspace(ctx, db.GetCommentInWorkspaceParams{
 				ID:          c.ParentID,
 				WorkspaceID: issue.WorkspaceID,
@@ -5564,7 +5564,7 @@ func (h *Handler) reconcileCommentsOnCompletion(ctx context.Context, task *db.Ag
 		// originator. For an agent author, the originator is the human at the
 		// top of that agent's trigger chain (resolved from the comment's source
 		// task); canInvokeAgent judges an agent→agent (A2A) mention by that
-		// originator, not the immediate agent principal (MUL-3963).
+		// originator, not the immediate agent principal (ZOPN-3963).
 		actorType := c.AuthorType
 		actorID := uuidToString(c.AuthorID)
 		originatorUserID := actorID
@@ -5648,7 +5648,7 @@ func (h *Handler) reconcileCommentsOnCompletion(ctx context.Context, task *db.Ag
 	}
 }
 
-// keepReplayableAgentTriggers preserves explicit mentions (MUL-4304) and
+// keepReplayableAgentTriggers preserves explicit mentions (ZOPN-4304) and
 // accepted worker replies recorded in the completing run's plan. A timestamp
 // alone never authorizes replay of an implicit agent route. Member comments
 // retain their full routing and do not pass through this filter.
@@ -5671,7 +5671,7 @@ func keepReplayableAgentTriggers(triggers []commentAgentTrigger, planned bool) [
 }
 
 // buildCoalescedCommentData loads the full detail of each comment that was
-// folded into a not-yet-started run (MUL-4195) so the claim response can embed
+// folded into a not-yet-started run (ZOPN-4195) so the claim response can embed
 // them and the prompt can address each without assuming they share the
 // triggering thread (review should-fix #3). Thread id follows the same rule as
 // the triggering comment (parent id when the comment is a reply, else the
@@ -5695,7 +5695,7 @@ func (h *Handler) buildCoalescedCommentData(ctx context.Context, workspaceID pgt
 		seen[idString] = struct{}{}
 		// Workspace-scoped so a foreign comment UUID resolves to "missing"
 		// (skipped) instead of leaking another tenant's text into the prompt
-		// (MUL-4252). Matches this function's documented skip-on-missing rule.
+		// (ZOPN-4252). Matches this function's documented skip-on-missing rule.
 		comment, err := h.Queries.GetCommentInWorkspace(ctx, db.GetCommentInWorkspaceParams{
 			ID:          id,
 			WorkspaceID: workspaceID,
@@ -6001,7 +6001,7 @@ func (h *Handler) ReportTaskUsage(w http.ResponseWriter, r *http.Request) {
 		// observable in logs, not just queryable from runtime_usage. The ratio
 		// is cached input over total input-side tokens; a persistently low
 		// value flags a prompt prefix that is not being reused across runs
-		// (e.g. volatile values poisoning the cacheable prefix). MUL-3887.
+		// (e.g. volatile values poisoning the cacheable prefix). ZOPN-3887.
 		if !req.Snapshot {
 			if totalInput := u.InputTokens + u.CacheReadTokens + u.CacheWriteTokens; totalInput > 0 {
 				slog.Info("task prompt-cache usage",
@@ -6062,7 +6062,7 @@ func (h *Handler) GetTaskStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Runtime-level authorization (MUL-8154) from the same row: a bound task
+	// Runtime-level authorization (ZOPN-8154) from the same row: a bound task
 	// is visible only to its runtime's daemon (owner / matching daemon token).
 	// An unbound task — its runtime was deleted and the task kept as history —
 	// exposes only its status, so workspace access stays sufficient there:
@@ -6109,7 +6109,7 @@ func (h *Handler) FailTask(w http.ResponseWriter, r *http.Request) {
 // transaction, token revocation and runtime wake-up as one the daemon reported
 // as failed itself.
 func (h *Handler) failTask(w http.ResponseWriter, r *http.Request, taskID, workspaceID string, req protocol.TaskFailRequest) {
-	// MUL-5305: SessionRolloutMissing is applied inside FailTask's terminal
+	// ZOPN-5305: SessionRolloutMissing is applied inside FailTask's terminal
 	// transaction — forcing session_id NULL (overriding the COALESCE that would
 	// keep a stale mid-flight pin) and flagging the row in the same commit that
 	// creates and wakes the auto-retry, so the retry can never claim the withheld
@@ -6122,7 +6122,7 @@ func (h *Handler) failTask(w http.ResponseWriter, r *http.Request, taskID, works
 		// request. Return 5xx so the daemon's terminal callback — which treats a
 		// 400 as permanent and bails without retrying (postJSONWithRetry /
 		// isTransientError) — retries and the fail, gap flag, and retry land
-		// exactly once (MUL-5305). An invalid request body still returns 400 above.
+		// exactly once (ZOPN-5305). An invalid request body still returns 400 above.
 		slog.Warn("fail task failed", "task_id", taskID, "error", err)
 		writeError(w, http.StatusInternalServerError, "failed to fail task")
 		return
@@ -6190,7 +6190,7 @@ func (h *Handler) ReportTaskMessages(w http.ResponseWriter, r *http.Request) {
 	// it from there instead of re-running GetIssue / GetChatSession: this
 	// endpoint fires every 500ms for every running task, and that second
 	// lookup was a whole extra query per batch on the hottest write path in
-	// the system (MUL-6523).
+	// the system (ZOPN-6523).
 	task, scope, ok := h.requireDaemonTaskAccessWithScope(w, r, taskID)
 	if !ok {
 		return
@@ -6216,7 +6216,7 @@ func (h *Handler) ReportTaskMessages(w http.ResponseWriter, r *http.Request) {
 	// strings were just decoded out of the request, and re-encoding content /
 	// output into JSON would make the server escape every byte a second time
 	// and Postgres parse the envelope back out — measurably worse on exactly
-	// the large messages that are already the most expensive (MUL-6523). Empty
+	// the large messages that are already the most expensive (ZOPN-6523). Empty
 	// string means SQL NULL, applied by the query's NULLIF.
 	n := len(req.Messages)
 	params := db.CreateTaskMessagesParams{
@@ -6376,7 +6376,7 @@ type TaskCancelAckRequest struct {
 	FailureReason string `json:"failure_reason,omitempty"`
 	// RetiredSessionID: the session this run resumed and then produced no
 	// output on before it was cancelled — a session the runtime cannot drive
-	// (MUL-8188). Recorded so later triggers start fresh instead of resuming
+	// (ZOPN-8188). Recorded so later triggers start fresh instead of resuming
 	// into the same hang. Older daemons never send it.
 	RetiredSessionID string `json:"retired_session_id,omitempty"`
 }
@@ -6630,7 +6630,7 @@ func (h *Handler) GetActiveTaskForIssue(w http.ResponseWriter, r *http.Request) 
 	for i, t := range tasks {
 		resp[i] = taskToResponse(t, workspaceID)
 	}
-	// A guest (MUL-9420) learns only that an agent is working on the issue,
+	// A guest (ZOPN-9420) learns only that an agent is working on the issue,
 	// not where or on what instructions.
 	if h.isGuest(r, workspaceID, requestUserID(r)) {
 		for i := range resp {
@@ -6687,7 +6687,7 @@ func (h *Handler) CancelTask(w http.ResponseWriter, r *http.Request) {
 // familyActiveRunCap bounds a scope=family read.
 //
 // It is a response-size budget set to the shape of the normal case — a handful
-// of runs in flight at once (maintainer call, MUL-6846) — NOT a bound derived
+// of runs in flight at once (maintainer call, ZOPN-6846) — NOT a bound derived
 // from how much work can really be in flight. A family can legitimately exceed
 // it by a lot: a single agent may be configured up to
 // agentconfig.MaxMaxConcurrentTasks (50) on its own, this feature exists
@@ -7048,7 +7048,7 @@ func attachTaskUsage(resp []AgentTaskResponse, byTask map[string][]TaskUsageData
 
 // loadTaskForUser resolves {taskId} for a member request and enforces every
 // read rule a run's details are under: same workspace, chat-session owner for
-// chat tasks, and project visibility (MUL-8472). Any failure is written as the
+// chat tasks, and project visibility (ZOPN-8472). Any failure is written as the
 // response — a task the caller may not see reads as not found — and false is
 // returned.
 func (h *Handler) loadTaskForUser(w http.ResponseWriter, r *http.Request) (db.AgentTaskQueue, bool) {
@@ -7093,7 +7093,7 @@ func (h *Handler) loadTaskForUser(w http.ResponseWriter, r *http.Request) (db.Ag
 		return db.AgentTaskQueue{}, false
 	}
 	// A run's transcript is visible exactly where the projects it reads are
-	// (MUL-8472), including runs that have no issue. Task ids reach every
+	// (ZOPN-8472), including runs that have no issue. Task ids reach every
 	// member through task lifecycle events, so this cannot rely on the issue
 	// page being unreachable.
 	if !h.requireTaskVisible(w, r, wsID, task, http.StatusNotFound, "task not found") {
@@ -7101,7 +7101,7 @@ func (h *Handler) loadTaskForUser(w http.ResponseWriter, r *http.Request) (db.Ag
 	}
 	// A doc discussion run has no project to gate it, and every doc reader
 	// sees its status. Its transcript follows the agent's own visibility, as
-	// the discussion's run list does (MUL-9933).
+	// the discussion's run list does (ZOPN-9933).
 	if task.DocID.Valid {
 		agent, err := h.Queries.GetAgentInWorkspace(r.Context(), db.GetAgentInWorkspaceParams{ID: task.AgentID, WorkspaceID: parseUUID(wsID)})
 		actorType, actorID := h.resolveActor(r, requestUserID(r), wsID)
@@ -7232,7 +7232,7 @@ type batchIssueGCCheckItem struct {
 // A status with no lifecycle category — an unresolvable key after a failed
 // catalog read, or a status created since the resolver's snapshot — is returned
 // raw with no category, so every daemon fails closed and reclaims artifacts
-// only. (MUL-7364)
+// only. (ZOPN-7364)
 //
 // Triage does not reach this: it is not a status, and a Triage entry carries an
 // ordinary non-terminal one, which already reclaims artifacts only.
@@ -7325,7 +7325,7 @@ func (h *Handler) BatchIssueGCCheck(w http.ResponseWriter, r *http.Request) {
 	// catalog queries per request — on an endpoint whose entire purpose is to
 	// replace per-issue requests, and which every installed daemon runs on a
 	// timer. The resolver reads the catalog lazily and at most once, so an
-	// all-built-in batch still costs zero. (MUL-6243)
+	// all-built-in batch still costs zero. (ZOPN-6243)
 	resolver := issuestatus.NewResolver(workspaceUUID)
 	items := make([]batchIssueGCCheckItem, 0, len(req.IssueIDs))
 	for i, issueID := range req.IssueIDs {
@@ -7336,7 +7336,7 @@ func (h *Handler) BatchIssueGCCheck(w http.ResponseWriter, r *http.Request) {
 			// issue terminal, so its workdir can be reclaimed?") and has no
 			// database of its own, so the lifecycle is resolved here.
 			// Normalizing server-side also means daemons that predate custom
-			// statuses keep making correct GC decisions. (MUL-6243)
+			// statuses keep making correct GC decisions. (ZOPN-6243)
 			item.Status, item.Category = issueGCWire(row.Status,
 				resolver.Category(r.Context(), h.issueStatusCatalog(), row.Status))
 			updatedAt := row.UpdatedAt.Time
@@ -7380,7 +7380,7 @@ func (h *Handler) GetIssueGCCheck(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	// Same reasoning as BatchIssueGCCheck: normalize server-side so the
-	// daemon's terminal-status test stays correct. (MUL-6243)
+	// daemon's terminal-status test stays correct. (ZOPN-6243)
 	status, category := issueGCWire(issue.Status,
 		issuestatus.Category(r.Context(), h.issueStatusCatalog(), issue.WorkspaceID, issue.Status))
 	writeJSON(w, http.StatusOK, map[string]any{

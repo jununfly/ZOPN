@@ -177,7 +177,7 @@ test("closing floating chat releases its list and preserves the live composer", 
   }
   await expect(page.locator('[data-tab-scroll-root]').filter({ hasText: "Latest fixture message" })).toHaveCount(0);
   invalidateMessages();
-  // MUL-8417: the reopened window must not paint before its message list does.
+  // ZOPN-8417: the reopened window must not paint before its message list does.
   await page.evaluate(() => {
     const frames: Array<{ opacity: number; listVisible: boolean }> = [];
     Object.assign(window, { __reopenFrames: frames });

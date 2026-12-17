@@ -45,7 +45,7 @@ vi.mock("@zopn/core/issue-workflows", () => ({
   useProjectWorkflow: () => defaultWithoutBlocked,
 }));
 
-describe("workflowColumns (MUL-7420)", () => {
+describe("workflowColumns (ZOPN-7420)", () => {
   it("passes catalog columns through for the Default workflow", () => {
     expect(workflowColumns(["backlog", "todo", "done"], null)).toEqual(["backlog", "todo", "done"]);
   });
@@ -65,7 +65,7 @@ describe("workflowColumns (MUL-7420)", () => {
   });
 });
 
-describe("useColumnWorkflow (MUL-7420)", () => {
+describe("useColumnWorkflow (ZOPN-7420)", () => {
   it("follows Default outside a project without feature flag configuration", () => {
     expect(useColumnWorkflow("ws-1", null, false).workflow).toBe(defaultWithoutBlocked);
   });

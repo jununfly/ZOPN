@@ -249,7 +249,7 @@ func marshalPreparationRequest(request preparationRequest) ([]byte, error) {
 // DisallowUnknownFields turned that ordinary window into a hard failure of
 // every task on the host: removing TaskContextForEnv.HandoffNote (#7626) left
 // old daemons still sending an untagged, non-omitempty `"HandoffNote": ""`,
-// and the new helper answered `json: unknown field "HandoffNote"` (MUL-7029).
+// and the new helper answered `json: unknown field "HandoffNote"` (ZOPN-7029).
 // Field drift in a struct nobody versions is expected here, so the request is
 // decoded on the same best-effort terms as the response the parent reads back:
 // a param the other side does not know about is dropped, not fatal.

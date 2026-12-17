@@ -221,7 +221,7 @@ func TestScanDiskUsage_MixedLayoutsUseMetadataIdentity(t *testing.T) {
 	workspaceID := "a05b0e10-ee7a-4603-a72d-a548b2390cb2"
 	readableTaskID := "22222222-ee7a-4603-a72d-b659c34a1dc3"
 	legacyTaskSegment := "a548b2390cb2"
-	readableTaskSegment := "mul-6063-b659c34a1dc3"
+	readableTaskSegment := "zopn-6063-b659c34a1dc3"
 
 	legacyDir := filepath.Join(root, workspaceID, legacyTaskSegment)
 	writeFile(t, filepath.Join(legacyDir, "workdir", "legacy.txt"), 10)
@@ -277,7 +277,7 @@ func TestScanDiskUsage_ReadableActiveRootUsesOwnerIdentityWithoutGCMeta(t *testi
 		WorkspaceID:     workspaceID,
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 		AgentName:       "Active Task",
 	}, slog.Default())
 	if err != nil {

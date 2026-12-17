@@ -9,7 +9,7 @@ import (
 )
 
 // CallQuota meters the calls a workspace sends to Composio each period (the
-// app_tool_calls entitlement gate, MUL-10047). Admit runs right before a call
+// app_tool_calls entitlement gate, ZOPN-10047). Admit runs right before a call
 // is sent and counts it, so a call that then fails upstream still counts. It
 // returns the start of the period the call was counted in (zero when it was
 // not counted) and, when the call must not run, the refusal. Every failure to

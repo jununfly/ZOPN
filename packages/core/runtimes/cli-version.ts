@@ -3,7 +3,7 @@
  * agent-create flow (Quick Create modal) requires the daemon's bundled
  * zopn CLI to be at least this version — older daemons either
  * double-create issues on partial CLI failures, drop quick-create attachment
- * bindings, or mishandle pasted screenshot URLs (see PR #1851 / MUL-1496).
+ * bindings, or mishandle pasted screenshot URLs (see PR #1851 / ZOPN-1496).
  *
  * Both the frontend pre-validation in the modal and the server's
  * `/api/issues/quick-create` handler enforce this; the server is the
@@ -148,7 +148,7 @@ type RuntimeCapabilityRow = {
  * So the client stopped trying. The server is asked instead — it knows its own
  * version by construction — at every write path (create project, add resource,
  * update resource) and again at claim time, which is the gate that actually
- * keeps agents out of the user's working copy (MUL-5707). This function only
+ * keeps agents out of the user's working copy (ZOPN-5707). This function only
  * decides whether to PRESELECT parallel mode, where a wrong guess costs a
  * radio button, not a blocked user or a misleading instruction.
  *

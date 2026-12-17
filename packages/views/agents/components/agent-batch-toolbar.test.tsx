@@ -303,7 +303,7 @@ describe("AgentBatchToolbar — bulk Set access scope", () => {
   });
 });
 
-describe("AgentBatchToolbar — plan without member access (MUL-9491)", () => {
+describe("AgentBatchToolbar — plan without member access (ZOPN-9491)", () => {
   it("offers Specific people when the plan includes it", async () => {
     featuresSpy.mockResolvedValue({ features: { agent_invocation_members: "available" } });
     renderToolbar([makeRow("a", "user-1")]);

@@ -17,7 +17,7 @@ import {
   type UploadDraftBinding,
 } from "./use-coordinated-uploads";
 
-// The coordinator (MUL-5181 L2) is what actually performs the request; tests
+// The coordinator (ZOPN-5181 L2) is what actually performs the request; tests
 // drive an upload's outcome by controlling THAT promise.
 const mockApiUploadFile = vi.hoisted(() => vi.fn());
 vi.mock("@zopn/core/api", async () => {
@@ -208,7 +208,7 @@ describe("useCoordinatedUploads paste-as-file recovery", () => {
 });
 
 /**
- * A file the attachment storage limit refused (MUL-9489) is reported by the
+ * A file the attachment storage limit refused (ZOPN-9489) is reported by the
  * composer's notice, not the generic failure toast, and the next upload that
  * goes through clears it.
  */

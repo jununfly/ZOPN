@@ -2,7 +2,7 @@
  * Controls inside a board card that is both a link and a drag source.
  *
  * Menu and popover are deliberately NOT mocked: the regression these guard
- * against (MUL-9295) only shows with the real Base UI trigger, which opens a
+ * against (ZOPN-9295) only shows with the real Base UI trigger, which opens a
  * menu on `mousedown`. user-event follows the Pointer Events rule that a
  * cancelled `pointerdown` suppresses `mousedown`, so it reproduces the bug
  * where `fireEvent` would not.

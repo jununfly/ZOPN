@@ -8,7 +8,7 @@ import { canChangeProjectLead, canManageProjectAccess } from "../projects/access
 import { canDeleteProject } from "../projects/deletion-permissions";
 import * as rules from "./rules";
 
-// Guests (MUL-9420) are deny-by-default: every role-gated helper must refuse a
+// Guests (ZOPN-9420) are deny-by-default: every role-gated helper must refuse a
 // guest, including on what the guest created or owned before it was made a
 // guest. Each case pairs the guest with the role that IS allowed on the same
 // fixture, so a case can't pass by never reaching the creator/owner branch.

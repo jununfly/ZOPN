@@ -221,8 +221,8 @@ function buildLongTimeline(opts: {
 export function createSeedIssues(): DemoInboxIssue[] {
   return [
     {
-      id: "mul-9865",
-      identifier: "MUL-9865",
+      id: "zopn-9865",
+      identifier: "ZOPN-9865",
       title: {
         zh: "优化 Inbox 处理完上一条后自动切换下一条的页面跳动交互",
         en: "Smooth out page jump when Inbox auto-advances to the next item",
@@ -248,11 +248,11 @@ export function createSeedIssues(): DemoInboxIssue[] {
         ],
       },
       subIssues: [
-        { id: "MUL-9866", done: true, title: { zh: "排查 InboxBar 40px 跳动、预取盲区与图片偏移", en: "Audit 40px InboxBar shift, prefetch gaps, and image CLS" } },
-        { id: "MUL-9867", done: false, title: { zh: "在 Storybook 还原多评论 + 图片 + 请求耗时场景", en: "Simulate long threads, images, and request latency in Storybook" } },
+        { id: "ZOPN-9866", done: true, title: { zh: "排查 InboxBar 40px 跳动、预取盲区与图片偏移", en: "Audit 40px InboxBar shift, prefetch gaps, and image CLS" } },
+        { id: "ZOPN-9867", done: false, title: { zh: "在 Storybook 还原多评论 + 图片 + 请求耗时场景", en: "Simulate long threads, images, and request latency in Storybook" } },
       ],
       comments: buildLongTimeline({
-        issueTag: "MUL-9865",
+        issueTag: "ZOPN-9865",
         agent: ACTORS.emacs,
         reviewer: ACTORS.bohan,
         leadBodyZh: "已定位代码里叠在一起的 6 处跳动来源，其中在长讨论串里最扎眼的是「顶部闪一下 → 瞬移 3500px 到底部评论 → 上方图片晚 250ms 加载完又把评论顶出屏幕」。",
@@ -268,8 +268,8 @@ export function createSeedIssues(): DemoInboxIssue[] {
       }),
     },
     {
-      id: "mul-9848",
-      identifier: "MUL-9848",
+      id: "zopn-9848",
+      identifier: "ZOPN-9848",
       title: {
         zh: "简化 Inbox Zero 空状态文案与撤销按钮样式",
         en: "Simplify Inbox Zero empty state copy and inline Undo styling",
@@ -295,10 +295,10 @@ export function createSeedIssues(): DemoInboxIssue[] {
         ],
       },
       subIssues: [
-        { id: "MUL-9849", done: true, title: { zh: "移除多余的导航 CTA 和快捷键提示", en: "Remove redundant navigation CTAs and shortcut hints" } },
+        { id: "ZOPN-9849", done: true, title: { zh: "移除多余的导航 CTA 和快捷键提示", en: "Remove redundant navigation CTAs and shortcut hints" } },
       ],
       comments: buildLongTimeline({
-        issueTag: "MUL-9848",
+        issueTag: "ZOPN-9848",
         agent: ACTORS.lambda,
         reviewer: ACTORS.alex,
         leadBodyZh: "整理了浅色/深色模式下 Inbox Zero 的视觉重心，移除了与侧栏重复的三个快捷按钮。",
@@ -312,8 +312,8 @@ export function createSeedIssues(): DemoInboxIssue[] {
       }),
     },
     {
-      id: "mul-9822",
-      identifier: "MUL-9822",
+      id: "zopn-9822",
+      identifier: "ZOPN-9822",
       title: {
         zh: "支持在 Inbox Zero 页面直接按 Z 撤销刚清空的通知",
         en: "Allow pressing Z on Inbox Zero to undo the last cleared notification",
@@ -341,7 +341,7 @@ export function createSeedIssues(): DemoInboxIssue[] {
       },
       subIssues: [],
       comments: buildLongTimeline({
-        issueTag: "MUL-9822",
+        issueTag: "ZOPN-9822",
         agent: ACTORS.cursor,
         reviewer: ACTORS.bohan,
         leadBodyZh: "核对了 E / H / Shift+E / Z 在中文 IME 组合输入、评论框、命令面板中的拦截边界。",
@@ -357,8 +357,8 @@ export function createSeedIssues(): DemoInboxIssue[] {
       }),
     },
     {
-      id: "mul-9806",
-      identifier: "MUL-9806",
+      id: "zopn-9806",
+      identifier: "ZOPN-9806",
       title: {
         zh: "Settled InboxBar 展示触发自动归档的具体操作原因",
         en: "Name the action that triggered auto-archive in the settled InboxBar",
@@ -384,11 +384,11 @@ export function createSeedIssues(): DemoInboxIssue[] {
         ],
       },
       subIssues: [
-        { id: "MUL-9807", done: true, title: { zh: "记录 InboxBar 发起的状态/负责人/快捷操作", en: "Track status, assignee, and quick-action causes from InboxBar" } },
-        { id: "MUL-9808", done: true, title: { zh: "覆盖 8 个语言包的 settled 文案", en: "Add settled copy across all 8 locale bundles" } },
+        { id: "ZOPN-9807", done: true, title: { zh: "记录 InboxBar 发起的状态/负责人/快捷操作", en: "Track status, assignee, and quick-action causes from InboxBar" } },
+        { id: "ZOPN-9808", done: true, title: { zh: "覆盖 8 个语言包的 settled 文案", en: "Add settled copy across all 8 locale bundles" } },
       ],
       comments: buildLongTimeline({
-        issueTag: "MUL-9806",
+        issueTag: "ZOPN-9806",
         agent: ACTORS.emacs,
         reviewer: ACTORS.alex,
         leadBodyZh: "实现了 InboxBar 归档归因文案：区分「已改为已完成」「已改派给某人」「已运行快捷操作」三种来源。",
@@ -402,8 +402,8 @@ export function createSeedIssues(): DemoInboxIssue[] {
       }),
     },
     {
-      id: "mul-9790",
-      identifier: "MUL-9790",
+      id: "zopn-9790",
+      identifier: "ZOPN-9790",
       title: {
         zh: "将任务页顶部通知操作收敛到标题栏下方的统一 InboxBar",
         en: "Consolidate notification actions into a unified 40px InboxBar under the header",
@@ -430,7 +430,7 @@ export function createSeedIssues(): DemoInboxIssue[] {
       },
       subIssues: [],
       comments: buildLongTimeline({
-        issueTag: "MUL-9790",
+        issueTag: "ZOPN-9790",
         agent: ACTORS.cursor,
         reviewer: ACTORS.jiayuan,
         leadBodyZh: "将分散在标题栏右侧和正文上方的通知按钮统一收敛到 40px 的 InboxBar。",
@@ -444,8 +444,8 @@ export function createSeedIssues(): DemoInboxIssue[] {
       }),
     },
     {
-      id: "mul-9788",
-      identifier: "MUL-9788",
+      id: "zopn-9788",
+      identifier: "ZOPN-9788",
       title: {
         zh: "完成任务或触发智能体运行时默认自动归档收件箱通知",
         en: "Default auto-archive to completing an issue or triggering an agent",
@@ -470,7 +470,7 @@ export function createSeedIssues(): DemoInboxIssue[] {
       },
       subIssues: [],
       comments: buildLongTimeline({
-        issueTag: "MUL-9788",
+        issueTag: "ZOPN-9788",
         agent: ACTORS.emacs,
         reviewer: ACTORS.bohan,
         leadBodyZh: "默认自动归档策略改为「完成任务或触发智能体运行」，纯字段整理留在收件箱。",

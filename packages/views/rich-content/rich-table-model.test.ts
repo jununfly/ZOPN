@@ -35,19 +35,19 @@ describe("readTableModel", () => {
 
 describe("tableMarkdownFromSource", () => {
   const source = [
-    "intro MUL-1",
+    "intro ZOPN-1",
     "",
     "| Issue | Link | Note |",
     "| --- | --- | --- |",
-    "| MUL-12 | https://example.com | ==hot== |",
+    "| ZOPN-12 | https://example.com | ==hot== |",
     "| [https://x.com](https://x.com) | `<mark>hello</mark>` | `[a](b)` |",
   ].join("\n");
   const rendered = [
-    "intro [MUL-1](mention://issue/MUL-1)",
+    "intro [ZOPN-1](mention://issue/ZOPN-1)",
     "",
     "| Issue | Link | Note |",
     "| --- | --- | --- |",
-    "| [MUL-12](mention://issue/MUL-12) | [https://example.com](https://example.com) | <mark>hot</mark> |",
+    "| [ZOPN-12](mention://issue/ZOPN-12) | [https://example.com](https://example.com) | <mark>hot</mark> |",
     "| [https://x.com](https://x.com) | `<mark>hello</mark>` | `[a](b)` |",
   ].join("\n");
 

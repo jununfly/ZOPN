@@ -1,8 +1,8 @@
--- PR merge automation target (MUL-7726). The workspace setting
+-- PR merge automation target (ZOPN-7726). The workspace setting
 -- settings.pr_merge_status picks what merging every PR linked to an issue does:
 -- "none", or the key of the status the issue moves to. Absent means Done.
 --
--- Until now a merge completed an issue only when a PR said "Closes MUL-1" in
+-- Until now a merge completed an issue only when a PR said "Closes ZOPN-1" in
 -- its title or body, and settings.pr_auto_complete_enabled = false turned that
 -- off. Pin "none" on existing workspaces whose history says a merge never
 -- completed their issues regardless of the text, so the new Done default only

@@ -11,7 +11,7 @@ const historyState = vi.hoisted(() => ({
   historyIndex: 1,
   browsingHistory: [
     { url: "/acme/settings", title: "Settings" },
-    { url: "/acme/issues/issue-1", title: "MUL-1: Fix history" },
+    { url: "/acme/issues/issue-1", title: "ZOPN-1: Fix history" },
     { url: "/acme/projects", title: "Projects" },
   ],
   goBack: vi.fn(),
@@ -64,7 +64,7 @@ beforeEach(() => {
   historyState.historyIndex = 1;
   historyState.browsingHistory = [
     { url: "/acme/settings", title: "Settings" },
-    { url: "/acme/issues/issue-1", title: "MUL-1: Fix history" },
+    { url: "/acme/issues/issue-1", title: "ZOPN-1: Fix history" },
     { url: "/acme/projects", title: "Projects" },
   ];
   historyState.goBack.mockReset();

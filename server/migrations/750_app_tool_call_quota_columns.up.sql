@@ -1,4 +1,4 @@
--- Monthly app tool call limit (MUL-10047).
+-- Monthly app tool call limit (ZOPN-10047).
 --
 -- A call refused because the workspace used its allowance is recorded as
 -- 'quota_exceeded'. Widening a whitelist cannot fail on existing rows, so the

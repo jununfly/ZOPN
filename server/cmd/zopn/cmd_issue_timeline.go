@@ -56,14 +56,14 @@ durations and "first entered <status>" cannot be concluded from a truncated
 read, because the transition you are looking for may be the one that fell off.
 
 Examples:
-  # How long has MUL-123 been in its current status?
-  zopn issue timeline MUL-123 --action status_changed
+  # How long has ZOPN-123 been in its current status?
+  zopn issue timeline ZOPN-123 --action status_changed
 
   # Every state change, no comment bodies
-  zopn issue timeline MUL-123 --activity-only --output json
+  zopn issue timeline ZOPN-123 --activity-only --output json
 
   # What changed since yesterday?
-  zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z`,
+  zopn issue timeline ZOPN-123 --since 2026-08-19T00:00:00Z`,
 	Args: exactArgs(1),
 	RunE: runIssueTimeline,
 }

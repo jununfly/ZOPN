@@ -1,5 +1,5 @@
 /**
- * Sliding session renewal (MUL-7436).
+ * Sliding session renewal (ZOPN-7436).
  *
  * Mirrors packages/core/platform/session-renewal.ts in contract, not in code:
  * mobile owns its own API client and stores the token in the Keychain behind

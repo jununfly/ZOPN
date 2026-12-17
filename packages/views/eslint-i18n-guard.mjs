@@ -1,6 +1,6 @@
-// The other half of the i18n surface (MUL-6850). User-visible copy reaches the
+// The other half of the i18n surface (ZOPN-6850). User-visible copy reaches the
 // screen through two doors `i18next/no-literal-string` never watches — a JSX
-// attribute and a toast argument — which is why MUL-6838 had to hand-fix ~30
+// attribute and a toast argument — which is why ZOPN-6838 had to hand-fix ~30
 // such strings after they had already shipped. Widening the plugin to
 // `mode: "jsx-only"` is not the answer: measured on this package it reports
 // 2639 errors, because it validates every literal that appears anywhere inside

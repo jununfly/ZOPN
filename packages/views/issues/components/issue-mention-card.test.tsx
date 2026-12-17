@@ -66,7 +66,7 @@ function renderCard(
   peek?: IssuePeekActions,
 ) {
   let card = (
-    <IssueMentionCard issueId={issueId} fallbackLabel="MUL-7" />
+    <IssueMentionCard issueId={issueId} fallbackLabel="ZOPN-7" />
   );
   if (context) {
     card = (
@@ -109,7 +109,7 @@ describe("IssueMentionCard", () => {
     renderCard(makeAdapter({ push, openInNewTab }));
 
     fireEvent.click(screen.getByTestId("issue-chip"), { metaKey: true });
-    expect(openInNewTab).toHaveBeenCalledWith("/acme/issues/issue-1", "MUL-7");
+    expect(openInNewTab).toHaveBeenCalledWith("/acme/issues/issue-1", "ZOPN-7");
     expect(push).not.toHaveBeenCalled();
   });
 
@@ -157,14 +157,14 @@ describe("IssueMentionCard", () => {
   });
 
   it("uses current-issue content when the resolved target matches the current issue id", () => {
-    renderCard(makeAdapter(), { id: "issue-1", identifier: "MUL-7" });
+    renderCard(makeAdapter(), { id: "issue-1", identifier: "ZOPN-7" });
 
     expect(screen.getByTestId("issue-chip")).toHaveAttribute("data-current", "true");
-    expect(screen.getByTestId("issue-chip")).toHaveTextContent("This issue · MUL-7");
+    expect(screen.getByTestId("issue-chip")).toHaveTextContent("This issue · ZOPN-7");
   });
 
   it("does not infer current-issue context from the visible fallback label", () => {
-    renderCard(makeAdapter(), { id: "issue-2", identifier: "MUL-7" });
+    renderCard(makeAdapter(), { id: "issue-2", identifier: "ZOPN-7" });
 
     expect(screen.getByTestId("issue-chip")).toHaveAttribute("data-current", "false");
   });
@@ -193,8 +193,8 @@ describe("IssueMentionCard", () => {
         <NavigationProvider value={makeAdapter()}>
           <IssuePeekActionsContext.Provider value={makePeek()}>
             <IssuePeekIdContext.Provider value="issue-1">
-              <IssueMentionCard issueId="issue-1" fallbackLabel="MUL-7" />
-              <IssueMentionCard issueId="issue-2" fallbackLabel="MUL-8" />
+              <IssueMentionCard issueId="issue-1" fallbackLabel="ZOPN-7" />
+              <IssueMentionCard issueId="issue-2" fallbackLabel="ZOPN-8" />
             </IssuePeekIdContext.Provider>
           </IssuePeekActionsContext.Provider>
         </NavigationProvider>,

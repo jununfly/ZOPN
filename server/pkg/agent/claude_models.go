@@ -64,7 +64,7 @@ const claudeListModelsTimeout = 20 * time.Second
 // optimisation — every Claude task carrying a thinking_level reads the catalog
 // before it starts (see the ValidateThinkingLevelWith call in the daemon), and
 // cachedDiscovery deliberately refuses to memoise a fallback result (#3729,
-// MUL-5549). Without this, "one cheap round trip" would mean one round trip per
+// ZOPN-5549). Without this, "one cheap round trip" would mean one round trip per
 // task, forever, on exactly the old installs that can never succeed.
 var errClaudeListModelsUnsupported = errors.New("claude CLI does not support the list_models control request")
 
@@ -176,7 +176,7 @@ const claudeDefaultModelValue = "default"
 // static list used to be returned as authoritative because there was nothing to
 // fall back from; now that discovery exists, a static answer means discovery
 // failed, and Catalog.Fallback is what stops the server pinning that failure in
-// a day-long cache (MUL-5549). The cost is that a CLI too old to answer
+// a day-long cache (ZOPN-5549). The cost is that a CLI too old to answer
 // list_models never gets a cached catalog — correct, and the same deal every
 // other fallback provider already takes.
 func discoverClaudeCatalog(ctx context.Context, runtimeCmd Command) Catalog {

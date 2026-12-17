@@ -362,7 +362,7 @@ func (b *codebuddyBackend) Execute(ctx context.Context, prompt string, opts Exec
 		}
 
 		// cmd.Wait() has returned — stderrBuf.Tail() is complete. Resume
-		// rejection phrases often land only on stderr (mirror Claude MUL-4966).
+		// rejection phrases often land only on stderr (mirror Claude ZOPN-4966).
 		stderrTail := stderrBuf.Tail()
 		if finalError != "" {
 			finalError = withAgentStderr(finalError, "codebuddy", stderrTail)

@@ -34,7 +34,7 @@ function makeIssue(
   return {
     workspace_id: "ws-1",
     number: 1,
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: overrides.id,
     description: null,
     priority: "none",
@@ -198,7 +198,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       ...tableMethods,
@@ -361,7 +361,7 @@ describe("useIssueSurfaceController", () => {
     expect(result.current.tableQuerySpec.filters.project_statuses).toBeUndefined();
   });
 
-  // MUL-5477. `tableQuerySpec` is the identity every downstream consumer keys
+  // ZOPN-5477. `tableQuerySpec` is the identity every downstream consumer keys
   // off: the facet request, the status/group branch hooks, and — the expensive
   // one — the Table's `useQueries` branch list, which is rebuilt whenever this
   // object changes. Two of the queries feeding the spec defaulted their data to
@@ -372,7 +372,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -457,7 +457,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues: legacyListIssues,
       listIssueTableRows: tableRows,
@@ -747,7 +747,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableFacets,
@@ -835,7 +835,7 @@ describe("useIssueSurfaceController", () => {
       setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
         listIssues,
         ...tableMethods,
@@ -939,7 +939,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -992,7 +992,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -1048,7 +1048,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listProjects: vi.fn(() => never()),
@@ -1092,7 +1092,7 @@ describe("useIssueSurfaceController", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listProjects: vi.fn(() => never()),
@@ -1470,7 +1470,7 @@ describe("useIssueSurfaceController", () => {
     );
   });
 
-  // --- working-chip scope (MUL-4884, MUL-5525) ---------------------------
+  // --- working-chip scope (ZOPN-4884, ZOPN-5525) ---------------------------
   // The header chip promises "N agents working" where N is the number of agents
   // holding rows that clicking it leaves. The running-issue ids still come from
   // the working-agents endpoint and go to the server as a filter; the COUNT
@@ -1531,7 +1531,7 @@ describe("useIssueSurfaceController", () => {
       makeWorkingAgent("agent-1", ["todo-1"]),
       // Working on an issue this project does not contain. The old
       // workspace-wide chip counted it here and then opened an empty list
-      // (MUL-5525).
+      // (ZOPN-5525).
       makeWorkingAgent("agent-elsewhere", ["other-project-1"]),
     ]);
 

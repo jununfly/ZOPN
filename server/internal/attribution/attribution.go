@@ -1,5 +1,5 @@
 // Package attribution implements the accountable-human resolution contract for
-// agent task runs (MUL-4302, "Human Attribution"). Every run enqueued into
+// agent task runs (ZOPN-4302, "Human Attribution"). Every run enqueued into
 // agent_task_queue must be traceable to exactly one accountable human, and the
 // attribution must be EXPLAINABLE: it records not just who, but at which
 // waterfall level the human was resolved (a direct member action, a delegation
@@ -12,10 +12,10 @@
 // into the Classify* functions so the rules remain side-effect-free and fully
 // unit-testable without a database.
 //
-// Hard invariant (MUL-4302 §1.3): the accountable human is "on behalf of", never
+// Hard invariant (ZOPN-4302 §1.3): the accountable human is "on behalf of", never
 // blame. The SOURCE label is provenance only — no permission decision reads it.
 //
-// The originator (Result.UserID) IS the authorization value, and since MUL-6951
+// The originator (Result.UserID) IS the authorization value, and since ZOPN-6951
 // this package decides it for autopilot runs: TriggerOwner names the human an
 // armed autopilot acts as, which canInvokeAgent then honors. That grant is exactly
 // that human's own rights — the gate is unchanged, only the principal handed to it
@@ -23,7 +23,7 @@
 // labelling one. Every other constructor here only mirrors a human the caller
 // computed.
 //
-// It does NOT decide Composio access: since MUL-3963 the connected-apps overlay is
+// It does NOT decide Composio access: since ZOPN-3963 the connected-apps overlay is
 // built from the AGENT OWNER's connections and allow-list and ignores the
 // originator entirely (integrations/composio/dispatch.go). Naming the originator
 // here therefore hands out no third-party credentials.
@@ -34,7 +34,7 @@ import "github.com/jackc/pgx/v5/pgtype"
 // Source is the waterfall level that resolved the accountable human for a run.
 // Stored verbatim in agent_task_queue.originator_source. Kept as free strings
 // (no DB CHECK) so a newly-modeled trigger path can introduce a source without
-// a schema migration (MUL-4302 §7).
+// a schema migration (ZOPN-4302 §7).
 type Source string
 
 const (
@@ -45,18 +45,18 @@ const (
 	// SourceDelegation — an agent running on behalf of a human caused the
 	// enqueue (agent @-mentions another agent, agent creates a sub-issue,
 	// stage-completion wakeup). The parent task's accountable human is COPIED,
-	// not chained, so delegation cycles stay harmless (MUL-4302 §3.2).
+	// not chained, so delegation cycles stay harmless (ZOPN-4302 §3.2).
 	SourceDelegation Source = "delegation"
 	// SourceCommentSource — the issue's standing assignee reacted to an
 	// agent/system-authored comment; the human is resolved through
-	// comment.source_task_id (a special case of delegation, MUL-4302 §3.3).
+	// comment.source_task_id (a special case of delegation, ZOPN-4302 §3.3).
 	SourceCommentSource Source = "comment_source"
 	// SourceTriggerOwner — an autopilot schedule/webhook trigger enqueued the run;
 	// the human is that trigger's persisted created_by principal: the member who
 	// created it, or for a legacy trigger a principal inferred by backfill (see
 	// service.ResolveAutopilotTriggerPrincipal). Preferred over rule_owner: a run
 	// belongs to whoever armed the trigger that fired it, not to whoever last
-	// published the rule (MUL-4302; Bohan's refinement). Since MUL-6951 that human
+	// published the rule (ZOPN-4302; Bohan's refinement). Since ZOPN-6951 that human
 	// is the ORIGINATOR as well as the accountable — arming a trigger authorizes the
 	// run the same way clicking "run now" does — so this label marks HOW the human
 	// was resolved, not a weaker grant. The label is what still distinguishes an
@@ -64,12 +64,12 @@ const (
 	SourceTriggerOwner Source = "trigger_owner"
 	// SourceRuleOwner — an autopilot trigger enqueued the run but has no created_by
 	// principal (a legacy trigger that no backfill could fill); the ACCOUNTABLE
-	// human degrades to the publisher of the rule's active version (MUL-4302 §3.4),
+	// human degrades to the publisher of the rule's active version (ZOPN-4302 §3.4),
 	// while authorization carries none. Precise for audit, deliberately powerless.
 	SourceRuleOwner Source = "rule_owner"
 	// SourceOwnerFallback — nothing above resolved a human, so attribution
 	// degrades to the agent owner. This is DEGRADED, not compliance-grade, and
-	// must be surfaced distinctly (MUL-4302 §3.5).
+	// must be surfaced distinctly (ZOPN-4302 §3.5).
 	SourceOwnerFallback Source = "owner_fallback"
 	// SourceBackfill — a historical row attributed after the fact by the
 	// backfill command; never impersonates a real-time attribution.
@@ -82,7 +82,7 @@ const (
 
 // Precise reports whether src is a compliance-grade (non-degraded) attribution.
 // owner_fallback, backfill, and unattributed are degraded and count against the
-// attribution-coverage health metric (MUL-4302 §9).
+// attribution-coverage health metric (ZOPN-4302 §9).
 func (src Source) Precise() bool {
 	switch src {
 	case SourceDirectHuman, SourceDelegation, SourceCommentSource, SourceTriggerOwner, SourceRuleOwner:
@@ -117,16 +117,16 @@ const (
 	// EvidenceChat points the uniform evidence pair at the chat session that
 	// triggered the run — the chat analogue of autopilot_run/issue_assignment.
 	// The dedicated chat_session_id column still exists for its own consumers;
-	// this makes the attribution UI's jump-to-evidence path uniform (MUL-4302 §2).
+	// this makes the attribution UI's jump-to-evidence path uniform (ZOPN-4302 §2).
 	EvidenceChat EvidenceKind = "chat"
 	// EvidenceDocComment points at the doc discussion comment that started
-	// the run (MUL-9933).
+	// the run (ZOPN-9933).
 	EvidenceDocComment EvidenceKind = "doc_comment"
 )
 
 // TriggerKind enumerates every path that can enqueue a run. Kept as an explicit
 // taxonomy so that adding a new trigger path is a visible, deliberate change
-// that has to declare its attribution rule (MUL-4302 §2 architecture
+// that has to declare its attribution rule (ZOPN-4302 §2 architecture
 // invariant: no enqueue path may exist without a declared attribution).
 type TriggerKind string
 
@@ -154,13 +154,13 @@ const (
 //   - UserID is the AUTHORIZATION human the caller writes into
 //     originator_user_id. It is the value canInvokeAgent reads; it is legitimately
 //     invalid (NULL) when no human authorized the run. It does NOT select Composio
-//     connections — those follow the agent owner (MUL-3963).
+//     connections — those follow the agent owner (ZOPN-3963).
 //   - AccountableUserID is the AUDIT human written into accountable_user_id. The
 //     one-way invariant (enforced by finalizeAttribution): when UserID is valid,
 //     AccountableUserID equals it. When UserID is NULL (no human authorized the
 //     run), the two may diverge — owner_fallback names the agent owner, and
 //     rule_owner the rule publisher, as the accountable human while authorization
-//     correctly carries none. trigger_owner is NOT such a case since MUL-6951: an
+//     correctly carries none. trigger_owner is NOT such a case since ZOPN-6951: an
 //     armed autopilot carries the authorization of its trigger's created_by
 //     principal, so both columns hold that human.
 //
@@ -193,7 +193,7 @@ type Result struct {
 }
 
 // finalizeAttribution enforces the one-way Phase 1 accountability invariant
-// (MUL-4302 §11): a resolved originator IS the accountable human, so
+// (ZOPN-4302 §11): a resolved originator IS the accountable human, so
 // `originator_user_id IS NOT NULL ⟹ accountable_user_id = originator_user_id`.
 // Every Result flows through here. It mirrors UserID onto AccountableUserID
 // whenever UserID is valid; when UserID is NULL (no human authorized the run) it
@@ -223,7 +223,7 @@ type CommentFacts struct {
 	SourceTaskID     pgtype.UUID
 	ParentOriginator pgtype.UUID
 
-	// ParentAccountable is the source task's accountable_user_id (MUL-4302 §3.2).
+	// ParentAccountable is the source task's accountable_user_id (ZOPN-4302 §3.2).
 	// It lets an autopilot-rooted chain — where the parent has NO authorizing human
 	// (ParentOriginator NULL) but IS accountable to someone (trigger principal / rule
 	// publisher) — copy that responsible human down the delegation, instead of
@@ -264,7 +264,7 @@ func ClassifyComment(f CommentFacts, agentAuthoredSource Source) Result {
 			// The parent had no authorizing human (autopilot-rooted chain:
 			// originator NULL, accountable = trigger principal / rule publisher) but
 			// IS accountable to someone. Copy that accountable down so the
-			// responsibility chain root stays stable at any depth (MUL-4302 §3.2);
+			// responsibility chain root stays stable at any depth (ZOPN-4302 §3.2);
 			// originator stays NULL so authorization is unchanged and a fail-closed
 			// workspace does not reject a fan-out that has a precise responsible human.
 			r.AccountableUserID = f.ParentAccountable
@@ -288,7 +288,7 @@ type DirectFacts struct {
 
 	// ActorUserID is the member who PERFORMED the action that enqueued this run
 	// (assigned the issue, promoted the backlog child, created-with-assignee).
-	// When valid it is the accountable human per MUL-4302 §4 ("执行 assign /
+	// When valid it is the accountable human per ZOPN-4302 §4 ("执行 assign /
 	// promote 的成员") and takes precedence over the issue creator: the person who
 	// acted, not whoever happened to file the issue, is on the hook. Left invalid
 	// by non-actor paths (comment chain, rerun, autopilot) which resolve the human
@@ -305,7 +305,7 @@ type DirectFacts struct {
 	OriginOriginator pgtype.UUID
 
 	// OriginAccountable is the origin task's accountable_user_id — the DirectFacts
-	// analogue of CommentFacts.ParentAccountable (MUL-4302 §3.2). An agent-created
+	// analogue of CommentFacts.ParentAccountable (ZOPN-4302 §3.2). An agent-created
 	// sub-issue whose origin task is autopilot-rooted (OriginOriginator NULL,
 	// accountable set) inherits that accountable via delegation instead of dropping
 	// to unattributed.
@@ -315,7 +315,7 @@ type DirectFacts struct {
 // ClassifyDirect resolves attribution for a run with no trigger comment.
 func ClassifyDirect(f DirectFacts) Result {
 	// A member who directly assigned/promoted the issue is the accountable human,
-	// ahead of the issue's creator (MUL-4302 §4). Evidence points at the issue the
+	// ahead of the issue's creator (ZOPN-4302 §4). Evidence points at the issue the
 	// action targeted.
 	if f.ActorUserID.Valid {
 		return finalizeAttribution(Result{
@@ -347,7 +347,7 @@ func ClassifyDirect(f DirectFacts) Result {
 		} else if f.OriginAccountable.Valid {
 			// Autopilot-rooted origin task: no authorizing human, but accountable
 			// to the trigger principal / rule publisher. Copy accountable down so the
-			// chain root stays stable; originator stays NULL (MUL-4302 §3.2).
+			// chain root stays stable; originator stays NULL (ZOPN-4302 §3.2).
 			r.AccountableUserID = f.OriginAccountable
 			r.Source = SourceDelegation
 		} else {
@@ -391,12 +391,12 @@ func Unattributed(evidenceKind EvidenceKind, evidenceRefID pgtype.UUID) Result {
 }
 
 // RuleOwner builds attribution for an autopilot-triggered run whose firing
-// trigger has no created_by principal (MUL-4302 §3.4) — the coarser fallback
+// trigger has no created_by principal (ZOPN-4302 §3.4) — the coarser fallback
 // behind TriggerOwner. publisherUserID, the member who published the active rule
 // version, becomes the AUDIT-accountable human only; UserID (the originator, the
 // authorization value) stays NULL.
 //
-// This asymmetry with TriggerOwner is deliberate (MUL-6951, Elon review). The rule
+// This asymmetry with TriggerOwner is deliberate (ZOPN-6951, Elon review). The rule
 // publisher never armed anything — it is a guess at "who probably owns this rule",
 // recovered from a version snapshot. Promoting it to the authorization principal
 // would hand a legacy trigger somebody's invoke rights without that person having
@@ -424,20 +424,20 @@ func RuleOwner(publisherUserID, ruleVersionID pgtype.UUID, evidenceKind Evidence
 }
 
 // TriggerOwner builds attribution for an autopilot schedule/webhook run keyed to
-// the firing trigger's created_by principal (MUL-4302; MUL-6951). It sets UserID —
+// the firing trigger's created_by principal (ZOPN-4302; ZOPN-6951). It sets UserID —
 // the ORIGINATOR — so the run carries that human's authorization context, exactly
-// as a manual "run now" by the same person would (MUL-6951; Bohan's call).
+// as a manual "run now" by the same person would (ZOPN-6951; Bohan's call).
 // finalizeAttribution mirrors it onto the accountable side, satisfying the
 // originator == accountable invariant migration 190/197 enforces. Evidence is
 // caller-supplied (autopilot_run for run_only, the issue for create_issue). An
 // invalid principal degrades to unattributed so callers without one fall back to
 // rule_owner rather than fabricating a human.
 //
-// WHY the originator and not accountable-only (MUL-6951): arming a trigger IS the
+// WHY the originator and not accountable-only (ZOPN-6951): arming a trigger IS the
 // authorization — the same act as clicking "run now", just deferred. Withholding
 // the originator did not remove that authority, it only made every capability the
 // automation legitimately needed arrive as a separately-bounded borrow path
-// (MUL-4857, then MUL-6691, then #7902), each with a hand-written scope no
+// (ZOPN-4857, then ZOPN-6691, then #7902), each with a hand-written scope no
 // operator could see. Carrying the human here grants exactly that human's own
 // rights — canInvokeAgent still runs unchanged, so this is not an escalation —
 // and lets those borrow paths be deleted.
@@ -465,7 +465,7 @@ func TriggerOwner(creatorUserID pgtype.UUID, evidenceKind EvidenceKind, evidence
 }
 
 // SubscriptionFacts are the already-fetched facts about an agent-created issue,
-// used to decide who inherits VISIBILITY of it (MUL-5483). Same shape of
+// used to decide who inherits VISIBILITY of it (ZOPN-5483). Same shape of
 // contract as the Classify* inputs: the caller does the DB reads, the rule
 // stays pure.
 type SubscriptionFacts struct {
@@ -486,7 +486,7 @@ type SubscriptionFacts struct {
 	// it empty, which the rule reads as "not a direct human act".
 	//
 	// It exists because OriginOriginator alone stopped answering "did a human ask
-	// for this?" in MUL-6951: an armed autopilot trigger now carries its
+	// for this?" in ZOPN-6951: an armed autopilot trigger now carries its
 	// created_by principal's authorization, so the two cases became
 	// indistinguishable by value. See DelegatedSubscriber.
 	OriginRootSource Source
@@ -519,7 +519,7 @@ func DelegatedSubscriber(f SubscriptionFacts) (pgtype.UUID, string, bool) {
 	}
 }
 
-// OwnerFallback degrades an UNATTRIBUTED result to owner_fallback (MUL-4302 §3.5):
+// OwnerFallback degrades an UNATTRIBUTED result to owner_fallback (ZOPN-4302 §3.5):
 // the agent owner becomes the accountable human so no run is left without one, but
 // this is a DEGRADED label (Source.Precise() == false) and must be surfaced
 // distinctly in reporting. It is audit-only — originator (UserID) stays NULL, so

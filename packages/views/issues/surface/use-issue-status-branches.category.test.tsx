@@ -17,7 +17,7 @@ function makeIssue(id: string, status: string, category: IssueStatusCategory): I
     id,
     workspace_id: "ws-1",
     number: 1,
-    identifier: `MUL-${id}`,
+    identifier: `ZOPN-${id}`,
     title: id,
     description: null,
     status,
@@ -184,7 +184,7 @@ describe("useIssueStatusBranches — exact status columns", () => {
   // header asks the opposite question, so an active filter has to narrow the
   // fold — otherwise filtering by one custom status headed the In Review
   // column with every in_review issue while showing only the matching cards
-  // beneath it. (MUL-6409)
+  // beneath it. (ZOPN-6409)
   it("counts only the selected statuses while a status filter is active", async () => {
     setApiInstance({
       listIssueTableRows: async (request: IssueTableRowsRequest) => ({

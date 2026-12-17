@@ -64,7 +64,7 @@ func seedAttributionFixture(t *testing.T, pool *pgxpool.Pool) (workspaceID, user
 }
 
 // TestEnqueueTaskForIssueStampsDirectHumanAttribution is the acceptance test for
-// the Phase 1 foundation (MUL-4302 §11): a member-assigned run must land with a
+// the Phase 1 foundation (ZOPN-4302 §11): a member-assigned run must land with a
 // non-empty, correct attribution — source=direct_human, the accountable human
 // equal to the issue creator, and evidence pointing back at the issue.
 func TestEnqueueTaskForIssueStampsDirectHumanAttribution(t *testing.T) {
@@ -104,7 +104,7 @@ func TestEnqueueTaskForIssueStampsDirectHumanAttribution(t *testing.T) {
 	if !originator.Valid || originator.Bytes != util.MustParseUUID(userID).Bytes {
 		t.Errorf("originator_user_id = %s, want %s", util.UUIDToString(originator), userID)
 	}
-	// MUL-4302 §11 invariant at the DB layer: a non-NULL originator implies the
+	// ZOPN-4302 §11 invariant at the DB layer: a non-NULL originator implies the
 	// accountable human equals it.
 	if !accountable.Valid || accountable.Bytes != originator.Bytes {
 		t.Errorf("accountable_user_id = %s, want == originator %s", util.UUIDToString(accountable), util.UUIDToString(originator))
@@ -118,7 +118,7 @@ func TestEnqueueTaskForIssueStampsDirectHumanAttribution(t *testing.T) {
 }
 
 // TestEnqueueTaskForIssueByActorAttributesToActor is the acceptance test for
-// the assign/promote actor fix (MUL-4302 §4): when a member assigns an issue that
+// the assign/promote actor fix (ZOPN-4302 §4): when a member assigns an issue that
 // a DIFFERENT member created, the run's accountable human — and, honoring the
 // invariant, its originator — is the assigning member (the actor), not the issue
 // creator. The evidence still points at the issue.
@@ -177,7 +177,7 @@ func TestEnqueueTaskForIssueByActorAttributesToActor(t *testing.T) {
 }
 
 // TestMergeCommentIntoPendingTask_KeepsAccountableEqualsOriginator guards the
-// MUL-4302 one-way invariant across the comment-coalescing merge (main #5192 ×
+// ZOPN-4302 one-way invariant across the comment-coalescing merge (main #5192 ×
 // attribution): when a coalescing run re-stamps originator_user_id to the newly
 // arrived comment's human, accountable_user_id must mirror it. Otherwise folding
 // member B's comment into member A's queued task leaves originator=B / accountable=A.
@@ -265,7 +265,7 @@ func TestMergeCommentIntoPendingTask_KeepsAccountableEqualsOriginator(t *testing
 // REFUSED (ErrAttributionFailClosed) so the queued task keeps its original precise
 // snapshot instead of being re-stamped to a degraded owner_fallback; on a fail-open
 // workspace the same comment degrades to owner_fallback (accountable = agent owner)
-// with no error, exactly as a fresh enqueue would (MUL-4302).
+// with no error, exactly as a fresh enqueue would (ZOPN-4302).
 func TestAttributionForMergedComment_HonorsFailClosedPolicy(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()
@@ -314,7 +314,7 @@ func TestAttributionForMergedComment_HonorsFailClosedPolicy(t *testing.T) {
 }
 
 // TestAttributionInvariantCheck_RejectsBypass verifies the DB-level cross-column
-// CHECK (MUL-4302): a write in the ENFORCED regime (originator_source non-NULL — every
+// CHECK (ZOPN-4302): a write in the ENFORCED regime (originator_source non-NULL — every
 // real enqueue / coalesce path stamps it) that sets originator_user_id but leaves
 // accountable_user_id NULL — or different — is rejected at the database, so a future
 // code path that bypasses finalizeAttribution fails loudly instead of silently
@@ -360,7 +360,7 @@ func TestAttributionInvariantCheck_RejectsBypass(t *testing.T) {
 }
 
 // TestAttributionInvariantCheck_RejectsUnbackfilledLegacyRows verifies the second
-// phase of the two-phase rollout (MUL-4302). Once the out-of-band backfill is complete,
+// phase of the two-phase rollout (ZOPN-4302). Once the out-of-band backfill is complete,
 // originator_source=NULL no longer exempts a row from the one-way invariant. A stale
 // writer or missed backfill that tries to persist originator set with accountable NULL
 // must fail loudly instead of recreating the legacy shape.
@@ -378,7 +378,7 @@ func TestAttributionInvariantCheck_RejectsUnbackfilledLegacyRows(t *testing.T) {
 }
 
 // TestTriggerOwnerAttribution_ScheduleTriggerCreator is the acceptance test for
-// trigger_owner (MUL-4302; Bohan): an autopilot schedule/webhook run is accountable
+// trigger_owner (ZOPN-4302; Bohan): an autopilot schedule/webhook run is accountable
 // to the member who CREATED the firing trigger, with originator NULL (no human
 // authorized the autonomous fire).
 func TestTriggerOwnerAttribution_ScheduleTriggerCreator(t *testing.T) {
@@ -412,7 +412,7 @@ func TestTriggerOwnerAttribution_ScheduleTriggerCreator(t *testing.T) {
 	if got.Source != attribution.SourceTriggerOwner {
 		t.Fatalf("source = %q, want trigger_owner", got.Source)
 	}
-	// MUL-6951: the trigger owner is the ORIGINATOR, not an audit-only accountable —
+	// ZOPN-6951: the trigger owner is the ORIGINATOR, not an audit-only accountable —
 	// arming a trigger authorizes its runs the same way clicking "run now" does.
 	if !got.UserID.Valid || got.UserID.Bytes != util.MustParseUUID(creatorID).Bytes {
 		t.Errorf("originator = %s, want trigger creator %s", util.UUIDToString(got.UserID), creatorID)
@@ -489,11 +489,11 @@ func seedExtraMember(t *testing.T, pool *pgxpool.Pool, workspaceID, label string
 // TestTriggerOwnerAttribution_TransfersToSubstantiveEditor is Elon's must-fix
 // acceptance test: it drives the REAL triggerOwnerAttribution resolver (not the
 // ruleOwnerAttribution helper) across the SAME queries the handlers use, and proves
-// the model MUL-6951 settled: the run's human is the trigger's IMMUTABLE creator and
+// the model ZOPN-6951 settled: the run's human is the trigger's IMMUTABLE creator and
 // a substantive edit does NOT move it, while published_by still transfers so the
 // trigger row keeps recording who last took responsibility for its config.
 //
-// Bohan's ruling on the MUL-6951 thread: collaborative editing is an edge case, and
+// Bohan's ruling on the ZOPN-6951 thread: collaborative editing is an edge case, and
 // making an edit silently re-authorize the automation as the editor is worse than
 // keeping it on the creator. Note the consequence this locks in — because the DB
 // invariant (migrations 190/197) forces accountable == originator whenever the
@@ -563,7 +563,7 @@ func TestTriggerOwnerAttribution_StaysWithTriggerCreator(t *testing.T) {
 	}
 
 	// The edit moves published_by but NOT the run's human: an editor must not be
-	// able to re-point the automation at their own rights (MUL-6951).
+	// able to re-point the automation at their own rights (ZOPN-6951).
 	var published1 pgtype.UUID
 	if err := pool.QueryRow(ctx, `SELECT published_by_id FROM autopilot_trigger WHERE id = $1`,
 		util.MustParseUUID(trigger1)).Scan(&published1); err != nil {
@@ -602,7 +602,7 @@ func TestTriggerOwnerAttribution_StaysWithTriggerCreator(t *testing.T) {
 }
 
 // TestEnqueueTaskForIssueAutopilotOriginStampsRuleOwner is the acceptance test for
-// rule_owner (MUL-4302 §3.4): an autopilot-origin issue's run has NO authorizing
+// rule_owner (ZOPN-4302 §3.4): an autopilot-origin issue's run has NO authorizing
 // human (originator_user_id stays NULL) but IS accountable to the publisher of the
 // autopilot's active rule version, with rule_version_id recording the snapshot.
 // This is the accountable-diverges-from-originator case.
@@ -659,7 +659,7 @@ func TestEnqueueTaskForIssueAutopilotOriginStampsRuleOwner(t *testing.T) {
 	if source.String != string(attribution.SourceRuleOwner) {
 		t.Errorf("originator_source = %q, want rule_owner", source.String)
 	}
-	// rule_owner stays AUDIT-ONLY (MUL-6951, Elon review): the rule publisher never
+	// rule_owner stays AUDIT-ONLY (ZOPN-6951, Elon review): the rule publisher never
 	// armed anything, so promoting that guess to an authorization identity would
 	// hand a legacy trigger somebody's invoke rights. Originator stays NULL and the
 	// invoke gate fails closed.
@@ -681,7 +681,7 @@ func TestEnqueueTaskForIssueAutopilotOriginStampsRuleOwner(t *testing.T) {
 // autopilot-origin issue whose autopilot has no published rule version resolves to
 // unattributed, then the default (non-fail-closed) workspace policy degrades it to
 // owner_fallback — accountable = agent owner, originator still NULL — so no run is
-// left without an accountable human (MUL-4302 §3.5).
+// left without an accountable human (ZOPN-4302 §3.5).
 func TestEnqueueTaskForIssueAutopilotOriginWithoutVersionOwnerFallback(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()
@@ -734,7 +734,7 @@ func TestEnqueueTaskForIssueAutopilotOriginWithoutVersionOwnerFallback(t *testin
 // TestEnqueueTaskFailClosedRefusesUnattributed: with the workspace opted into
 // fail-closed, an unattributable run (autopilot-origin issue, no rule version) is
 // REFUSED at enqueue (ErrAttributionFailClosed) rather than degraded to
-// owner_fallback (MUL-4302 §3.5).
+// owner_fallback (ZOPN-4302 §3.5).
 func TestEnqueueTaskFailClosedRefusesUnattributed(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()
@@ -841,7 +841,7 @@ func TestDispatchRunOnlyScheduleStampsRuleOwnerRow(t *testing.T) {
 	if source.String != string(attribution.SourceRuleOwner) {
 		t.Errorf("originator_source = %q, want rule_owner", source.String)
 	}
-	// rule_owner stays AUDIT-ONLY — see the create_issue case above (MUL-6951).
+	// rule_owner stays AUDIT-ONLY — see the create_issue case above (ZOPN-6951).
 	if originator.Valid {
 		t.Errorf("rule_owner must not set originator, got %s", util.UUIDToString(originator))
 	}
@@ -856,7 +856,7 @@ func TestDispatchRunOnlyScheduleStampsRuleOwnerRow(t *testing.T) {
 // TestDispatchRunOnlyManualStampsDirectHuman verifies the blocking-finding fix on the
 // run_only path: a MANUAL trigger attributes direct_human to the triggering member —
 // originator == accountable == actor, no rule_version — even when the autopilot has a
-// published rule owned by someone else (MUL-4302 §4).
+// published rule owned by someone else (ZOPN-4302 §4).
 func TestDispatchRunOnlyManualStampsDirectHuman(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()
@@ -920,7 +920,7 @@ func TestDispatchRunOnlyManualStampsDirectHuman(t *testing.T) {
 // end (schedule-style, no member actor) and asserts the PERSISTED
 // agent_task_queue row names the trigger's CREATOR on both attribution columns even
 // after a substantive edit re-stamped published_by to someone else — the run must not
-// be re-authorized by an edit (MUL-6951). The resolver-level before/after and
+// be re-authorized by an edit (ZOPN-6951). The resolver-level before/after and
 // per-trigger isolation are covered by TestTriggerOwnerAttribution_StaysWithTriggerCreator.
 func TestDispatchRunOnlyScheduleStaysWithTriggerCreator(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
@@ -988,7 +988,7 @@ func TestDispatchRunOnlyScheduleStaysWithTriggerCreator(t *testing.T) {
 	if source.String != string(attribution.SourceTriggerOwner) {
 		t.Errorf("originator_source = %q, want trigger_owner", source.String)
 	}
-	// MUL-6951: B's edit re-stamped published_by, but the run still executes with
+	// ZOPN-6951: B's edit re-stamped published_by, but the run still executes with
 	// A's rights. An editor changing a cron expression must not be able to hand the
 	// automation their own access.
 	if !originator.Valid || originator.Bytes != util.MustParseUUID(creatorA).Bytes {
@@ -1073,7 +1073,7 @@ func TestEnqueueTaskForIssueAutopilotManualStampsDirectHuman(t *testing.T) {
 }
 
 // TestRecordAutopilotRuleVersionRepublishReattributes verifies the final Phase 1
-// item (MUL-4302 §3.4): republishing a rule (as a trigger edit / archive / system
+// item (ZOPN-4302 §3.4): republishing a rule (as a trigger edit / archive / system
 // pause does) appends a new version, the LATEST version is the active one, and
 // dispatch attribution follows it. So editing member A's autopilot as member B
 // re-attributes subsequent runs to B; a system pause records a 'system' publisher.
@@ -1138,7 +1138,7 @@ func TestRecordAutopilotRuleVersionRepublishReattributes(t *testing.T) {
 // TestApplyAttributionFallbackRefusesOnMissingOwner: an unattributed run in an
 // OPEN (non-fail-closed) workspace whose agent has no valid owner cannot resolve an
 // accountable human via owner_fallback, so the enqueue is refused rather than
-// creating a NULL-accountable task (MUL-4302 §3.5, Elon must-fix 1).
+// creating a NULL-accountable task (ZOPN-4302 §3.5, Elon must-fix 1).
 func TestApplyAttributionFallbackRefusesOnMissingOwner(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()
@@ -1253,7 +1253,7 @@ func TestRerunIssueAttributesToRerunningMember(t *testing.T) {
 // longer a NULL-source bypass and uses the UNIFORM evidence pair: the sender is a
 // direct_human originator+accountable, and evidence is (kind=chat,
 // ref=chat_session_id) so the attribution UI links to the conversation the same
-// way it does for autopilot_run / issue_assignment (MUL-4302 §2, Elon 2nd-round).
+// way it does for autopilot_run / issue_assignment (ZOPN-4302 §2, Elon 2nd-round).
 func TestEnqueueChatTaskStampsChatEvidence(t *testing.T) {
 	pool := newResolveOriginatorPool(t)
 	ctx := context.Background()

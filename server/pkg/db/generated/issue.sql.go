@@ -18,7 +18,7 @@ SELECT parent_issue_id,
 FROM issue
 WHERE workspace_id = $1
   AND parent_issue_id IS NOT NULL
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($3::uuid[] IS NULL OR NOT (COALESCE(project_id, '00000000-0000-0000-0000-000000000000'::uuid) = ANY($3::uuid[])))
 GROUP BY parent_issue_id
 `
@@ -139,7 +139,7 @@ WHERE i.workspace_id = $1
   AND ($6::uuid IS NULL OR i.creator_id = $6)
   AND ($7::uuid IS NULL OR (i.creator_type = 'member' AND i.creator_id = $7) OR i.requester_user_id = $7)
   AND ($8::uuid IS NULL OR i.project_id = $8)
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($9::uuid[] IS NULL OR NOT (COALESCE(i.project_id, '00000000-0000-0000-0000-000000000000'::uuid) = ANY($9::uuid[])))
   AND ($10::bool IS NULL OR (i.start_date IS NOT NULL OR i.due_date IS NOT NULL))
   AND ($11::jsonb IS NULL OR i.metadata @> $11::jsonb)
@@ -608,7 +608,7 @@ WHERE workspace_id = $1
   AND NOT (status = ANY($2::text[]))
   -- An entry waiting in Triage has not been taken on, so it never blocks
   -- someone filing the same work; a duplicate there is resolved by merging
-  -- it out of Triage (MUL-7189 §2.6).
+  -- it out of Triage (ZOPN-7189 §2.6).
   AND triage_state IS NULL
   AND project_id IS NOT DISTINCT FROM $3::uuid
   AND parent_issue_id IS NOT DISTINCT FROM $4::uuid
@@ -678,7 +678,7 @@ WHERE i.workspace_id = $1
   AND NOT (i.status = ANY($3::text[]))
   -- An entry waiting in Triage has not been taken on, so it never blocks
   -- someone filing the same work; a duplicate there is resolved by merging
-  -- it out of Triage (MUL-7189 §2.6).
+  -- it out of Triage (ZOPN-7189 §2.6).
   AND i.triage_state IS NULL
   AND i.origin_type = 'autopilot'
   AND i.origin_id = $2
@@ -1016,7 +1016,7 @@ type GetIssueRefInWorkspaceRow struct {
 	Status string      `json:"status"`
 }
 
-// The summary a duplicate's response carries for its original (MUL-7349).
+// The summary a duplicate's response carries for its original (ZOPN-7349).
 func (q *Queries) GetIssueRefInWorkspace(ctx context.Context, arg GetIssueRefInWorkspaceParams) (GetIssueRefInWorkspaceRow, error) {
 	row := q.db.QueryRow(ctx, getIssueRefInWorkspace, arg.ID, arg.WorkspaceID)
 	var i GetIssueRefInWorkspaceRow
@@ -1357,7 +1357,7 @@ WHERE i.workspace_id = $1
   AND ($8::uuid IS NULL OR i.creator_id = $8)
   AND ($9::uuid IS NULL OR (i.creator_type = 'member' AND i.creator_id = $9) OR i.requester_user_id = $9)
   AND ($10::uuid IS NULL OR i.project_id = $10)
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($11::uuid[] IS NULL OR NOT (COALESCE(i.project_id, '00000000-0000-0000-0000-000000000000'::uuid) = ANY($11::uuid[])))
   AND ($12::bool IS NULL OR (i.start_date IS NOT NULL OR i.due_date IS NOT NULL))
   AND ($13::jsonb IS NULL OR i.metadata @> $13::jsonb)
@@ -1514,7 +1514,7 @@ WHERE i.workspace_id = $1
   AND ($7::uuid IS NULL OR i.creator_id = $7)
   AND ($8::uuid IS NULL OR (i.creator_type = 'member' AND i.creator_id = $8) OR i.requester_user_id = $8)
   AND ($9::uuid IS NULL OR i.project_id = $9)
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($10::uuid[] IS NULL OR NOT (COALESCE(i.project_id, '00000000-0000-0000-0000-000000000000'::uuid) = ANY($10::uuid[])))
   AND ($11::jsonb IS NULL OR i.metadata @> $11::jsonb)
   -- properties_filter is a jsonb array of groups, each group an array of

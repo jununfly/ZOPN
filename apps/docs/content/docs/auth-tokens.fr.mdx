@@ -17,7 +17,7 @@ Les cookies du navigateur ne sont pas faits pour être copiés dans des scripts 
 
 ## Jetons d'accès personnels
 
-Un jeton d'accès personnel (PAT) commence par `mul_` et représente votre compte. Il peut accéder à tous les espaces de travail et à toutes les API auxquels vous avez accès : protégez-le comme un mot de passe.
+Un jeton d'accès personnel (PAT) commence par `zopn_` et représente votre compte. Il peut accéder à tous les espaces de travail et à toutes les API auxquels vous avez accès : protégez-le comme un mot de passe.
 
 Lorsque vous créez un jeton dans **Paramètres → Jetons d'API**, vous indiquez un nom et choisissez une expiration de 30 jours, 90 jours ou 1 an, ou « Sans expiration » ; 90 jours est présélectionné. Le jeton complet n'est affiché qu'une seule fois ; une fois la boîte de dialogue fermée, Zopn ne conserve que :
 
@@ -40,7 +40,7 @@ Lorsque vous exécutez `zopn login`, le CLI ouvre le navigateur sur une étape d
 ~/.zopn/profiles/<name>/config.json
 ```
 
-Le daemon se connecte à Zopn avec ce même PAT. Un PAT `mul_` doté d'une date d'expiration est renouvelé automatiquement lorsqu'il lui reste moins de 7 jours, ce qui le prolonge jusqu'à 90 jours à compter de ce moment. Un renouvellement en échec laisse le jeton inchangé ; une fois un jeton expiré ou révoqué, exécutez de nouveau `zopn login`.
+Le daemon se connecte à Zopn avec ce même PAT. Un PAT `zopn_` doté d'une date d'expiration est renouvelé automatiquement lorsqu'il lui reste moins de 7 jours, ce qui le prolonge jusqu'à 90 jours à compter de ce moment. Un renouvellement en échec laisse le jeton inchangé ; une fois un jeton expiré ou révoqué, exécutez de nouveau `zopn login`.
 
 Sur une machine sans navigateur, créez d'abord un PAT sur le web, puis laissez le CLI vous le demander de manière sécurisée :
 
@@ -53,7 +53,7 @@ zopn login --token
 Placez le PAT dans l'en-tête `Authorization` :
 
 ```bash
-export ZOPN_TOKEN='mul_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+export ZOPN_TOKEN='zopn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 
 curl https://api.zopn.ai/api/me \
   -H "Authorization: Bearer $ZOPN_TOKEN"
@@ -91,7 +91,7 @@ Le serveur reconnaît également un identifiant utilisé dans des scénarios int
 | --- | --- | --- |
 | `mdt_` | Protocole d'authentification du daemon limité à un espace de travail | Flux internes du serveur |
 
-Les installations Cloud, auto-hébergées et Desktop classiques n'ont jamais besoin de le créer manuellement. Le CLI et le daemon côté utilisateur utilisent toujours des PAT `mul_` ; ne construisez pas vous-même de jetons avec d'autres préfixes.
+Les installations Cloud, auto-hébergées et Desktop classiques n'ont jamais besoin de le créer manuellement. Le CLI et le daemon côté utilisateur utilisent toujours des PAT `zopn_` ; ne construisez pas vous-même de jetons avec d'autres préfixes.
 
 ## Étapes suivantes
 

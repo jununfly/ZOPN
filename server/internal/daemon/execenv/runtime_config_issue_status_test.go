@@ -199,7 +199,7 @@ func TestBriefStatusCatalogUnknownCategoriesDisclosed(t *testing.T) {
 // TestBriefClosedRulePicksByCategory pins the closed rule after the catalog
 // bridge, which covers only the key rules above it, and keeps category names
 // out of code spans in every status-rule form, since `closed` or `started` as
-// a code token invites a status write the server rejects (MUL-7379).
+// a code token invites a status write the server rejects (ZOPN-7379).
 func TestBriefClosedRulePicksByCategory(t *testing.T) {
 	t.Parallel()
 	catalog := []IssueStatusForEnv{{Key: "wont_fix", Name: "Won't fix", Category: "closed"}}
@@ -228,7 +228,7 @@ func TestBriefClosedRulePicksByCategory(t *testing.T) {
 // TestBriefDuplicateIsAlwaysCancelled pins duplicates outside the "closed
 // status that fits" choice: --duplicate-of accepts only `cancelled`, so a
 // brief that let a custom closed status such as `duplicate` fit would send
-// the agent into a rejected write or an unlinked cancel (MUL-10467).
+// the agent into a rejected write or an unlinked cancel (ZOPN-10467).
 func TestBriefDuplicateIsAlwaysCancelled(t *testing.T) {
 	t.Parallel()
 	catalog := []IssueStatusForEnv{{Key: "duplicate", Name: "Duplicate", Category: "closed"}}

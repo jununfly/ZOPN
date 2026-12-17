@@ -17,7 +17,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 ## 個人訪問令牌
 
-個人訪問令牌（PAT）以 `mul_` 開頭，代表你的帳號。它可以訪問你有權訪問的全部工作區和 API，需要像密碼一樣保管。
+個人訪問令牌（PAT）以 `zopn_` 開頭，代表你的帳號。它可以訪問你有權訪問的全部工作區和 API，需要像密碼一樣保管。
 
 在 **設定 → API Token** 中建立令牌時，需要填寫名稱，並選擇 30 天、90 天、1 年或永不過期，預設選中 90 天。完整令牌只顯示一次；關閉視窗後，Zopn 只保留：
 
@@ -40,7 +40,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 ~/.zopn/profiles/<name>/config.json
 ```
 
-守護程序使用同一個 PAT 連線 Zopn。帶過期時間的 `mul_` PAT 在剩餘有效期不足 7 天時自動續期，延長到當時起 90 天後。續期失敗不會改變令牌本身；令牌已經過期或被吊銷時，需要重新執行 `zopn login`。
+守護程序使用同一個 PAT 連線 Zopn。帶過期時間的 `zopn_` PAT 在剩餘有效期不足 7 天時自動續期，延長到當時起 90 天後。續期失敗不會改變令牌本身；令牌已經過期或被吊銷時，需要重新執行 `zopn login`。
 
 無瀏覽器環境可以先在 Web 中建立 PAT，再讓 CLI 安全地提示輸入：
 
@@ -53,7 +53,7 @@ zopn login --token
 把 PAT 放進 `Authorization` header：
 
 ```bash
-export ZOPN_TOKEN='mul_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+export ZOPN_TOKEN='zopn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 
 curl https://api.zopn.ai/api/me \
   -H "Authorization: Bearer $ZOPN_TOKEN"
@@ -91,7 +91,7 @@ curl https://api.zopn.ai/api/issues \
 | --- | --- | --- |
 | `mdt_` | 工作區範圍的守護程序認證協議 | 服務端內部流程 |
 
-普通 Cloud、自託管和 Desktop 安裝都不需要手動建立它。使用者側的 CLI 與守護程序始終使用 `mul_` PAT；不要自行構造其他字首的令牌。
+普通 Cloud、自託管和 Desktop 安裝都不需要手動建立它。使用者側的 CLI 與守護程序始終使用 `zopn_` PAT；不要自行構造其他字首的令牌。
 
 ## 接下來
 

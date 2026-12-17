@@ -23,7 +23,7 @@
  * the slug is purely a URL contract.
  *
  * An HTML file opens at the `loc` the viewer handed over (its address bar,
- * MUL-7737). On desktop the address the reader left is kept in the tab's
+ * ZOPN-7737). On desktop the address the reader left is kept in the tab's
  * view state, so a tab switch comes back to the same screen.
  */
 

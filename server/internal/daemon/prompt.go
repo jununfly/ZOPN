@@ -14,7 +14,7 @@ import (
 // actually lost. See the constants in execenv for the full reasoning; the
 // question is whether the conversation is still READABLE, not whether it is a
 // chat — an issue's comments, a Slack channel's history, and a web chat's /
-// Feishu's / WeCom's / DingTalk's chat_message transcript all are (MUL-5722).
+// Feishu's / WeCom's / DingTalk's chat_message transcript all are (ZOPN-5722).
 func sessionContinuityNoticeFor(task Task) string {
 	if task.ChatSessionID == "" {
 		return execenv.SessionContinuityNoticeIssue
@@ -38,7 +38,7 @@ func sessionContinuityNoticeFor(task Task) string {
 // Only one notice may reach a turn. Two paths can produce it — the daemon,
 // which appends it to the prompt whenever it already knows the resume is gone,
 // and the backend, which is the only one that can see a live resume RPC being
-// rejected mid-run. Before MUL-5722 both fired on the codex overflow retry, so
+// rejected mid-run. Before ZOPN-5722 both fired on the codex overflow retry, so
 // the same paragraph was paid for twice in one turn and maintained as two
 // hand-written strings. Deriving the backend's copy from the daemon's, and
 // suppressing it exactly when the prompt already said it, makes a duplicate
@@ -60,7 +60,7 @@ func backendResumeContinuityNotice(task Task) string {
 // messages[0], ahead of the entire conversation, so rendering these there threw
 // away the prompt cache for the whole history on every resume. Appending them
 // to the per-turn user message puts them after the cached prefix instead, where
-// changing them costs only this turn's own tokens (MUL-5377).
+// changing them costs only this turn's own tokens (ZOPN-5377).
 //
 // Returns "" when none of the blocks apply.
 func perTurnContextBlocks(task Task, opts promptOpts) string {
@@ -86,7 +86,7 @@ func perTurnContextBlocks(task Task, opts promptOpts) string {
 // because a session resumed from before this block existed never saw them.
 // The parent reads are part of workflow step 1 and depend on nothing but the
 // parent id given here, so both forms ask for them in the same turn as the
-// reads above rather than one after another (MUL-9919, MUL-10028).
+// reads above rather than one after another (ZOPN-9919, ZOPN-10028).
 func buildParentIssueBlock(task Task) string {
 	p := task.ParentIssue
 	if p == nil || p.ID == "" || task.IssueID == "" || task.ChatSessionID != "" {
@@ -115,14 +115,14 @@ func buildParentIssueBlock(task Task) string {
 // taskHasProjectWorkflow reports whether this run's prompt carries a
 // [Project workflow] block — the same condition buildProjectWorkflowBlock
 // renders on — so the runtime brief points at it instead of its built-in
-// status rules (MUL-8145).
+// status rules (ZOPN-8145).
 func taskHasProjectWorkflow(task Task) bool {
 	return task.ProjectWorkflow != nil && strings.TrimSpace(task.ProjectWorkflow.Brief) != ""
 }
 
 // buildProjectWorkflowBlock carries the issue's project workflow and current
-// step (MUL-7420). It varies by project and by step, so it lives here and not
-// in the cached brief (MUL-5377).
+// step (ZOPN-7420). It varies by project and by step, so it lives here and not
+// in the cached brief (ZOPN-5377).
 func buildProjectWorkflowBlock(task Task) string {
 	if !taskHasProjectWorkflow(task) {
 		return ""
@@ -173,14 +173,14 @@ func WithSharedLocalDirectory() PromptOption {
 // user edits the same lines in their own directory between two turns, git
 // cannot decide which version wins — so the turn starts on a conflicted tree
 // and the agent, which is the only party that knows what the change was FOR,
-// resolves it (MUL-6881).
+// resolves it (ZOPN-6881).
 func WithWorktreeReplayConflicts(files []string) PromptOption {
 	return func(o *promptOpts) { o.worktreeReplayConflicts = files }
 }
 
 // WithWorktreeBranch names the task branch a worktree-mode turn delivers on and
 // the commit it started from. The daemon refuses to record a delivery that is
-// not on that branch or no longer contains that commit (MUL-6881), and nothing
+// not on that branch or no longer contains that commit (ZOPN-6881), and nothing
 // inside the worktree tells the agent so — squashing or switching branches is
 // ordinary git hygiene it would otherwise reach for (#9404).
 func WithWorktreeBranch(branch, base string) PromptOption {
@@ -334,7 +334,7 @@ func buildWorktreeReplayConflictBlock(files []string) string {
 // through to comment-triggered tasks' per-turn reply template; that template
 // is provider-agnostic AND host-agnostic now (every OS → write a UTF-8 file,
 // post with `--content-file`) because the shell-layer corruption it guards
-// against is not specific to any one provider or host (MUL-2904, #4182).
+// against is not specific to any one provider or host (ZOPN-2904, #4182).
 func BuildPrompt(task Task, provider string, options ...PromptOption) string {
 	var opts promptOpts
 	for _, apply := range options {
@@ -343,7 +343,7 @@ func BuildPrompt(task Task, provider string, options ...PromptOption) string {
 	body := buildPromptBodyWithOptions(task, provider, opts)
 	// Run-scoped context is appended, never prepended: everything ahead of it
 	// is stable across runs of a resumed session, and appending keeps it after
-	// the cached prefix (MUL-5377).
+	// the cached prefix (ZOPN-5377).
 	if blocks := perTurnContextBlocks(task, opts); blocks != "" {
 		if !strings.HasSuffix(body, "\n\n") {
 			body += "\n"
@@ -393,7 +393,7 @@ func buildPromptBodyWithOptions(task Task, provider string, opts promptOpts) str
 	b.WriteString("You are running as a local coding agent for a Zopn workspace.\n\n")
 	fmt.Fprintf(&b, "Your assigned issue ID is: %s\n\n", task.IssueID)
 	// Assignment handoff is run-scoped data from legacy clients. Keep it in the
-	// per-turn prompt rather than the cached runtime brief (MUL-5377).
+	// per-turn prompt rather than the cached runtime brief (ZOPN-5377).
 	if task.HandoffNote != "" {
 		b.WriteString("You were handed this issue with a handoff note. Treat it as the assigner's scoping instruction for this run; follow it before doing anything broader, and do not reply to it as if it were a comment:\n\n")
 		for _, line := range strings.Split(strings.TrimSpace(task.HandoffNote), "\n") {
@@ -402,10 +402,10 @@ func buildPromptBodyWithOptions(task Task, provider string, opts promptOpts) str
 		b.WriteString("\n")
 	}
 	// The issue read and the comment scan are independent, so this line asks
-	// for them in one turn rather than ordering them (MUL-9919, MUL-10028).
+	// for them in one turn rather than ordering them (ZOPN-9919, ZOPN-10028).
 	// Workflow step 2 owns the catch-up rule, the thread expansion and the flag
-	// mechanics (MUL-6984, MUL-5372); this line only hands over the two
-	// commands that carry this issue's real id (MUL-10559).
+	// mechanics (ZOPN-6984, ZOPN-5372); this line only hands over the two
+	// commands that carry this issue's real id (ZOPN-10559).
 	fmt.Fprintf(&b, "Read the issue with `zopn issue get %s --output json` and scan comment threads with `zopn issue comment list %s --roots-only --summary --compact --output json` in the same turn (workflow step 2), then complete the task.\n", task.IssueID, task.IssueID)
 	return b.String()
 }
@@ -516,7 +516,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 	b.WriteString("You are running as a local coding agent for a Zopn workspace.\n\n")
 	fmt.Fprintf(&b, "Your assigned issue ID is: %s\n\n", task.IssueID)
 	// A real resume: the latest turn's session comes back. Shared by the
-	// edited-comment notes (MUL-8218) and the reading pointers below.
+	// edited-comment notes (ZOPN-8218) and the reading pointers below.
 	resumed := task.PriorSessionID != "" && !task.PriorSessionResumeUnavailable
 	// An empty TriggerCommentContent normally means the server could not
 	// fetch the trigger body. triggerCommentStripped marks the other way it
@@ -534,7 +534,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 			}
 			authorLabel = fmt.Sprintf("Another agent (%s)", name)
 		}
-		// MUL-8218: an edited trigger on a resumed session. The edit cancelled
+		// ZOPN-8218: an edited trigger on a resumed session. The edit cancelled
 		// the run that read the old text and retriggered from the new one, but
 		// that run's transcript is what this session resumes. Say which version
 		// is current; the work already done is not undone by the edit.
@@ -552,7 +552,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 		if editedSinceResume {
 			b.WriteString(buildEditedTriggerNote(task))
 		}
-		// MUL-4195: comments that arrived before this run started were folded
+		// ZOPN-4195: comments that arrived before this run started were folded
 		// into it rather than dropped. The trigger above is the newest; the
 		// agent must ALSO address these earlier ones so no deliberate user
 		// instruction is silently lost. Prefer the embedded detail so the agent
@@ -601,13 +601,13 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 			}
 			fmt.Fprintf(&b, "\nIf you need the surrounding discussion for any of them, fetch its thread with `zopn issue comment list %s --thread <thread-id> --tail 30 --compact --output json` using the thread id shown above.\n\n", task.IssueID)
 		} else if len(task.CoalescedCommentIDs) > 0 {
-			// MUL-5442: this fallback used to send the agent at `--recent 30`.
+			// ZOPN-5442: this fallback used to send the agent at `--recent 30`.
 			// That flag caps THREADS, not comments, and every returned thread
 			// carries all of its descendants — so on an issue with fewer than 30
 			// root threads it returned the entire comment history to locate a
 			// handful of ids. It also contradicted the brief's own catch-up step,
 			// which tells the agent to read in two bounded steps and never make
-			// one bulk pull (MUL-5372): the platform was recommending exactly the
+			// one bulk pull (ZOPN-5372): the platform was recommending exactly the
 			// shape it forbids elsewhere.
 			//
 			// The replacement is a per-id lookup, which is what makes it
@@ -643,7 +643,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 	if block := explicitSkillSelectionBlock(task, opts.chatSkillRefs, opts.skillDirectories); block != "" {
 		b.WriteString(block)
 	}
-	// Issue-reading pointer (MUL-7344). Same gate as the comment hint below —
+	// Issue-reading pointer (ZOPN-7344). Same gate as the comment hint below —
 	// `resumed` is computed once for both, so one turn can never claim the
 	// session is warm enough to skip the issue read while treating it as cold
 	// for comments. On anything but a real resume with a server-computed
@@ -662,12 +662,12 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 	// the daemon does resume the older one). A run with no prior session is the
 	// obvious one. The other is PriorSessionResumeUnavailable: the server
 	// withheld a more recent Codex session whose rollout was missing and handed
-	// back an OLDER fallback session instead (MUL-5305), so PriorSessionID is
+	// back an OLDER fallback session instead (ZOPN-5305), so PriorSessionID is
 	// non-empty while the memory this turn continues from is stale. Reading
 	// only PriorSessionID would call that a warm resume and could skip both the
 	// full trigger-thread read and the scan, on the strength of context the run
 	// does not have. It reconstructs instead, and the continuity notice
-	// perTurnContextBlocks renders says why (MUL-6984).
+	// perTurnContextBlocks renders says why (ZOPN-6984).
 	//
 	// Given a real resume, the delta decides:
 	//   - count > 0            → issue-wide count, the triggering thread's
@@ -706,7 +706,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 	}
 	// Reply routing. When this run coalesced comments spanning MORE THAN ONE
 	// root thread, answer each thread in its own thread instead of dumping one
-	// merged comment (MUL-4348). Same-thread follow-ups collapse to a single
+	// merged comment (ZOPN-4348). Same-thread follow-ups collapse to a single
 	// group upstream, so they keep the ordinary single-parent path below and can
 	// never be split into duplicate replies.
 	if targets := commentReplyThreads(task); len(targets) >= 2 {
@@ -723,7 +723,7 @@ func buildCommentPromptWithOptions(task Task, provider string, opts promptOpts) 
 // yields a single group, so same-thread follow-ups get exactly one consolidated
 // reply and can never be split into duplicates; comments from different root
 // threads yield one group each so the agent replies inside each thread instead
-// of merging them into one blob (MUL-4348).
+// of merging them into one blob (ZOPN-4348).
 //
 // The reply for each thread targets the NEWEST comment that triggered this run
 // in that thread (coalesced comments arrive oldest-first and the trigger is the
@@ -807,7 +807,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	default:
 		b.WriteString("Audience: direct room.\n\n")
 	}
-	// Channel awareness (MUL-3871). When the session is backed by an IM channel,
+	// Channel awareness (ZOPN-3871). When the session is backed by an IM channel,
 	// the agent must KNOW where the conversation lives — otherwise an ask like
 	// "what did you just talk about" sends it to read Zopn issues instead of
 	// the channel conversation. Every branch below names the platform and says
@@ -818,7 +818,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	// Do not add a prohibition such as "never look in Zopn issues or comments
 	// for this conversation" on top. Agents read "for this conversation" as the
 	// rule's scope and refused every issue or comment lookup asked from the IM
-	// chat, attributing the refusal to the channel (MUL-10272).
+	// chat, attributing the refusal to the channel (ZOPN-10272).
 	//
 	// The history half: `zopn chat history` is served by handler/chat_history.go,
 	// which reads the live channel for Slack and falls back to the stored
@@ -826,7 +826,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	// and DingTalk can all read the conversation back. Slack additionally has
 	// `zopn chat thread` (thread expansion); the transcript surfaces have no
 	// thread reader, so they get the transcript command without the thread
-	// drill-down (MUL-4899).
+	// drill-down (ZOPN-4899).
 	//
 	// WHERE the conversation lives is therefore per-branch, not shared. Saying
 	// "its history lives in the channel, NOT in Zopn" for every channel type
@@ -836,7 +836,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	//
 	// The no-narration rule is a THIRD axis and belongs to neither half: it is a
 	// property of delivering to an IM channel at all, so it is emitted for every
-	// channel type. #4776 introduced it that way; the MUL-4899 split moved it into
+	// channel type. #4776 introduced it that way; the ZOPN-4899 split moved it into
 	// the Slack branch along with the read commands it happened to mention, which
 	// silently dropped it for Feishu/Lark (GH #6006).
 	if task.ChatChannelType != "" {
@@ -913,7 +913,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	}
 	// Outbound attachments: how the agent puts an image/file INTO its reply.
 	// This is the DELIVERY layer of the channel policy, and it has three
-	// answers, not two (MUL-4899). `attachment upload` binds a file to the
+	// answers, not two (ZOPN-4899). `attachment upload` binds a file to the
 	// Zopn chat reply on every surface; what differs is whether anything
 	// goes back for it. Web/mobile renders it as a card in the browser. A
 	// channel-backed chat gets the upload guidance only where the server said
@@ -927,7 +927,7 @@ func buildChatPromptWithOptions(task Task, opts promptOpts) string {
 	// section carries the web/mobile answer, which is fixed, and for a
 	// channel-backed chat points here instead of answering — the verdict flips
 	// under a resumed session, and the brief is the prompt-cache prefix
-	// (MUL-5377). So a channel chat learns how to deliver a file only from the
+	// (ZOPN-5377). So a channel chat learns how to deliver a file only from the
 	// line below, which means one must be emitted on every turn.
 	switch {
 	case task.ChatChannelType == "":
@@ -1033,7 +1033,7 @@ func buildAutopilotPrompt(task Task) string {
 	// The issue-command boundary (execenv.AutopilotIssueCommandsGuard) is NOT
 	// restated here: the brief's autopilot workflow section is its single
 	// emission point, and a second hand-maintained per-turn copy is exactly
-	// how the two surfaces drifted into conflict before (MUL-5696).
+	// how the two surfaces drifted into conflict before (ZOPN-5696).
 	return b.String()
 }
 
@@ -1066,7 +1066,7 @@ const squadBriefingMarker = "## Squad Operating Protocol"
 // therefore means "this server never authoritatively answered the question",
 // and the legacy text inference — exactly today's behavior against both
 // groups — is the only correct read. Drop this branch once a minimum server
-// version is enforced (MUL-5811).
+// version is enforced (ZOPN-5811).
 func taskIsSquadLeader(task Task) bool {
 	if !task.LeaderRoleResolved {
 		return task.Agent != nil && strings.Contains(task.Agent.Instructions, squadBriefingMarker)
@@ -1075,7 +1075,7 @@ func taskIsSquadLeader(task Task) bool {
 }
 
 // buildEditedTriggerNote explains an edited trigger comment to a resumed
-// session (MUL-8218). The session's history may quote the comment's earlier
+// session (ZOPN-8218). The session's history may quote the comment's earlier
 // text; only the version quoted in this prompt is an instruction. The note
 // deliberately does not call the previous run void: files it changed,
 // commands it ran and comments it posted still happened.
@@ -1094,5 +1094,5 @@ func buildEditedTriggerNote(task Task) string {
 }
 
 // editedCommentGuidance is the shared instruction for any edited comment a
-// resumed session receives, trigger or folded-in (MUL-8218).
+// resumed session receives, trigger or folded-in (ZOPN-8218).
 const editedCommentGuidance = "The text quoted in this prompt is the current version and the only one to act on; treat any earlier wording, and plans that depended on it, as withdrawn. Work already done in this session (file changes, commands, posted comments) still happened and was not rolled back — re-evaluate what remains against the current text instead of repeating it or assuming it was undone."

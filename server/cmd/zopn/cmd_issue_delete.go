@@ -38,7 +38,7 @@ var issueDeleteCmd = &cobra.Command{
 		"Pass several ids to delete them in one batch. Every id is resolved with a read\n" +
 		"before the prompt, full UUIDs included, so an unknown, stale or invisible issue\n" +
 		"aborts the whole command instead of leaving a partial batch. Ids may be issue\n" +
-		"keys (e.g. MUL-123) or full UUIDs.\n\n" +
+		"keys (e.g. ZOPN-123) or full UUIDs.\n\n" +
 		"Without --yes the command asks for confirmation. A non-interactive run that\n" +
 		"cannot answer the prompt fails without deleting; pass --yes to skip it.\n\n" +
 		"--dry-run checks the selection, including permission to delete it, and lists\n" +

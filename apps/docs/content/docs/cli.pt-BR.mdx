@@ -102,28 +102,28 @@ zopn workspace member invite admin@example.com --role admin
 ```bash
 # Visualizar e buscar
 zopn issue list
-zopn issue get MUL-123
+zopn issue get ZOPN-123
 zopn issue search "login failure"
 
 # Criar e atualizar
 zopn issue create --title "Fix login failure"
-zopn issue status MUL-123 in_progress
-zopn issue assign MUL-123 --to "Backend Agent"
+zopn issue status ZOPN-123 in_progress
+zopn issue assign ZOPN-123 --to "Backend Agent"
 
 # Comentários e execuções
-zopn issue comment list MUL-123
-zopn issue comment add MUL-123 --content "Check the regression tests first"
+zopn issue comment list ZOPN-123
+zopn issue comment add ZOPN-123 --content "Check the regression tests first"
 zopn issue comment update <comment-id> --expected-revision 2 --content "Check the regression tests and release notes"
 zopn issue comment pin <comment-id>
 zopn issue comment unpin <comment-id>
-zopn issue runs MUL-123
+zopn issue runs ZOPN-123
 ```
 
 Leia descrições ou comentários longos a partir do stdin para evitar lidar com quebras de linha e aspas:
 
 ```bash
 zopn issue create --title "Upgrade notes" --description-stdin < notes.md
-zopn issue comment add MUL-123 --content-stdin < review.md
+zopn issue comment add ZOPN-123 --content-stdin < review.md
 zopn issue comment update <comment-id> --expected-revision 2 --content-file revised-review.md
 ```
 
@@ -132,24 +132,24 @@ Um comentário tem no máximo 65.536 caracteres, contados da mesma forma em qual
 Inspecione, interrompa ou tente novamente uma única execução:
 
 ```bash
-zopn issue run-messages <task-id> --issue MUL-123
-zopn issue cancel-task <task-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123
-zopn issue rerun-task <run-id> --issue MUL-123 --fresh
+zopn issue run-messages <task-id> --issue ZOPN-123
+zopn issue cancel-task <task-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123
+zopn issue rerun-task <run-id> --issue ZOPN-123 --fresh
 ```
 
 Adicione um comentário a uma execução ainda em andamento em vez de enfileirar uma nova execução de acompanhamento (apenas em execuções que aceitam mensagens adicionais; você pode direcionar um agente exatamente quando seu comentário poderia iniciá-lo):
 
 ```bash
-zopn issue comment add MUL-123 --content-file note.md --steer <task-id>
-zopn issue comment add MUL-123 --content-file note.md --steer-active
+zopn issue comment add ZOPN-123 --content-file note.md --steer <task-id>
+zopn issue comment add ZOPN-123 --content-file note.md --steer-active
 ```
 
 Um `@Nome` isolado no texto do comentário é texto simples. A CLI avisa em stderr sem resolver nomes, alterar o comentário ou fazer o comando falhar. Para mencionar um agente, membro ou squad, use o link canônico com o tipo e o ID do destino, como `[@Nome](mention://agent/<id>)`. Código, links, endereços de e-mail e nomes de pacotes ou caminhos ficam fora desse diagnóstico.
 
 Se `issue comment add` der timeout ou perder a conexão, o comentário já pode ter sido salvo. Dentro de uma execução de agente, repetir o mesmo comando é seguro: a CLI envia uma chave de idempotência derivada da execução, da tarefa, do comentário pai, do conteúdo e dos anexos, e o servidor devolve o comentário salvo em vez de publicar de novo. Fora disso, passe o mesmo `--idempotency-key <key>` em cada tentativa para ter a mesma proteção. Servidores mais antigos ignoram a chave.
 
-Se já existir uma tarefa aberta com o mesmo título (sem distinção entre maiúsculas e minúsculas e ignorando espaços extras) no mesmo projeto e tarefa pai, `issue create` recusa a criação e aponta para essa tarefa. Para criar outra mesmo assim, adicione `--allow-duplicate`. Para marcar uma tarefa como duplicata de outra, execute `zopn issue status MUL-124 cancelled --duplicate-of MUL-123`.
+Se já existir uma tarefa aberta com o mesmo título (sem distinção entre maiúsculas e minúsculas e ignorando espaços extras) no mesmo projeto e tarefa pai, `issue create` recusa a criação e aponta para essa tarefa. Para criar outra mesmo assim, adicione `--allow-duplicate`. Para marcar uma tarefa como duplicata de outra, execute `zopn issue status ZOPN-124 cancelled --duplicate-of ZOPN-123`.
 
 Para entrega sequencial de PRs, use `issue create --title "..." --pr-auto-complete off` ou `issue update <id> --pr-auto-complete off` para manter o status da tarefa quando PRs fizerem merge. Use `--pr-auto-complete on` para restaurar a regra do espaço de trabalho; a mudança vale no próximo evento de PR. `issue pull-requests <id>` exibe a substituição da tarefa, a configuração do espaço de trabalho, o status de destino e o estado da decisão, mesmo sem PRs vinculados. Servidores suportados salvam a substituição na criação atomicamente; servidores mais antigos recebem um PUT em seguida. Se isso falhar, a CLI informa o ID da tarefa criada e um comando `update` para tentar novamente — portanto não repita o `create`.
 
@@ -158,9 +158,9 @@ Para entrega sequencial de PRs, use `issue create --title "..." --pr-auto-comple
 Aplique a mesma alteração a várias tarefas, ou passe uma chave de tarefa ou UUID por linha com `--ids-stdin`:
 
 ```bash
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA --dry-run
-zopn issue batch update MUL-123 MUL-124 --priority high --add-label QA
-zopn issue batch update MUL-123 MUL-124 --property "Severity=High" --unset-property Reviewer
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA --dry-run
+zopn issue batch update ZOPN-123 ZOPN-124 --priority high --add-label QA
+zopn issue batch update ZOPN-123 ZOPN-124 --property "Severity=High" --unset-property Reviewer
 ```
 
 `--add-label` e `--remove-label` preservam as demais etiquetas; `--clear-labels` limpa todas antes de qualquer adição. `--property` define um valor e `--unset-property` limpa o campo; propriedades multivaloradas são substituídas por inteiro. Status, responsável, projeto, datas, tarefa pai e etapa também são suportados. Adicione `--no-start` para aplicar a alteração sem iniciar execuções de agentes.
@@ -172,8 +172,8 @@ Cada tarefa recebe seu próprio resultado: `updated`, `unchanged` ou `skipped` c
 Exclua uma tarefa ou passe várias chaves de tarefa ou UUIDs completos para excluí-las em um único lote:
 
 ```bash
-zopn issue delete MUL-123
-zopn issue delete MUL-123 MUL-124 --yes --output json
+zopn issue delete ZOPN-123
+zopn issue delete ZOPN-123 ZOPN-124 --yes --output json
 ```
 
 A exclusão é permanente: remove comentários e anexos, cancela execuções em andamento, falha execuções de automação vinculadas, limpa marcações de duplicata apontando para as tarefas excluídas e desvincula subtarefas sem excluí-las. Todos os IDs são resolvidos antes da confirmação; uma tarefa desconhecida ou inacessível cancela o comando antes de excluir qualquer coisa.
@@ -183,7 +183,7 @@ O comando pede confirmação. `--yes` pula a pergunta; sem ela, uma execução n
 `--dry-run` verifica o que seria excluído, incluindo permissões de exclusão, sem gravar nem pedir confirmação:
 
 ```bash
-zopn issue delete MUL-123 MUL-124 --dry-run --output json
+zopn issue delete ZOPN-123 ZOPN-124 --dry-run --output json
 ```
 
 ### Linha do tempo
@@ -191,9 +191,9 @@ zopn issue delete MUL-123 MUL-124 --dry-run --output json
 `issue get` mostra a tarefa como ela está agora. `issue timeline` lista, em ordem cronológica, as mudanças de status, prioridade, responsável, título e datas e os resultados de execuções intercalados com comentários, respondendo a perguntas como "quando ela foi para `in_review`" ou "há quanto tempo está parada nesse status":
 
 ```bash
-zopn issue timeline MUL-123 --action status_changed
-zopn issue timeline MUL-123 --activity-only --output json
-zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
+zopn issue timeline ZOPN-123 --action status_changed
+zopn issue timeline ZOPN-123 --activity-only --output json
+zopn issue timeline ZOPN-123 --since 2026-08-19T00:00:00Z
 ```
 
 `--activity-only` omite comentários e mantém todos os registros de atividade; `--action` retorna apenas as ações informadas, pode ser repetida e implica `--activity-only`. O servidor limita quão longe no histórico ele lê; quando o resultado é truncado, um aviso vai para stderr, e durações não devem ser inferidas a partir dele.
@@ -203,8 +203,8 @@ zopn issue timeline MUL-123 --since 2026-08-19T00:00:00Z
 Em uma tarefa com muitos comentários, ler um por um consome muitos tokens de um agente. Examine os tópicos primeiro e abra apenas o necessário:
 
 ```bash
-zopn issue comment list MUL-123 --roots-only --summary --output json --compact
-zopn issue comment list MUL-123 --thread <comment-id> --tail 5 --output json --compact
+zopn issue comment list ZOPN-123 --roots-only --summary --output json --compact
+zopn issue comment list ZOPN-123 --thread <comment-id> --tail 5 --output json --compact
 ```
 
 - `--roots-only` retorna apenas os comentários de nível superior, cada um com sua contagem de respostas e horário da última atividade.
@@ -230,14 +230,14 @@ Um despertar inicia uma execução comum para um agente quando um evento acontec
 
 ```bash
 zopn issue wakeup events
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --event comment.created --filter-actor-type member --filter-actor-id <user-id> \
   --instruction "When they reply, update the quote from their answer"
-zopn issue wakeup create MUL-123 --agent-id <agent-id> \
+zopn issue wakeup create ZOPN-123 --agent-id <agent-id> \
   --kind every --every 1h --expires-in 72h \
   --instruction "Check whether the supplier has replied"
-zopn issue wakeup list MUL-123
-zopn issue wakeup runs MUL-123 <wakeup-id>
+zopn issue wakeup list ZOPN-123
+zopn issue wakeup runs ZOPN-123 <wakeup-id>
 ```
 
 Criar um despertar pelo terminal como membro exige `--agent-id`; um agente que cria um despertar dentro da própria execução desperta a si mesmo por padrão.
@@ -248,7 +248,7 @@ Apenas um agente dentro de uma execução de chat pode usar `chat wakeup`; a con
 
 ```bash
 zopn chat wakeup create --title "Review ready" \
-  --until-issue MUL-123 --state in_review --expires-in 48h \
+  --until-issue ZOPN-123 --state in_review --expires-in 48h \
   --instruction "Summarize the result in this conversation"
 zopn chat wakeup create --title "Check back in two hours" \
   --after 2h --instruction "Remind the user to review the result"
@@ -441,7 +441,7 @@ zopn autopilot trigger-update <autopilot-id> <trigger-id> --clear-event-filters
 
 ## IDs e formatos de saída
 
-Tarefas usam chaves como `MUL-123` ou UUIDs completos; prefixos curtos de UUID não são aceitos.
+Tarefas usam chaves como `ZOPN-123` ou UUIDs completos; prefixos curtos de UUID não são aceitos.
 
 Comandos `list` de outros recursos geralmente imprimem IDs curtos copiáveis e suportam `--full-id` para o UUID completo. Quando um ID curto é ambíguo, a CLI pede mais caracteres ou o UUID completo. IDs curtos de execução também exigem `--issue` para identificar a tarefa proprietária.
 

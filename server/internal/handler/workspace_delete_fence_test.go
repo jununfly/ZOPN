@@ -443,7 +443,7 @@ RETURNING id
 	}
 
 	if _, err := testPool.Exec(ctx, `
-CREATE OR REPLACE FUNCTION mul5999_fail_agent_move() RETURNS trigger LANGUAGE plpgsql AS $fn$
+CREATE OR REPLACE FUNCTION zopn5999_fail_agent_move() RETURNS trigger LANGUAGE plpgsql AS $fn$
 BEGIN
     IF NEW.name = 'victim agent' AND NEW.runtime_id IS DISTINCT FROM OLD.runtime_id THEN
         RAISE EXCEPTION 'injected failure moving agent onto the merge target';
@@ -455,16 +455,16 @@ $fn$;
 		t.Fatalf("create injection function: %v", err)
 	}
 	if _, err := testPool.Exec(ctx, `
-CREATE TRIGGER mul5999_fail_agent_move
+CREATE TRIGGER zopn5999_fail_agent_move
 BEFORE UPDATE OF runtime_id ON agent
-FOR EACH ROW EXECUTE FUNCTION mul5999_fail_agent_move()
+FOR EACH ROW EXECUTE FUNCTION zopn5999_fail_agent_move()
 `); err != nil {
 		t.Fatalf("create injection trigger: %v", err)
 	}
 	t.Cleanup(func() {
 		bg := context.Background()
-		_, _ = testPool.Exec(bg, `DROP TRIGGER IF EXISTS mul5999_fail_agent_move ON agent`)
-		_, _ = testPool.Exec(bg, `DROP FUNCTION IF EXISTS mul5999_fail_agent_move()`)
+		_, _ = testPool.Exec(bg, `DROP TRIGGER IF EXISTS zopn5999_fail_agent_move ON agent`)
+		_, _ = testPool.Exec(bg, `DROP FUNCTION IF EXISTS zopn5999_fail_agent_move()`)
 	})
 
 	err := testHandler.mergeLegacyRuntime(ctx, parseUUID(target), parseUUID(f.victimRuntime),
@@ -509,7 +509,7 @@ FOR EACH ROW EXECUTE FUNCTION mul5999_fail_agent_move()
 
 	// With the injection removed the same merge completes, so the rollback above
 	// was not just a permanently broken fixture.
-	if _, err := testPool.Exec(ctx, `DROP TRIGGER mul5999_fail_agent_move ON agent`); err != nil {
+	if _, err := testPool.Exec(ctx, `DROP TRIGGER zopn5999_fail_agent_move ON agent`); err != nil {
 		t.Fatalf("drop injection trigger: %v", err)
 	}
 	if err := testHandler.mergeLegacyRuntime(ctx, parseUUID(target), parseUUID(f.victimRuntime),

@@ -19,7 +19,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Custom Runtime Profiles (MUL-3284)
+// Custom Runtime Profiles (ZOPN-3284)
 //
 // A runtime_profile defines a custom runtime on one machine in a workspace.
 // Its daemon pulls the enabled profiles bound to that machine, resolves
@@ -82,7 +82,7 @@ func runtimeProfileToResponse(p db.RuntimeProfile) RuntimeProfileResponse {
 // would silently leak a "private" profile's name/command to other members and
 // let other machines' daemons register it (lateral data leak). Re-expose a
 // visibility control only once those read paths enforce creator visibility.
-// Follow-up: MUL-3308.
+// Follow-up: ZOPN-3308.
 const runtimeProfileDefaultVisibility = "workspace"
 
 // marshalFixedArgs validates and JSON-encodes the fixed_args list. Each entry
@@ -458,7 +458,7 @@ const maxReportedBlockingAgents = 20
 //
 // The recovery paths come from those totals, never from the sample. Which rows
 // survive the LIMIT is arbitrary with respect to class — twenty ordinary agents
-// sorting first push the one Mika to position 21 — so advice derived from the
+// sorting first push the one Zaku to position 21 — so advice derived from the
 // visible rows would tell the user to archive blockers that cannot be archived,
 // which is the defect this whole change set removes.
 func profileDeleteBlockedByAgents(profileName string, agents []db.ListActiveAgentsByProfileRow) map[string]any {
@@ -474,7 +474,7 @@ func profileDeleteBlockedByAgents(profileName string, agents []db.ListActiveAgen
 
 	classes := map[blockingAgentClass]bool{
 		blockingAgentUser:        summary.UserCount > 0,
-		blockingAgentMika:        summary.MikaCount > 0,
+		blockingAgentZaku:        summary.ZakuCount > 0,
 		blockingAgentOtherSystem: summary.OtherSystemCount > 0,
 	}
 

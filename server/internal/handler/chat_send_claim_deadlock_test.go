@@ -56,7 +56,7 @@ func waitForWaiterPIDBlockedBy(t *testing.T, holderPID int, timeout time.Duratio
 // owner fence asks for FOR KEY SHARE on the agent's runtime row. The claim
 // delivery gate locks that runtime row first and then the agent row. When the
 // gate held the runtime FOR UPDATE, the two waited on each other and Postgres
-// killed one with 40P01 (MUL-9501). The gate now holds the runtime in a mode
+// killed one with 40P01 (ZOPN-9501). The gate now holds the runtime in a mode
 // that lets the fence's KEY SHARE through.
 //
 // The interleaving is forced: a third transaction holds the workspace row so
@@ -154,7 +154,7 @@ func TestDirectChatSendDoesNotDeadlockWithClaimDeliveryGate(t *testing.T) {
 
 // Many sessions of one agent sending at once while the daemon claims and
 // delivers that agent's earlier turns: every send must land its task and user
-// message, and every claim must deliver (MUL-9501). Each session starts with one
+// message, and every claim must deliver (ZOPN-9501). Each session starts with one
 // queued turn so the claimers run the delivery gate while the sends are in
 // flight, not after they have all committed.
 func TestDirectChatConcurrentSendsAcrossSessionsWhileDaemonClaims(t *testing.T) {

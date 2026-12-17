@@ -12,7 +12,7 @@ import (
 // A runtime or profile delete is refused while user agents are still bound.
 // Telling the user to "reassign or archive them" is only true for agents they
 // can actually reach: the archive endpoint rejects every system_key except
-// Mika's. Naming one remedy for every blocker therefore hands some users an
+// Zaku's. Naming one remedy for every blocker therefore hands some users an
 // instruction that cannot be carried out — the same class of defect this whole
 // change set exists to remove, so the refusals classify their blockers instead.
 //
@@ -20,17 +20,17 @@ import (
 // both delete guards list kind='user' only, and TeardownRuntime deletes the
 // carriers with their runtime (GH #9762).
 //
-// system_key, not kind, is the discriminator. Mika is deliberately kind='user'
+// system_key, not kind, is the discriminator. Zaku is deliberately kind='user'
 // (it must stay visible and assignable) while still being product-owned.
 type blockingAgentClass int
 
 const (
 	// blockingAgentUser is an ordinary workspace agent: rebind or archive it.
 	blockingAgentUser blockingAgentClass = iota
-	// blockingAgentMika is the workspace's built-in Mika. It can be archived or
+	// blockingAgentZaku is the workspace's built-in Zaku. It can be archived or
 	// rebound like any manageable agent, but a profile refusal only clears if
 	// the new runtime is outside that profile, so it gets its own clause.
-	blockingAgentMika
+	blockingAgentZaku
 	// blockingAgentOtherSystem is any future product-owned agent. Unarchivable
 	// like the rest, with no remedy this code can name specifically.
 	blockingAgentOtherSystem
@@ -43,7 +43,7 @@ const (
 // pins them to each other.
 const (
 	blockingAgentClassKeyUser        = "user"
-	blockingAgentClassKeyMika        = "mika"
+	blockingAgentClassKeyZaku        = "zaku"
 	blockingAgentClassKeyOtherSystem = "other_system"
 )
 
@@ -56,8 +56,8 @@ func blockingAgentClassFromKey(key string) blockingAgentClass {
 	switch key {
 	case blockingAgentClassKeyUser:
 		return blockingAgentUser
-	case blockingAgentClassKeyMika:
-		return blockingAgentMika
+	case blockingAgentClassKeyZaku:
+		return blockingAgentZaku
 	default:
 		return blockingAgentOtherSystem
 	}
@@ -68,8 +68,8 @@ func classifyBlockingAgent(systemKey pgtype.Text) blockingAgentClass {
 	if !systemKey.Valid || key == "" {
 		return blockingAgentUser
 	}
-	if key == service.MikaSystemKey {
-		return blockingAgentMika
+	if key == service.ZakuSystemKey {
+		return blockingAgentZaku
 	}
 	return blockingAgentOtherSystem
 }
@@ -79,7 +79,7 @@ func classifyBlockingAgent(systemKey pgtype.Text) blockingAgentClass {
 // does not apply to them.
 func blockingAgentLabel(name, runtimeName, runtimeStatus string, class blockingAgentClass) string {
 	switch class {
-	case blockingAgentMika, blockingAgentOtherSystem:
+	case blockingAgentZaku, blockingAgentOtherSystem:
 		return fmt.Sprintf("%q on %q (%s, built into Zopn)", name, runtimeName, runtimeStatus)
 	default:
 		return fmt.Sprintf("%q on %q (%s)", name, runtimeName, runtimeStatus)
@@ -87,7 +87,7 @@ func blockingAgentLabel(name, runtimeName, runtimeStatus string, class blockingA
 }
 
 // blockingAgentScope distinguishes the two refusals, because one remedy differs
-// between them: moving Mika off this runtime clears an instance refusal, but a
+// between them: moving Zaku off this runtime clears an instance refusal, but a
 // profile refusal only clears if the destination is not another runtime of the
 // same profile.
 type blockingAgentScope int
@@ -113,15 +113,15 @@ func blockingAgentRemedies(classes map[blockingAgentClass]bool, scope blockingAg
 	} else if classes[blockingAgentUser] {
 		out = append(out, "Reassign or archive them first.")
 	}
-	if classes[blockingAgentMika] {
-		// TestMikaRemedyMatchesWhatMikaCanDo exercises both remedies against
+	if classes[blockingAgentZaku] {
+		// TestZakuRemedyMatchesWhatZakuCanDo exercises both remedies against
 		// the real endpoints so the claim cannot drift from the product again.
 		target := "another runtime"
 		if scope == blockingAgentScopeProfile {
 			target = "a runtime that this profile does not provide"
 		}
 		out = append(out, fmt.Sprintf(
-			"Mika can be archived, or moved: open Mika's agent page and bind it to %s.",
+			"Zaku can be archived, or moved: open Zaku's agent page and bind it to %s.",
 			target,
 		))
 	}

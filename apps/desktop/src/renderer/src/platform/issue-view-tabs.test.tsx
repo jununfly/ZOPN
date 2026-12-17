@@ -104,7 +104,7 @@ describe("desktop issue views per tab", () => {
   });
 
   it("keeps the tab's open view when its page is reached without one", () => {
-    useTabStore.getState().navigateActiveSession("/acme/issues/MUL-1");
+    useTabStore.getState().navigateActiveSession("/acme/issues/ZOPN-1");
     useActiveIssueViewStore.getState().setActive(KEY, "a");
     useTabStore.getState().navigateActiveSession("/acme/issues");
 

@@ -25,7 +25,7 @@ LEFT JOIN LATERAL (
 ) run_comment ON true
 WHERE u.workspace_id = $1
   AND u.user_id = $2
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($3::uuid[] IS NULL OR NOT EXISTS (
     SELECT 1 FROM issue hidden_issue
     WHERE hidden_issue.id = u.issue_id

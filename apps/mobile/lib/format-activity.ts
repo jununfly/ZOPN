@@ -28,7 +28,7 @@ const PRIORITY_LABEL: Record<IssuePriority, string> = {
  * the catalog never heard of) a built-in still gets its own copy and anything
  * else falls back to the raw key rather than rendering blank. Mirrors web's
  * `statusLabel` in packages/views/issues/components/issue-detail.tsx.
- * (MUL-6243)
+ * (ZOPN-6243)
  */
 function statusName(
   s: string | undefined,
@@ -109,7 +109,7 @@ export function formatActivity(
       });
     case "description_updated":
       return t("issues:activity.description_updated");
-    // Duplicate marks (MUL-7349); copy mirrors packages/views/locales/en.
+    // Duplicate marks (ZOPN-7349); copy mirrors packages/views/locales/en.
     case "duplicate_marked":
       return t("issues:activity.duplicate_marked", {
         identifier: details.original_identifier ?? "?",

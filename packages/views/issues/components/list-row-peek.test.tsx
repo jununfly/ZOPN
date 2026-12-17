@@ -71,7 +71,7 @@ const peek: IssuePeekActions = {
 
 const issue = {
   id: "issue-1",
-  identifier: "MUL-1",
+  identifier: "ZOPN-1",
   title: "Peekable row",
   status: "todo",
   priority: "none",
@@ -105,7 +105,7 @@ describe("ListRow side peek", () => {
     expect(navigation.push).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("link"));
-    expect(navigation.push).toHaveBeenCalledWith("/acme/issues/MUL-1");
+    expect(navigation.push).toHaveBeenCalledWith("/acme/issues/ZOPN-1");
   });
 
   it("opens on a plain click when side preview is preferred", () => {

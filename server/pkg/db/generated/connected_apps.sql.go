@@ -2335,7 +2335,7 @@ type UpsertWorkspaceComposioConnectionParams struct {
 }
 
 // =====================
-// Connected Apps v2 (MUL-8516)
+// Connected Apps v2 (ZOPN-8516)
 // =====================
 // Idempotent on (workspace_id, connected_account_id): a repeated callback for
 // the same account reactivates the row instead of inserting another.

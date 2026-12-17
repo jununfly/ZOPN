@@ -14,7 +14,7 @@ package wecom
 // retry clone read off its own id answers "web UI" for a turn a room is waiting
 // on; a task row that is gone read as "false" turns a lost reply into the most
 // ordinary event in the deployment; a legacy row with no batch owner assumed
-// channel-ingested reports every pre-MUL-4351 web turn as a channel turn whose
+// channel-ingested reports every pre-ZOPN-4351 web turn as a channel turn whose
 // route went missing.
 //
 // Skips when no migrated database is reachable, same as the other _db_ tests in
@@ -192,7 +192,7 @@ func TestGetTaskChannelOrigin_RealSQL(t *testing.T) {
 		{
 			name: "a retry clone reaches its parent's batch", taskID: lab.retryClone, ingested: true,
 			why: "the clone owns no messages of its own; read off its own id it answers 'web UI' " +
-				"for a turn a room is waiting on, which is the retry half of MUL-4988",
+				"for a turn a room is waiting on, which is the retry half of ZOPN-4988",
 		},
 		{
 			name: "a question typed in the web UI", taskID: lab.webUI, ingested: false,

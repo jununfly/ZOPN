@@ -58,7 +58,7 @@ type IssueTriggerInput struct {
 	AssigneeChanged bool
 	StatusChanged   bool
 	// EnteredHandoffStep marks a write that moved the issue into a project
-	// workflow column with a handler (MUL-7420). The step is new work even
+	// workflow column with a handler (ZOPN-7420). The step is new work even
 	// when its handler is the agent whose run made the move, so the
 	// self-assignment suppression does not apply.
 	EnteredHandoffStep bool
@@ -91,7 +91,7 @@ func allowAllAgents(db.Agent) bool { return true }
 // start an agent run, and for whom". It is the one source of truth shared by
 // the issue update / batch-update write paths and the preview endpoint,
 // replacing the per-site copies that drifted (squad omitted, self-loop
-// omitted, four entry points inconsistent — see MUL-3375).
+// omitted, four entry points inconsistent — see ZOPN-3375).
 //
 // It is intentionally a distinct predicate from the comment trigger
 // (assignee fallback comment routing): issue writes park on backlog while comments fire
@@ -109,7 +109,7 @@ func allowAllAgents(db.Agent) bool { return true }
 //     index would coalesce away.
 //   - assign source (create / assignee change) skips the check: a create
 //     targets a fresh issue with no prior task, and a reassignment no longer
-//     cancels existing tasks (#4963 / MUL-4113) — in the rare case the new
+//     cancels existing tasks (#4963 / ZOPN-4113) — in the rare case the new
 //     assignee already holds a pending task the insert simply no-ops on the
 //     same unique index, so the assignee still ends up with one pending run.
 func (s *IssueService) WillEnqueueRun(ctx context.Context, in IssueTriggerInput, probe IssueTriggerProbe) (IssueRunTrigger, bool) {
@@ -145,7 +145,7 @@ func (s *IssueService) WillEnqueueRun(ctx context.Context, in IssueTriggerInput,
 	}
 
 	// Triage is stricter than the backlog parking lot: backlog defers a run,
-	// Triage refuses one outright (MUL-7189 §2.3). Deciding it here is what
+	// Triage refuses one outright (ZOPN-7189 §2.3). Deciding it here is what
 	// keeps the trigger PREVIEW honest — the queue door would refuse the insert
 	// either way, but silently, and the preview would have promised a run.
 	//

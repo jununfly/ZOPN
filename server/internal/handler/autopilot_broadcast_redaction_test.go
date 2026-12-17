@@ -17,7 +17,7 @@ import (
 // member exactly what the read path had just refused them, through a push no
 // write gate ever sees.
 //
-// The leak predates MUL-7108 but is the same authorization bypass, so it is
+// The leak predates ZOPN-7108 but is the same authorization bypass, so it is
 // closed with it. The fix follows the rule broadcastAgentResponse already
 // established for agents: the HTTP caller keeps the live value, the broadcast
 // copy carries none.

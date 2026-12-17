@@ -15,7 +15,7 @@ import { PillButton } from "../common/pill-button";
 import { useT } from "../i18n";
 
 /**
- * The workflow a new project starts on (MUL-7420); null is Default. The choice
+ * The workflow a new project starts on (ZOPN-7420); null is Default. The choice
  * stays visible even before the workspace has more than Default.
  */
 export function WorkflowPill({

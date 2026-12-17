@@ -68,7 +68,7 @@ import { InboxDemo } from "@/components/demos/inbox-demo";
 ```sh
 zopn inbox count
 zopn inbox list --unread --since 1d --output json
-zopn inbox list --issue MUL-123
+zopn inbox list --issue ZOPN-123
 zopn inbox list --archived     # 或 --snoozed
 ```
 
@@ -78,7 +78,7 @@ zopn inbox list --archived     # 或 --snoozed
 
 ```sh
 zopn inbox read <id>...                      # unread <id>... 復原
-zopn inbox read --issue MUL-123              # 一個任務上的全部通知
+zopn inbox read --issue ZOPN-123              # 一個任務上的全部通知
 zopn inbox archive <id>...                   # unarchive <id>... 還原
 zopn inbox snooze <id>... --until tomorrow   # RFC 3339、30m、3h、1d、1w；unsnooze <id>... 結束
 ```

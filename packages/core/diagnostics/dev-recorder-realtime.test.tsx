@@ -122,7 +122,7 @@ describe("dev recorder: realtime events", () => {
 
   it("credits an issue edit with the issue detail it wrote", () => {
     const { qc } = setup();
-    const before = { id: "issue-1", identifier: "MUL-1", title: "Old", revision: 1, status: "todo" };
+    const before = { id: "issue-1", identifier: "ZOPN-1", title: "Old", revision: 1, status: "todo" };
     qc.setQueryData(issueKeys.detail("ws-1", "issue-1"), before);
     emit({
       type: "issue:updated",
@@ -136,14 +136,14 @@ describe("dev recorder: realtime events", () => {
     setup();
     emit({
       type: "issue:updated",
-      payload: { issue: { id: "issue-1", identifier: "MUL-1", title: "Fix" } },
+      payload: { issue: { id: "issue-1", identifier: "ZOPN-1", title: "Fix" } },
       actor_type: "member",
       actor_id: "u2",
     });
     emit({ type: "agent:created", payload: { agent: { id: "a1", custom_env: { OPENAI_API_KEY: "fake-key-for-test" } } } });
 
     const [issue, agent] = getDevRecording().events;
-    expect(issue).toMatchObject({ issueId: "issue-1", issueKey: "MUL-1", actor: "member u2" });
+    expect(issue).toMatchObject({ issueId: "issue-1", issueKey: "ZOPN-1", actor: "member u2" });
     expect(agent!.payload).not.toContain("fake-key-for-test");
     expect(JSON.parse(agent!.payload!)).toEqual({ agent: { id: "a1", custom_env: "[redacted]" } });
   });

@@ -1,6 +1,6 @@
 /**
  * Where a core-path sample runs: a fresh Chromium context against the web
- * build (`web`), or the real Electron renderer over CDP (`desktop`, MUL-9612).
+ * build (`web`), or the real Electron renderer over CDP (`desktop`, ZOPN-9612).
  *
  * Both give the spec the same thing: a page with the frame metrics installed,
  * a CDP session, collected page errors, and an `open(path)` that boots the app

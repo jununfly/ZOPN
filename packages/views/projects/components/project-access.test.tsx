@@ -280,7 +280,7 @@ it("keeps new-project access in the draft until the project is created", async (
   expect(api.addProjectMembers).not.toHaveBeenCalled();
 });
 
-// MUL-9482: a workspace whose plan lacks private projects keeps every existing
+// ZOPN-9482: a workspace whose plan lacks private projects keeps every existing
 // private project working; only adding to one is withheld.
 it("keeps an existing private project read-only to additions when the plan lacks the feature", async () => {
   privateProjects = "locked";

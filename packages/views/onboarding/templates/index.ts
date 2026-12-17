@@ -5,10 +5,10 @@ export {
   INSTALL_RUNTIME_ISSUE_BODY,
 } from "./install-runtime-issue";
 export {
-  getMikaOnboarding,
-  type MikaContentLang,
-  type MikaOnboardingDefinition,
-} from "./mika";
+  getZakuOnboarding,
+  type ZakuContentLang,
+  type ZakuOnboardingDefinition,
+} from "./zaku";
 type ContentLang = "en" | "zh" | "ko" | "ja";
 
 const CONTENT_LANG_BY_LOCALE: Record<SupportedLocale, ContentLang> = {
@@ -19,7 +19,7 @@ const CONTENT_LANG_BY_LOCALE: Record<SupportedLocale, ContentLang> = {
   "zh-Hant": "zh",
   ko: "ko",
   ja: "ja",
-  // Mika's onboarding content has no French, Spanish, Russian or Portuguese variant yet.
+  // Zaku's onboarding content has no French, Spanish, Russian or Portuguese variant yet.
   // Those users read the English copy rather than an untranslated placeholder.
   fr: "en",
   es: "en",

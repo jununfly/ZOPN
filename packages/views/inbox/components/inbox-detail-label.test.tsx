@@ -149,7 +149,7 @@ describe("InboxDetailLabel localized values", () => {
 });
 
 describe("InboxDetailLabel in a truncated row", () => {
-  // MUL-9407: an inline-flex wrapper is one atomic box. In a one-line row with
+  // ZOPN-9407: an inline-flex wrapper is one atomic box. In a one-line row with
   // text-overflow: ellipsis the browser hides the whole box once it does not
   // fit, so the row read "Fy …". The label must stay plain inline text that
   // truncates character by character.

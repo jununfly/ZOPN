@@ -6,7 +6,7 @@ import { Text } from "@tiptap/extension-text";
 import { AllSelection, TextSelection } from "@tiptap/pm/state";
 import { createEditorExtensions } from ".";
 
-// Regression guard for MUL-7725. Before @tiptap/core 3.29, deleting an
+// Regression guard for ZOPN-7725. Before @tiptap/core 3.29, deleting an
 // `AllSelection` kept the selection "all" over the emptied document, which
 // the browser painted as a lone selected space with no caret. The fix is
 // upstream; these tests pin it through our production keymaps.

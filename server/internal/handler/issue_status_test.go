@@ -22,7 +22,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Issue status catalog tests (MUL-6243).
+// Issue status catalog tests (ZOPN-6243).
 
 // seedTestCatalog makes the shared test workspace's catalog present. The
 // fixture creates its workspace with raw SQL, so it has no catalog rows —
@@ -449,7 +449,7 @@ func TestCreateIssueStatusValidation(t *testing.T) {
 }
 
 // TestCreateIssueStatusIsNotGatedOnRollout pins the removal of the rollout gate
-// (MUL-6643). Creation used to 403 unless a feature flag was flipped on, because
+// (ZOPN-6643). Creation used to 403 unless a feature flag was flipped on, because
 // the first custom status minted a value older pods could not interpret. Every
 // pod resolves categories now, so an unset flag must not be able to take the
 // feature away again — creation answers to workspace role alone.
@@ -1070,7 +1070,7 @@ func mustCreateIssue(t *testing.T, title, status string) pgtype.UUID {
 }
 
 // TestBatchCustomTerminalStatusEntersStageBarrier is the regression guard for
-// the batch stage barrier with a custom closed status (MUL-6243): moving the
+// the batch stage barrier with a custom closed status (ZOPN-6243): moving the
 // last child onto a CUSTOM done status must close the parent's barrier like
 // the built-in done status.
 func TestBatchCustomTerminalStatusEntersStageBarrier(t *testing.T) {
@@ -1396,13 +1396,13 @@ func TestBackgroundEventCarriesCustomStatusCategory(t *testing.T) {
 
 	// Plain IssueToMap leaves a custom status uncategorized — that is why the
 	// publishers use the WithCategory form.
-	plain := service.IssueToMap(issue, "MUL")
+	plain := service.IssueToMap(issue, "ZOPN")
 	if plain["status_category"] != "" {
 		t.Errorf("IssueToMap custom status_category = %v, want empty (no catalog access)",
 			plain["status_category"])
 	}
 
-	authoritative := service.IssueToMapResolved(ctx, testHandler.Queries, issue, "MUL")
+	authoritative := service.IssueToMapResolved(ctx, testHandler.Queries, issue, "ZOPN")
 	if authoritative["status_category"] != issuestatus.InProgress {
 		t.Errorf("IssueToMapResolved status_category = %v, want in_progress (wire)",
 			authoritative["status_category"])
@@ -1413,7 +1413,7 @@ func TestBackgroundEventCarriesCustomStatusCategory(t *testing.T) {
 }
 
 // TestCatalogWritesAnnounceThemselves pins the realtime contract for the status
-// catalog (MUL-6458): every write that changes it publishes exactly one
+// catalog (ZOPN-6458): every write that changes it publishes exactly one
 // workspace-scoped event, and a write that changes nothing publishes none.
 //
 // One event type covers all four writes because every client answers them the
@@ -1519,7 +1519,7 @@ func TestCatalogWritesAnnounceThemselves(t *testing.T) {
 	expectNoChange(t)
 }
 
-// TestCreateIssueStatusAcceptsANonLatinName is the regression for MUL-6749 /
+// TestCreateIssueStatusAcceptsANonLatinName is the regression for ZOPN-6749 /
 // GitHub #7627. A display name written entirely in a non-Latin script has no
 // characters in the key alphabet, so key derivation used to fail the create
 // outright — and the settings form has no field for an explicit key, which left
@@ -1624,7 +1624,7 @@ func TestDerivedKeyAvoidsAnArchivedKey(t *testing.T) {
 // TestUnknownStatusErrorNamesCustomStatuses covers the other half of what makes
 // a derived key usable: on its own `in_review_2` says nothing, so the error a
 // caller gets after writing a bad status has to carry the display name or there
-// is no way to find the status they were told to use. (MUL-6749)
+// is no way to find the status they were told to use. (ZOPN-6749)
 func TestUnknownStatusErrorNamesCustomStatuses(t *testing.T) {
 	seedTestCatalog(t)
 	entry, err := testHandler.Queries.CreateIssueStatusEntry(context.Background(), db.CreateIssueStatusEntryParams{
@@ -1663,7 +1663,7 @@ func TestUnknownStatusErrorNamesCustomStatuses(t *testing.T) {
 
 // TestIssueResponseCarriesCustomStatusName pins the field an agent reads an
 // issue through. `status` alone is a bare handle, and a derived key carries no
-// meaning, so the display name travels beside it. (MUL-6749)
+// meaning, so the display name travels beside it. (ZOPN-6749)
 func TestIssueResponseCarriesCustomStatusName(t *testing.T) {
 	seedTestCatalog(t)
 	entry, err := testHandler.Queries.CreateIssueStatusEntry(context.Background(), db.CreateIssueStatusEntryParams{
@@ -1713,7 +1713,7 @@ func TestIssueResponseCarriesCustomStatusName(t *testing.T) {
 }
 
 // TestExplicitKeyCreateAlsoTakesTheCatalogLock closes the half-open race found
-// in review of MUL-6749. Derivation reads the catalog and then inserts; if a
+// in review of ZOPN-6749. Derivation reads the catalog and then inserts; if a
 // create that supplies its OWN key were allowed to skip the lock, it could land
 // on the key the derive just chose in exactly that gap. The derive would then
 // fail on the unique index and return 409 to a settings form that has no key
@@ -1913,7 +1913,7 @@ func TestConcurrentDerivedCreatesNeverConflict(t *testing.T) {
 // an issue on a CUSTOM status must describe itself identically whether it
 // arrives over HTTP or on a background event. A field present in one and blank
 // in the other reads back undefined depending on which entry point produced the
-// issue. (MUL-6749)
+// issue. (ZOPN-6749)
 func TestCustomStatusPayloadsAgreeAcrossRenderings(t *testing.T) {
 	ctx := context.Background()
 	seedTestCatalog(t)
@@ -1946,7 +1946,7 @@ func TestCustomStatusPayloadsAgreeAcrossRenderings(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reload issue: %v", err)
 	}
-	fromEvent := service.IssueToMapResolved(ctx, testHandler.Queries, issue, "MUL")
+	fromEvent := service.IssueToMapResolved(ctx, testHandler.Queries, issue, "ZOPN")
 
 	for field, want := range map[string]string{
 		"status":          "in_review_7",

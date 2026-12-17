@@ -1,4 +1,4 @@
--- MUL-9215: when a member snoozes an issue in the Inbox, every active row they
+-- ZOPN-9215: when a member snoozes an issue in the Inbox, every active row they
 -- have on it carries the time it comes back. NULL means not snoozed, so
 -- existing rows need no backfill and older servers keep writing valid rows.
 -- The column is nullable with no default, which keeps the ALTER a catalog-only

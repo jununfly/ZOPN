@@ -11,8 +11,8 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// mul8188Agent returns the seeded workspace agent and its runtime.
-func mul8188Agent(t *testing.T) (agentID, runtimeID string) {
+// zopn8188Agent returns the seeded workspace agent and its runtime.
+func zopn8188Agent(t *testing.T) (agentID, runtimeID string) {
 	t.Helper()
 	dbfx.QueryRow(t, `
 		SELECT a.id, a.runtime_id FROM agent a WHERE a.workspace_id = $1 LIMIT 1
@@ -51,7 +51,7 @@ func retiredSessionOf(t *testing.T, taskID string) string {
 	return retired
 }
 
-// TestCancelAck_RetiresSilentResumedSession is the server half of MUL-8188's
+// TestCancelAck_RetiresSilentResumedSession is the server half of ZOPN-8188's
 // "keeps resuming the broken session" loop: an earlier provider 5xx (resume
 // safe) and then a hand-cancelled run, both naming the same session. Every row
 // was a valid resume source, so each trigger resumed it again.
@@ -59,8 +59,8 @@ func TestCancelAck_RetiresSilentResumedSession(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	agentID, runtimeID := mul8188Agent(t)
-	issueID := dbfx.Issue(t, "mul-8188 retire on cancel-ack")
+	agentID, runtimeID := zopn8188Agent(t)
+	issueID := dbfx.Issue(t, "zopn-8188 retire on cancel-ack")
 
 	dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":     runtimeID,
@@ -107,8 +107,8 @@ func TestCancelAck_RetiredSessionIgnoredOnNonCancelledRow(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	agentID, runtimeID := mul8188Agent(t)
-	issueID := dbfx.Issue(t, "mul-8188 cas on completed row")
+	agentID, runtimeID := zopn8188Agent(t)
+	issueID := dbfx.Issue(t, "zopn-8188 cas on completed row")
 	completed := dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":   runtimeID,
 		"issue_id":     issueID,
@@ -135,7 +135,7 @@ func TestCancelAck_RetiredSessionClearsChatPointer(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	agentID, runtimeID := mul8188Agent(t)
+	agentID, runtimeID := zopn8188Agent(t)
 	chatSessionID := dbfx.ChatSession(t, agentID, testutil.Cols{
 		"session_id": "ses_broken",
 		"runtime_id": runtimeID,
@@ -165,8 +165,8 @@ func TestGetLastTaskSession_ExcludesInvalidConversationHistory(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	agentID, runtimeID := mul8188Agent(t)
-	issueID := dbfx.Issue(t, "mul-8188 invalid history text guard")
+	agentID, runtimeID := zopn8188Agent(t)
+	issueID := dbfx.Issue(t, "zopn-8188 invalid history text guard")
 	dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":     runtimeID,
 		"issue_id":       issueID,
@@ -195,7 +195,7 @@ func TestClaimRerun_DoesNotReviveRetiredSession(t *testing.T) {
 	}
 	ctx := context.Background()
 	agentID, runtimeID, daemonID := createRuntimeGuardAgent(t, ctx)
-	issueID := dbfx.Issue(t, "mul-8188 rerun retired session")
+	issueID := dbfx.Issue(t, "zopn-8188 rerun retired session")
 	sourceID := dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":     runtimeID,
 		"issue_id":       issueID,
@@ -203,7 +203,7 @@ func TestClaimRerun_DoesNotReviveRetiredSession(t *testing.T) {
 		"session_id":     "ses_broken",
 		"failure_reason": "agent_error.provider_server_error",
 		"error":          "dispatch failure",
-		"work_dir":       "/tmp/mul8188-existing-workdir",
+		"work_dir":       "/tmp/zopn8188-existing-workdir",
 		"started_at":     testutil.Raw("now() - interval '10 minutes'"),
 		"completed_at":   testutil.Raw("now() - interval '9 minutes'"),
 	})
@@ -235,7 +235,7 @@ func TestClaimRerun_DoesNotReviveRetiredSession(t *testing.T) {
 	if response.Task.PriorSessionID != "" {
 		t.Fatalf("manual retry revived retired session: PriorSessionID=%q", response.Task.PriorSessionID)
 	}
-	if response.Task.PriorWorkDir != "/tmp/mul8188-existing-workdir" {
+	if response.Task.PriorWorkDir != "/tmp/zopn8188-existing-workdir" {
 		t.Fatalf("PriorWorkDir = %q, want the source workdir reused", response.Task.PriorWorkDir)
 	}
 	if !response.Task.PriorSessionResumeUnavailable {
@@ -251,7 +251,7 @@ func TestClaimRerun_ResumesHealthySourceSession(t *testing.T) {
 	}
 	ctx := context.Background()
 	agentID, runtimeID, daemonID := createRuntimeGuardAgent(t, ctx)
-	issueID := dbfx.Issue(t, "mul-8188 rerun healthy session")
+	issueID := dbfx.Issue(t, "zopn-8188 rerun healthy session")
 	sourceID := dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id":     runtimeID,
 		"issue_id":       issueID,

@@ -46,7 +46,7 @@ function renderDialog(onConfirm = vi.fn(), onCancel = vi.fn()) {
   renderWithI18n(
     <QueryClientProvider client={qc}>
       <WorkflowHandoffConfirmDialog
-        issue={{ id: "issue-1", identifier: "MUL-8121" }}
+        issue={{ id: "issue-1", identifier: "ZOPN-8121" }}
         toStatus="code_review"
         onCancel={onCancel}
         onConfirm={onConfirm}
@@ -61,12 +61,12 @@ afterEach(() => {
   previewWorkflowHandoff.mockReset();
 });
 
-describe("WorkflowHandoffConfirmDialog (MUL-7420)", () => {
+describe("WorkflowHandoffConfirmDialog (ZOPN-7420)", () => {
   it("names the handoff, warns about the running agent and stops it by default", async () => {
     previewWorkflowHandoff.mockResolvedValue(handoff);
     const { onConfirm } = renderDialog();
 
-    expect(await screen.findByText(/Move MUL-8121 to “Code review”\?/)).toBeTruthy();
+    expect(await screen.findByText(/Move ZOPN-8121 to “Code review”\?/)).toBeTruthy();
     expect(await screen.findByText(/who starts working right away/)).toBeTruthy();
     expect(screen.getByTestId("avatar-forge")).toBeTruthy();
     expect(screen.getByTestId("avatar-sentinel")).toBeTruthy();
@@ -106,6 +106,6 @@ describe("WorkflowHandoffConfirmDialog (MUL-7420)", () => {
     previewWorkflowHandoff.mockResolvedValue({ ...handoff, handoff: false, handler_type: null, handler_id: null });
     const { onConfirm } = renderDialog();
     await waitFor(() => expect(onConfirm).toHaveBeenCalledWith({ stopPreviousRuns: false }));
-    expect(screen.queryByText(/Move MUL-8121/)).toBeNull();
+    expect(screen.queryByText(/Move ZOPN-8121/)).toBeNull();
   });
 });

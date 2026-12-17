@@ -485,7 +485,7 @@ func TestNormalizeGOOS(t *testing.T) {
 }
 
 // TestSetHeaders_AdvertisesStableAttachmentURLs is the only test that proves
-// Phase 1 of MUL-5372 is actually switched on.
+// Phase 1 of ZOPN-5372 is actually switched on.
 //
 // The server-side tests verify that a request carrying
 // `X-Client-Capabilities: stable_attachment_urls` gets stable attachment paths,
@@ -637,7 +637,7 @@ func TestHTTPErrorTaskScopedFollowsTheRequestNotTheClient(t *testing.T) {
 	})
 
 	t.Run("member token is never task-scoped", func(t *testing.T) {
-		memberClient := NewAPIClient(srv.URL, "ws-1", "mul_0123456789abcdef")
+		memberClient := NewAPIClient(srv.URL, "ws-1", "zopn_0123456789abcdef")
 		err := memberClient.GetJSON(context.Background(), "/api/me", &struct{}{})
 		var httpErr *HTTPError
 		if !errors.As(err, &httpErr) {

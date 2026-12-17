@@ -1,4 +1,4 @@
--- Record which issue a cancelled issue duplicates (MUL-7349).
+-- Record which issue a cancelled issue duplicates (ZOPN-7349).
 --
 -- A duplicate is an ordinary cancelled issue with a pointer to the issue it
 -- duplicates; there is no duplicate status. The pointer only lives while the

@@ -10,7 +10,7 @@ const issueStateTestIssueID = "55555555-6666-7777-8888-999999999999"
 // coldIssueRead is the instruction every non-resumed run is handed. It is
 // spelled out here rather than taken from the helper so a silent reword of the
 // cold path fails this test instead of passing it. It asks for the issue read
-// in the same turn as the comment reads, not before them (MUL-10028).
+// in the same turn as the comment reads, not before them (ZOPN-10028).
 const coldIssueRead = "Read the issue with `zopn issue get " + issueStateTestIssueID +
 	" --output json` in the same turn as any comment reads below (workflow step 2).\n\n"
 

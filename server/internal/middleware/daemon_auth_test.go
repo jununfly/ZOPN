@@ -52,7 +52,7 @@ func TestDaemonAuth_DaemonTokenCacheHit(t *testing.T) {
 }
 
 // TestDaemonAuth_PATCacheHit pins the PAT-fallback short-circuit. Production
-// daemon traffic today uses mul_ PATs (mdt_ minting isn't wired up yet), so
+// daemon traffic today uses zopn_ PATs (mdt_ minting isn't wired up yet), so
 // this is the cache hit that actually matters for /api/daemon/* DB load.
 func TestDaemonAuth_PATCacheHit(t *testing.T) {
 	rdb := newRedisTestClient(t)
@@ -61,7 +61,7 @@ func TestDaemonAuth_PATCacheHit(t *testing.T) {
 		t.Fatal("expected non-nil cache")
 	}
 
-	const rawToken = "mul_daemon_pat_cache_hit_test"
+	const rawToken = "zopn_daemon_pat_cache_hit_test"
 	hash := auth.HashToken(rawToken)
 	cache.Set(context.Background(), hash, "cached-user-id", auth.AuthCacheTTL)
 
@@ -106,7 +106,7 @@ func TestDaemonAuth_MissingAuth(t *testing.T) {
 // TestAuth_StripsForgedAgentIdentityHeaders on the daemon chain, so a handler
 // reachable through either middleware gets the same guarantee. The daemon's
 // own endpoints carry task ids in the request body, never in these headers,
-// so the strip costs the daemon nothing. MUL-3428.
+// so the strip costs the daemon nothing. ZOPN-3428.
 func TestDaemonAuth_StripsForgedAgentIdentityHeaders(t *testing.T) {
 	rdb := newRedisTestClient(t)
 	cache := auth.NewDaemonTokenCache(rdb)
@@ -154,7 +154,7 @@ func TestDaemonAuth_StripsClientSuppliedUserID(t *testing.T) {
 		DaemonID:    "daemon-1",
 		OwnerID:     "33333333-3333-3333-3333-333333333333",
 	}, auth.AuthCacheTTL)
-	const rawPAT = "mul_user_header_strip_test"
+	const rawPAT = "zopn_user_header_strip_test"
 	patCache := auth.NewPATCache(rdb)
 	patCache.Set(context.Background(), auth.HashToken(rawPAT), "44444444-4444-4444-4444-444444444444", auth.AuthCacheTTL)
 

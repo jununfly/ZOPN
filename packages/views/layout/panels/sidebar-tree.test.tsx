@@ -80,7 +80,7 @@ const PARAMS: SidebarIssuesRequest = {
   },
 };
 const issues = (count: number): Issue[] =>
-  Array.from({ length: count }, (_, i) => ({ id: `issue-${i + 1}`, identifier: `MUL-${i + 1}`, title: `Issue ${i + 1}`, status: "todo" }) as Issue);
+  Array.from({ length: count }, (_, i) => ({ id: `issue-${i + 1}`, identifier: `ZOPN-${i + 1}`, title: `Issue ${i + 1}`, status: "todo" }) as Issue);
 
 function renderList({
   total = 18,
@@ -132,11 +132,11 @@ describe("SidebarIssueList", () => {
       ],
     });
     expect(rows().map((row) => row.getAttribute("href"))).toEqual([
-      "/acme/issues/MUL-1#comment-comment-1",
-      "/acme/issues/MUL-2",
-      "/acme/issues/MUL-3#comment-task-3",
-      "/acme/issues/MUL-4",
-      "/acme/issues/MUL-5",
+      "/acme/issues/ZOPN-1#comment-comment-1",
+      "/acme/issues/ZOPN-2",
+      "/acme/issues/ZOPN-3#comment-task-3",
+      "/acme/issues/ZOPN-4",
+      "/acme/issues/ZOPN-5",
     ]);
   });
 
@@ -247,6 +247,6 @@ describe("sidebar title disclosure", () => {
       vi.useRealTimers();
     }
     expect(document.querySelector("[data-slot=tooltip-content]")).toBeNull();
-    expect(link).toHaveAttribute("href", "/acme/issues/MUL-1");
+    expect(link).toHaveAttribute("href", "/acme/issues/ZOPN-1");
   });
 });

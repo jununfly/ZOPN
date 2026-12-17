@@ -96,7 +96,7 @@ function NavigationProviderInner({
     // no network round-trip. Safe to call repeatedly — Next dedupes internally.
     // FULL: workspace routes are dynamic, and the default prefetch stops at
     // their loading boundary, leaving the click to fetch the rest. Their
-    // payload is a small client-component shell, so take all of it (MUL-9538).
+    // payload is a small client-component shell, so take all of it (ZOPN-9538).
     prefetch: (path: string) => {
       router.prefetch(path, { kind: PrefetchKind.FULL });
     },

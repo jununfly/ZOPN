@@ -48,7 +48,7 @@ vi.mock("@zopn/core/onboarding", async () => {
   const actual = await vi.importActual<Record<string, unknown>>(
     "@zopn/core/onboarding",
   );
-  return { ...actual, useBootstrapMika: () => ({ mutateAsync: vi.fn() }) };
+  return { ...actual, useBootstrapZaku: () => ({ mutateAsync: vi.fn() }) };
 });
 
 import { OnboardingFlow } from "./onboarding-flow";

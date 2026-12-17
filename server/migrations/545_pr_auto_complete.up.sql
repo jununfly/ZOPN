@@ -1,4 +1,4 @@
--- PR auto-complete (MUL-7429). Two small per-issue records:
+-- PR auto-complete (ZOPN-7429). Two small per-issue records:
 --
 --   issue_pr_automation: an explicit "do not auto-complete this issue from PR
 --   merges" choice. Absent row = follow the workspace setting.

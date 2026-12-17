@@ -65,7 +65,7 @@ WHERE workspace_id = $1 AND visibility = 'private'
 ORDER BY created_at DESC, id DESC
 `
 
-// Owner recovery for private projects (MUL-9284).
+// Owner recovery for private projects (ZOPN-9284).
 //
 // These are the only queries that read private projects without filtering by
 // membership. They back the workspace owner's list of every private project,

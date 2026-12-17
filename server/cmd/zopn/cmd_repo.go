@@ -439,7 +439,7 @@ func runRepoCheckout(cmd *cobra.Command, args []string) error {
 }
 
 // repoCheckoutResult is the daemon's /repo/checkout response. Daemons older
-// than MUL-7284 never keep an existing checkout and omit Kept and the counts;
+// than ZOPN-7284 never keep an existing checkout and omit Kept and the counts;
 // older daemons also omit FetchError and only log a failed fetch.
 type repoCheckoutResult struct {
 	Path             string `json:"path"`

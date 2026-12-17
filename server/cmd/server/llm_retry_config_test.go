@@ -75,7 +75,7 @@ func TestParseLLMMaxRetriesRejected(t *testing.T) {
 
 // TestParsedLLMMaxRetriesReachesTheClient closes the loop from env string to
 // the budget the SDK will actually enforce — the wiring that did not exist at
-// all before MUL-6364, which is why the field was configurable in name only.
+// all before ZOPN-6364, which is why the field was configurable in name only.
 func TestParsedLLMMaxRetriesReachesTheClient(t *testing.T) {
 	parsed, err := parseLLMMaxRetries("0")
 	if err != nil {
@@ -100,7 +100,7 @@ func TestParsedLLMMaxRetriesReachesTheClient(t *testing.T) {
 // TestParseLLMDisableThinking pins the ZOPN_LLM_DISABLE_THINKING states.
 // Unset means the knob stays off — the state every existing deployment gets
 // without the variable present — and anything that is not a deliberate
-// true/false must stop the boot rather than be coerced (MUL-6364 contract).
+// true/false must stop the boot rather than be coerced (ZOPN-6364 contract).
 func TestParseLLMDisableThinking(t *testing.T) {
 	t.Run("accepted", func(t *testing.T) {
 		for _, tc := range []struct {

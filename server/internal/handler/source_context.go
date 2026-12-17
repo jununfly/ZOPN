@@ -441,7 +441,7 @@ func (h *Handler) PreviewCommentSubIssue(w http.ResponseWriter, r *http.Request)
 	if !ok {
 		return
 	}
-	// MUL-8472: a comment in a private project the caller cannot see reads as
+	// ZOPN-8472: a comment in a private project the caller cannot see reads as
 	// a missing one, here as on every other comment route.
 	if hiddenComment, err := h.commentInHiddenProject(r, workspaceID, anchorCommentID); err != nil || hiddenComment {
 		if err == nil {
@@ -500,7 +500,7 @@ func (h *Handler) CreateCommentSubIssue(w http.ResponseWriter, r *http.Request) 
 		writeJSON(w, http.StatusConflict, map[string]any{"code": "source_context_changed", "error": "source context preview is invalid; refresh and try again"})
 		return
 	}
-	// MUL-8472: a comment in a private project the caller cannot see reads as
+	// ZOPN-8472: a comment in a private project the caller cannot see reads as
 	// a missing one, here as on every other comment route, so it takes the
 	// deleted-anchor path below.
 	var build service.SourceContextBuild

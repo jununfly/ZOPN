@@ -89,7 +89,7 @@ func TestSendChatMessage_FirstMessageTitlesUntitledSession(t *testing.T) {
 	}
 
 	req := newRequest("POST", "/api/chat-sessions/"+created.ID+"/messages", map[string]any{
-		"content": "\n# Release **checklist** for [MUL-1](mention://issue/abc)\nsecond line",
+		"content": "\n# Release **checklist** for [ZOPN-1](mention://issue/abc)\nsecond line",
 	})
 	req = withURLParam(req, "sessionId", created.ID)
 	req = withChatTestWorkspaceCtx(t, req)
@@ -103,7 +103,7 @@ func TestSendChatMessage_FirstMessageTitlesUntitledSession(t *testing.T) {
 	if err != nil {
 		t.Fatalf("load session: %v", err)
 	}
-	if session.Title != "Release checklist for MUL-1" {
+	if session.Title != "Release checklist for ZOPN-1" {
 		t.Fatalf("title = %q, want the server-derived first-message title", session.Title)
 	}
 }
@@ -757,7 +757,7 @@ func TestListChatMessagesPage_RejectsInvalidLimit(t *testing.T) {
 }
 
 // TestDeleteChatSession_PrunesChannelRows verifies the application-layer
-// replacement for the channel_* chat_session-FK cascade (MUL-3515 §4): deleting a
+// replacement for the channel_* chat_session-FK cascade (ZOPN-3515 §4): deleting a
 // chat session prunes BOTH its channel_chat_session_binding and its
 // channel_outbound_card_message rows in the same tx that deletes the session row.
 // Both are keyed by chat_session_id with no FK and no reaper, so a miss leaves a
@@ -771,7 +771,7 @@ func TestDeleteChatSession_PrunesChannelRows(t *testing.T) {
 	const channelChatID = "oc_chat_delete_binding"
 	const cardMsgID = "om_chat_delete_card"
 
-	// channel_* rows have no FK to chat_session/workspace (MUL-3515 §4), so
+	// channel_* rows have no FK to chat_session/workspace (ZOPN-3515 §4), so
 	// they outlive the helper's chat_session cleanup; clear by deterministic
 	// key before and after.
 	cleanChannel := func() {
@@ -839,7 +839,7 @@ VALUES ($1, 'feishu', $2, $3, 'final')
 }
 
 // TestSetChatSessionArchived_ClearsChannelBinding verifies the archive path
-// severs the external-channel link (MUL-4372): the channel engine resolves
+// severs the external-channel link (ZOPN-4372): the channel engine resolves
 // inbound Feishu/Slack traffic through channel_chat_session_binding without
 // checking session status, so an archived-but-still-bound session kept
 // accumulating agent replies and a stuck, uncleared unread badge. Archiving must
@@ -853,7 +853,7 @@ func TestSetChatSessionArchived_ClearsChannelBinding(t *testing.T) {
 	const appID = "cli_chat_archive_binding"
 	const channelChatID = "oc_chat_archive_binding"
 
-	// channel_* rows have no FK to chat_session/workspace (MUL-3515 §4), so they
+	// channel_* rows have no FK to chat_session/workspace (ZOPN-3515 §4), so they
 	// outlive the helper's chat_session cleanup; clear by deterministic key.
 	cleanChannel := func() {
 		_, _ = testPool.Exec(context.Background(),
@@ -931,7 +931,7 @@ VALUES ($1, $2, 'feishu', $3, 'p2p')
 	}
 }
 
-// TestListChatSessions_ArchivedSessionReportsZeroUnread pins the MUL-4360 fix:
+// TestListChatSessions_ArchivedSessionReportsZeroUnread pins the ZOPN-4360 fix:
 // ListAllChatSessionsByCreator forces unread_count/has_unread to 0 for archived
 // rows even when assistant messages sit past the read cursor, so a stuck unread
 // badge cannot survive on any surface (FAB, sidebar Chat tab, chat-window

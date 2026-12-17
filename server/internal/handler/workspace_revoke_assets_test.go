@@ -16,7 +16,7 @@ import (
 )
 
 // memberAssetsFixture adds, on top of setupRevocationFixture, what a departing
-// member leaves running outside their own runtime (MUL-10284): an agent and a
+// member leaves running outside their own runtime (ZOPN-10284): an agent and a
 // product agent they own on a colleague's runtime, tasks they started on a
 // colleague's agent, an autopilot and a wakeup they created. Each comes with a
 // colleague-owned twin that must survive.
@@ -46,11 +46,11 @@ func setupMemberAssetsFixture(t *testing.T, slug string) memberAssetsFixture {
 		"visibility":   "workspace",
 		"owner_id":     fx.TargetUserID,
 	})
-	productAgentID := dbfx.Agent(t, "Mika", colleagueRuntimeID, testutil.Cols{
+	productAgentID := dbfx.Agent(t, "Zaku", colleagueRuntimeID, testutil.Cols{
 		"workspace_id": fx.WorkspaceID,
 		"visibility":   "workspace",
 		"owner_id":     fx.TargetUserID,
-		"system_key":   "mika",
+		"system_key":   "zaku",
 	})
 	colleagueAgentID := dbfx.Agent(t, "Colleague agent", colleagueRuntimeID, testutil.Cols{
 		"workspace_id": fx.WorkspaceID,

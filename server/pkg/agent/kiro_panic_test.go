@@ -11,7 +11,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/taskfailure"
 )
 
-// fakeKiroACPPanicScript reproduces MUL-8188: session/load succeeds, then the
+// fakeKiroACPPanicScript reproduces ZOPN-8188: session/load succeeds, then the
 // first session/prompt makes Kiro's agent loop panic. The panic is written to
 // stderr and — the part that used to wedge tasks for hours — the process keeps
 // running without ever answering the prompt, unless KIRO_PANIC_EXIT is set.
@@ -85,7 +85,7 @@ func runKiroPanicScript(t *testing.T, env map[string]string, opts ExecOptions) (
 	}
 }
 
-// TestKiroResumedPanicFailsFastAndRejectsResume is the MUL-8188 regression:
+// TestKiroResumedPanicFailsFastAndRejectsResume is the ZOPN-8188 regression:
 // a resumed session whose history Kiro cannot replay panics on the first
 // prompt while the process stays alive. The run must fail within seconds,
 // surface the panic, and signal ResumeRejected so the daemon retries once on a

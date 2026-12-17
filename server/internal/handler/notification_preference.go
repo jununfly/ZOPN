@@ -24,7 +24,7 @@ import (
 // it. Completing and triggering an agent archive unless "muted"; commenting,
 // status changes, reassigning, priority, project, date and label edits archive
 // only with "all". `squad_handoffs` narrows `comments` to leave out the
-// comments a squad's agents hand work to each other with (MUL-10008).
+// comments a squad's agents hand work to each other with (ZOPN-10008).
 // `after_auto_archive` is a legacy preference kept accepted for older
 // clients; current clients always stay on an auto-archived issue.
 var validNotifGroups = map[string]bool{

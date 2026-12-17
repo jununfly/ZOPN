@@ -13,7 +13,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// MUL-6951 (Elon review). One automatic dispatch must resolve exactly ONE human
+// ZOPN-6951 (Elon review). One automatic dispatch must resolve exactly ONE human
 // and use it for everything: admitting the first agent, stamping the task, and
 // every run delegated from it.
 //
@@ -213,7 +213,7 @@ func TestResolveAutopilotTriggerPrincipal_FailsClosed(t *testing.T) {
 	})
 
 	t.Run("legacy trigger with no creator resolves nobody", func(t *testing.T) {
-		// published_by IS set here, so the pre-MUL-6951 resolver would have returned
+		// published_by IS set here, so the pre-ZOPN-6951 resolver would have returned
 		// a human. It must not be promoted to an authorization principal — that is
 		// the rule_owner guess, and guessing is what fails closed now.
 		triggerID := util.MustParseUUID(fx.trigger(t, autopilotID, nil, nil))

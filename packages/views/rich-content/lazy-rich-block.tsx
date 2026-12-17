@@ -2,7 +2,7 @@
 
 /**
  * LazyRichBlock — near-viewport, stable-size mount gate for rich blocks
- * (MUL-4922 performance contract).
+ * (ZOPN-4922 performance contract).
  *
  * A long chat session or a long comment thread can contain dozens of Mermaid
  * diagrams and sandboxed HTML iframes. Instantiating them all at once costs a
@@ -148,7 +148,7 @@ export function LazyRichBlock({
       data-rich-block-shell=""
       data-mounted={mounted ? "" : undefined}
       // The shell, not the block inside it, owns the space around the block
-      // (MUL-7733). A child's bottom margin cannot collapse through a box with
+      // (ZOPN-7733). A child's bottom margin cannot collapse through a box with
       // a min-height, so on the block it sat inside the reservation: the gap
       // below grew by a paragraph margin and the page shifted on mount. Here
       // it collapses with the paragraphs on both sides, and the prose

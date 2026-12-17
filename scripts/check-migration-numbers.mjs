@@ -5,7 +5,7 @@
 // TestMigrationNumericPrefixesAreUnique checks the same rule, but a PR's CI
 // runs it only against the main of the moment it was pushed. When main later
 // gains a migration with the same number there is no textual conflict, the
-// PR stays green, and merging it turns main red (MUL-9832). So run this
+// PR stays green, and merging it turns main red (ZOPN-9832). So run this
 // against a freshly fetched main right before merging. The migration-numbers
 // workflow also re-runs it for every open PR whenever main gains a migration
 // and posts the result as a commit status on each PR head.

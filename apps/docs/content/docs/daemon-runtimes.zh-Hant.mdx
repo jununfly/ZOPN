@@ -293,7 +293,7 @@ Codex 原生子 AI 代理同樣預設關閉：父執行緒結束時，Zopn 就�
 
 ### 透過密鑰管理工具啟動 [#secrets-managers]
 
-有些團隊會透過密鑰管理工具啟動 AI 代理，例如命令寫成 `doppler run -- claude`。密鑰管理工具在守護程序之後啟動，會用密鑰專案裡的值重建 AI 代理的環境。如果這個專案裡也存了 `ZOPN_TOKEN`（常見的是給腳本用的個人 `mul_` 權杖），它會覆蓋 task 權杖，task 裡所有 Zopn CLI 呼叫都會失敗，報錯 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`。CLI 發現 `ZOPN_TASK_ID` 旁邊是 `mul_` 權杖時，報錯會指向本節。
+有些團隊會透過密鑰管理工具啟動 AI 代理，例如命令寫成 `doppler run -- claude`。密鑰管理工具在守護程序之後啟動，會用密鑰專案裡的值重建 AI 代理的環境。如果這個專案裡也存了 `ZOPN_TOKEN`（常見的是給腳本用的個人 `zopn_` 權杖），它會覆蓋 task 權杖，task 裡所有 Zopn CLI 呼叫都會失敗，報錯 `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`。CLI 發現 `ZOPN_TASK_ID` 旁邊是 `zopn_` 權杖時，報錯會指向本節。
 
 讓守護程序注入的值優先：
 

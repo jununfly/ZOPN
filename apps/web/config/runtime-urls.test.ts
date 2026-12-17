@@ -53,7 +53,7 @@ describe("resolveRemoteApiUrl", () => {
 
   // Same defect as the browser base, same fix: the rewrite target already
   // appends the full incoming pathname (`/api/**`, `/ws`), so a
-  // configured `/api` suffix would double it (MUL-5922).
+  // configured `/api` suffix would double it (ZOPN-5922).
   it("strips a trailing /api from server-side rewrite targets", () => {
     expect(
       resolveRemoteApiUrl({ REMOTE_API_URL: "http://backend:8080/api" }),
@@ -255,10 +255,10 @@ describe("runtimeRewriteDestination", () => {
       }),
     ).toBe("http://backend:8080/api/config");
     expect(
-      runtimeRewriteDestination("/v1/issues/MUL-6581", {
+      runtimeRewriteDestination("/v1/issues/ZOPN-6581", {
         REMOTE_API_URL: "http://backend:8080",
       }),
-    ).toBe("http://backend:8080/v1/issues/MUL-6581");
+    ).toBe("http://backend:8080/v1/issues/ZOPN-6581");
     expect(
       runtimeRewriteDestination("/auth/send-code", {
         REMOTE_API_URL: "http://backend:8080",

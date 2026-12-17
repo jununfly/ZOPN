@@ -245,25 +245,25 @@ describe("derivePullRequestVerdict", () => {
 
 describe("stripIssueKeyFromTitle", () => {
   it.each([
-    ["MUL-7732: regroup settings", "regroup settings"],
-    ["MUL-7732 regroup settings", "regroup settings"],
-    ["mul-7732: regroup settings", "regroup settings"],
-    ["fix(chat): keep tool rows (MUL-7732)", "fix(chat): keep tool rows"],
+    ["ZOPN-7732: regroup settings", "regroup settings"],
+    ["ZOPN-7732 regroup settings", "regroup settings"],
+    ["zopn-7732: regroup settings", "regroup settings"],
+    ["fix(chat): keep tool rows (ZOPN-7732)", "fix(chat): keep tool rows"],
   ])("strips the issue's own key from %j", (title, expected) => {
-    expect(stripIssueKeyFromTitle(title, "MUL-7732")).toBe(expected);
+    expect(stripIssueKeyFromTitle(title, "ZOPN-7732")).toBe(expected);
   });
 
   it.each([
-    ["MUL-77321: another issue"],
-    ["MUL-7700: another issue"],
-    ["regroup MUL-7732 settings"],
-    ["MUL-7732"],
+    ["ZOPN-77321: another issue"],
+    ["ZOPN-7700: another issue"],
+    ["regroup ZOPN-7732 settings"],
+    ["ZOPN-7732"],
   ])("leaves %j as written", (title) => {
-    expect(stripIssueKeyFromTitle(title, "MUL-7732")).toBe(title);
+    expect(stripIssueKeyFromTitle(title, "ZOPN-7732")).toBe(title);
   });
 
   it("leaves the title alone without an identifier", () => {
-    expect(stripIssueKeyFromTitle("MUL-1: x", "")).toBe("MUL-1: x");
+    expect(stripIssueKeyFromTitle("ZOPN-1: x", "")).toBe("ZOPN-1: x");
   });
 });
 

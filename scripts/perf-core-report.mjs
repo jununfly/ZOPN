@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Turn core-path benchmark reports (e2e/perf/core-paths.spec.ts, MUL-9539)
- * and Desktop resource reports (e2e/perf/desktop-resources.spec.ts, MUL-9612)
+ * Turn core-path benchmark reports (e2e/perf/core-paths.spec.ts, ZOPN-9539)
+ * and Desktop resource reports (e2e/perf/desktop-resources.spec.ts, ZOPN-9612)
  * into Markdown tables, one column per report:
  *
  *   node scripts/perf-core-report.mjs before=perf/a.json after=perf/b.json
@@ -74,7 +74,7 @@ const header = (group) => `| | ${group.map((i) => i.label).join(" | ")} |\n|---|
 /**
  * Renders reports side by side. Each input is `{ label, report }`; throws
  * DatasetMismatchError when the reports were measured on different datasets.
- * Reports without a `kind` (all of them before MUL-9612) are web core-path reports.
+ * Reports without a `kind` (all of them before ZOPN-9612) are web core-path reports.
  */
 export function renderCoreReport(rawInputs) {
   const inputs = rawInputs.map(({ label, report }) => ({ label, report: { kind: "core-paths", platform: "web", ...report } }));

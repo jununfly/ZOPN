@@ -810,8 +810,8 @@ function QuickSwitchArt() {
 /* ── Issue relations: Blocked by in the sidebar, with what starts next ── */
 
 const RELATION_BLOCKERS = [
-  { identifier: "MUL-12", ended: true, title: [44, 58] },
-  { identifier: "MUL-15", ended: false, title: [52, 36] },
+  { identifier: "ZOPN-12", ended: true, title: [44, 58] },
+  { identifier: "ZOPN-15", ended: false, title: [52, 36] },
 ];
 
 function IssueRelationsArt() {

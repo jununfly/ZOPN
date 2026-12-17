@@ -64,7 +64,7 @@ export function RootView({ model, rawQuery }: { model: RootModel; rawQuery: stri
   const p = useWorkspacePaths();
   const { data: unreadSummary = EMPTY_UNREAD_SUMMARY } = useQuery(inboxUnreadSummaryOptions());
   const unreadWsIds = unreadWorkspaceIds(unreadSummary);
-  // A guest (MUL-9420) can neither create issues, assign them nor hand work to an agent.
+  // A guest (ZOPN-9420) can neither create issues, assign them nor hand work to an agent.
   const guest = useIsGuest(useWorkspaceId());
   const { server, partitioned, objects, text } = model;
   const query = text;
@@ -232,7 +232,7 @@ export function RootView({ model, rawQuery }: { model: RootModel; rawQuery: stri
   }
 
   /*
-    Render order keeps the cross-type cancelled partition (MUL-5824): live
+    Render order keeps the cross-type cancelled partition (ZOPN-5824): live
     projects and live issues rank with everything else, and one trailing
     Cancelled section holds cancelled projects then cancelled issues. Projects
     and issues arrive as two independently ranked responses, so per-type

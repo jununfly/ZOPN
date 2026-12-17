@@ -20,9 +20,9 @@ export interface SearchResults {
 export const NO_RESULTS: SearchResults = { query: "", issues: [], projects: [] };
 
 /**
- * Whether a trimmed query is a full identifier in this workspace ("MUL-123").
+ * Whether a trimmed query is a full identifier in this workspace ("ZOPN-123").
  * The server answers those with one indexed read, so they skip the debounce;
- * a partial one ("MUL-") is among the costliest text searches and keeps it.
+ * a partial one ("ZOPN-") is among the costliest text searches and keeps it.
  */
 export function isWorkspaceIdentifier(q: string, prefix: string | undefined): boolean {
   if (!prefix) return false;

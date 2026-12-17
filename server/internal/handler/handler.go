@@ -143,10 +143,10 @@ type Config struct {
 	// routes /plugin-surfaces/* back to this server. It must not be the app/API
 	// origin: the route serves stored third-party JavaScript as HTML.
 	PluginSurfaceOrigin string
-	// LLM* configure the basic LLM API layer (MUL-4238). They back the
+	// LLM* configure the basic LLM API layer (ZOPN-4238). They back the
 	// server-internal LLM helpers in pkg/llm (e.g. chat title generation).
 	// The generic OpenAI-compatible passthrough endpoints were removed in
-	// MUL-4309; LLM access is internal-only now. When both LLMAPIKey and
+	// ZOPN-4309; LLM access is internal-only now. When both LLMAPIKey and
 	// LLMBaseURL are empty the layer is disabled and callers fall back
 	// silently (see maybeGenerateChatTitleAsync).
 	//   - LLMAPIKey       -> ZOPN_LLM_API_KEY
@@ -196,7 +196,7 @@ type WorkspaceSetRefreshNotifier interface {
 // DaemonPendingWorkNotifier pushes a runtime-scoped "heartbeat now" hint to the
 // daemon so a queued heartbeat-carried request (model discovery, capability
 // discovery, or local-skill import) is picked up immediately instead of on the
-// daemon's next scheduled tick (MUL-5444).
+// daemon's next scheduled tick (ZOPN-5444).
 // Satisfied by both *daemonws.Hub (single-node) and *daemonws.RelayNotifier
 // (multi-node, fans out through Redis).
 type DaemonPendingWorkNotifier interface {
@@ -268,7 +268,7 @@ type Handler struct {
 	// Queries; a test can substitute a counting wrapper to assert HOW MANY
 	// catalog reads a request performs, which is the only property that
 	// distinguishes the current one-read derivation from the N+1 it replaced.
-	// (MUL-6243)
+	// (ZOPN-6243)
 	IssueStatusCatalog issuestatus.Querier
 	LivenessStore      LivenessStore
 	HeartbeatScheduler HeartbeatScheduler
@@ -276,14 +276,14 @@ type Handler struct {
 	CFSigner           *auth.CloudFrontSigner
 	Analytics          analytics.Client
 	// DaemonPendingWork pushes "heartbeat now" hints for queued
-	// heartbeat-carried requests (MUL-5444). Optional: when nil,
+	// heartbeat-carried requests (ZOPN-5444). Optional: when nil,
 	// requestDaemonPendingWork falls back to the local DaemonHub, which is the
 	// correct delivery scope for a single-node deployment.
 	DaemonPendingWork    DaemonPendingWorkNotifier
 	DaemonTaskSupplement DaemonTaskSupplementNotifier
 	// ModelCatalogCache serves the last known good model list for a runtime so
 	// the picker can render without waiting for a daemon round trip
-	// (stale-while-revalidate, MUL-5444). Nil-safe: every call site treats a nil
+	// (stale-while-revalidate, ZOPN-5444). Nil-safe: every call site treats a nil
 	// cache as a permanent miss and falls back to the full discovery flow.
 	ModelCatalogCache ModelCatalogCache
 	// Metrics is the shared business-metrics collector built by main.go.
@@ -329,16 +329,16 @@ type Handler struct {
 	// UI consults IsConfigured() to decide whether to surface install
 	// entry points.
 	LarkAPIClient lark.APIClient
-	// Composio integration (MUL-3720). Nil when COMPOSIO_API_KEY is unset;
+	// Composio integration (ZOPN-3720). Nil when COMPOSIO_API_KEY is unset;
 	// the composio HTTP handlers return 403 in that case. Wired in
 	// cmd/server/router.go after handler.New.
 	Composio *composio.Service
-	// ConnectedApps serves agents' app calls through the MCP gateway (MUL-8516).
+	// ConnectedApps serves agents' app calls through the MCP gateway (ZOPN-8516).
 	// Wired together with Composio; nil when Composio is.
 	ConnectedApps *connectedapps.Service
 	// ChannelSupervisor owns the per-installation supervisor goroutines
 	// that hold the §4.4 WS lease and drive each channel.Channel
-	// (MUL-3620 generalized the Feishu-only Hub into this channel-agnostic
+	// (ZOPN-3620 generalized the Feishu-only Hub into this channel-agnostic
 	// engine). The router constructs it independently of platform secrets — it
 	// drives any channel type, not just Feishu. It remains nil when lease
 	// configuration is unsafe or a selected Redis backend fails its startup
@@ -370,10 +370,10 @@ type Handler struct {
 	LarkTyping *lark.TypingIndicatorManager
 	// SlackInstall owns the bring-your-own-app Slack install lifecycle (register
 	// pasted tokens / list / revoke) and the at-rest encryption of each app's bot
-	// + app tokens (MUL-3666). Nil unless ZOPN_SLACK_SECRET_KEY is set.
+	// + app tokens (ZOPN-3666). Nil unless ZOPN_SLACK_SECRET_KEY is set.
 	SlackInstall *slack.InstallService
 	// SlackBindingTokens mints/redeems the user-binding tokens behind the
-	// "link your Slack account" prompt (MUL-3666). Nil unless Slack is
+	// "link your Slack account" prompt (ZOPN-3666). Nil unless Slack is
 	// configured (ZOPN_SLACK_SECRET_KEY set).
 	SlackBindingTokens *slack.BindingTokenService
 	// DingTalkInstall owns the bring-your-own-app DingTalk lifecycle. It is nil
@@ -382,7 +382,7 @@ type Handler struct {
 	// DingTalkBindingTokens mints and redeems the single-use account-link tokens.
 	DingTalkBindingTokens *dingtalk.BindingTokenService
 	// SlackHistory backs the agent-facing `zopn chat history` command: it
-	// reads a chat session's bound Slack conversation on demand (MUL-3871). Nil
+	// reads a chat session's bound Slack conversation on demand (ZOPN-3871). Nil
 	// unless Slack is configured; GetChatChannelHistory then reports "no channel
 	// integration". A future platform satisfies the same reader interface.
 	SlackHistory ChatChannelHistoryReader
@@ -436,7 +436,7 @@ type Handler struct {
 	// either "run `zopn attachment upload`" or "describe the file in words"
 	// (daemon/prompt.go). Not the brief: the brief is the prompt cache prefix and
 	// this is a per-turn verdict, so stating it there made one session render two
-	// briefs (MUL-5377).
+	// briefs (ZOPN-5377).
 	//
 	// It is a deployment fact, not a property of the channel type, and that
 	// distinction is the whole reason it lives here. Whether the file arrives
@@ -451,10 +451,10 @@ type Handler struct {
 	// cannot drift), read-only from then on. Nil means no channel delivers
 	// files, which is what a deployment with no storage configured gets.
 	channelFileDelivery map[string]bool
-	// LLM is the basic LLM API layer (MUL-4238): a thin wrapper over the
+	// LLM is the basic LLM API layer (ZOPN-4238): a thin wrapper over the
 	// OpenAI Go SDK backing server-internal one-shot LLM helpers such as chat
 	// title generation. The generic passthrough endpoints were removed in
-	// MUL-4309, so it is internal-only now. Always non-nil (New builds it from
+	// ZOPN-4309, so it is internal-only now. Always non-nil (New builds it from
 	// Config); when unconfigured its Enabled() reports false and callers fall
 	// back silently.
 	LLM *llm.Client
@@ -473,7 +473,7 @@ type Handler struct {
 	// PluginSurfaceTokens seal short-lived launch claims. Nil disables surface
 	// launches; wired from a domain-separated ZOPN_PLUGIN_SECRET_KEY at boot.
 	PluginSurfaceTokens *secretbox.Box
-	// PRRefresh drives the GitHub API snapshot pipeline for PR cards (MUL-5265):
+	// PRRefresh drives the GitHub API snapshot pipeline for PR cards (ZOPN-5265):
 	// webhook / page-visit / TTL triggers → authenticated GraphQL fetch →
 	// head-SHA-guarded atomic snapshot write. Always non-nil, but inert (every
 	// trigger is a no-op) when GITHUB_APP_ID / GITHUB_APP_PRIVATE_KEY are unset,
@@ -524,7 +524,7 @@ func New(queries *db.Queries, txStarter txStarter, hub *realtime.Hub, bus *event
 	})
 	// Report the effective retry policy so an operator can confirm from the
 	// boot log alone what a misbehaving upstream will cost, instead of inferring
-	// it from an env var whose semantics used to be unguessable (MUL-6364).
+	// it from an env var whose semantics used to be unguessable (ZOPN-6364).
 	// Read off the client, not off cfg, so the line cannot drift from what the
 	// SDK actually enforces. Counts and an enum only — never the key or the base
 	// URL, since a self-hosted gateway URL routinely embeds a token. The
@@ -592,7 +592,7 @@ func New(queries *db.Queries, txStarter txStarter, hub *realtime.Hub, bus *event
 		passthrough.RecoveryNotifier = h
 	}
 
-	// GitHub API snapshot pipeline for PR cards (MUL-5265). Built
+	// GitHub API snapshot pipeline for PR cards (ZOPN-5265). Built
 	// unconditionally but inert (every trigger no-ops) when the App private key
 	// is unconfigured, so the feature degrades cleanly. main.go calls
 	// h.PRRefresh.Start(ctx) to launch its worker pool + TTL sweeper.
@@ -712,7 +712,7 @@ func uuidToPtr(u pgtype.UUID) *string { return util.UUIDToPtr(u) }
 
 // uuidsToStrings maps a UUID array column to string ids, skipping NULL/invalid
 // entries. Returns nil (not an empty slice) when there is nothing to emit so
-// `omitempty` JSON fields drop out cleanly (MUL-4195).
+// `omitempty` JSON fields drop out cleanly (ZOPN-4195).
 func uuidsToStrings(us []pgtype.UUID) []string {
 	if len(us) == 0 {
 		return nil
@@ -916,7 +916,7 @@ func requestUserID(r *http.Request) string {
 // authenticated via an `mat_` task-scoped token. The auth middleware sets
 // that header (and stripped any client-supplied value first), so it is
 // authoritative — the bound (agent_id, task_id) cannot be forged or
-// stripped by the agent process. This is the path MUL-2600 relies on to
+// stripped by the agent process. This is the path ZOPN-2600 relies on to
 // reject agent-process traffic on owner-only endpoints.
 //
 // Fallback signal: the request MUST carry both X-Agent-ID and a valid
@@ -928,7 +928,7 @@ func requestUserID(r *http.Request) string {
 // returns the pair), so requiring both proves nothing on its own — the older
 // comment here claimed it "closes the impersonation path", and it did not.
 // What closes it is the Auth / DaemonAuth middleware stripping both headers
-// from every client, leaving the mat_ branch as the only writer (MUL-3428).
+// from every client, leaving the mat_ branch as the only writer (ZOPN-3428).
 // The fallback survives that strip only for in-process callers and handler
 // unit tests, which set the headers directly.
 //
@@ -1025,7 +1025,7 @@ func (h *Handler) workspaceMember(w http.ResponseWriter, r *http.Request, worksp
 
 // cacheMembership records member in the membership cache, which callers
 // read as "a member who is not a guest": the cache holds no role, and a hit
-// skips the guest allowlist (MUL-9420). A guest is therefore never cached and
+// skips the guest allowlist (ZOPN-9420). A guest is therefore never cached and
 // is looked up on every request.
 func (h *Handler) cacheMembership(ctx context.Context, member db.Member) {
 	if projectaccess.IsGuestRole(member.Role) {
@@ -1199,7 +1199,7 @@ func (h *Handler) loadIssueForUser(w http.ResponseWriter, r *http.Request, issue
 		writeError(w, http.StatusNotFound, "issue not found")
 		return db.Issue{}, false
 	}
-	// MUL-8472: an issue in a private project the caller cannot see does not
+	// ZOPN-8472: an issue in a private project the caller cannot see does not
 	// exist for them, on every route that loads it through here.
 	if !h.requireProjectVisible(w, r, workspaceID, issue.ProjectID, http.StatusNotFound, "issue not found") {
 		return db.Issue{}, false
@@ -1289,7 +1289,7 @@ func splitIdentifier(id string) *identifierParts {
 // reuse the rule.
 //
 // The empty-prefix fallback stays on the FROZEN name-based derivation, not the
-// slug-based one new workspaces get (MUL-6050): identifiers are computed at
+// slug-based one new workspaces get (ZOPN-6050): identifiers are computed at
 // read time, so switching this path would rewrite the identifier of every
 // issue in those legacy workspaces. New workspaces always persist a prefix at
 // creation, so they never reach this branch.

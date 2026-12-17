@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * HtmlBlockPreview — a fenced ```html block rendered in place (MUL-7649).
+ * HtmlBlockPreview — a fenced ```html block rendered in place (ZOPN-7649).
  *
  * The HTML runs in a sandboxed iframe inside the shared DynamicBlock frame and
  * takes its own content's height, reported by the bridge in
@@ -21,7 +21,7 @@
  * tracks the document that is actually shown.
  *
  * Reached through RichFenceBlock (rich-content/rich-code-block.tsx) for closed
- * fences, and from the editable code block's NodeView (MUL-9760), which hands
+ * fences, and from the editable code block's NodeView (ZOPN-9760), which hands
  * in its own editable source through `editing`.
  */
 

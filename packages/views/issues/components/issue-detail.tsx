@@ -295,7 +295,7 @@ function SubscriberPopoverContent({
    * rewrites the target's reason to 'manual' and clears any opt-out scope
    * (server/pkg/db/queries/subscriber.sql), which would quietly discard a
    * delegated subscription or someone's deliberate opt-out. So these rows wait
-   * for a real answer, not just for the in-flight mutation (MUL-5714).
+   * for a real answer, not just for the in-flight mutation (ZOPN-5714).
    */
   togglesDisabled: boolean;
   t: ActivityT;
@@ -581,7 +581,7 @@ function SubIssueRow({
   const selected = selectedIds.has(child.id);
   const childStatusCatalog = useIssueStatuses(useWorkspaceId());
   // Category, not key: a custom status in the done/cancelled categories is
-  // finished work and has to strike through like any other. (MUL-6243)
+  // finished work and has to strike through like any other. (ZOPN-6243)
   const isDone = issueBehavesAsAny(child, ["done", "closed"]);
   const labels = rowProps.labels ? (child.labels ?? []) : [];
   const customPropsWithValue = customProperties.filter(
@@ -931,7 +931,7 @@ interface IssueDetailProps {
   trailingActions?: ReactNode;
   /**
    * Read the viewer's inbox notifications on this issue while it is on screen
-   * (MUL-8588). The inbox turns this off for the issue it has open: it reads
+   * (ZOPN-8588). The inbox turns this off for the issue it has open: it reads
    * the notification it selected itself, and keeps one marked unread there.
    */
   readsInbox?: boolean;
@@ -1204,7 +1204,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
   const wsId = useWorkspaceId();
   const { data: members = [] } = useQuery(memberListOptions(wsId));
   const { data: agents = [] } = useQuery(agentListOptions(wsId));
-  // A guest (MUL-9420) reads and comments; it edits nothing and sees no runs.
+  // A guest (ZOPN-9420) reads and comments; it edits nothing and sees no runs.
   const guest = useIsGuest(wsId);
   // Workspace owners and admins moderate any comment authored by anyone
   // (mirrors backend `comment.go:507-512`). Computed here so per-comment
@@ -1294,7 +1294,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
   // Bottom comment composer. Measured when scrolling a freshly posted comment
   // into view so its bottom lands above the composer rather than behind it.
   const composerRef = useRef<HTMLDivElement | null>(null);
-  // Pull-based scroll restoration (MUL-4741): the platform serves the offset
+  // Pull-based scroll restoration (ZOPN-4741): the platform serves the offset
   // captured when this route was last left. The ref-attach assignment covers
   // content that is already there; useIssueDetailScrollRestore applies it
   // again once the timeline has loaded. The timeline's Virtuoso must not get
@@ -1831,7 +1831,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
 
   // In-page find (Cmd/Ctrl+F). The timeline stays virtualized while the bar is
   // open: comments are counted from their Markdown, and stepping to one that
-  // is not mounted lands on it the way a deep link does (MUL-9538). Rendering
+  // is not mounted lands on it the way a deep link does (ZOPN-9538). Rendering
   // the whole history to search its DOM blocked the page for seconds.
   const virtuosoRef = useRef<VirtuosoHandle>(null);
   const virtualTimelineRef = useRef<HTMLDivElement>(null);
@@ -2502,7 +2502,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
   // re-fetched on every mount and isSuccess alone still describes the previous
   // visit. The unsubscribe control below picks a different server write from
   // this answer, so a defaulted or stale empty array must not count as "no
-  // sub-issues" (MUL-5714).
+  // sub-issues" (ZOPN-5714).
   const childCountKnown = childIssuesLoaded && !childIssuesFetching;
   // Parent's children — used to render the "x/y" progress next to the
   // "Sub-issue of …" breadcrumb under the title.
@@ -2774,7 +2774,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
       // cancels the loop here. Once the anchor has mounted, the guards above
       // count the landing as done, so mark it for the re-run to resume;
       // otherwise the viewport stays wherever the loop stopped, often the top
-      // of the issue (MUL-9068).
+      // of the issue (ZOPN-9068).
       if (!completed && didHighlightRef.current === highlightCommentId) {
         interruptedLandingRef.current = highlightCommentId;
       }
@@ -2852,7 +2852,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
 
   // Every previewable file in this issue, in the order the page renders them:
   // the description first, then each timeline comment with its thread replies
-  // nested under it (MUL-5752). Built from `items` rather than the flat
+  // nested under it (ZOPN-5752). Built from `items` rather than the flat
   // timeline so a reply sits next to the root it renders under, and from data
   // rather than the DOM because Virtuoso only mounts the visible window.
   //
@@ -2886,7 +2886,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
 
   // The files this issue has delivered as a whole: the sidebar section, the
   // overview grid, the viewer's info panel and the comments' version badges
-  // all read this (MUL-7649).
+  // all read this (ZOPN-7649).
   const deliverableFiles = useMemo(() => collectDeliverableFiles(deliverableSources), [deliverableSources]);
   const commentById = useMemo(
     () =>
@@ -3573,7 +3573,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
           </div></IssueSidebarCollapsible>
         </div>
     ),
-    // Blockers, the issues this one blocks, and duplicates (MUL-10050).
+    // Blockers, the issues this one blocks, and duplicates (ZOPN-10050).
     relations: <IssueRelationsSection issue={issue} siblings={parentChildIssues} onUpdate={handleUpdateField} />,
     // Pull requests — unavailable when the workspace disables the PR sidebar
     // (or the GitHub master switch is off). Backend data is kept either
@@ -3823,7 +3823,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
             z-30: must beat every sticky affordance pinned at the timeline's
             top-0 (comment headers z-10, resolve collapse bars z-20) — at equal
             z the later-in-DOM sticky bar paints over the find bar and orphans
-            its close button (MUL-4414). On desktop it also steps inside the
+            its close button (ZOPN-4414). On desktop it also steps inside the
             thread rail's right-edge strip, so an open find bar can't cover
             the topmost ticks. */}
         <AnimatePresence initial={false}>
@@ -3945,7 +3945,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
         {/* scrollbar-gutter both-edges: with classic (space-taking) scrollbars —
             macOS with a mouse or "always show", Windows, Linux — the global
             `scrollbar-width: thin` carves ~11px off the right side only, so the
-            centered column reads 32px left vs 43px right (MUL-4404). Mirroring
+            centered column reads 32px left vs 43px right (ZOPN-4404). Mirroring
             the gutter restores symmetry; overlay-scrollbar platforms reserve
             nothing and render unchanged. */}
         <div
@@ -4218,7 +4218,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                   // whose origin isn't the API host (Desktop/Electron, mobile
                   // webview) — while still working on web via the cookie/proxy.
                   // This mirrors the comment/reply/chat composers, which already
-                  // bind via `contentReferencesAttachment` (MUL-3130 / MUL-3192).
+                  // bind via `contentReferencesAttachment` (ZOPN-3130 / ZOPN-3192).
                   const ids = descPendingAttachmentsRef.current
                     .filter((a) => contentReferencesAttachment(md, a))
                     .map((a) => a.id);
@@ -4232,7 +4232,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                 debounceMs={1500}
                 // Closing the issue modal must save what the user last saw —
                 // without the flush, a paste followed by a quick close loses
-                // the image markdown and its attachment_ids bind (MUL-3254).
+                // the image markdown and its attachment_ids bind (ZOPN-3254).
                 flushPendingOnUnmount
                 currentIssueId={id}
                 selectionAction={descriptionSelectionAction}
@@ -4449,15 +4449,15 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                 {/* A delegated subscription is one the user never opted into
                     by hand — their agent created this issue for them. Saying
                     so is what keeps it from reading as the product quietly
-                    adding them to things (MUL-5483). The server's delivery
+                    adding them to things (ZOPN-5483). The server's delivery
                     tier decides it: a project watcher's delegated row still
-                    gets every event (MUL-9360). */}
+                    gets every event (ZOPN-9360). */}
                 {isSubscribed && subscriptionDelivery === "delegated" && (
                   <Tooltip>
                     {/* Quiet surface, not plain body text: this is metadata
                         explaining a state, and must not read as a second
                         action sitting next to Unsubscribe. Uses the shared
-                        caption role rather than an ad-hoc size (MUL-5451). */}
+                        caption role rather than an ad-hoc size (ZOPN-5451). */}
                     <TooltipTrigger className="cursor-default rounded-full bg-muted px-2 py-0.5 text-caption text-muted-foreground">
                       {t(($) => $.detail.delegated_subscription_badge)}
                     </TooltipTrigger>
@@ -4492,7 +4492,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                     subscribed, and a click landing in that window sends a
                     subscribe instead of the unsubscribe they meant. An
                     unresolved state is better shown as no control than as the
-                    wrong one (MUL-5714). */}
+                    wrong one (ZOPN-5714). */}
                 {subscriptionKnown &&
                   (!isSubscribed || (childCountKnown && childIssues.length === 0) ? (
                     /* One button, no menu, when there is nothing for the
@@ -4529,7 +4529,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
                           props extend the full div attribute set, an onSelect
                           typechecks and silently lands on the DOM node as the
                           native text-selection event — the handler never runs
-                          (MUL-5710). */}
+                          (ZOPN-5710). */}
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem
                           onClick={handleToggleSubscribe}
@@ -4655,7 +4655,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
               sticky box lifts it off its pinned spot over the last stretch
               of scroll. */}
           {/* The composer dock: the Inbox's group and "Jump to latest"
-              (MUL-8324, MUL-8951) float just above the composer's top edge.
+              (ZOPN-8324, ZOPN-8951) float just above the composer's top edge.
               With the sticky composer the dock rides the composer itself;
               without it, it rides a zero-height sticky anchor just above the
               composer, which holds it off the viewport bottom (clear of a
@@ -4706,7 +4706,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
 
         {/* Thread quick-jump rail — rides the scroll container's right edge,
             next to the scrollbar, where the pointer already is while
-            scrolling (MUL-4522). right-3 is the inset that works in both
+            scrolling (ZOPN-4522). right-3 is the inset that works in both
             scrollbar modes: it clears a classic scrollbar's ~11px gutter,
             and the rail's own 20px width lands it exactly on the content
             column's px-8 padding when the gutter is 0 (overlay scrollbars),
@@ -4832,7 +4832,7 @@ export function IssueDetail({ issueId, onDelete, inbox, defaultSidebarOpen = tru
  * The ⋯ menu with "Show in sidebar". `useShowInSidebar` reads the shell and
  * sidebar contexts, which change on every nav toggle; reading them here
  * instead of in `IssueDetail` keeps a toggle from re-rendering the whole
- * page (MUL-9426).
+ * page (ZOPN-9426).
  */
 function IssueDetailActionsDropdown({
   locateInSidebar,
@@ -4842,7 +4842,7 @@ function IssueDetailActionsDropdown({
   return <IssueActionsDropdown {...props} onShowInSidebar={locateInSidebar ? (showInSidebar ?? undefined) : undefined} />;
 }
 
-/** The workflow the issue follows through its project (MUL-7420). */
+/** The workflow the issue follows through its project (ZOPN-7420). */
 function IssueWorkflowPropRow({
   projectId,
   status,

@@ -184,7 +184,7 @@ it("rejects malformed system wakeups instead of hiding the rule", async () => {
   await expect(client.listIssueSystemWakeups("issue")).rejects.toThrow("Could not load system wakeups");
 });
 it("parses system wakeups and falls back on an unknown blocked reason", async () => {
-  const rule = { rule: "child_done", enabled: true, instruction: "", staged: true, stage: 1, total: 2, remaining: 1, waiting: ["MUL-2"], target: { type: "agent", id: "a", name: "Emacs" }, blocked: "paused" };
+  const rule = { rule: "child_done", enabled: true, instruction: "", staged: true, stage: 1, total: 2, remaining: 1, waiting: ["ZOPN-2"], target: { type: "agent", id: "a", name: "Emacs" }, blocked: "paused" };
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify([rule]))));
   // Fields a server may omit get defaults: the rule reads as on and not yet created.
   await expect(client.listIssueSystemWakeups("issue")).resolves.toEqual([{
@@ -230,21 +230,21 @@ it("reads conditions, caps and pauses, and drops shapes it does not know", async
   const rows = [
     { ...base, condition: { type: "issue_field", field: "status", value: "in_review" }, max_fires: 20, fire_count: 20, paused_reason: "max_fires" },
     { ...base, id: "w2", condition: { type: "future_kind" }, paused_reason: "someday" },
-    { ...base, id: "w3", condition: { type: "other_issue", issue_id: "x", state: "done", identifier: "MUL-2" } },
-    { ...base, id: "w4", condition: { type: "other_issue", issue_id: "y", state: "blocked", identifier: "MUL-3" } },
+    { ...base, id: "w3", condition: { type: "other_issue", issue_id: "x", state: "done", identifier: "ZOPN-2" } },
+    { ...base, id: "w4", condition: { type: "other_issue", issue_id: "y", state: "blocked", identifier: "ZOPN-3" } },
   ];
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(rows))));
   const [known, unknown, other, blocked] = await client.listIssueWakeups("i");
   expect(known).toMatchObject({ condition: { field: "status", value: "in_review" }, max_fires: 20, fire_count: 20, paused_reason: "max_fires" });
   expect(unknown).toMatchObject({ condition: null, paused_reason: null });
-  expect(other!.condition).toEqual({ type: "other_issue", issue_id: "x", state: "done", identifier: "MUL-2" });
-  expect(blocked!.condition).toEqual({ type: "other_issue", issue_id: "y", state: "blocked", identifier: "MUL-3" });
+  expect(other!.condition).toEqual({ type: "other_issue", issue_id: "x", state: "done", identifier: "ZOPN-2" });
+  expect(blocked!.condition).toEqual({ type: "other_issue", issue_id: "y", state: "blocked", identifier: "ZOPN-3" });
 });
 
 it("reads system rule rows in the workspace list", async () => {
   const page = {
     items: [{
-      id: "p", issue_id: "p", issue_title: "Parent", issue_identifier: "MUL-1", issue_closed: false, can_manage: true,
+      id: "p", issue_id: "p", issue_title: "Parent", issue_identifier: "ZOPN-1", issue_closed: false, can_manage: true,
       active_runs: 0, task: null, agent_id: null, agent_name: "", instruction: undefined, kind: "event", mode: "continuous",
       event_types: [], filter_agent_id: null, filter_task_id: null, interval_seconds: null, cron_expression: null,
       timezone: "UTC", next_fire_at: null, enabled: true, disabled_at: null, last_task_id: null, last_error: null,

@@ -20,7 +20,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Private projects (MUL-8472, MUL-9284). Only project members see one; a
+// Private projects (ZOPN-8472, ZOPN-9284). Only project members see one; a
 // workspace role grants no visibility. Among the people who can see it:
 //
 //   - change visibility or lead, add/remove members: a workspace owner/admin,
@@ -540,7 +540,7 @@ func (h *Handler) AddProjectMembers(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Sharing the project with a guest who is not in it yet is a guest
-	// addition (MUL-9420), whatever the project's visibility.
+	// addition (ZOPN-9420), whatever the project's visibility.
 	guestAdmission, ok := h.requireGuestProjectAddition(w, r, project.WorkspaceID, project.ID, ids)
 	if !ok {
 		return

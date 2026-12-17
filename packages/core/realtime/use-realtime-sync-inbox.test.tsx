@@ -32,7 +32,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("refreshes an inactive Inbox after inbox:new then issue:updated (MUL-7286)", async () => {
+it("refreshes an inactive Inbox after inbox:new then issue:updated (ZOPN-7286)", async () => {
   const qc = createQueryClient();
   const oldItem: InboxItem = {
     id: "n1",

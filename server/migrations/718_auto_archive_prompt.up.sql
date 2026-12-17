@@ -1,4 +1,4 @@
--- MUL-9788: replying, changing status and reassigning now archive your own
+-- ZOPN-9788: replying, changing status and reassigning now archive your own
 -- notifications on an issue by default. Members who have archived notifications
 -- in a workspace keep working the way they do today: those three stay off and
 -- the auto_archive_prompt marker asks them once which behavior they want. Their

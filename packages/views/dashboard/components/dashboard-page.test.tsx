@@ -21,7 +21,7 @@ const dashboardDataRef = vi.hoisted(() => ({ current: false }));
 const manyAgentsRef = vi.hoisted(() => ({ current: false }));
 // Appends the server's `__restricted_agents__` bucket to the per-agent rollups
 // — what a plain member actually receives once the backend folds the agents
-// they may not view (MUL-5409).
+// they may not view (ZOPN-5409).
 const restrictedBucketRef = vi.hoisted(() => ({ current: false }));
 // Simulates the real-time task_usage coverage field independently from the
 // delayed by-agent aggregate. Undefined keeps the default fixture on the old
@@ -30,7 +30,7 @@ const runtimeMeteredCountRef = vi.hoisted(() => ({
   current: undefined as number | undefined,
 }));
 // The plan's enforced dashboard history limit GET /features reports
-// (MUL-9490). Null is no limit, the self-hosted and observed case.
+// (ZOPN-9490). Null is no limit, the self-hosted and observed case.
 const historyLimitRef = vi.hoisted(() => ({ current: null as number | null }));
 // Plan limits from GET /prices, which label the locked ranges.
 const planLimitsRef = vi.hoisted(() => ({
@@ -667,7 +667,7 @@ describe("DashboardPage — the Errors list never exposes an agent the viewer ca
 
 // The page answers two questions — "what did this cost" and "what broke" —
 // and used to answer both on one scroll, where the failure breakdown sat
-// below a leaderboard that can itself run to thirty rows (MUL-5759).
+// below a leaderboard that can itself run to thirty rows (ZOPN-5759).
 describe("DashboardPage — the two questions are separate tabs", () => {
   beforeEach(() => {
     queryKeys.length = 0;
@@ -793,7 +793,7 @@ describe("DashboardPage — one header carries the tabs and the filters", () => 
   });
 });
 
-// MUL-5409. The server folds every agent it won't name — those the viewer may
+// ZOPN-5409. The server folds every agent it won't name — those the viewer may
 // not see, plus the hidden system carriers behind agent-builder sessions — onto
 // one sentinel row. The leaderboard used to have a single synthetic row,
 // labelled "Deleted agents" with a bin icon and dashed-out Time/Tasks, so the
@@ -863,7 +863,7 @@ describe("DashboardPage — leaderboard density", () => {
 
     const list = () => within(screen.getByRole("list", { name: "Leaderboard" }));
     // 12 agents have usage. Flattening all of them is what pushed the Errors
-    // card a full screen below the fold (MUL-5388).
+    // card a full screen below the fold (ZOPN-5388).
     expect(list().getAllByRole("listitem")).toHaveLength(10);
     // Ranked by tokens desc, so the two smallest spenders are the ones cut.
     expect(list().getByText("Bulk Agent 0")).toBeInTheDocument();
@@ -927,7 +927,7 @@ describe("DashboardPage — leaderboard density", () => {
   });
 });
 
-describe("DashboardPage — plan history limit (MUL-9490)", () => {
+describe("DashboardPage — plan history limit (ZOPN-9490)", () => {
   beforeEach(() => {
     queryKeys.length = 0;
     dashboardDataRef.current = true;

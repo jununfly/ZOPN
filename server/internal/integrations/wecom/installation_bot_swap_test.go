@@ -43,7 +43,7 @@ func setupBotSwap(t *testing.T) (context.Context, *pgxpool.Pool, *InstallationSe
 	pool := reclaimTestDB(t)
 	ctx := context.Background()
 	// The seeded rows are cleaned explicitly, by their own identifiers: none of
-	// these tables has a foreign key to installation or workspace (MUL-3515 §4),
+	// these tables has a foreign key to installation or workspace (ZOPN-3515 §4),
 	// so dropping those rows does not take them with it — and one of the tests
 	// below asserts its rows SURVIVE, which would otherwise leave a
 	// channel_chat_session_binding behind to collide with the next run on the
@@ -87,7 +87,7 @@ func botSwapParams(bot string) InstallationParams {
 }
 
 // seedBotScopedRows writes one row of each kind a member's traffic leaves
-// under an installation. None of these tables has a foreign key (MUL-3515 §4),
+// under an installation. None of these tables has a foreign key (ZOPN-3515 §4),
 // which is exactly why the cleanup has to be explicit.
 func seedBotScopedRows(t *testing.T, ctx context.Context, pool *pgxpool.Pool, installationID pgtype.UUID) {
 	t.Helper()

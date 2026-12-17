@@ -86,7 +86,7 @@ Opens your browser for OAuth authentication, creates a 90-day personal access to
 ### Token Login
 
 ```bash
-zopn login --token <mul_...>
+zopn login --token <zopn_...>
 ```
 
 Authenticate using a personal access token directly. Useful for headless environments. Pass `--token=` with an empty value to be prompted interactively (so the token never lands in shell history).
@@ -661,7 +661,7 @@ zopn issue list --output json --resolve-properties  # property names beside the 
 
 By default (when `--status` is omitted), `issue list` hides `cancelled` issues and custom statuses in the `closed` category while keeping `done` issues visible. Pass `--include-closed` to include them, or name a status explicitly with `--status` (for example `--status cancelled`).
 
-Table output shows a routable issue `KEY` such as `MUL-123`; copy that key into follow-up commands like `issue get`, `issue comment list`, `issue status`, or `--parent`. Add `--full-id` when you need canonical UUIDs. Available filters: `--status`, `--include-closed`, `--priority`, `--assignee` / `--assignee-id`, `--project`, `--blocked` (only issues waiting for unfinished manual blockers or earlier stages), `--metadata`, `--property`, plus `--limit` and `--offset` for paging. Use `--assignee-id <uuid>` for unambiguous filtering when names overlap.
+Table output shows a routable issue `KEY` such as `ZOPN-123`; copy that key into follow-up commands like `issue get`, `issue comment list`, `issue status`, or `--parent`. Add `--full-id` when you need canonical UUIDs. Available filters: `--status`, `--include-closed`, `--priority`, `--assignee` / `--assignee-id`, `--project`, `--blocked` (only issues waiting for unfinished manual blockers or earlier stages), `--metadata`, `--property`, plus `--limit` and `--offset` for paging. Use `--assignee-id <uuid>` for unambiguous filtering when names overlap.
 
 If the server cannot count the matching issues, the list request fails with `failed to count issues` instead of returning the page length as a fabricated total. Successful response fields are unchanged. This trades availability of a partial page for an explicit failure that callers can retry.
 
@@ -717,7 +717,7 @@ zopn issue get <id> --resolve-properties   # property names beside the ids, as i
 ```bash
 zopn issue create --title "Fix login bug" --description "..." --priority high --assignee "Lambda"
 zopn issue create --title "Fix login bug" --assignee-id 5fb87ac7-23b5-4a7a-81fa-ed295a54545d
-zopn issue create --title "Ship release" --assignee "Lambda" --status todo --blocked-by MUL-101 --blocked-by MUL-102
+zopn issue create --title "Ship release" --assignee "Lambda" --status todo --blocked-by ZOPN-101 --blocked-by ZOPN-102
 ```
 
 Flags: `--title` (required), `--description` / `--description-stdin` / `--description-file`, `--status`, `--priority`, `--assignee` / `--assignee-id`, `--parent`, `--stage`, `--blocked-by` (repeatable; issue key or UUID to wait for before starting), `--project`, `--start-date`, `--due-date`, `--attachment` (repeatable), `--property` (repeatable), `--allow-duplicate`, `--pr-auto-complete`. Pass `--assignee-id <uuid>` (mutually exclusive with `--assignee`) when scripting against the IDs returned by `zopn workspace member list --output json` / `zopn agent list --output json`.
@@ -730,7 +730,7 @@ For issues with unfinished blockers (`--blocked-by`, or earlier `--stage` siblin
 zopn issue update <id> --title "New title" --priority urgent
 zopn issue update <id> --position 4.5
 zopn issue update <id> --attachment revised.png
-zopn issue update <id> --blocked-by MUL-101 --remove-blocked-by MUL-99
+zopn issue update <id> --blocked-by ZOPN-101 --remove-blocked-by ZOPN-99
 zopn issue update <id> --description-file ./desc.md --description-base-revision <rev>
 zopn issue edit-description <id> --old "Status: draft" --new "Status: ready"
 ```
@@ -746,7 +746,7 @@ To change part of a description without rewriting the whole body, use `zopn issu
 ```bash
 zopn issue delete <id>                 # prompts before deleting
 zopn issue delete <id> --yes           # no prompt
-zopn issue delete MUL-101 MUL-102 --yes --output json
+zopn issue delete ZOPN-101 ZOPN-102 --yes --output json
 ```
 
 Deletion is permanent and removes the issue's comments and attachments, cancels its in-flight runs, fails linked autopilot runs, clears duplicate marks that pointed at it, and detaches its child issues without deleting them.
@@ -1371,8 +1371,8 @@ zopn quick-action restore "Code Review"
 zopn quick-action delete "Code Review"
 
 # Run a quick action on an issue (or preview without posting)
-zopn quick-action run "Code Review" MUL-123 --dry-run
-zopn quick-action run "Code Review" MUL-123
+zopn quick-action run "Code Review" ZOPN-123 --dry-run
+zopn quick-action run "Code Review" ZOPN-123
 ```
 
 Creating, updating, archiving, restoring, and deleting quick actions require a human member (`--visibility public` requires workspace `owner` or `admin` and a publicly invocable target). During an agent run, private quick actions are reachable only when the run was started by their creator on a runtime that member still owns; runs started by another member see only public actions.
@@ -1469,7 +1469,7 @@ precedence order), messages switch to **Chinese**. No flag is needed; set the
 locale as usual:
 
 ```bash
-LANG=zh_CN.UTF-8 zopn issue get MUL-9999   # 错误信息显示为中文
+LANG=zh_CN.UTF-8 zopn issue get ZOPN-9999   # 错误信息显示为中文
 ```
 
 ### Exit codes
@@ -1486,7 +1486,7 @@ The process exit code is tiered so scripts can branch on the failure class:
 | `5` | validation (HTTP 400, 422) |
 
 ```bash
-zopn issue get MUL-9999
+zopn issue get ZOPN-9999
 if [ $? -eq 4 ]; then echo "no such issue"; fi
 ```
 
@@ -1499,7 +1499,7 @@ to file a bug or understand exactly what the server returned:
 
 ```bash
 zopn issue list --debug
-ZOPN_DEBUG=1 zopn issue update MUL-1234 --title "x"
+ZOPN_DEBUG=1 zopn issue update ZOPN-1234 --title "x"
 ```
 
 ### Request timeout

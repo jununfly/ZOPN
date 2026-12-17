@@ -10,7 +10,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Project workflows × wakeups (MUL-7420).
+// Project workflows × wakeups (ZOPN-7420).
 
 // A wakeup continues the run that registered it, so its run keeps that run's
 // workflow step: when someone else moved the issue in between, the wakeup's
