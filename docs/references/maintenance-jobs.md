@@ -242,3 +242,15 @@ A processor uses only the supplied primary-database transaction. Unknown
 types/versions and malformed state fail closed. This is not an arbitrary SQL
 execution endpoint. Checkpoint atomicity does not cover external side effects;
 such processors need their own idempotency/recovery design before registration.
+
+## Source map
+
+- `../../server/internal/maintenance/job.go`
+- `../../server/internal/maintenance/status_category.go`
+- `../../server/internal/maintenance/http.go`
+- `../../server/cmd/maintenance/main.go`
+- `../../server/cmd/server/main.go`
+- `../../server/migrations/485_maintenance_job.up.sql`
+- `../../server/migrations/486_maintenance_job_id_index.up.sql`
+- `../../server/migrations/487_maintenance_job_idempotency_index.up.sql`
+- `../../server/migrations/488_maintenance_job_active_index.up.sql`

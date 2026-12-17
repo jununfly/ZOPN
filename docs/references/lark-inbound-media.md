@@ -77,3 +77,13 @@ failed/omitted resources; literal marker collisions; appended issue attachments
 without quoted transcripts; preserved reporter edits; existing inline issue media
 and stale/batch-save handling; concurrent reads and cancellation. Redis-backed
 tests additionally require `REDIS_TEST_URL`.
+
+## Source map
+
+- `../../server/internal/integrations/lark/context_media.go`
+- `../../server/internal/integrations/lark/inbound_enricher.go`
+- `../../server/internal/integrations/lark/card_content.go`
+- `../../server/internal/integrations/lark/http_client_media.go`
+- `../../server/internal/integrations/channel/quoted_message.go`
+- `../../server/internal/integrations/channel/engine/router.go`
+- `../../server/internal/service/channel_media_reconciler.go`

@@ -109,3 +109,15 @@ Bare `migrate down` rolls back all
 applied migrations in the directory, not just these eight, and must not be used as
 an application rollback shortcut. Review pending cleanup records before any
 separately planned schema removal.
+
+## Source map
+
+- `../../server/internal/integrations/lark/typing_cleanup.go`
+- `../../server/internal/integrations/lark/typing_indicator.go`
+- `../../server/pkg/db/queries/channel_typing.sql`
+- `../../server/pkg/db/generated/channel_typing.sql.go`
+- `../../server/migrations/565_channel_typing_cleanup.up.sql`
+- `../../server/migrations/566_channel_typing_reaction_id_idx.up.sql`
+- `../../server/migrations/567_channel_typing_reaction_retry_idx.up.sql`
+- `../../server/migrations/568_channel_typing_reaction_gc_idx.up.sql`
+- `../../server/migrations/569_channel_typing_limits.up.sql`
