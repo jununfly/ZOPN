@@ -37,7 +37,7 @@ workspace-invocable user-kind agent distinguished only by its `system_key`.
 | Default display name | `Zaku` (owner-editable) | `builtin_agents.go` (`ZakuDefaultName`) |
 | Concurrency | `3` | `server/internal/handler/zaku_agent.go` |
 | Visibility / permission | `workspace` / `public_to` | `zaku_agent.go` |
-| Avatar | emoji placeholder `🦊` | `zaku_agent.go` (`zakuAgentAvatarURL`), `zaku-intro.tsx` (`ZAKU_PLACEHOLDER_EMOJI`) |
+| Avatar | original red one-eyed mecha-head SVG, inlined as a base64 `data:` URI (self-contained, no hosting; deliberately **not** the IP-encumbered Bandai/Sunrise "Zaku") | `zaku_agent.go` (`zakuAgentAvatarURL`), mirrored by `zaku-intro.tsx` (`ZAKU_AVATAR_URL`) |
 | Description | localized en/zh/ko/ja, stored on the row | `zaku_agent.go` (`zakuAgentDescriptions`) |
 
 - **Endpoint** `POST /api/agents/zaku` → `CreateZakuAgent` (`router.go`), which is

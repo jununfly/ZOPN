@@ -26,7 +26,7 @@ import {
   memberNeedsZakuSetup,
   useBootstrapZaku,
 } from "@zopn/core/onboarding";
-import { ZAKU_PLACEHOLDER_EMOJI } from "../../onboarding/components/zaku-intro";
+import { ZAKU_AVATAR_URL } from "../../onboarding/components/zaku-intro";
 import {
   useRequiredWorkspaceSlug,
   useWorkspacePaths,
@@ -1038,9 +1038,9 @@ function ZakuSetupCard({
         <span
           role="img"
           aria-label={t(($) => $.zaku_setup.title)}
-          className="flex size-10 shrink-0 select-none items-center justify-center rounded-full bg-muted text-title-lg leading-none"
+          className="flex size-10 shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-muted"
         >
-          {ZAKU_PLACEHOLDER_EMOJI}
+          <img src={ZAKU_AVATAR_URL} alt="" className="h-full w-full object-cover" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-body font-semibold">

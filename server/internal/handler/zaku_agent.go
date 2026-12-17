@@ -27,11 +27,14 @@ const (
 	zakuAgentMaxConcurrency = 3
 	zakuAgentVisibility     = "workspace"
 	zakuAgentPermissionMode = "public_to"
-	// Placeholder until Zaku has real artwork. Uses the same `emoji:` marker
-	// every other agent avatar uses, so ActorAvatar renders it as text and no
-	// surface needs to special-case her. The previous value was a hand-rolled
-	// data-URI SVG, which only that one constant knew how to produce.
-	zakuAgentAvatarURL = agentEmojiAvatarPrefix + "🦄"
+	// Zaku's mark: a self-contained original red one-eyed mecha-head SVG, inlined
+	// as a base64 data URI so it needs no hosting and renders in ActorAvatar's
+	// <img> branch at any size. This is deliberately NOT the Bandai/Sunrise "Zaku"
+	// design (that is IP-encumbered) — an abstract red mecha head that only evokes
+	// it. Mirrored by ZAKU_AVATAR_URL in packages/views/onboarding/components/
+	// zaku-intro.tsx; the two must move together or onboarding shows one face and
+	// the created agent another.
+	zakuAgentAvatarURL = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTI5IDZIMzVMMzQgMTRIMzBaIiBmaWxsPSIjOTIyQjIxIi8+PHBhdGggZD0iTTE0IDE0SDUwTDU0IDM0SDEwWiIgZmlsbD0iI0MwMzkyQiIvPjxwYXRoIGQ9Ik0xNiAzNEg0OEw0MiA1NkgyMloiIGZpbGw9IiNBOTMyMjYiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iIzFCMUIxQiIvPjxyZWN0IHg9IjI0IiB5PSIzMyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiNGNEQwM0YiLz48cmVjdCB4PSIyMCIgeT0iNDQiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiM3QjI0MUMiLz48cmVjdCB4PSI0MCIgeT0iNDQiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiM3QjI0MUMiLz48L3N2Zz4K"
 )
 
 // zakuAgentDescriptions is user-facing copy, so it is localized. Unlike the

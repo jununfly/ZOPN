@@ -9,10 +9,12 @@ import {
 } from "@zopn/ui/components/ui/item";
 import { useT } from "../../i18n";
 
-/** Mirrors `zakuAgentAvatarURL` in server/internal/handler/zaku_agent.go.
- *  Placeholder until Zaku has real artwork — these two must move together or
+/** Mirrors `zakuAgentAvatarURL` in server/internal/handler/zaku_agent.go — an
+ *  original red one-eyed mecha-head SVG as a self-contained base64 data URI (NOT
+ *  the IP-encumbered Bandai/Sunrise "Zaku"). These two must move together or
  *  onboarding shows one face and the created agent another. */
-export const ZAKU_PLACEHOLDER_EMOJI = "🦄";
+export const ZAKU_AVATAR_URL =
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZD0iTTI5IDZIMzVMMzQgMTRIMzBaIiBmaWxsPSIjOTIyQjIxIi8+PHBhdGggZD0iTTE0IDE0SDUwTDU0IDM0SDEwWiIgZmlsbD0iI0MwMzkyQiIvPjxwYXRoIGQ9Ik0xNiAzNEg0OEw0MiA1NkgyMloiIGZpbGw9IiNBOTMyMjYiLz48cmVjdCB4PSIxNiIgeT0iMzAiIHdpZHRoPSIzMiIgaGVpZ2h0PSI5IiByeD0iMiIgZmlsbD0iIzFCMUIxQiIvPjxyZWN0IHg9IjI0IiB5PSIzMyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMiIHJ4PSIxLjUiIGZpbGw9IiNGNEQwM0YiLz48cmVjdCB4PSIyMCIgeT0iNDQiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiM3QjI0MUMiLz48cmVjdCB4PSI0MCIgeT0iNDQiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiIGZpbGw9IiM3QjI0MUMiLz48L3N2Zz4K";
 import { StepHeading } from "./step-shell";
 
 /**
@@ -40,9 +42,9 @@ export function ZakuIntro() {
           <span
             role="img"
             aria-label={t(($) => $.zaku_intro.name)}
-            className="flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-muted text-title leading-none"
+            className="flex size-9 shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-muted"
           >
-            {ZAKU_PLACEHOLDER_EMOJI}
+            <img src={ZAKU_AVATAR_URL} alt="" className="h-full w-full object-cover" />
           </span>
         </ItemMedia>
         <ItemContent>
