@@ -1,20 +1,19 @@
 ---
-doc-kind: prd
+doc-kind: reference
 authority: primary
-authority-id: prd.builtin-agent-zaku
+authority-id: ref.builtin-agent-zaku
 model-elements: [entity.builtin-agent-zaku, attr.zaku-identity-and-provisioning, attr.zaku-prompt-layer, attr.zaku-onboarding-flow, rule.zaku-identity-is-system-key, rule.zaku-system-prompt-ships-in-binary]
 ---
 
-# Built-in agent "Zaku" — product design
+# Built-in agent Zaku
 
-> Product- and engineering-facing design record for Zopn's built-in system agent,
-> **Zaku** — the per-workspace "Chief of Staff". It captures what Zaku is, the
-> product surfaces it spans, the invariants that hold it together, and where to make
-> feature-level changes.
+> Reference for Zopn's built-in system agent, **Zaku** — the per-workspace "Chief of
+> Staff". It captures what Zaku is, the product surfaces it spans, the invariants that
+> hold it together, and where to make feature-level changes.
 >
 > Claims describe **implemented** behavior read from the code unless tagged
 > *target* / *inference*. The account/credential model this agent lives in is the
-> [account & login PRD](account-and-login.md) (`prd.account-and-login`).
+> [account & login PRD](../prds/account-and-login.md) (`prd.account-and-login`).
 
 ## 1. What Zaku is
 
@@ -140,6 +139,6 @@ Client surfaces: onboarding flow (`packages/views/onboarding/onboarding-flow.tsx
 ## Related authority
 
 - The account/credential model this agent operates within:
-  [account & login PRD](account-and-login.md) (`prd.account-and-login`).
+  [account & login PRD](../prds/account-and-login.md) (`prd.account-and-login`).
 - System structure and where the agent/runtime code sits:
   [architecture overview](../architecture/ta-overview.md) (`architecture.overview`).

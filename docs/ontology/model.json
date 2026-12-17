@@ -74,8 +74,8 @@
     { "id": "rule.use-canonical-label-strings", "statement": "When a skill names a canonical triage role, apply the corresponding label string from the mapping table.", "traces": ["docs/agreements/agent-workflow/triage-labels.md"] },
     { "id": "rule.use-map-vocabulary", "statement": "Output must use terms defined in the map's referenced pages; a missing term is a gap to record for /zj-domain-modeling.", "traces": ["docs/agreements/agent-workflow/domain-docs.md"] },
     { "id": "rule.flag-doc-conflicts", "statement": "Surface a conflict with an existing referenced document explicitly rather than silently overriding it.", "traces": ["docs/agreements/agent-workflow/domain-docs.md"] },
-    { "id": "rule.zaku-identity-is-system-key", "statement": "Zaku's identity is its system_key='zaku', never the display name; owners may rename it and every server-side decision keys on the system_key.", "traces": ["docs/prds/builtin-agent-zaku.md"] },
-    { "id": "rule.zaku-system-prompt-ships-in-binary", "statement": "Zaku's system instructions ship embedded in the server binary (not stored on the agent row), so editing them and deploying updates every workspace on its next task without clobbering workspace notes.", "traces": ["docs/prds/builtin-agent-zaku.md"] }
+    { "id": "rule.zaku-identity-is-system-key", "statement": "Zaku's identity is its system_key='zaku', never the display name; owners may rename it and every server-side decision keys on the system_key.", "traces": ["docs/references/builtin-agent-zaku.md"] },
+    { "id": "rule.zaku-system-prompt-ships-in-binary", "statement": "Zaku's system instructions ship embedded in the server binary (not stored on the agent row), so editing them and deploying updates every workspace on its next task without clobbering workspace notes.", "traces": ["docs/references/builtin-agent-zaku.md"] }
   ],
   "pages": [
     { "path": "docs/references/theming.md", "elements": ["entity.theme", "attr.theme-manifest", "attr.theme-css-vars", "rule.theme-no-js"] },
@@ -93,6 +93,6 @@
     { "path": "docs/agreements/agent-workflow/issue-tracker.md", "elements": ["entity.issue-tracker-agreement", "attr.gh-cli-conventions", "rule.prs-not-feature-requests"] },
     { "path": "docs/agreements/agent-workflow/triage-labels.md", "elements": ["entity.triage-label-agreement", "attr.role-label-mapping", "rule.use-canonical-label-strings"] },
     { "path": "docs/agreements/agent-workflow/domain-docs.md", "elements": ["entity.docs-entry-agreement", "attr.map-first-entry", "rule.use-map-vocabulary", "rule.flag-doc-conflicts"] },
-    { "path": "docs/prds/builtin-agent-zaku.md", "elements": ["entity.builtin-agent-zaku", "attr.zaku-identity-and-provisioning", "attr.zaku-prompt-layer", "attr.zaku-onboarding-flow", "rule.zaku-identity-is-system-key", "rule.zaku-system-prompt-ships-in-binary"] }
+    { "path": "docs/references/builtin-agent-zaku.md", "elements": ["entity.builtin-agent-zaku", "attr.zaku-identity-and-provisioning", "attr.zaku-prompt-layer", "attr.zaku-onboarding-flow", "rule.zaku-identity-is-system-key", "rule.zaku-system-prompt-ships-in-binary"] }
   ]
 }

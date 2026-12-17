@@ -18,7 +18,6 @@ home for that fact.
 ## Product requirements — product design records
 
 - [Account & login](prds/account-and-login.md) — identity model, sign-in, credential/session types, onboarding, and account lifecycle across every surface. `authority-id: prd.account-and-login` · `doc-kind: prd` · role: primary
-- [Built-in agent Zaku](prds/builtin-agent-zaku.md) — the per-workspace Chief-of-Staff system agent: identity/provisioning, product-owned prompt layer, onboarding flow, invariants, and where to change it. `authority-id: prd.builtin-agent-zaku` · `doc-kind: prd` · role: primary · relations: supports: architecture.overview;
 
 ## References — current system behavior
 
@@ -30,6 +29,7 @@ home for that fact.
 - [Lark typing cleanup](references/lark-typing-cleanup.md) — registration ledger and terminal sweep of typing reactions. `authority-id: ref.lark-typing-cleanup` · `doc-kind: reference` · role: primary · relations: supports: architecture.overview;
 - [Maintenance jobs](references/maintenance-jobs.md) — operator-driven maintenance listener and processors. `authority-id: ref.maintenance-jobs` · `doc-kind: reference` · role: primary · relations: supports: architecture.overview;
 - [Brand pipeline](references/brand-pipeline.md) — wordmark source of truth, generate/sync flow, and the glyphs-cover-`word` invariant. `authority-id: ref.brand-pipeline` · `doc-kind: reference` · role: primary · relations: supports: architecture.overview;
+- [Built-in agent Zaku](references/builtin-agent-zaku.md) — the per-workspace Chief-of-Staff system agent: identity/provisioning, product-owned prompt layer, onboarding flow, invariants, and where to change it. `authority-id: ref.builtin-agent-zaku` · `doc-kind: reference` · role: primary · relations: supports: architecture.overview;
 - [Dev-only test accounts](references/dev-test-accounts.md) — tag-gated `test0..9` mechanism, embedded device allowlist, per-surface device key, clear-data reset, and how it is stripped from release builds. `authority-id: ref.dev-test-accounts` · `doc-kind: reference` · role: primary · relations: derived-from: prd.account-and-login;
 
 ## Designs — deliberate design records
