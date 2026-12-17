@@ -10,8 +10,7 @@ model-elements: [entity.builtin-agent-zaku, attr.zaku-identity-and-provisioning,
 > Product- and engineering-facing design record for Zopn's built-in system agent,
 > **Zaku** — the per-workspace "Chief of Staff". It captures what Zaku is, the
 > product surfaces it spans, the invariants that hold it together, and where to make
-> feature-level changes. Zaku was previously named **Mika**; the rename to Zaku is
-> carried by migration `783` (see [Rename history](#rename-history)).
+> feature-level changes.
 >
 > Claims describe **implemented** behavior read from the code unless tagged
 > *target* / *inference*. The account/credential model this agent lives in is the
@@ -66,7 +65,7 @@ into the agent row:
 - `ZakuSystemInstructions(displayName)` substitutes `{{AGENT_NAME}}` with the agent's
   current name (a placeholder, not a format verb, so a stray `%` can't error and a
   rename never contradicts the prompt).
-- `ComposeMikaInstructions`→`ComposeZakuInstructions` layers the workspace's own
+- `ComposeZakuInstructions` layers the workspace's own
   `instructions` (notes) **under** the system half.
 
 Because the system half ships **in the binary**, editing `INSTRUCTIONS.md` and
@@ -125,17 +124,6 @@ Client surfaces: onboarding flow (`packages/views/onboarding/onboarding-flow.tsx
 | Onboarding walkthrough logic | `builtin_skills/zopn-onboarding/SKILL.md` |
 | Onboarding UX / entry points / runtime choice / i18n | `packages/views/onboarding/*`, `packages/views/runtimes/*`, `packages/views/locales/*` |
 
-## 8. Rename history
-
-Zaku was introduced as **Mika**. The rename to Zaku is a full product rename:
-
-- Code, i18n keys/values, docs, and the embedded prompt directory are `zaku`.
-- The `system_key` value changed `mika → zaku`, carried by **migration
-  `783_rename_mika_agent_to_zaku`**, which updates existing rows (and only still-default
-  `name`/`description`) so the renamed code finds them instead of provisioning a
-  duplicate. Without that migration, `GetAgentBySystemKey('zaku')` would miss every
-  pre-existing Mika row.
-
 ## Source map
 
 - `../../server/internal/service/builtin_agents.go`
@@ -145,7 +133,6 @@ Zaku was introduced as **Mika**. The rename to Zaku is a full product rename:
 - `../../server/internal/handler/zaku_agent.go`
 - `../../server/internal/handler/zaku_onboarding.go`
 - `../../server/internal/handler/zaku_onboarding_opening.go`
-- `../../server/migrations/783_rename_mika_agent_to_zaku.up.sql`
 - `../../packages/core/onboarding/zaku.ts`
 - `../../packages/views/onboarding/onboarding-flow.tsx`
 - `../../packages/views/runtimes/components/zaku-runtime-choice.tsx`
