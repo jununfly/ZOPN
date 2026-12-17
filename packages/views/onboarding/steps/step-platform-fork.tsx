@@ -21,9 +21,9 @@ import {
   StepHeading,
 } from "../components/step-shell";
 import {
-  MikaRuntimeChoice,
-  type MikaRuntimeSelection,
-} from "../../runtimes/components/mika-runtime-choice";
+  ZakuRuntimeChoice,
+  type ZakuRuntimeSelection,
+} from "../../runtimes/components/zaku-runtime-choice";
 import { countRuntimeMachines } from "../../runtimes/components/runtime-machines";
 import { useRuntimePicker } from "../components/use-runtime-picker";
 import { useT } from "../../i18n";
@@ -299,8 +299,8 @@ function CliInstallDialog({
   onClose: () => void;
   onConnect: () => void | Promise<void>;
   runtimes: AgentRuntime[];
-  choice: MikaRuntimeSelection;
-  onChoiceChange: (next: MikaRuntimeSelection) => void;
+  choice: ZakuRuntimeSelection;
+  onChoiceChange: (next: ZakuRuntimeSelection) => void;
   hasRuntimes: boolean;
   canConnect: boolean;
   selectedName: string | null;
@@ -329,7 +329,7 @@ function CliInstallDialog({
               {/* Cap the runtime list at ~4 rows visible, scroll the rest.
                   Keeps the commands above always reachable even when
                   a user has many machines registered. */}
-              <MikaRuntimeChoice
+              <ZakuRuntimeChoice
                 workspaceSlug={workspaceSlug}
                 layout="list"
                 runtimes={runtimes}

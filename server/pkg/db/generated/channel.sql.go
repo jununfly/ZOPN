@@ -1043,7 +1043,7 @@ RETURNING id, workspace_id, zopn_user_id, installation_id, channel_type, channel
 
 type CreateChannelUserBindingParams struct {
 	WorkspaceID    pgtype.UUID `json:"workspace_id"`
-	ZopnUserID  pgtype.UUID `json:"zopn_user_id"`
+	ZopnUserID     pgtype.UUID `json:"zopn_user_id"`
 	InstallationID pgtype.UUID `json:"installation_id"`
 	ChannelType    string      `json:"channel_type"`
 	ChannelUserID  string      `json:"channel_user_id"`
@@ -1236,8 +1236,8 @@ WHERE workspace_id = $1 AND zopn_user_id = $2
 `
 
 type DeleteChannelUserBindingsByWorkspaceMemberParams struct {
-	WorkspaceID   pgtype.UUID `json:"workspace_id"`
-	ZopnUserID pgtype.UUID `json:"zopn_user_id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+	ZopnUserID  pgtype.UUID `json:"zopn_user_id"`
 }
 
 // Application-layer integrity (replaces the old member-FK ON DELETE
@@ -1260,9 +1260,9 @@ LIMIT 1
 `
 
 type FindChannelBindingForMemberParams struct {
-	WorkspaceID   pgtype.UUID `json:"workspace_id"`
-	ZopnUserID pgtype.UUID `json:"zopn_user_id"`
-	ChannelType   string      `json:"channel_type"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+	ZopnUserID  pgtype.UUID `json:"zopn_user_id"`
+	ChannelType string      `json:"channel_type"`
 }
 
 // Outbound notification lookup: given a Zopn member and a channel_type,
@@ -1304,10 +1304,10 @@ LIMIT 1
 `
 
 type FindChannelBindingForMemberOnAgentInstallationParams struct {
-	WorkspaceID   pgtype.UUID `json:"workspace_id"`
-	ZopnUserID pgtype.UUID `json:"zopn_user_id"`
-	ChannelType   string      `json:"channel_type"`
-	AgentID       pgtype.UUID `json:"agent_id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+	ZopnUserID  pgtype.UUID `json:"zopn_user_id"`
+	ChannelType string      `json:"channel_type"`
+	AgentID     pgtype.UUID `json:"agent_id"`
 }
 
 // Agent-attributed notification lookup: the same member lookup as

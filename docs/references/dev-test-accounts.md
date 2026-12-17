@@ -17,7 +17,7 @@ client.
 
 This page is the single home for the mechanism and its day-to-day usage. The
 product requirement and its place in the credential model live in the
-[account & login PRD](../prd/account-and-login.md) (`prd.account-and-login`,
+[account & login PRD](../prds/account-and-login.md) (`prd.account-and-login`,
 §4.5, R14); that PRD is the intent this page implements.
 
 ---

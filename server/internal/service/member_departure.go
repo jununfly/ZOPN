@@ -28,7 +28,7 @@ func (r RetiredMemberAssets) IsEmpty() bool {
 // RetireMemberAssets stops everything a departing member left running in a
 // workspace beyond their own runtimes (ZOPN-10284): the agents they own wherever
 // they run, the tasks they started on any runtime, the autopilots they created,
-// and their issue and chat wakeups. Their product agents (Mika) are handed to
+// and their issue and chat wakeups. Their product agents (Zaku) are handed to
 // heir instead of archived; an invalid heir leaves them in place.
 //
 // It runs inside the caller's transaction: the member-removal flow, and the

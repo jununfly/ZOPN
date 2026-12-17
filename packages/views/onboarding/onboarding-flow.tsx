@@ -14,7 +14,7 @@ import {
   completeOnboarding,
   ONBOARDING_STEP_ORDER,
   saveQuestionnaire,
-  useBootstrapMika,
+  useBootstrapZaku,
   type OnboardingStep,
   type QuestionnaireAnswers,
 } from "@zopn/core/onboarding";
@@ -28,7 +28,7 @@ import { StepRuntimeConnect } from "./steps/step-runtime-connect";
 import { StepPlatformFork } from "./steps/step-platform-fork";
 import { OnboardingLogoutButton } from "./components/onboarding-logout-button";
 import {
-  getMikaOnboarding,
+  getZakuOnboarding,
   INSTALL_RUNTIME_ISSUE_BODY,
   INSTALL_RUNTIME_ISSUE_TITLE,
   pickContentLang,
@@ -93,7 +93,7 @@ function mergeQuestionnaire(
 
 /**
  * Shell's onComplete contract carries the workspace plus an optional
- * destination. Runtime-connected onboarding opens the real Mika conversation
+ * destination. Runtime-connected onboarding opens the real Zaku conversation
  * started by the final step; runtime-skipped onboarding opens the guide issue
  * it created; the Welcome skip lands on the workspace issue list.
  *
@@ -102,11 +102,11 @@ function mergeQuestionnaire(
  *     to the existing workspace's issue list.
  *   - Runtime-skipped (no runtime on Step 3): create one install-runtime guide
  *     issue assigned to the member, mark onboarding complete, and open that
- *     issue. Once a runtime appears, the Runtimes page offers the same Mika
+ *     issue. Once a runtime appears, the Runtimes page offers the same Zaku
  *     bootstrap used by the connected path.
- *   - Runtime-connected: create or repair the workspace's Mika on the selected
+ *   - Runtime-connected: create or repair the workspace's Zaku on the selected
  *     runtime, start one hidden onboarding kickoff, mark onboarding complete,
- *     and open Mika's real chat. No fixed specialist team is created.
+ *     and open Zaku's real chat. No fixed specialist team is created.
  *
  * Both workspace-provisioning exits finish their writes BEFORE
  * completeOnboarding: it refreshes the user, and the web shell unmounts this
@@ -167,7 +167,7 @@ export function OnboardingFlow({
   // Raised by whichever step has a request in flight; locks Back and the
   // rail. Only the workspace step sets it today.
   const [stepBusy, setStepBusy] = useState(false);
-  const bootstrapMika = useBootstrapMika(workspace?.id ?? "");
+  const bootstrapZaku = useBootstrapZaku(workspace?.id ?? "");
   // Keyed by workspace so retrying Skip after completeOnboarding failed reuses
   // the guide issue instead of creating a second one.
   const guideIssueRef = useRef<{ workspaceId: string; issueRef: IssueRouteRef } | null>(
@@ -258,7 +258,7 @@ export function OnboardingFlow({
       setWorkspace(ws);
       // Deliberately NOT setCurrentWorkspace: that singleton is also written by
       // the desktop tab system, which reclaims it whenever the new workspace
-      // has no tab group yet. Racing it sent the rest of this flow — Mika, the
+      // has no tab group yet. Racing it sent the rest of this flow — Zaku, the
       // session, the kickoff — into the previously-active workspace. Every call
       // from here on names its target workspace instead, and the switch happens
       // once, on the navigation in onComplete.
@@ -270,7 +270,7 @@ export function OnboardingFlow({
   const handleRuntimeNext = useCallback(
     async (rt: AgentRuntime | null, model?: string) => {
       if (!workspace) return;
-      // A connected runtime provisions only Mika and immediately opens the
+      // A connected runtime provisions only Zaku and immediately opens the
       // real interactive onboarding conversation. Specialists are created
       // later, only when the member's actual workflow justifies them.
       if (rt) {
@@ -280,11 +280,11 @@ export function OnboardingFlow({
           // the latest snapshot here so the server-authored kickoff can read
           // reliable role/use-case context instead of racing the last PATCH.
           await saveQuestionnaire(answers);
-          const result = await bootstrapMika.mutateAsync({
+          const result = await bootstrapZaku.mutateAsync({
             workspaceSlug: workspace.slug,
             runtimeId: rt.id,
             model,
-            ...getMikaOnboarding(contentLang),
+            ...getZakuOnboarding(contentLang),
           });
           await completeOnboarding("full", workspace.id);
           onComplete(workspace, {
@@ -295,7 +295,7 @@ export function OnboardingFlow({
           toast.error(
             err instanceof Error
               ? err.message
-              : t(($) => $.errors.mika_setup_failed),
+              : t(($) => $.errors.zaku_setup_failed),
           );
           throw err;
         }
@@ -351,7 +351,7 @@ export function OnboardingFlow({
       }
       onComplete(workspace, { kind: "issue", issueRef });
     },
-    [answers, bootstrapMika, i18n.language, workspace, onComplete, t, user.id],
+    [answers, bootstrapZaku, i18n.language, workspace, onComplete, t, user.id],
   );
 
   const handleBack = useCallback((from: OnboardingStep) => {
@@ -377,10 +377,10 @@ export function OnboardingFlow({
   // Once a workspace exists there is nothing left to cancel, so new-workspace
   // mode drops the back affordance on the runtime step. Walking back would
   // reach the workspace step, whose own back button means "leave" — and
-  // leaving there would strand a workspace with no runtime, no Mika, and no
+  // leaving there would strand a workspace with no runtime, no Zaku, and no
   // guidance. The remaining exits both end somewhere coherent: Skip runs the
   // runtime-skipped path (create the guide issue and open it), and
-  // continuing provisions Mika.
+  // continuing provisions Zaku.
   // Log out lives at the foot of the progress rail rather than pinned to the
   // window corner: pinned put it outside the measure and above Back, which
   // read as a second header row.

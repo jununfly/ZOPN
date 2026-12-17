@@ -583,11 +583,11 @@ export interface ReassignTaskResponse {
 }
 
 /**
- * Response of the Mika bootstrap endpoint: the workspace's Mika plus the
+ * Response of the Zaku bootstrap endpoint: the workspace's Zaku plus the
  * caller's conversation with it, resolved together server-side so two clients
  * cannot each open their own onboarding session.
  */
-export interface MikaBootstrapResponse extends Agent {
+export interface ZakuBootstrapResponse extends Agent {
   /** Absent only when the server could not resolve the session; retry the
    *  same call rather than creating one client-side. */
   onboarding_session?: ChatSession;
@@ -615,7 +615,7 @@ export interface Agent {
   instructions: string;
   /** Up to three agent-authored first-turn suggestions. Older servers omit it. */
   conversation_starters?: AgentConversationStarter[];
-  /** Set for product-defined agents (e.g. "mika"). Absent for user- and
+  /** Set for product-defined agents (e.g. "zaku"). Absent for user- and
    *  template-created agents. Identity for "maintained by Zopn" checks —
    *  never the display name, which owners may change. */
   system_key?: string;

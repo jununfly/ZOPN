@@ -23,10 +23,10 @@ import { toast } from "sonner";
 import { useAuthStore } from "@zopn/core/auth";
 import { useWorkspaceId } from "@zopn/core/hooks";
 import {
-  memberNeedsMikaSetup,
-  useBootstrapMika,
+  memberNeedsZakuSetup,
+  useBootstrapZaku,
 } from "@zopn/core/onboarding";
-import { MIKA_PLACEHOLDER_EMOJI } from "../../onboarding/components/mika-intro";
+import { ZAKU_PLACEHOLDER_EMOJI } from "../../onboarding/components/zaku-intro";
 import {
   useRequiredWorkspaceSlug,
   useWorkspacePaths,
@@ -64,9 +64,9 @@ import {
   DropdownMenuTrigger,
 } from "@zopn/ui/components/ui/dropdown-menu";
 import {
-  MikaRuntimeChoice,
-  type MikaRuntimeSelection,
-} from "./mika-runtime-choice";
+  ZakuRuntimeChoice,
+  type ZakuRuntimeSelection,
+} from "./zaku-runtime-choice";
 import {
   CollectionCreateButton,
   CollectionNoMatches,
@@ -89,7 +89,7 @@ import {
   useNavigation,
 } from "../../navigation";
 import { useRestoredScrollRef } from "../../platform/scroll-restoration";
-import { getMikaOnboarding, pickContentLang } from "../../onboarding/templates";
+import { getZakuOnboarding, pickContentLang } from "../../onboarding/templates";
 import { qoderOptions } from "@zopn/core/runtimes/qoder";
 import { QODER_RUNTIME_LOCATOR } from "./qoder-detail-page";
 import { RemoteRuntimeDialog } from "./remote-runtime-dialog";
@@ -211,9 +211,9 @@ export function RuntimesPage({
   );
   const { data: members = [] } = useQuery(memberListOptions(wsId));
   const { data: snapshot = [] } = useQuery(agentTaskSnapshotOptions(wsId));
-  // The Mika entrypoint is per member, not per workspace: the agent alone does
+  // The Zaku entrypoint is per member, not per workspace: the agent alone does
   // not say whether *this* member's conversation was ever opened and kicked
-  // off. See memberNeedsMikaSetup.
+  // off. See memberNeedsZakuSetup.
   const { data: chatSessions = [], isLoading: chatSessionsLoading } = useQuery(
     chatSessionsOptions(wsId),
   );
@@ -556,9 +556,9 @@ export function RuntimesPage({
           <div className="flex flex-col gap-6 px-6 pt-6 pb-16 empty:hidden">
             {!agentsLoading &&
               !chatSessionsLoading &&
-              memberNeedsMikaSetup(agents, chatSessions) &&
+              memberNeedsZakuSetup(agents, chatSessions) &&
               runtimes.some((runtime) => runtime.provider !== "qoder_cloud") && (
-                <MikaSetupCard
+                <ZakuSetupCard
                   workspaceId={wsId}
                   runtimes={runtimes.filter(
                     (runtime) => runtime.provider !== "qoder_cloud",
@@ -970,10 +970,10 @@ function RuntimeStatusCell({
 }
 
 /**
- * Entry point for creating Mika once a runtime exists.
+ * Entry point for creating Zaku once a runtime exists.
  *
  * The action opens a picker rather than provisioning straight away. It used to
- * take `runtimes.find(online) ?? runtimes[0]` and create Mika on it silently —
+ * take `runtimes.find(online) ?? runtimes[0]` and create Zaku on it silently —
  * but one machine commonly exposes every agent CLI it has installed (nine, on
  * the box this was reported from), so "the first online one" is arbitrary and
  * could well be a CLI the member never intended to run their Chief of Staff
@@ -981,7 +981,7 @@ function RuntimeStatusCell({
  * decision reached from a different entry point, so it asks the same way and
  * reuses the same two controls.
  */
-function MikaSetupCard({
+function ZakuSetupCard({
   workspaceId,
   runtimes,
   runtimesLoading,
@@ -996,7 +996,7 @@ function MikaSetupCard({
   const navigation = useNavigation();
   const paths = useWorkspacePaths();
   const wsSlug = useRequiredWorkspaceSlug();
-  const bootstrapMika = useBootstrapMika(workspaceId);
+  const bootstrapZaku = useBootstrapZaku(workspaceId);
 
   const [open, setOpen] = useState(false);
   // Seeded with the old heuristic so the dialog opens on a sensible default;
@@ -1005,29 +1005,29 @@ function MikaSetupCard({
     runtimes.find((runtime) => runtime.status === "online")?.id ??
     runtimes[0]?.id ??
     "";
-  const [choice, setChoice] = useState<MikaRuntimeSelection | null>(null);
+  const [choice, setChoice] = useState<ZakuRuntimeSelection | null>(null);
 
-  const value: MikaRuntimeSelection = choice ?? {
+  const value: ZakuRuntimeSelection = choice ?? {
     runtimeId: defaultRuntimeId,
     model: "",
   };
   const runtimeId = value.runtimeId;
 
   const handleStart = async () => {
-    if (!runtimeId || bootstrapMika.isPending) return;
+    if (!runtimeId || bootstrapZaku.isPending) return;
     const lang = pickContentLang(i18n.language);
     try {
-      const result = await bootstrapMika.mutateAsync({
+      const result = await bootstrapZaku.mutateAsync({
         workspaceSlug: wsSlug,
         runtimeId,
         model: value.model || undefined,
-        ...getMikaOnboarding(lang),
+        ...getZakuOnboarding(lang),
       });
       setOpen(false);
       navigation.push(paths.chatSession(result.chatSession.id));
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : t(($) => $.mika_setup.failed),
+        error instanceof Error ? error.message : t(($) => $.zaku_setup.failed),
       );
     }
   };
@@ -1037,55 +1037,55 @@ function MikaSetupCard({
       <div className="flex flex-col gap-4 rounded-xl border bg-card p-5 sm:flex-row sm:items-center">
         <span
           role="img"
-          aria-label={t(($) => $.mika_setup.title)}
+          aria-label={t(($) => $.zaku_setup.title)}
           className="flex size-10 shrink-0 select-none items-center justify-center rounded-full bg-muted text-title-lg leading-none"
         >
-          {MIKA_PLACEHOLDER_EMOJI}
+          {ZAKU_PLACEHOLDER_EMOJI}
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-body font-semibold">
-            {t(($) => $.mika_setup.title)}
+            {t(($) => $.zaku_setup.title)}
           </h2>
           <p className="mt-1 text-body leading-relaxed text-muted-foreground">
-            {t(($) => $.mika_setup.description)}
+            {t(($) => $.zaku_setup.description)}
           </p>
         </div>
         <Button className="shrink-0" onClick={() => setOpen(true)}>
-          {t(($) => $.mika_setup.action)}
+          {t(($) => $.zaku_setup.action)}
         </Button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-[480px]">
           <DialogHeader>
-            <DialogTitle>{t(($) => $.mika_setup.dialog_title)}</DialogTitle>
+            <DialogTitle>{t(($) => $.zaku_setup.dialog_title)}</DialogTitle>
           </DialogHeader>
 
-          <MikaRuntimeChoice
+          <ZakuRuntimeChoice
             runtimes={runtimes}
             runtimesLoading={runtimesLoading}
             currentUserId={currentUserId}
             value={value}
             onChange={setChoice}
-            disabled={bootstrapMika.isPending}
+            disabled={bootstrapZaku.isPending}
           />
 
           <DialogFooter>
             <Button
               variant="ghost"
               onClick={() => setOpen(false)}
-              disabled={bootstrapMika.isPending}
+              disabled={bootstrapZaku.isPending}
             >
-              {t(($) => $.mika_setup.cancel)}
+              {t(($) => $.zaku_setup.cancel)}
             </Button>
             <Button
               onClick={handleStart}
-              disabled={!runtimeId || bootstrapMika.isPending}
+              disabled={!runtimeId || bootstrapZaku.isPending}
             >
-              {bootstrapMika.isPending && (
+              {bootstrapZaku.isPending && (
                 <Loader2 aria-hidden className="size-4 animate-spin" />
               )}
-              {t(($) => $.mika_setup.action)}
+              {t(($) => $.zaku_setup.action)}
             </Button>
           </DialogFooter>
         </DialogContent>

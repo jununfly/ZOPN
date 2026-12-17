@@ -285,7 +285,7 @@ export function ChatMessageList({
     return null;
   }, [messages]);
 
-  // Mika's onboarding opening self-describes (message_kind stamped by the
+  // Zaku's onboarding opening self-describes (message_kind stamped by the
   // completion path — the hidden kickoff row never reaches clients) and
   // carries the product's starter cards instead of that turn's quick-action
   // chips (ZOPN-5765).
@@ -322,7 +322,7 @@ export function ChatMessageList({
   // row for it. When the assistant message persists, `hasLive` goes false and
   // the message takes the SAME key at the SAME position — an in-place data
   // swap, not a remount. The onboarding kickoff is a server-authored carrier
-  // for Mika's first task, not something the member typed, so it never becomes
+  // for Zaku's first task, not something the member typed, so it never becomes
   // a visible bubble.
   const renderItems: ChatRenderItem[] = useMemo(() => {
     const items: ChatRenderItem[] = messages
@@ -701,7 +701,7 @@ function AssistantMessage({
   onRegenerateQuickActions?: (message: ChatMessage) => void | Promise<unknown>;
   canRegenerateQuickActions?: boolean;
   quickActionsPending?: boolean;
-  /** This turn is Mika's onboarding opening — render starter cards, not chips. */
+  /** This turn is Zaku's onboarding opening — render starter cards, not chips. */
   showStarterCards?: boolean;
   /** Annotation source id for the settled answer text. */
   sourceId?: string;

@@ -992,7 +992,7 @@ func (h *Handler) runtimeLiveProfile(ctx context.Context, rt db.AgentRuntime) (d
 // retention GC applies; known is false when that read failed. They decide two
 // things. Whether the promise of automatic cleanup is one this server can keep
 // at all — GC skips a runtime that still has a bound agent — and, when it is
-// not, which of those blockers the user can actually do anything about. Mika is
+// not, which of those blockers the user can actually do anything about. Zaku is
 // a user-kind agent that can be neither archived nor moved, so "reassign or
 // archive them" is not a universal instruction here either.
 func profileInstanceDeleteRefusal(rt db.AgentRuntime, profile db.RuntimeProfile, blockers profileInstanceBlockers) map[string]any {

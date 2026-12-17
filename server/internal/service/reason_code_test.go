@@ -200,10 +200,10 @@ func TestAgentReadinessVerdict(t *testing.T) {
 // agent-authored mention is refused, so it has to carry the repair command when
 // there is one and stay actionable when there is not.
 func TestRuntimeUnusableNotice(t *testing.T) {
-	withRepair := RuntimeUnusableNotice("Mika", AgentVerdict{
+	withRepair := RuntimeUnusableNotice("Zaku", AgentVerdict{
 		Repair: &RuntimeRepair{Package: "@anthropic-ai/claude-code", Command: "cd '/pkg' && node install.cjs"},
 	})
-	if !strings.Contains(withRepair, "Mika") || !strings.Contains(withRepair, "cd '/pkg' && node install.cjs") {
+	if !strings.Contains(withRepair, "Zaku") || !strings.Contains(withRepair, "cd '/pkg' && node install.cjs") {
 		t.Errorf("notice must name the agent and the repair command:\n%s", withRepair)
 	}
 	// The fence is labelled with the shell the command was written for: a
@@ -212,14 +212,14 @@ func TestRuntimeUnusableNotice(t *testing.T) {
 	if !strings.Contains(withRepair, "```bash") {
 		t.Errorf("a bash repair must be fenced as bash:\n%s", withRepair)
 	}
-	windows := RuntimeUnusableNotice("Mika", AgentVerdict{
+	windows := RuntimeUnusableNotice("Zaku", AgentVerdict{
 		Repair: &RuntimeRepair{Command: "Set-Location 'C:\\pkg'\nnode install.cjs", Shell: "powershell"},
 	})
 	if !strings.Contains(windows, "```powershell") {
 		t.Errorf("a PowerShell repair must be fenced as powershell:\n%s", windows)
 	}
 
-	withoutRepair := RuntimeUnusableNotice("Mika", AgentVerdict{})
+	withoutRepair := RuntimeUnusableNotice("Zaku", AgentVerdict{})
 	if strings.Contains(withoutRepair, "```") {
 		t.Errorf("no repair command is known, so none may be shown:\n%s", withoutRepair)
 	}
@@ -227,7 +227,7 @@ func TestRuntimeUnusableNotice(t *testing.T) {
 		t.Errorf("notice must still say what to do:\n%s", withoutRepair)
 	}
 
-	accessDenied := RuntimeUnusableNotice("Mika", AgentVerdict{Reason: dispatch.ReasonRuntimeAccessDenied})
+	accessDenied := RuntimeUnusableNotice("Zaku", AgentVerdict{Reason: dispatch.ReasonRuntimeAccessDenied})
 	if !strings.Contains(accessDenied, "public") || !strings.Contains(accessDenied, "rebind/copy") {
 		t.Errorf("access-denied notice must include both recovery paths:\n%s", accessDenied)
 	}

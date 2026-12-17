@@ -65,12 +65,12 @@
       "offline": "Desconectado"
     }
   },
-  "mika_setup": {
-    "title": "Tu runtime está listo. Empieza con Mika.",
-    "description": "Deja que Mika organice el trabajo y coordine a los agentes.",
-    "action": "Empezar con Mika",
-    "failed": "No se ha podido iniciar Mika",
-    "dialog_title": "¿Dónde debe ejecutarse Mika?",
+  "zaku_setup": {
+    "title": "Tu runtime está listo. Empieza con Zaku.",
+    "description": "Deja que Zaku organice el trabajo y coordine a los agentes.",
+    "action": "Empezar con Zaku",
+    "failed": "No se ha podido iniciar Zaku",
+    "dialog_title": "¿Dónde debe ejecutarse Zaku?",
     "cancel": "Cancelar"
   },
   "machine": {

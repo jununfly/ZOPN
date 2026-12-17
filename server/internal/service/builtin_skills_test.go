@@ -288,9 +288,9 @@ func TestLegacyRedirectsFollowTheDaemonsBrief(t *testing.T) {
 		t.Errorf("a pre-merge daemon lost %q; the redirect adds to the set, it does not replace it", PlatformSkillName)
 	}
 
-	// Mika's scoping is orthogonal to the redirect: both dimensions compose.
-	if !named(svc.BuiltinSkills(MikaSystemKey, true), "zopn-onboarding") {
-		t.Errorf("Mika on a pre-merge daemon lost zopn-onboarding")
+	// Zaku's scoping is orthogonal to the redirect: both dimensions compose.
+	if !named(svc.BuiltinSkills(ZakuSystemKey, true), "zopn-onboarding") {
+		t.Errorf("Zaku on a pre-merge daemon lost zopn-onboarding")
 	}
 	if named(svc.BuiltinSkills("", true), "zopn-onboarding") {
 		t.Errorf("the redirect path leaked zopn-onboarding to an ordinary agent")
@@ -954,12 +954,12 @@ func TestPlatformSkillTeachesTheParserContract(t *testing.T) {
 	}
 }
 
-// TestOnboardingSkillIsScopedToMika pins the agent-scoping rule (ZOPN-6986).
+// TestOnboardingSkillIsScopedToZaku pins the agent-scoping rule (ZOPN-6986).
 //
 // The onboarding walkthrough is one agent's procedure, not a platform contract.
 // Shipping it to every agent put its description in every agent's always-loaded
 // skill listing and its body in every task workdir, to be usable by one.
-func TestOnboardingSkillIsScopedToMika(t *testing.T) {
+func TestOnboardingSkillIsScopedToZaku(t *testing.T) {
 	const onboarding = "zopn-onboarding"
 
 	ordinary := loadBuiltinSkills("")
@@ -970,19 +970,19 @@ func TestOnboardingSkillIsScopedToMika(t *testing.T) {
 		t.Errorf("an ordinary agent does not receive %q, which every agent needs", PlatformSkillName)
 	}
 
-	mika := loadBuiltinSkills(MikaSystemKey)
-	if !named(mika, onboarding) {
-		t.Errorf("Mika does not receive %q, which only Mika can use", onboarding)
+	zaku := loadBuiltinSkills(ZakuSystemKey)
+	if !named(zaku, onboarding) {
+		t.Errorf("Zaku does not receive %q, which only Zaku can use", onboarding)
 	}
-	if !named(mika, PlatformSkillName) {
-		t.Errorf("Mika lost %q; scoping must add to the universal set, not replace it", PlatformSkillName)
+	if !named(zaku, PlatformSkillName) {
+		t.Errorf("Zaku lost %q; scoping must add to the universal set, not replace it", PlatformSkillName)
 	}
 
 	// The resolve path deliberately serves any built-in by id — the claim is
 	// the gate, and re-deriving the scope there would cost an agent read to
 	// re-answer a question the claim already answered.
 	if !named(allBuiltinSkillsForTest(), onboarding) {
-		t.Errorf("the unscoped set is missing %q; bundle resolution would 404 for Mika's daemon", onboarding)
+		t.Errorf("the unscoped set is missing %q; bundle resolution would 404 for Zaku's daemon", onboarding)
 	}
 }
 

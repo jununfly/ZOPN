@@ -81,7 +81,7 @@ type AgentResponse struct {
 	// ConversationStarters are optional, agent-specific first-turn suggestions. An
 	// empty list tells clients to render their localized fallback prompts.
 	ConversationStarters []AgentConversationStarter `json:"conversation_starters"`
-	// SystemKey identifies a product-defined agent (e.g. "mika"). Empty for
+	// SystemKey identifies a product-defined agent (e.g. "zaku"). Empty for
 	// every user- or template-created agent. The UI keys "this is maintained
 	// by Zopn" off this rather than off the display name, which owners may
 	// change.
@@ -3085,10 +3085,10 @@ func (h *Handler) ArchiveAgent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Mika is the one product-defined agent a workspace may archive; the Mika
+	// Zaku is the one product-defined agent a workspace may archive; the Zaku
 	// bootstrap refuses to provision past an archived one. Other system agents
 	// are runtime infrastructure with no lifecycle of their own.
-	if agent.SystemKey.Valid && agent.SystemKey.String != "" && agent.SystemKey.String != service.MikaSystemKey {
+	if agent.SystemKey.Valid && agent.SystemKey.String != "" && agent.SystemKey.String != service.ZakuSystemKey {
 		writeError(w, http.StatusBadRequest, "this agent is built into Zopn and cannot be archived")
 		return
 	}

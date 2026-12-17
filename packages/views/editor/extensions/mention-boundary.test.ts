@@ -50,7 +50,7 @@ function fakeQc(): QueryClient {
         return [
           {
             id: "agent-1",
-            name: "Mika",
+            name: "Zaku",
             archived_at: null,
             runtime_id: "rt-1",
             runtime_bound: true,
@@ -165,7 +165,7 @@ describe("mention picker boundary", () => {
       type(editor, "你好@Mi");
 
       const items = config.items!({ query: "Mi" } as never) as MentionItem[];
-      expect(items.map((i) => i.label)).toContain("Mika");
+      expect(items.map((i) => i.label)).toContain("Zaku");
       expect(picker(editor, config).active).toBe(true);
     });
   });

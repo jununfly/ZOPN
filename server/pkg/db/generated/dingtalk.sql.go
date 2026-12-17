@@ -357,8 +357,8 @@ ORDER BY bound_at DESC, id ASC
 `
 
 type ListDingTalkUserBindingsForMemberParams struct {
-	WorkspaceID   pgtype.UUID `json:"workspace_id"`
-	ZopnUserID pgtype.UUID `json:"zopn_user_id"`
+	WorkspaceID pgtype.UUID `json:"workspace_id"`
+	ZopnUserID  pgtype.UUID `json:"zopn_user_id"`
 }
 
 type ListDingTalkUserBindingsForMemberRow struct {
