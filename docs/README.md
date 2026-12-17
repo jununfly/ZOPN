@@ -18,7 +18,7 @@ home for that fact.
 ## Product requirements — product design records
 
 - [Account & login](prds/account-and-login.md) — identity model, sign-in, credential/session types, onboarding, and account lifecycle across every surface. `authority-id: prd.account-and-login` · `doc-kind: prd` · role: primary
-- [Built-in agent Zaku](prds/builtin-agent-zaku.md) — the per-workspace Chief-of-Staff system agent: identity/provisioning, product-owned prompt layer, onboarding flow, invariants, and where to change it (renamed from Mika). `authority-id: prd.builtin-agent-zaku` · `doc-kind: prd` · role: primary · relations: supports: architecture.overview;
+- [Built-in agent Zaku](prds/builtin-agent-zaku.md) — the per-workspace Chief-of-Staff system agent: identity/provisioning, product-owned prompt layer, onboarding flow, invariants, and where to change it. `authority-id: prd.builtin-agent-zaku` · `doc-kind: prd` · role: primary · relations: supports: architecture.overview;
 
 ## References — current system behavior
 
