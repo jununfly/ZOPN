@@ -37,19 +37,11 @@ const PLURAL_SUFFIX_RE = /_(zero|one|two|few|many|other)$/;
 const FORBIDDEN_INTERNAL_TERMS = /\b(Composio|Bohan|PersonalAgent)\b|Богдан/i;
 const RAW_SNAKE_STATUS_RE = /\b(in_progress|in_review)\b/;
 const RAW_CJK_RU_STATUS_RE = /\b(backlog|todo|in_progress|in_review|blocked|cancelled|unstarted)\b/;
-const CJK_AND_RU_LOCALES = new Set<string>(["zh-Hans", "zh-Hant", "ja", "ko", "ru"]);
+const CJK_LOCALES = new Set<string>(["zh-Hans", "zh-Hant"]);
 
 // Known pre-existing plural-variant nuances where a locale's `_one` idiom
-// legitimately omits or retains `{{count}}`/`{{updated}}` differently from EN
-// (e.g. Russian CLDR `_one` matches 1, 21, 31... and requires `{{count}}`).
-const ALLOWED_PLACEHOLDER_DIFFS = new Set<string>([
-  "fr/issues:batch.update_partial_one",
-  "fr/issues:deliverables.view_all_one",
-  "fr/issues:workflows.mapping.unchanged_one",
-  "es/issues:batch.update_partial_one",
-  "ru/issues:batch.update_partial_one",
-  "ru/issues:batch.delete_dialog_desc_one",
-]);
+// legitimately omits or retains `{{count}}`/`{{updated}}` differently from EN.
+const ALLOWED_PLACEHOLDER_DIFFS = new Set<string>([]);
 
 describe("locale copy hygiene and parity", () => {
   const enNamespaces = Object.keys(RESOURCES.en).sort();
@@ -99,16 +91,6 @@ describe("locale copy hygiene and parity", () => {
           if (!expected) continue;
 
           const actual = placeholdersOf(value);
-          // Russian CLDR `_one` is used for 1, 21, 31... so `{{count}}` may appear
-          // alongside English `_one`'s placeholders (e.g. `{{name}}` + `{{count}}`).
-          if (
-            locale === "ru" &&
-            key.endsWith("_one") &&
-            expected.every((p) => actual.includes(p)) &&
-            actual.every((p) => p === "count" || expected.includes(p))
-          ) {
-            continue;
-          }
 
           if (JSON.stringify(actual) !== JSON.stringify(expected)) {
             placeholderViolations.push(
@@ -142,7 +124,7 @@ describe("locale copy hygiene and parity", () => {
     for (const locale of SUPPORTED_LOCALES) {
       if (locale === "en") continue;
       const bundle = RESOURCES[locale] as Record<string, unknown>;
-      const pattern = CJK_AND_RU_LOCALES.has(locale)
+      const pattern = CJK_LOCALES.has(locale)
         ? RAW_CJK_RU_STATUS_RE
         : RAW_SNAKE_STATUS_RE;
 

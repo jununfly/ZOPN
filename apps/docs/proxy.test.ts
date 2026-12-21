@@ -24,8 +24,8 @@ describe("docs locale proxy matcher", () => {
     "/docs",
     "/docs/agents",
     "/docs/zh",
-    "/docs/fr/agents",
-    "/docs/pt-BR/agents",
+    "/docs/zh-Hant/agents",
+    "/docs/zh/agents",
     "/docs/llms.txt",
     "/docs/llms-full.txt",
     "/docs/agents.md",
@@ -42,7 +42,8 @@ describe("markdownRewritePath", () => {
     ["/index.md", "/docs/en/llms.mdx"],
     ["/zh/agents.md", "/docs/zh/llms.mdx/agents"],
     ["/zh-Hant/index.md", "/docs/zh-Hant/llms.mdx"],
-    ["/pt-BR/agents.md", "/docs/pt-BR/llms.mdx/agents"],
+    ["/zh-Hant/agents.md", "/docs/zh-Hant/llms.mdx/agents"],
+    ["/ko/agents.md", "/docs/en/llms.mdx/ko/agents"],
   ])("serves %s as Markdown", (pathname, target) => {
     expect(markdownRewritePath(pathname, false)).toBe(target);
   });
@@ -51,7 +52,7 @@ describe("markdownRewritePath", () => {
     ["/", "/docs/en/llms.mdx"],
     ["/agents", "/docs/en/llms.mdx/agents"],
     ["/zh", "/docs/zh/llms.mdx"],
-    ["/ko/agents", "/docs/ko/llms.mdx/agents"],
+    ["/zh-Hant/agents", "/docs/zh-Hant/llms.mdx/agents"],
   ])("serves %s as Markdown when the client prefers it", (pathname, target) => {
     expect(markdownRewritePath(pathname, true)).toBe(target);
   });

@@ -77,7 +77,7 @@ describe("use case source locale fallback", () => {
     };
 
     vi.mocked(useCasesSource.getPages).mockImplementation((lang?: string) => {
-      if (lang === "ko") {
+      if (lang === "zh") {
         return [localizedPage] as ReturnType<typeof useCasesSource.getPages>;
       }
       if (lang === "en") {
@@ -90,11 +90,11 @@ describe("use case source locale fallback", () => {
     });
 
     expect(
-      getUseCasePagesForLocale("ko").map((page) => page.slugs.join("/")),
+      getUseCasePagesForLocale("zh-Hans").map((page) => page.slugs.join("/")),
     ).toEqual(["localized", "english-only"]);
   });
 
-  it("maps the ja locale to the ja use-case lang and keeps the English fallback", () => {
+  it("maps the zh-Hant locale to the zh use-case lang and keeps the English fallback", () => {
     const localizedPage = {
       slugs: ["localized"],
       data: { title: "ローカライズ済み" },
@@ -105,7 +105,7 @@ describe("use case source locale fallback", () => {
     };
 
     vi.mocked(useCasesSource.getPages).mockImplementation((lang?: string) => {
-      if (lang === "ja") {
+      if (lang === "zh") {
         return [localizedPage] as ReturnType<typeof useCasesSource.getPages>;
       }
       if (lang === "en") {
@@ -115,7 +115,7 @@ describe("use case source locale fallback", () => {
     });
 
     expect(
-      getUseCasePagesForLocale("ja").map((page) => page.slugs.join("/")),
+      getUseCasePagesForLocale("zh-Hant").map((page) => page.slugs.join("/")),
     ).toEqual(["localized", "english-only"]);
   });
 
@@ -132,7 +132,7 @@ describe("use case source locale fallback", () => {
     vi.mocked(useCasesSource.getPage).mockImplementation(
       (slugs: string[] | undefined, lang?: string) => {
         const key = `${lang}:${slugs?.join("/") ?? ""}`;
-        if (key === "ko:localized") {
+        if (key === "zh:localized") {
           return localizedPage as ReturnType<typeof useCasesSource.getPage>;
         }
         if (key === "en:english-only") {
@@ -142,7 +142,7 @@ describe("use case source locale fallback", () => {
       },
     );
 
-    expect(getUseCasePageForLocale(["localized"], "ko")).toBe(localizedPage);
-    expect(getUseCasePageForLocale(["english-only"], "ko")).toBe(englishOnly);
+    expect(getUseCasePageForLocale(["localized"], "zh-Hans")).toBe(localizedPage);
+    expect(getUseCasePageForLocale(["english-only"], "zh-Hans")).toBe(englishOnly);
   });
 });

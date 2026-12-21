@@ -35,6 +35,7 @@ home for that fact.
 ## Designs — deliberate design records
 
 - [Four-category issue lifecycle](designs/issue-status-lifecycle-rollout.md) — unstarted/started/done/closed contract and its rollout. `authority-id: design.issue-status-lifecycle` · `doc-kind: design` · role: primary
+- [Locale retirement boundaries](designs/locale-retirement-boundaries.md) — supported locale set per surface, frozen non-goals, and which language surfaces stay separate from the UI enum. `authority-id: design.locale-retirement-boundaries` · `doc-kind: design` · role: primary
 
 ## Agreements — agent collaboration contracts
 

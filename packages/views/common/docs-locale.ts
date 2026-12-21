@@ -5,10 +5,6 @@ export function docsLocalePrefix(language?: string): string {
   // send zh-Hant readers to the Simplified docs.
   if (isTraditionalChinese(language)) return "/zh-Hant";
   if (language?.startsWith("zh")) return "/zh";
-  if (language?.startsWith("ja")) return "/ja";
-  if (language?.startsWith("ko")) return "/ko";
-  if (language?.startsWith("fr")) return "/fr";
-  if (language?.startsWith("pt")) return "/pt-BR";
   return "";
 }
 

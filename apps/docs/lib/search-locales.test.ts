@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { i18n } from "./i18n";
-import { searchLocaleMap, tokenizeCJK, tokenizeJapanese } from "./search-locales";
+import { searchLocaleMap, tokenizeCJK } from "./search-locales";
 
 describe("searchLocaleMap", () => {
   it("covers every Chinese locale declared in i18n with the character-level tokenizer", () => {
@@ -22,9 +22,5 @@ describe("searchLocaleMap", () => {
 describe("tokenizers", () => {
   it("splits Han characters and keeps Romanized terms whole", () => {
     expect(tokenizeCJK("用 Claude Code 執行")).toEqual(["用", "claude", "code", "執", "行"]);
-  });
-
-  it("keeps kana for Japanese", () => {
-    expect(tokenizeJapanese("タスクを作成")).toEqual(["タ", "ス", "ク", "を", "作", "成"]);
   });
 });

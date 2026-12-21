@@ -398,11 +398,11 @@ describe("AgentsPage header", () => {
 
   it("localizes the scope title", () => {
     mocks.viewState.scope = "archived";
-    renderPage("fr");
+    renderPage("zh-Hant");
 
     expect(
       within(screen.getByRole("banner")).getByRole("heading", { level: 1 }),
-    ).toHaveTextContent("Agents archivés");
+    ).toHaveTextContent("已歸檔 AI 代理");
   });
 
   it("offers Reset only while a filter narrows the list", () => {

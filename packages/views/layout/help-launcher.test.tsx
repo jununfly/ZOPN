@@ -134,7 +134,7 @@ describe("HelpLauncher", () => {
     ["en", "https://zopn.ai/docs"],
     ["zh-Hans", "https://zopn.ai/docs/zh"],
     ["zh-Hant", "https://zopn.ai/docs/zh-Hant"],
-    ["fr", "https://zopn.ai/docs/fr"],
+    ["fr", "https://zopn.ai/docs"],
   ])("links Docs to the %s docs", (language, href) => {
     i18nState.language = language;
     render(<HelpLauncher />);

@@ -10,9 +10,9 @@ describe("runtime docs links", () => {
     ["en", "https://zopn.ai/docs/daemon-runtimes"],
     ["zh-Hans", "https://zopn.ai/docs/zh/daemon-runtimes"],
     ["zh-Hant", "https://zopn.ai/docs/zh-Hant/daemon-runtimes"],
-    ["ja", "https://zopn.ai/docs/ja/daemon-runtimes"],
-    ["ko", "https://zopn.ai/docs/ko/daemon-runtimes"],
-    ["fr", "https://zopn.ai/docs/fr/daemon-runtimes"],
+    ["ja", "https://zopn.ai/docs/daemon-runtimes"],
+    ["ko", "https://zopn.ai/docs/daemon-runtimes"],
+    ["fr", "https://zopn.ai/docs/daemon-runtimes"],
   ])("localizes the daemon guide for %s", (language, expected) => {
     expect(daemonRuntimesDocsHref(language)).toBe(expected);
   });
@@ -25,7 +25,7 @@ describe("runtime docs links", () => {
       `https://zopn.ai/docs/zh-Hant/daemon-runtimes#${encodeURIComponent("自定義執行時配置")}`,
     );
     expect(customRuntimeDocsHref("fr")).toBe(
-      `https://zopn.ai/docs/fr/daemon-runtimes#${encodeURIComponent("profils-de-runtime-personnalisés")}`,
+      `https://zopn.ai/docs/daemon-runtimes#custom-runtime-profiles`,
     );
   });
 });

@@ -62,7 +62,7 @@ describe("docsAlternates", () => {
     expect(docsAlternates(["agents"]).languages).not.toHaveProperty("ko");
   });
 
-  it("includes Korean hreflang when a real *.ko.mdx page exists", async () => {
+  it("still omits a retired Korean hreflang even when a real *.ko.mdx page exists", async () => {
     existingDocs.add("agents.ko.mdx");
     const { docsAlternates } = await import("./site");
 
@@ -71,13 +71,12 @@ describe("docsAlternates", () => {
       languages: {
         en: "https://www.zopn.ai/docs/agents",
         zh: "https://www.zopn.ai/docs/zh/agents",
-        ko: "https://www.zopn.ai/docs/ko/agents",
         "x-default": "https://www.zopn.ai/docs/agents",
       },
     });
   });
 
-  it("includes Japanese hreflang when a real *.ja.mdx page exists", async () => {
+  it("still omits a retired Japanese hreflang even when a real *.ja.mdx page exists", async () => {
     existingDocs.add("agents.ja.mdx");
     const { docsAlternates } = await import("./site");
 
@@ -86,7 +85,6 @@ describe("docsAlternates", () => {
       languages: {
         en: "https://www.zopn.ai/docs/agents",
         zh: "https://www.zopn.ai/docs/zh/agents",
-        ja: "https://www.zopn.ai/docs/ja/agents",
         "x-default": "https://www.zopn.ai/docs/agents",
       },
     });
@@ -107,22 +105,8 @@ describe("docsAlternates", () => {
     });
   });
 
-  it("includes French hreflang when a real *.fr.mdx page exists", async () => {
+  it("still omits retired French and Brazilian Portuguese hreflangs", async () => {
     existingDocs.add("agents.fr.mdx");
-    const { docsAlternates } = await import("./site");
-
-    expect(docsAlternates(["agents"])).toEqual({
-      canonical: "https://www.zopn.ai/docs/agents",
-      languages: {
-        en: "https://www.zopn.ai/docs/agents",
-        zh: "https://www.zopn.ai/docs/zh/agents",
-        fr: "https://www.zopn.ai/docs/fr/agents",
-        "x-default": "https://www.zopn.ai/docs/agents",
-      },
-    });
-  });
-
-  it("includes Brazilian Portuguese hreflang when a real *.pt-BR.mdx page exists", async () => {
     existingDocs.add("agents.pt-BR.mdx");
     const { docsAlternates } = await import("./site");
 
@@ -131,7 +115,6 @@ describe("docsAlternates", () => {
       languages: {
         en: "https://www.zopn.ai/docs/agents",
         zh: "https://www.zopn.ai/docs/zh/agents",
-        "pt-BR": "https://www.zopn.ai/docs/pt-BR/agents",
         "x-default": "https://www.zopn.ai/docs/agents",
       },
     });

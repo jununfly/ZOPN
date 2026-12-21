@@ -18,7 +18,8 @@
     { "id": "entity.issue-tracker-agreement", "name": "Issue-tracker agreement", "bounded_question": "Where do this repo's issues and PRDs live, and how are they operated?" },
     { "id": "entity.triage-label-agreement", "name": "Triage-label mapping agreement", "bounded_question": "How do the canonical ZAgentic triage roles map to this repo's issue-tracker labels?" },
     { "id": "entity.docs-entry-agreement", "name": "Documentation-entry agreement", "bounded_question": "How should skills enter the repository's documentation system?" },
-    { "id": "entity.builtin-agent-zaku", "name": "Built-in agent Zaku", "bounded_question": "What is Zopn's per-workspace Chief-of-Staff system agent, how is it identified/provisioned, and where does its product-owned behavior live?" }
+    { "id": "entity.builtin-agent-zaku", "name": "Built-in agent Zaku", "bounded_question": "What is Zopn's per-workspace Chief-of-Staff system agent, how is it identified/provisioned, and where does its product-owned behavior live?" },
+    { "id": "entity.locale-retirement", "name": "Locale retirement boundary", "bounded_question": "Which surfaces retire UI languages, and which language surfaces stay separate?" }
   ],
   "attributes": [
     { "id": "attr.theme-manifest", "name": "Theme manifest fields", "owner": "entity.theme" },
@@ -48,7 +49,9 @@
     { "id": "attr.map-first-entry", "name": "Map-first documentation entry", "owner": "entity.docs-entry-agreement" },
     { "id": "attr.zaku-identity-and-provisioning", "name": "Identity key and one-per-workspace provisioning", "owner": "entity.builtin-agent-zaku" },
     { "id": "attr.zaku-prompt-layer", "name": "Product-owned embedded prompt layer", "owner": "entity.builtin-agent-zaku" },
-    { "id": "attr.zaku-onboarding-flow", "name": "Zaku onboarding flow and skill", "owner": "entity.builtin-agent-zaku" }
+    { "id": "attr.zaku-onboarding-flow", "name": "Zaku onboarding flow and skill", "owner": "entity.builtin-agent-zaku" },
+    { "id": "attr.locale-supported-set", "name": "Per-surface supported locale set", "owner": "entity.locale-retirement" },
+    { "id": "attr.locale-independent-surfaces", "name": "Content / ASR / API-contract language surfaces", "owner": "entity.locale-retirement" }
   ],
   "relations": [
     { "id": "rel.lark-direction-shared-binding", "type": "shares-attachment-binding", "from": "entity.lark-outbound", "to": "entity.lark-inbound" },
@@ -75,7 +78,10 @@
     { "id": "rule.use-map-vocabulary", "statement": "Output must use terms defined in the map's referenced pages; a missing term is a gap to record for /zj-domain-modeling.", "traces": ["docs/agreements/agent-workflow/domain-docs.md"] },
     { "id": "rule.flag-doc-conflicts", "statement": "Surface a conflict with an existing referenced document explicitly rather than silently overriding it.", "traces": ["docs/agreements/agent-workflow/domain-docs.md"] },
     { "id": "rule.zaku-identity-is-system-key", "statement": "Zaku's identity is its system_key='zaku', never the display name; owners may rename it and every server-side decision keys on the system_key.", "traces": ["docs/references/builtin-agent-zaku.md"] },
-    { "id": "rule.zaku-system-prompt-ships-in-binary", "statement": "Zaku's system instructions ship embedded in the server binary (not stored on the agent row), so editing them and deploying updates every workspace on its next task without clobbering workspace notes.", "traces": ["docs/references/builtin-agent-zaku.md"] }
+    { "id": "rule.zaku-system-prompt-ships-in-binary", "statement": "Zaku's system instructions ship embedded in the server binary (not stored on the agent row), so editing them and deploying updates every workspace on its next task without clobbering workspace notes.", "traces": ["docs/references/builtin-agent-zaku.md"] },
+    { "id": "rule.locale-retire-ui-not-asr", "statement": "Retiring UI languages edits only the interface selectable set, never the raw ASR model capability list.", "traces": ["docs/designs/locale-retirement-boundaries.md"] },
+    { "id": "rule.locale-zh-hant-product-only", "statement": "zh-Hant exists in product and docs surfaces but never in the landing dictionary or site language dropdown.", "traces": ["docs/designs/locale-retirement-boundaries.md"] },
+    { "id": "rule.locale-content-contract-separate", "statement": "Content/template, ASR and backend-contract language surfaces are independent of the UI SupportedLocale enum and are not retired with it.", "traces": ["docs/designs/locale-retirement-boundaries.md"] }
   ],
   "pages": [
     { "path": "docs/references/theming.md", "elements": ["entity.theme", "attr.theme-manifest", "attr.theme-css-vars", "rule.theme-no-js"] },
@@ -93,6 +99,7 @@
     { "path": "docs/agreements/agent-workflow/issue-tracker.md", "elements": ["entity.issue-tracker-agreement", "attr.gh-cli-conventions", "rule.prs-not-feature-requests"] },
     { "path": "docs/agreements/agent-workflow/triage-labels.md", "elements": ["entity.triage-label-agreement", "attr.role-label-mapping", "rule.use-canonical-label-strings"] },
     { "path": "docs/agreements/agent-workflow/domain-docs.md", "elements": ["entity.docs-entry-agreement", "attr.map-first-entry", "rule.use-map-vocabulary", "rule.flag-doc-conflicts"] },
-    { "path": "docs/references/builtin-agent-zaku.md", "elements": ["entity.builtin-agent-zaku", "attr.zaku-identity-and-provisioning", "attr.zaku-prompt-layer", "attr.zaku-onboarding-flow", "rule.zaku-identity-is-system-key", "rule.zaku-system-prompt-ships-in-binary"] }
+    { "path": "docs/references/builtin-agent-zaku.md", "elements": ["entity.builtin-agent-zaku", "attr.zaku-identity-and-provisioning", "attr.zaku-prompt-layer", "attr.zaku-onboarding-flow", "rule.zaku-identity-is-system-key", "rule.zaku-system-prompt-ships-in-binary"] },
+    { "path": "docs/designs/locale-retirement-boundaries.md", "elements": ["entity.locale-retirement", "attr.locale-supported-set", "attr.locale-independent-surfaces", "rule.locale-retire-ui-not-asr", "rule.locale-zh-hant-product-only", "rule.locale-content-contract-separate"] }
   ]
 }

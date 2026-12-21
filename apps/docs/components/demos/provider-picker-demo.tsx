@@ -42,46 +42,6 @@ const copy = {
     matching: (n: number, total: number) => `符合 ${n} / ${total} 款工具`,
     none: "沒有工具同時滿足已選的全部能力。",
   },
-  ja: {
-    title: "対応機能で AI コーディングツールを絞り込む",
-    needs: {
-      resume: "セッション再開",
-      mcp: "Zopn による MCP 管理",
-      model: "Zopn でのモデル選択",
-    } as Record<Need, string>,
-    matching: (n: number, total: number) => `${n} / ${total} ツール`,
-    none: "選択した条件をすべて満たすツールはありません。",
-  },
-  ko: {
-    title: "지원 기능으로 AI 코딩 도구 필터링",
-    needs: {
-      resume: "세션 복원",
-      mcp: "Zopn의 MCP 관리",
-      model: "Zopn에서 모델 선택",
-    } as Record<Need, string>,
-    matching: (n: number, total: number) => `${n} / ${total}개 도구`,
-    none: "선택한 조건을 모두 만족하는 도구가 없습니다.",
-  },
-  fr: {
-    title: "Filtrer les outils de codage IA par capacité",
-    needs: {
-      resume: "Reprise de session",
-      mcp: "MCP géré par Zopn",
-      model: "Modèle choisi dans Zopn",
-    } as Record<Need, string>,
-    matching: (n: number, total: number) => `${n} / ${total} outils`,
-    none: "Aucun outil ne répond à tous ces critères.",
-  },
-  "pt-BR": {
-    title: "Filtre ferramentas de código com IA por capacidade",
-    needs: {
-      resume: "Retomada de sessão",
-      mcp: "MCP gerenciado pelo Zopn",
-      model: "Modelo escolhido no Zopn",
-    } as Record<Need, string>,
-    matching: (n: number, total: number) => `${n} / ${total} ferramentas`,
-    none: "Nenhuma ferramenta atende a todas as capacidades selecionadas.",
-  },
 };
 
 export function ProviderPickerDemo() {
