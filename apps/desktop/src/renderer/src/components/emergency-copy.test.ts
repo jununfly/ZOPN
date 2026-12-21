@@ -21,7 +21,7 @@ describe("resolveDesktopEmergencyLocale", () => {
   });
 
   it("uses explicit preferredLocale when provided", () => {
-    expect(resolveDesktopEmergencyLocale("ja")).toBe("ja");
+    expect(resolveDesktopEmergencyLocale("zh-Hant")).toBe("zh-Hant");
   });
 
   it("prefers persisted zopn-locale over index.html hardcoded lang='en'", () => {
@@ -45,11 +45,11 @@ describe("resolveDesktopEmergencyLocale", () => {
     expect(resolveDesktopEmergencyLocale()).toBe("en");
   });
 
-  it("resolves pt-BR and pt system locales to pt-BR", () => {
+  it("resolves a retired pt system locale to the English fallback", () => {
     window.desktopAPI = {
       ...(window.desktopAPI ?? {}),
       systemLocale: "pt_BR",
     } as typeof window.desktopAPI;
-    expect(resolveDesktopEmergencyLocale()).toBe("pt-BR");
+    expect(resolveDesktopEmergencyLocale()).toBe("en");
   });
 });

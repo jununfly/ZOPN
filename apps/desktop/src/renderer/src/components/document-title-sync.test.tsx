@@ -42,8 +42,8 @@ describe("DocumentTitleSync", () => {
     const { rerender } = render(tree(qc, "zh-Hans", "/acme/projects"));
     await waitFor(() => expect(document.title).toBe("项目"));
 
-    rerender(tree(qc, "ja", "/acme/projects"));
-    await waitFor(() => expect(document.title).toBe("プロジェクト"));
+    rerender(tree(qc, "zh-Hant", "/acme/projects"));
+    await waitFor(() => expect(document.title).toBe("專案"));
   });
 
   it("uses the localized type label while a resource loads, then its name", async () => {
