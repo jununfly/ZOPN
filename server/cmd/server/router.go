@@ -1752,6 +1752,10 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	r.With(authVerifyRL).Post("/auth/verify-code", h.VerifyCode)
 	r.With(authRL).Post("/auth/google", h.GoogleLogin)
 	r.Post("/auth/logout", h.Logout)
+	// Dev-test login: a no-op unless the binary is built with -tags zopntest
+	// (see devtest_routes.go / devtest_routes_nodev.go). Shares the auth rate
+	// limiter so password guessing is capped even on a dev box.
+	registerDevTestRoutes(r, h, authRL)
 
 	// Public API
 	r.Get("/api/config", h.GetConfig)
@@ -2702,7 +2706,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				// caller supplies only a runtime and a language, so a client
 				// cannot mint an agent carrying `system_key` and thereby claim
 				// the system instruction layer. Idempotent per workspace.
-				r.Post("/mika", h.CreateMikaAgent)
+				r.Post("/zaku", h.CreateZakuAgent)
 				r.Route("/{id}", func(r chi.Router) {
 					r.Get("/", h.GetAgent)
 					r.Put("/", h.UpdateAgent)
@@ -2867,7 +2871,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					r.Patch("/archive", h.SetChatSessionArchived)
 					r.Delete("/", h.DeleteChatSession)
 					r.Post("/messages", h.SendChatMessage)
-					r.Post("/onboarding", h.StartMikaOnboarding)
+					r.Post("/onboarding", h.StartZakuOnboarding)
 					// Explicit "refresh" of a turn's quick actions: re-runs the
 					// daemon suggestion pass for the latest assistant reply (ZOPN-5149).
 					r.Post("/quick-actions/regenerate", h.RegenerateChatQuickActions)

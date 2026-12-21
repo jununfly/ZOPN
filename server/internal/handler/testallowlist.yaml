@@ -1,0 +1,56 @@
+# Dev-test device allowlist.
+#
+# This file is compiled into the server ONLY when built with `-tags zopntest`
+# (see devtest_allowlist.go //go:embed). A release build (`go build
+# ./cmd/server`, no tag) does not read it and does not contain the loader, so
+# the shipped artifact neither embeds nor honors any of it.
+#
+# It maps a device_id to the set of test usernames that device may sign in as,
+# enforced SERVER-SIDE on POST /auth/dev-test-login. A device that is not
+# listed, or is listed but not mapped to the requested username, is rejected.
+#
+# device_id values, by surface (all are weak identifiers by design — this is a
+# convenience gate for a shared non-production box, not a security boundary):
+#   - Web browser / Desktop: a UUID the browser mints on first run and keeps in
+#     localStorage key "zopn_device_key". Desktop sign-in runs in an external
+#     browser (zopn:// deep link), so it uses this browser key, not daemon_id.
+#   - CLI / daemon: the machine's daemon_id, persisted at ~/.zopn/daemon.id.
+#
+# username values MUST be from test0 .. test9. Unknown names, an empty device
+# id, or an empty username list fail the load and panic the -tags zopntest build
+# at init — fix the file rather than ship a silently-broken allowlist.
+#
+# WHICH FILE IS ACTIVE:
+#   - If the dev server's environment sets ZOPN_TEST_ALLOWLIST=/path/to/file, that
+#     on-disk file is loaded INSTEAD of this checked-in template (add/rotate devices
+#     with just a restart, no recompile — the fit for a long-lived shared test box). A
+#     set-but-missing path is a hard error (the dev server refuses to start); it never
+#     silently falls back to this template, since a wrong-but-silent allowlist is worse
+#     than an obvious crash.
+#   - If ZOPN_TEST_ALLOWLIST is unset, this embedded template is the allowlist, so a
+#     plain `make api-dev` works with zero config.
+# Either way the whole loader lives behind `//go:build zopntest`; a release build
+# reads neither this file nor any path.
+#
+# This template holds only STABLE / required entries:
+#   - CLI / daemon: the machine daemon_id (read from ~/.zopn/daemon.id; minted once
+#     by the daemon and stable until the file is removed).
+#   - a test fixture device the e2e suite depends on.
+#
+# A web/desktop browser's "zopn_device_key" UUID is volatile (clearing site data,
+# private windows, or reinstalling changes it) and per-box, so do NOT commit it here.
+# Put such per-box ids in a disk-loaded allowlist instead: set
+# ZOPN_TEST_ALLOWLIST=/abs/path (see the loader priority above) and add the entry
+# there — adding/rotating a tester is then a restart, not a rebuild. To make a
+# browser's id stable across clears, pin it once:
+#     localStorage.setItem("zopn_device_key", "<a-uuid-you-choose>")
+allowlist:
+  # This development machine's daemon_id → may use any test account.
+  "01a27ce8-4f96-78f1-90b2-6ee7290c11b7":
+    [test0, test1, test2, test3, test4, test5, test6, test7, test8, test9]
+  # Test fixture consumed by cmd/server/devtest_route_test.go: this device is
+  # mapped to test0/test1 only, so the e2e test can assert an allow (test0) and a
+  # deny (test9 → 403) for the SAME device. Keep in sync with that test's
+  # devTestAllowlistedDevice. Harmless: this file exists only in -tags zopntest.
+  "00000000-0000-4000-8000-0000000000a1": [test0, test1]
+

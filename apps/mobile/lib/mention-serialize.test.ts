@@ -37,9 +37,9 @@ describe("tokenAtCursor boundary", () => {
   it("stays shut over a completed mention", () => {
     // The bar inserts `⁣@Name `; a cursor inside the inserted text, or at the
     // space after it, must not re-open the bar.
-    expect(tokenAtCursor("⁣@Mika", 6)).toBeNull();
-    expect(tokenAtCursor("⁣@Mika", 4)).toBeNull();
-    expect(tokenAtCursor("⁣@Mika ", 7)).toBeNull();
+    expect(tokenAtCursor("⁣@Zaku", 6)).toBeNull();
+    expect(tokenAtCursor("⁣@Zaku", 4)).toBeNull();
+    expect(tokenAtCursor("⁣@Zaku ", 7)).toBeNull();
   });
 
   it("still returns the query when the cursor is mid-token", () => {

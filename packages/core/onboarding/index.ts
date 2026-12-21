@@ -19,16 +19,16 @@ export {
 } from "./needs-backfill";
 export { agentCompletedIssueCountOptions } from "./queries";
 export {
-  bootstrapMika,
-  useBootstrapMika,
-  type BootstrapMikaInput,
-  type BootstrapMikaResult,
-  type MikaOnboardingLanguage,
-} from "./use-bootstrap-mika";
+  bootstrapZaku,
+  useBootstrapZaku,
+  type BootstrapZakuInput,
+  type BootstrapZakuResult,
+  type ZakuOnboardingLanguage,
+} from "./use-bootstrap-zaku";
 export {
-  MIKA_SYSTEM_KEY,
+  ZAKU_SYSTEM_KEY,
   isArchivableAgent,
-  isMikaAgent,
-  memberNeedsMikaSetup,
-  workspaceNeedsMika,
-} from "./mika";
+  isZakuAgent,
+  memberNeedsZakuSetup,
+  workspaceNeedsZaku,
+} from "./zaku";

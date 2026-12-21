@@ -56,7 +56,7 @@ func TestReassignTaskByUser_CommentTriggeredPreservesPlanAndAssignee(t *testing.
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	sourceAgentID := createHandlerTestAgent(t, "ReassignSourceMika", []byte("[]"))
+	sourceAgentID := createHandlerTestAgent(t, "ReassignSourceZaku", []byte("[]"))
 	targetAgentID := createHandlerTestAgent(t, "ReassignTargetCodex", []byte("[]"))
 	issueID := dbfx.Issue(t, "comment triggered reassign", testutil.Cols{
 		"assignee_type": "agent", "assignee_id": sourceAgentID,

@@ -13,6 +13,11 @@ usage() {
 # the default parallelism, then pkg/agent throttled (see below). `--only`
 # selects one half so CI can give each its own runner; the default still runs
 # both for `make test`, check.sh, and the release workflow.
+#
+# The dev-only test-account tests are build-tagged (`//go:build zopntest`) and are
+# exercised by a separate tagged run (Makefile `test-devtest` / a dedicated CI
+# step), NOT by forcing the tag across this whole suite — keeping the default
+# integration suite byte-for-byte the release code path.
 go_test_args=(test)
 only=all
 while [ "$#" -gt 0 ]; do

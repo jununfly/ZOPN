@@ -11,7 +11,7 @@ import (
 )
 
 // addSecondWorkspaceMember creates another member of the handler test
-// workspace. Mika is per workspace but sessions are per member, so the second
+// workspace. Zaku is per workspace but sessions are per member, so the second
 // member is the case both bugs below lived in.
 func addSecondWorkspaceMember(t *testing.T, email string) string {
 	t.Helper()
@@ -36,57 +36,57 @@ func addSecondWorkspaceMember(t *testing.T, email string) string {
 	return userID
 }
 
-func createMikaAs(t *testing.T, userID string, body any) *httptest.ResponseRecorder {
+func createZakuAs(t *testing.T, userID string, body any) *httptest.ResponseRecorder {
 	t.Helper()
-	req := withChatTestWorkspaceCtx(t, newRequestAs(userID, "POST", "/api/agents/mika", body))
+	req := withChatTestWorkspaceCtx(t, newRequestAs(userID, "POST", "/api/agents/zaku", body))
 	w := httptest.NewRecorder()
-	testHandler.CreateMikaAgent(w, req)
+	testHandler.CreateZakuAgent(w, req)
 	return w
 }
 
-func decodeMika(t *testing.T, w *httptest.ResponseRecorder) mikaAgentResponse {
+func decodeZaku(t *testing.T, w *httptest.ResponseRecorder) zakuAgentResponse {
 	t.Helper()
-	var resp mikaAgentResponse
+	var resp zakuAgentResponse
 	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
-		t.Fatalf("decode mika response: %v (body %s)", err, w.Body.String())
+		t.Fatalf("decode zaku response: %v (body %s)", err, w.Body.String())
 	}
 	return resp
 }
 
-// TestStartMikaOnboarding_AllowsAnyMemberNotJustTheOwner is the race the
-// CreateMikaAgent advisory lock exists to survive, followed one call further.
+// TestStartZakuOnboarding_AllowsAnyMemberNotJustTheOwner is the race the
+// CreateZakuAgent advisory lock exists to survive, followed one call further.
 //
-// Uniqueness worked: the second member got the first member's Mika. But
-// StartMikaOnboarding then required the agent owner, so the member who lost
+// Uniqueness worked: the second member got the first member's Zaku. But
+// StartZakuOnboarding then required the agent owner, so the member who lost
 // the race received a valid agent, opened a valid session, and could not start
 // onboarding at all — a 403 with no way forward.
-func TestStartMikaOnboarding_AllowsAnyMemberNotJustTheOwner(t *testing.T) {
+func TestStartZakuOnboarding_AllowsAnyMemberNotJustTheOwner(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	cleanupMika(t)
+	cleanupZaku(t)
 
 	// Provisioned by the fixture user, so the caller below is never the owner.
-	owner := createMika(t, map[string]any{
+	owner := createZaku(t, map[string]any{
 		"runtime_id": handlerTestRuntimeID(t),
 		"language":   "en",
 	})
 	if owner.Code != http.StatusCreated {
-		t.Fatalf("provision mika: expected 201, got %d: %s", owner.Code, owner.Body.String())
+		t.Fatalf("provision zaku: expected 201, got %d: %s", owner.Code, owner.Body.String())
 	}
 
-	second := addSecondWorkspaceMember(t, "mika-second-member@zopn.test")
-	joined := createMikaAs(t, second, map[string]any{
+	second := addSecondWorkspaceMember(t, "zaku-second-member@zopn.test")
+	joined := createZakuAs(t, second, map[string]any{
 		"runtime_id":    handlerTestRuntimeID(t),
 		"language":      "en",
-		"session_title": "Getting started with Mika",
+		"session_title": "Getting started with Zaku",
 	})
 	if joined.Code != http.StatusOK {
-		t.Fatalf("second member: expected the existing Mika (200), got %d: %s", joined.Code, joined.Body.String())
+		t.Fatalf("second member: expected the existing Zaku (200), got %d: %s", joined.Code, joined.Body.String())
 	}
-	resp := decodeMika(t, joined)
-	if resp.SystemKey != service.MikaSystemKey {
-		t.Fatalf("second member did not get the workspace Mika: %+v", resp)
+	resp := decodeZaku(t, joined)
+	if resp.SystemKey != service.ZakuSystemKey {
+		t.Fatalf("second member did not get the workspace Zaku: %+v", resp)
 	}
 	if resp.OnboardingSession == nil {
 		t.Fatal("second member got no onboarding session")
@@ -100,26 +100,26 @@ func TestStartMikaOnboarding_AllowsAnyMemberNotJustTheOwner(t *testing.T) {
 		"sessionId", sessionID,
 	))
 	w := httptest.NewRecorder()
-	testHandler.StartMikaOnboarding(w, req)
+	testHandler.StartZakuOnboarding(w, req)
 
 	if w.Code != http.StatusCreated {
 		t.Fatalf("non-owner member must be able to start onboarding, got %d: %s", w.Code, w.Body.String())
 	}
 }
 
-// TestCreateMikaAgent_RecoversFromAPartialBootstrap is the retry path for the
+// TestCreateZakuAgent_RecoversFromAPartialBootstrap is the retry path for the
 // state that used to be terminal: the agent committed but the member's session
 // did not. The endpoint has to rebuild the missing half rather than treat the
 // surviving agent as proof the flow finished.
-func TestCreateMikaAgent_RecoversFromAPartialBootstrap(t *testing.T) {
+func TestCreateZakuAgent_RecoversFromAPartialBootstrap(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	cleanupMika(t)
+	cleanupZaku(t)
 	runtimeID := handlerTestRuntimeID(t)
 
-	first := decodeMika(t, createMika(t, map[string]any{
-		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Mika",
+	first := decodeZaku(t, createZaku(t, map[string]any{
+		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Zaku",
 	}))
 	if first.OnboardingSession == nil {
 		t.Fatal("first call returned no onboarding session")
@@ -134,13 +134,13 @@ func TestCreateMikaAgent_RecoversFromAPartialBootstrap(t *testing.T) {
 		t.Fatalf("drop session: %v", err)
 	}
 
-	retry := createMika(t, map[string]any{
-		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Mika",
+	retry := createZaku(t, map[string]any{
+		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Zaku",
 	})
 	if retry.Code != http.StatusOK {
 		t.Fatalf("retry: expected 200, got %d: %s", retry.Code, retry.Body.String())
 	}
-	retryResp := decodeMika(t, retry)
+	retryResp := decodeZaku(t, retry)
 	if retryResp.OnboardingSession == nil {
 		t.Fatal("retry must rebuild the missing session, got none")
 	}
@@ -148,28 +148,28 @@ func TestCreateMikaAgent_RecoversFromAPartialBootstrap(t *testing.T) {
 		t.Fatal("retry returned the deleted session id")
 	}
 	if retryResp.ID != first.ID {
-		t.Fatalf("retry must reuse the same Mika, got %s then %s", first.ID, retryResp.ID)
+		t.Fatalf("retry must reuse the same Zaku, got %s then %s", first.ID, retryResp.ID)
 	}
 }
 
-// TestCreateMikaAgent_SessionIsPerMemberAndStable covers the other half: the
+// TestCreateZakuAgent_SessionIsPerMemberAndStable covers the other half: the
 // session used to be resolved client-side by listing sessions and matching on
 // the localized title, which is both a check-then-insert race and
-// language-dependent. It is now (workspace, member, Mika) server-side.
-func TestCreateMikaAgent_SessionIsPerMemberAndStable(t *testing.T) {
+// language-dependent. It is now (workspace, member, Zaku) server-side.
+func TestCreateZakuAgent_SessionIsPerMemberAndStable(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")
 	}
-	cleanupMika(t)
+	cleanupZaku(t)
 	runtimeID := handlerTestRuntimeID(t)
 
-	first := createMika(t, map[string]any{
-		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Mika",
+	first := createZaku(t, map[string]any{
+		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Zaku",
 	})
 	if first.Code != http.StatusCreated {
 		t.Fatalf("first call: expected 201, got %d: %s", first.Code, first.Body.String())
 	}
-	firstResp := decodeMika(t, first)
+	firstResp := decodeZaku(t, first)
 	if firstResp.OnboardingSession == nil {
 		t.Fatal("first call returned no onboarding session")
 	}
@@ -178,10 +178,10 @@ func TestCreateMikaAgent_SessionIsPerMemberAndStable(t *testing.T) {
 		`SELECT explicitly_created_at IS NOT NULL FROM chat_session WHERE id = $1`,
 		firstResp.OnboardingSession.ID,
 	).Scan(&explicitlyCreated); err != nil {
-		t.Fatalf("load Mika session origin: %v", err)
+		t.Fatalf("load Zaku session origin: %v", err)
 	}
 	if !explicitlyCreated {
-		t.Fatal("Mika onboarding session must be marked as an explicit first-party Chat")
+		t.Fatal("Zaku onboarding session must be marked as an explicit first-party Chat")
 	}
 	t.Cleanup(func() {
 		testPool.Exec(context.Background(), `DELETE FROM chat_session WHERE creator_id = $1`, testUserID)
@@ -190,13 +190,13 @@ func TestCreateMikaAgent_SessionIsPerMemberAndStable(t *testing.T) {
 	// A different title must not mint a second session — this is the retry
 	// after a language switch, which used to open a whole new conversation
 	// with its own kickoff.
-	second := createMika(t, map[string]any{
-		"runtime_id": runtimeID, "language": "zh", "session_title": "开始使用 Mika",
+	second := createZaku(t, map[string]any{
+		"runtime_id": runtimeID, "language": "zh", "session_title": "开始使用 Zaku",
 	})
 	if second.Code != http.StatusOK {
 		t.Fatalf("second call: expected 200, got %d: %s", second.Code, second.Body.String())
 	}
-	secondResp := decodeMika(t, second)
+	secondResp := decodeZaku(t, second)
 	if secondResp.OnboardingSession == nil {
 		t.Fatal("second call returned no onboarding session")
 	}
@@ -206,10 +206,10 @@ func TestCreateMikaAgent_SessionIsPerMemberAndStable(t *testing.T) {
 	}
 
 	// Another member of the same workspace gets their own conversation with
-	// the same Mika, not the first member's.
-	other := addSecondWorkspaceMember(t, "mika-session-owner@zopn.test")
-	otherResp := decodeMika(t, createMikaAs(t, other, map[string]any{
-		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Mika",
+	// the same Zaku, not the first member's.
+	other := addSecondWorkspaceMember(t, "zaku-session-owner@zopn.test")
+	otherResp := decodeZaku(t, createZakuAs(t, other, map[string]any{
+		"runtime_id": runtimeID, "language": "en", "session_title": "Getting started with Zaku",
 	}))
 	if otherResp.OnboardingSession == nil {
 		t.Fatal("second member returned no onboarding session")
@@ -218,7 +218,7 @@ func TestCreateMikaAgent_SessionIsPerMemberAndStable(t *testing.T) {
 		t.Fatal("sessions are per member — the second member must not inherit the first member's conversation")
 	}
 	if otherResp.ID != firstResp.ID {
-		t.Fatalf("both members must share one Mika, got %s and %s", firstResp.ID, otherResp.ID)
+		t.Fatalf("both members must share one Zaku, got %s and %s", firstResp.ID, otherResp.ID)
 	}
 
 	var count int

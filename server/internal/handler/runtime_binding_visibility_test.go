@@ -15,7 +15,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Each case gets its own workspace so Mika's one-per-workspace lookup cannot
+// Each case gets its own workspace so Zaku's one-per-workspace lookup cannot
 // turn a binding check into the existing-agent fast path.
 func runtimeBindingVisibilityRequest(t *testing.T, h *Handler, entry string) (*testutil.Fixture, string, http.HandlerFunc, *http.Request) {
 	t.Helper()
@@ -46,8 +46,8 @@ func runtimeBindingVisibilityRequest(t *testing.T, h *Handler, entry string) (*t
 		})
 		sessionID = fx.ChatSession(t, builderID)
 		method, path, handler = http.MethodPatch, "/api/agent-builder/sessions/"+sessionID+"/runtime", h.SwitchAgentBuilderRuntime
-	case "mika create":
-		path, handler = "/api/agents/mika", h.CreateMikaAgent
+	case "zaku create":
+		path, handler = "/api/agents/zaku", h.CreateZakuAgent
 		body["language"] = "en"
 	default:
 		t.Fatalf("unknown binding entry %q", entry)
@@ -74,7 +74,7 @@ func TestSystemAgentBindingRechecksRuntimeVisibilityInTransaction(t *testing.T) 
 	if testHandler == nil {
 		t.Fatal("database-backed handler fixture is required")
 	}
-	for _, entry := range []string{"builder create", "builder switch", "mika create"} {
+	for _, entry := range []string{"builder create", "builder switch", "zaku create"} {
 		t.Run(entry, func(t *testing.T) {
 			h := *testHandler
 			fx, runtimeID, handler, req := runtimeBindingVisibilityRequest(t, &h, entry)
@@ -108,7 +108,7 @@ func TestSystemAgentBindingWaitsForRuntimeAccessChange(t *testing.T) {
 	if testHandler == nil {
 		t.Fatal("database-backed handler fixture is required")
 	}
-	for _, entry := range []string{"builder create", "builder switch", "mika create"} {
+	for _, entry := range []string{"builder create", "builder switch", "zaku create"} {
 		t.Run(entry, func(t *testing.T) {
 			h := *testHandler
 			fx, runtimeID, handler, req := runtimeBindingVisibilityRequest(t, &h, entry)
@@ -174,17 +174,17 @@ func TestAgentBuilderBindingRechecksRuntimeOnlineInTransaction(t *testing.T) {
 	}
 }
 
-func TestMikaExistingAgentRecheckDoesNotRequireRuntimeAccess(t *testing.T) {
+func TestZakuExistingAgentRecheckDoesNotRequireRuntimeAccess(t *testing.T) {
 	if testHandler == nil {
 		t.Fatal("database-backed handler fixture is required")
 	}
 	h := *testHandler
-	fx, runtimeID, _, req := runtimeBindingVisibilityRequest(t, &h, "mika create")
+	fx, runtimeID, _, req := runtimeBindingVisibilityRequest(t, &h, "zaku create")
 	existingID := ""
 	h.TxStarter = privacyBeginHook(func(ctx context.Context) (pgx.Tx, error) {
 		// Another provisioning request wins after this request's fast lookup.
-		existingID = fx.Agent(t, service.MikaDefaultName, "", testutil.Cols{
-			"system_key": service.MikaSystemKey,
+		existingID = fx.Agent(t, service.ZakuDefaultName, "", testutil.Cols{
+			"system_key": service.ZakuSystemKey,
 		})
 		fx.Exec(t, `UPDATE agent_runtime SET visibility = 'private' WHERE id = $1`, runtimeID)
 		return testPool.Begin(ctx)
@@ -194,7 +194,7 @@ func TestMikaExistingAgentRecheckDoesNotRequireRuntimeAccess(t *testing.T) {
 		Created bool   `json:"created"`
 	}
 	testutil.Call(t, func(w http.ResponseWriter, r *http.Request) {
-		agent, created, ok := h.resolveMikaAgent(w, r, fx.WorkspaceID, fx.UserID, createMikaAgentRequest{
+		agent, created, ok := h.resolveZakuAgent(w, r, fx.WorkspaceID, fx.UserID, createZakuAgentRequest{
 			RuntimeID: runtimeID, Language: "en",
 		})
 		if ok {
@@ -202,9 +202,9 @@ func TestMikaExistingAgentRecheckDoesNotRequireRuntimeAccess(t *testing.T) {
 		}
 	}, req).Want(http.StatusOK).JSON(&response)
 	if response.AgentID != existingID || response.Created {
-		t.Fatalf("existing Mika was not reused: response=%+v existing=%q", response, existingID)
+		t.Fatalf("existing Zaku was not reused: response=%+v existing=%q", response, existingID)
 	}
 	if got := fx.Count(t, `SELECT count(*) FROM agent WHERE workspace_id = $1`, fx.WorkspaceID); got != 1 {
-		t.Fatalf("idempotent Mika request left %d agents, want 1", got)
+		t.Fatalf("idempotent Zaku request left %d agents, want 1", got)
 	}
 }

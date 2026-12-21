@@ -49,6 +49,12 @@ server/tmp/
 server/migrate
 server/daemon
 server/zopn
+# Scratch Go build cache used inside the sandbox when the host GOCACHE is not
+# writable; regenerable, never commit it.
+server/.gotmp-*/
+# Per-box disk-loaded dev-test allowlist (referenced by ZOPN_TEST_ALLOWLIST).
+# Contains this machine's volatile device ids; deployment config, not repo data.
+server/dev-test-allowlist.local.yaml
 
 # Test artifacts
 test-results/
@@ -85,3 +91,12 @@ __pycache__/
 perf-report/
 # The production example is a tracked template; `.env*` above would hide it.
 !apps/mobile/.env.production.example
+
+# zj-dp-driven process fuel — the .sqlite carrier, its lock/event sidecars, and
+# the regenerable .mmd/.html views are transient (deleted at closeout). Only the
+# .md corpus (e.g. findings.md) in these dirs is durable and tracked.
+docs/plans/dp-driven/**/*.sqlite
+docs/plans/dp-driven/**/*.sqlite.lock
+docs/plans/dp-driven/**/*.events.jsonl
+docs/plans/dp-driven/**/*.mmd
+docs/plans/dp-driven/**/*.html

@@ -37,11 +37,11 @@ const PlatformSkillName = "zopn-platform"
 //
 // The scoping exists because a built-in skill costs every agent that receives
 // it: its description sits in the always-loaded skill listing, and its files
-// are written into every task's workdir. Mika's onboarding walkthrough is one
+// are written into every task's workdir. Zaku's onboarding walkthrough is one
 // agent's procedure, not a platform contract, so shipping it workspace-wide
 // spent that budget on nine agents out of ten that can never use it.
 var builtinSkillSystemKey = map[string]string{
-	"zopn-onboarding": MikaSystemKey,
+	"zopn-onboarding": ZakuSystemKey,
 }
 
 // BuiltinSkills returns the platform's built-in skills for an agent with the

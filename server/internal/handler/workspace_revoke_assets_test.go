@@ -46,11 +46,11 @@ func setupMemberAssetsFixture(t *testing.T, slug string) memberAssetsFixture {
 		"visibility":   "workspace",
 		"owner_id":     fx.TargetUserID,
 	})
-	productAgentID := dbfx.Agent(t, "Mika", colleagueRuntimeID, testutil.Cols{
+	productAgentID := dbfx.Agent(t, "Zaku", colleagueRuntimeID, testutil.Cols{
 		"workspace_id": fx.WorkspaceID,
 		"visibility":   "workspace",
 		"owner_id":     fx.TargetUserID,
-		"system_key":   "mika",
+		"system_key":   "zaku",
 	})
 	colleagueAgentID := dbfx.Agent(t, "Colleague agent", colleagueRuntimeID, testutil.Cols{
 		"workspace_id": fx.WorkspaceID,

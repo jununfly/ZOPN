@@ -5,10 +5,10 @@ export {
   INSTALL_RUNTIME_ISSUE_BODY,
 } from "./install-runtime-issue";
 export {
-  getMikaOnboarding,
-  type MikaContentLang,
-  type MikaOnboardingDefinition,
-} from "./mika";
+  getZakuOnboarding,
+  type ZakuContentLang,
+  type ZakuOnboardingDefinition,
+} from "./zaku";
 type ContentLang = "en" | "zh" | "ko" | "ja";
 
 const CONTENT_LANG_BY_LOCALE: Record<SupportedLocale, ContentLang> = {

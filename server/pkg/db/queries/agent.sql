@@ -248,7 +248,7 @@ RETURNING *;
 --
 -- System agents are exempt: they belong to the workspace rather than to the
 -- member who happened to create them, and the workspace's entry point runs
--- through one. Archiving Mika because a colleague left would take the default
+-- through one. Archiving Zaku because a colleague left would take the default
 -- agent away from everyone. Its runtime does go offline with the departure, so
 -- it needs rebinding — but it stays visible and recoverable instead of
 -- vanishing.
@@ -272,7 +272,7 @@ WHERE workspace_id = @workspace_id AND owner_id = @owner_id AND archived_at IS N
 RETURNING *;
 
 -- name: TransferProductAgentsOwner :many
--- Hands the product-defined agents (Mika: kind='user' with a system_key) a
+-- Hands the product-defined agents (Zaku: kind='user' with a system_key) a
 -- departing member owns to another member. They belong to the workspace and
 -- are never archived, but their owner decides who may manage them and whose
 -- connected apps they use, so a departed owner must not keep them. Builder
@@ -2950,7 +2950,7 @@ RETURNING a.*;
 -- identity lookup for system agents: their display name is owner-editable, so
 -- nothing server-side may key off it.
 --
--- Archived rows are included (an active row wins): an archived Mika still holds
+-- Archived rows are included (an active row wins): an archived Zaku still holds
 -- the workspace's slot and her name, so callers must see it to refuse a second
 -- one rather than insert past it.
 SELECT * FROM agent
@@ -2966,7 +2966,7 @@ LIMIT 1;
 -- because the system half ships with the binary and is layered in at claim
 -- time, leaving this column free for the workspace's own notes.
 --
--- CONTRACT: call only while holding the per-workspace mika advisory lock. The
+-- CONTRACT: call only while holding the per-workspace zaku advisory lock. The
 -- one-per-workspace invariant rests on a check inside that lock, not on a
 -- unique index — migration 172's index keys on (workspace_id, owner_id,
 -- runtime_id, system_key), so two different owners or runtimes are distinct

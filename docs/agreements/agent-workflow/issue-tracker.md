@@ -2,6 +2,7 @@
 doc-kind: agreement
 authority: primary
 authority-id: agreement.agent-workflow-issue-tracker
+model-elements: [entity.issue-tracker-agreement, attr.gh-cli-conventions, rule.prs-not-feature-requests]
 ---
 
 # Issue tracker: GitHub

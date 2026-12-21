@@ -2,6 +2,7 @@
 doc-kind: agreement
 authority: primary
 authority-id: agreement.agent-workflow-triage-labels
+model-elements: [entity.triage-label-agreement, attr.role-label-mapping, rule.use-canonical-label-strings]
 ---
 
 # Triage Labels

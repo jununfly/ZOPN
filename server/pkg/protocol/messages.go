@@ -353,7 +353,7 @@ const (
 	// than a silently-dropped turn (ZOPN-4351).
 	ChatMessageKindNoResponse = "no_response"
 	// ChatMessageKindOnboardingKickoff is the server-authored, hidden first
-	// turn used to start Mika's onboarding conversation. It is persisted so
+	// turn used to start Zaku's onboarding conversation. It is persisted so
 	// the runtime receives a normal immutable chat input batch. User-facing
 	// APIs filter it out; clients also ignore the kind defensively.
 	ChatMessageKindOnboardingKickoff = "onboarding_kickoff"

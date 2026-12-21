@@ -33,7 +33,7 @@ import { useWorkspaceId } from "@zopn/core/hooks";
 import { refreshFeaturesOnLockedError } from "@zopn/core/billing";
 import { useModalStore } from "@zopn/core/modals";
 import { useWorkspacePaths } from "@zopn/core/paths";
-import { isArchivableAgent, isMikaAgent } from "@zopn/core/onboarding";
+import { isArchivableAgent, isZakuAgent } from "@zopn/core/onboarding";
 import {
   agentDetailOptions,
   agentListOptions,
@@ -807,7 +807,7 @@ export function AgentDetailPage({ agentId }: AgentDetailPageProps) {
                 </DialogTitle>
                 <DialogDescription className="text-caption">
                   {t(($) => $.detail.archive_dialog_description, { name: agent.name })}
-                  {isMikaAgent(agent) && t(($) => $.row_actions.archive_dialog_mika_note)}
+                  {isZakuAgent(agent) && t(($) => $.row_actions.archive_dialog_zaku_note)}
                 </DialogDescription>
               </DialogHeader>
             </div>

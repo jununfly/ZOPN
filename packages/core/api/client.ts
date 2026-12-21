@@ -65,7 +65,7 @@ import type {
   IssueTableRowsRequest,
   IssueTableRowsResponse,
   Agent,
-  MikaBootstrapResponse,
+  ZakuBootstrapResponse,
   CreateAgentRequest,
   AgentBuilderRuntimeSwitch,
   AgentBuilderSession,
@@ -148,7 +148,7 @@ import type {
   PendingChatTasksResponse,
   HasPendingChatTasksResponse,
   SendChatMessageResponse,
-  StartMikaOnboardingResponse,
+  StartZakuOnboardingResponse,
   CancelTaskResponse,
   Project,
   ArchiveProjectResponse,
@@ -353,7 +353,7 @@ import {
   ChatSessionSchema,
   PrioritizeQueuedChatTaskResponseSchema,
   SendChatMessageResponseSchema,
-  StartMikaOnboardingResponseSchema,
+  StartZakuOnboardingResponseSchema,
   ChildIssuesResponseSchema,
   IssueDuplicatesResponseSchema,
   ChildIssueProgressResponseSchema,
@@ -1501,6 +1501,30 @@ export class ApiClient {
     });
   }
 
+  /**
+   * Dev-only test-account login. The endpoint exists ONLY on a server built with
+   * `-tags zopntest`; a release server returns 404. The UI that calls this is
+   * itself gated behind NODE_ENV === "development", so it never ships. The
+   * endpoint sets the same auth cookie as verifyCode (fetch uses credentials:
+   * "include"), so a success lands a normal session.
+   */
+  async devTestLogin(input: {
+    username: string;
+    password: string;
+    deviceKey: string;
+    clearTestData: boolean;
+  }): Promise<LoginResponse> {
+    return this.fetch("/auth/dev-test-login", {
+      method: "POST",
+      body: JSON.stringify({
+        username: input.username,
+        password: input.password,
+        device_key: input.deviceKey,
+        clear_test_data: input.clearTestData,
+      }),
+    });
+  }
+
   async logout(): Promise<void> {
     await this.fetch("/auth/logout", { method: "POST" });
   }
@@ -2461,20 +2485,20 @@ export class ApiClient {
    * client cannot mint an agent that would claim them. The server is also the
    * idempotency boundary — calling twice yields the same agent.
    */
-  async createMikaAgent(
+  async createZakuAgent(
     data: {
       runtime_id: string;
       language: "en" | "zh" | "ko" | "ja";
       /** Empty means "whatever the runtime defaults to". */
       model?: string;
       /** Label for the onboarding conversation, used only if this call is the
-       *  one that creates it. The session's identity is the member and Mika,
+       *  one that creates it. The session's identity is the member and Zaku,
        *  never this string — it is localized. */
       session_title?: string;
     },
     workspaceSlug?: string,
-  ): Promise<MikaBootstrapResponse> {
-    return this.fetch("/api/agents/mika", {
+  ): Promise<ZakuBootstrapResponse> {
+    return this.fetch("/api/agents/zaku", {
       method: "POST",
       headers: workspaceHeader(workspaceSlug),
       body: JSON.stringify(data),
@@ -4806,13 +4830,13 @@ export class ApiClient {
     return response;
   }
 
-  async startMikaOnboarding(
+  async startZakuOnboarding(
     sessionId: string,
     data: {
       language: "en" | "zh" | "ko" | "ja";
     },
     workspaceSlug?: string,
-  ): Promise<StartMikaOnboardingResponse> {
+  ): Promise<StartZakuOnboardingResponse> {
     const raw = await this.fetch<unknown>(`/api/chat/sessions/${sessionId}/onboarding`, {
       method: "POST",
       headers: workspaceHeader(workspaceSlug),
@@ -4820,7 +4844,7 @@ export class ApiClient {
     });
     return parseWithFallback(
       raw,
-      StartMikaOnboardingResponseSchema,
+      StartZakuOnboardingResponseSchema,
       { started: false },
       { endpoint: "POST /api/chat/sessions/:id/onboarding" },
     );

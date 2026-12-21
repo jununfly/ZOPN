@@ -83,7 +83,7 @@ vi.mock("@zopn/core/api", async (original) => ({
 
 const agent = {
   id: "agent-1",
-  name: "Mika",
+  name: "Zaku",
   owner_id: "user-1",
   archived_at: null,
 } as Agent;
@@ -294,7 +294,7 @@ describe("agent messaging channels", () => {
   it("shows connected channels and a chat link to a read-only member", async () => {
     state.role = "member";
     vi.mocked(api.listTelegramInstallations).mockResolvedValue(
-      listing([{ ...active, bot_username: "mika_bot" }]) as never,
+      listing([{ ...active, bot_username: "zaku_bot" }]) as never,
     );
     show(
       <>
@@ -307,7 +307,7 @@ describe("agent messaging channels", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: "Find me on Telegram" }),
     );
-    expect(state.open).toHaveBeenCalledWith("https://t.me/mika_bot");
+    expect(state.open).toHaveBeenCalledWith("https://t.me/zaku_bot");
     expect(
       screen.queryByRole("button", { name: "Manage Telegram" }),
     ).toBeNull();
@@ -315,7 +315,7 @@ describe("agent messaging channels", () => {
 
   it("updates Lark from waiting to connected when inbound evidence arrives", async () => {
     vi.mocked(api.listLarkInstallations).mockResolvedValue(
-      listing([{ ...active, app_id: "cli_mika" }]) as never,
+      listing([{ ...active, app_id: "cli_zaku" }]) as never,
     );
     const { qc } = show(<AgentChannelsSection agent={agent} />);
     expect(
@@ -326,7 +326,7 @@ describe("agent messaging channels", () => {
       listing([
         {
           ...active,
-          app_id: "cli_mika",
+          app_id: "cli_zaku",
           first_message_received_at: "2026-11-10T00:00:00Z",
         },
       ]),
@@ -525,7 +525,7 @@ describe("shared connection dialog", () => {
     await waitFor(() => expect(telegram).toBeEnabled());
     fireEvent.click(telegram);
     expect(screen.getByLabelText("Bot token")).toBeInTheDocument();
-    expect(screen.getByText("Connect Mika to Telegram.")).toBeInTheDocument();
+    expect(screen.getByText("Connect Zaku to Telegram.")).toBeInTheDocument();
   });
 
   it.each([
@@ -660,7 +660,7 @@ describe("workspace overview", () => {
       listing([active]) as never,
     );
     show(<ChannelsTab />);
-    expect(await screen.findByRole("link", { name: "Mika" })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "Zaku" })).toHaveAttribute(
       "href",
       "/acme/agents/agent-1?view=channels",
     );

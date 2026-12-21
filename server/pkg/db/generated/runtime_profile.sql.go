@@ -223,7 +223,7 @@ WITH blockers AS (
         ar.status AS runtime_status,
         CASE
             WHEN a.system_key IS NULL OR btrim(a.system_key) = '' THEN 'user'
-            WHEN btrim(a.system_key) = 'mika' THEN 'mika'
+            WHEN btrim(a.system_key) = 'zaku' THEN 'zaku'
             ELSE 'other_system'
         END AS blocker_class
     FROM agent a
@@ -243,7 +243,7 @@ SELECT
     blocker_class,
     count(*) OVER () AS total_count,
     count(*) FILTER (WHERE blocker_class = 'user') OVER () AS user_count,
-    count(*) FILTER (WHERE blocker_class = 'mika') OVER () AS mika_count,
+    count(*) FILTER (WHERE blocker_class = 'zaku') OVER () AS zaku_count,
     count(*) FILTER (WHERE blocker_class = 'other_system') OVER () AS other_system_count
 FROM blockers
 ORDER BY runtime_name ASC, name ASC
@@ -268,7 +268,7 @@ type ListActiveAgentsByProfileRow struct {
 	BlockerClass      string      `json:"blocker_class"`
 	TotalCount        int64       `json:"total_count"`
 	UserCount         int64       `json:"user_count"`
-	MikaCount         int64       `json:"mika_count"`
+	ZakuCount         int64       `json:"zaku_count"`
 	OtherSystemCount  int64       `json:"other_system_count"`
 }
 
@@ -292,7 +292,7 @@ type ListActiveAgentsByProfileRow struct {
 // is then hidden from every surface that could release it (GH #9762).
 //
 // system_key rides along because it, not kind, decides what the user can
-// actually do about a blocker. Mika is kind='user' with system_key='mika' and
+// actually do about a blocker. Zaku is kind='user' with system_key='zaku' and
 // gets its own remedy clause.
 //
 // Bounded on purpose. The caller only needs to know that blockers exist, name a
@@ -305,7 +305,7 @@ type ListActiveAgentsByProfileRow struct {
 // The per-class counts are what let the refusal stay correct while bounded.
 // Rows are ordered by machine and name, so which blockers land inside the LIMIT
 // is arbitrary with respect to class: twenty ordinary agents can push the one
-// Mika to position 21. A message whose advice came from the visible rows would
+// Zaku to position 21. A message whose advice came from the visible rows would
 // then tell the user to archive all of them — the unactionable instruction this
 // whole change removes, just deferred. So the recovery paths are chosen from
 // these counts and only the names come from the rows.
@@ -335,7 +335,7 @@ func (q *Queries) ListActiveAgentsByProfile(ctx context.Context, arg ListActiveA
 			&i.BlockerClass,
 			&i.TotalCount,
 			&i.UserCount,
-			&i.MikaCount,
+			&i.ZakuCount,
 			&i.OtherSystemCount,
 		); err != nil {
 			return nil, err
