@@ -18,32 +18,20 @@ describe("matchLocale", () => {
 
   it("matches a clean supported tag", () => {
     expect(matchLocale(["zh-Hans"])).toBe("zh-Hans");
-    expect(matchLocale(["ko"])).toBe("ko");
-    expect(matchLocale(["ja"])).toBe("ja");
+    expect(matchLocale(["zh-Hant"])).toBe("zh-Hant");
     expect(matchLocale(["en"])).toBe("en");
-    expect(matchLocale(["fr"])).toBe("fr");
-    expect(matchLocale(["es"])).toBe("es");
-    expect(matchLocale(["ru"])).toBe("ru");
-    expect(matchLocale(["pt-BR"])).toBe("pt-BR");
   });
 
   it("collapses region-tagged BCP-47 to the supported base", () => {
     expect(matchLocale(["en-US"])).toBe("en");
     expect(matchLocale(["zh-Hans-CN"])).toBe("zh-Hans");
-    expect(matchLocale(["ko-KR"])).toBe("ko");
-    expect(matchLocale(["ja-JP"])).toBe("ja");
-    expect(matchLocale(["fr-FR"])).toBe("fr");
-    expect(matchLocale(["fr-CA"])).toBe("fr");
-    expect(matchLocale(["es-ES"])).toBe("es");
-    expect(matchLocale(["es-MX"])).toBe("es");
-    expect(matchLocale(["ru-RU"])).toBe("ru");
-    expect(matchLocale(["ru-BY"])).toBe("ru");
-    expect(matchLocale(["pt"])).toBe("pt-BR");
-    expect(matchLocale(["pt-PT"])).toBe("pt-BR");
+    expect(matchLocale(["zh-Hant-TW"])).toBe("zh-Hant");
+    expect(matchLocale(["zh-HK"])).toBe("zh-Hant");
   });
 
   it("falls back to DEFAULT_LOCALE when no candidate matches", () => {
     expect(matchLocale(["it", "de"])).toBe("en");
+    expect(matchLocale(["ko", "ja", "fr", "es", "ru", "pt-BR"])).toBe("en");
   });
 
   it("Traditional-script and TW/HK tags resolve to zh-Hant, mainland tags to zh-Hans", () => {
@@ -55,9 +43,8 @@ describe("matchLocale", () => {
 
   it("uses the first supported candidate when multiple appear", () => {
     expect(matchLocale(["it", "zh-Hans", "en"])).toBe("zh-Hans");
-    expect(matchLocale(["it", "ko-KR", "en"])).toBe("ko");
-    expect(matchLocale(["it", "ja-JP", "en"])).toBe("ja");
-    expect(matchLocale(["it", "pt-BR", "en"])).toBe("pt-BR");
+    expect(matchLocale(["it", "zh-Hant-TW", "en"])).toBe("zh-Hant");
+    expect(matchLocale(["fr", "de", "en"])).toBe("en");
   });
 
   it("returns DEFAULT_LOCALE for malformed BCP-47 tags rather than throwing", () => {
