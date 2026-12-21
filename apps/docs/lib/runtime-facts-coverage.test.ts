@@ -32,10 +32,6 @@ const providersCountPatterns: Record<Lang, RegExp> = {
   en: /(\d+) AI coding tools/g,
   zh: /(\d+) 款 AI 编程工具/g,
   "zh-Hant": /(\d+) 款 AI 程式設計工具/g,
-  ko: /(\d+)(?:가지|개) AI 코딩 도구/g,
-  ja: /(\d+) 種類の AI コーディングツール/g,
-  fr: /(\d+) outils de codage IA/g,
-  "pt-BR": /(\d+) ferramentas de código com IA/g,
 };
 
 // A count that links to the providers page: "[31 AI coding tools](/providers)".
@@ -70,16 +66,11 @@ const countMentions: CountMention[] = [
     pattern: /^\|[^|\n]+\| (\d+)[^|\n\d]*Devin CLI/gm,
     min: 1,
   })),
-  { file: docsFile("compare/openhands-devin-factory", "ja"), pattern: /その (\d+) 種類/g, min: 1 },
   { file: "apps/web/features/landing/site/cloud-page.tsx", pattern: /"(\d+) coding agents/g, min: 1 },
   { file: "apps/web/features/landing/i18n/en.ts", pattern: /supports (\d+) coding tools/g, min: 1 },
   { file: "apps/web/features/landing/i18n/zh.ts", pattern: /支持 (\d+) 款 AI 编程工具/g, min: 1 },
-  { file: "apps/web/features/landing/i18n/ja.ts", pattern: /(\d+) 種類のコーディングツール/g, min: 1 },
-  { file: "apps/web/features/landing/i18n/ko.ts", pattern: /(\d+)개 코딩 도구/g, min: 1 },
   { file: "apps/web/features/landing/i18n/site-en.ts", pattern: /All (\d+) agents/g, min: 1 },
   { file: "apps/web/features/landing/i18n/site-zh.ts", pattern: /全部 (\d+) 款智能体/g, min: 1 },
-  { file: "apps/web/features/landing/i18n/site-ja.ts", pattern: /全 (\d+) 種のエージェント/g, min: 1 },
-  { file: "apps/web/features/landing/i18n/site-ko.ts", pattern: /에이전트 (\d+)종 전체/g, min: 1 },
 ];
 
 function docsFile(page: string, lang: Lang): string {

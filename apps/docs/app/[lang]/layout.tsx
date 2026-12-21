@@ -14,9 +14,10 @@ import { DocsSettings } from "@/components/docs-settings";
 import { DocsSearchDialog } from "@/components/search-dialog";
 
 // Inter (Latin UI face) is exposed under `--font-inter`. The full `--font-sans`
-// stack — Inter + the per-locale CJK fallback chain, including the Japanese-first
-// override scoped to `<html lang="ja">` — is composed in static CSS in
-// ./global.css (CSP-safe, no inline <style>). Mirrors apps/web/app/layout.tsx.
+// stack — Inter + the per-locale CJK fallback chain, including the
+// Traditional-Chinese-first override scoped to `<html lang="zh-Hant">` — is
+// composed in static CSS in ./global.css (CSP-safe, no inline <style>).
+// Mirrors apps/web/app/layout.tsx.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
