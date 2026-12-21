@@ -8,7 +8,7 @@ import { useT } from "../i18n";
 import { BriefBlock } from "./handoff-form";
 
 /**
- * The handoff half of a status-change timeline entry (MUL-7420): who the
+ * The handoff half of a status-change timeline entry (ZOPN-7420): who the
  * workflow step handed the issue to, whether their run started, and the brief
  * that run received. Renders nothing for an ordinary status change.
  */

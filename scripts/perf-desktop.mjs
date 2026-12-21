@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Run the core-path benchmark and the Desktop resource scenarios in the
- * Electron app (MUL-9612).
+ * Electron app (ZOPN-9612).
  *
  *   make up C=api ARGS="--ephemeral"
  *   make env-exec ARGS="-- node scripts/perf-desktop.mjs --out perf/desktop"

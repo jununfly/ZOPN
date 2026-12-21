@@ -319,7 +319,7 @@ describe("inboxKeys.unreadSummary", () => {
 });
 
 // The inbox nav / tab / dock badges all read this instead of counting the
-// inbox list, so that the count costs no list fetch (MUL-6967).
+// inbox list, so that the count costs no list fetch (ZOPN-6967).
 describe("unreadCountForWorkspace", () => {
   const summary: InboxWorkspaceUnread[] = [
     { workspace_id: "ws-1", count: 3 },

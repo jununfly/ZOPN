@@ -18,8 +18,8 @@ import (
 )
 
 // An event reaches the audience of the issue it is about, but a duplicate mark
-// (MUL-7349) also names a second issue, which can sit in a private project
-// part of that audience may not read (MUL-9932). An event that moves the mark
+// (ZOPN-7349) also names a second issue, which can sit in a private project
+// part of that audience may not read (ZOPN-9932). An event that moves the mark
 // reaches each recipient with only the references it may read. Any other
 // event names the original only because the issue still points at it, which
 // every client already has from its own reads, so one frame with those
@@ -182,7 +182,7 @@ func (a *dbPrivateProjectAudience) IssueRefReaders(ctx context.Context, e events
 }
 
 // Members lists the members of a workspace who receive realtime events: all
-// but guests (MUL-9420).
+// but guests (ZOPN-9420).
 func (a *dbPrivateProjectAudience) Members(ctx context.Context, workspaceID string) ([]string, error) {
 	wsUUID, err := util.ParseUUID(workspaceID)
 	if err != nil {

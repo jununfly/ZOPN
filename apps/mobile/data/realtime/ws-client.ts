@@ -55,7 +55,7 @@ export interface WSClientOptions {
   /** Reads the CURRENT token at auth-frame time. A reconnect can happen long
    *  after this client was built — long enough for a sliding session to have
    *  been renewed in between — so `token` above is only the value to fall
-   *  back on when no reader is supplied (MUL-7436). */
+   *  back on when no reader is supplied (ZOPN-7436). */
   getToken?: () => string | null;
   /** Workspace slug — server resolves to UUID and gates membership. */
   workspaceSlug: string;

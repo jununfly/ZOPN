@@ -10,7 +10,7 @@ export interface ComposioToolkit {
   logo?: string;
   category?: string;
   /** Whether the project has an enabled auth config for this toolkit. Since
-   * MUL-4009 the backend only returns connectable toolkits, so this is always
+   * ZOPN-4009 the backend only returns connectable toolkits, so this is always
    * true on the wire; the field is kept for backward compatibility with older
    * desktop builds that branch on it. The UI still guards the Connect button on
    * it as a client-side backstop. */

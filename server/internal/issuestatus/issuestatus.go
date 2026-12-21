@@ -1,4 +1,4 @@
-// Package issuestatus owns the per-workspace issue status catalog (MUL-6243).
+// Package issuestatus owns the per-workspace issue status catalog (ZOPN-6243).
 //
 // MODEL. Seven fixed built-in statuses belong to four stored lifecycle
 // categories: unstarted, started, done, closed. Custom statuses inherit only
@@ -264,7 +264,7 @@ func slugify(name string) string {
 }
 
 // DeriveKey picks the stored key for a status whose creator supplied only a
-// display name (MUL-6749 / GitHub #7627).
+// display name (ZOPN-6749 / GitHub #7627).
 //
 // The key is an ASCII machine handle — it is what issue.status stores, what the
 // CLI takes as an argument, and what the column's CHECK constraint permits —
@@ -417,7 +417,7 @@ func CategoryWithError(ctx context.Context, q Querier, workspaceID pgtype.UUID, 
 //
 // The name is empty for a built-in on purpose — clients localize those from the
 // key, so echoing the seeded English one would be the single string a
-// non-English workspace has to ignore. (MUL-6749)
+// non-English workspace has to ignore. (ZOPN-6749)
 func CategoryAndName(ctx context.Context, q Querier, workspaceID pgtype.UUID, status string) (string, string) {
 	category, name, _ := categoryAndName(ctx, q, workspaceID, status)
 	return category, name
@@ -673,7 +673,7 @@ func (r *Resolver) WritableCategory(ctx context.Context, q Querier, status strin
 // would be the one string a Chinese workspace must ignore. Custom names are
 // user-authored and untranslatable, so they are the label everywhere — which is
 // also why a payload carrying a custom key should carry this beside it. A
-// generated key like `in_review_2` says nothing on its own. (MUL-6749)
+// generated key like `in_review_2` says nothing on its own. (ZOPN-6749)
 //
 // Shares the Resolver's single catalog read with Effective, so adding the name
 // to a response costs no extra query.

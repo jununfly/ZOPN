@@ -14,7 +14,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/util"
 )
 
-// Autopilot add-on packs (MUL-9487): a one-time purchase of extra autopilot
+// Autopilot add-on packs (ZOPN-9487): a one-time purchase of extra autopilot
 // runs for the current month, paid on Stripe Checkout. Cloud owns the Price,
 // the Checkout Session and the limit; Zopn forwards an allowlisted request
 // and, once Cloud reports a session paid, makes every API instance read the

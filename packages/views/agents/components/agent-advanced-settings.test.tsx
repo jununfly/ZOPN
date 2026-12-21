@@ -245,7 +245,7 @@ describe("AgentAdvancedSettings Environment section visibility", () => {
 
   it("hides Environment from users who cannot manage the agent", () => {
     // The env endpoints admit the agent owner or a workspace owner/admin
-    // (MUL-5438) — the rule `canEdit` already encodes. Anyone else who opens
+    // (ZOPN-5438) — the rule `canEdit` already encodes. Anyone else who opens
     // it hits a guaranteed 403 on "Reveal & edit".
     renderDialog([makeRuntime("claude")], { canEdit: false });
     expect(

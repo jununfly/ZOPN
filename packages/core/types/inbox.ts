@@ -47,7 +47,7 @@ export type InboxItemType =
   // a member of. Issue-less: details carry project_id, project_title and
   // joined_by (the owner's name).
   | "project_owner_joined"
-  // Connected Apps (MUL-8516): an agent waits on the recipient to confirm an
+  // Connected Apps (ZOPN-8516): an agent waits on the recipient to confirm an
   // app call, or to connect their account.
   | "app_action_requested"
   | "app_action_reminder"
@@ -76,7 +76,7 @@ export interface InboxItem {
   severity: InboxSeverity;
   issue_id: string | null;
   /**
-   * The linked issue's identifier (MUL-123). Links use it so they open the
+   * The linked issue's identifier (ZOPN-123). Links use it so they open the
    * canonical issue URL directly; a UUID URL is rewritten after load, which
    * mounts the issue page twice on web. Absent on older servers.
    */
@@ -123,7 +123,7 @@ export interface InboxItem {
 /** One snoozed issue in the viewer's inbox (`GET /api/inbox/snoozed`). */
 export interface SnoozedInboxIssue {
   issue_id: string;
-  /** The issue's identifier (MUL-123) to link to; absent from older servers. */
+  /** The issue's identifier (ZOPN-123) to link to; absent from older servers. */
   issue_identifier?: string | null;
   /** The issue's title and status; absent from older servers, which leave the row to fetch the issue. */
   issue_title?: string | null;

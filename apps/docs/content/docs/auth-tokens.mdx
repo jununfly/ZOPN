@@ -17,7 +17,7 @@ Browser cookies are not meant to be copied into scripts or the CLI; use a person
 
 ## Personal access tokens
 
-A personal access token (PAT) starts with `mul_` and represents your account. It can access every workspace and API you have access to, so guard it like a password.
+A personal access token (PAT) starts with `zopn_` and represents your account. It can access every workspace and API you have access to, so guard it like a password.
 
 When creating a token under **Settings → API Token**, you provide a name and pick an expiry of 30 days, 90 days, 1 year, or never; 90 days is preselected. The full token is shown exactly once; after the dialog closes, Zopn keeps only:
 
@@ -40,7 +40,7 @@ When you run `zopn login`, the CLI opens the browser to an explicit authorizatio
 ~/.zopn/profiles/<name>/config.json
 ```
 
-The daemon connects to Zopn with the same PAT. A `mul_` PAT with an expiry renews automatically when less than 7 days remain, extending it to 90 days from that moment. A failed renewal leaves the token unchanged; once a token has expired or been revoked, run `zopn login` again.
+The daemon connects to Zopn with the same PAT. A `zopn_` PAT with an expiry renews automatically when less than 7 days remain, extending it to 90 days from that moment. A failed renewal leaves the token unchanged; once a token has expired or been revoked, run `zopn login` again.
 
 On a machine without a browser, create a PAT on the web first and let the CLI prompt for it safely:
 
@@ -53,7 +53,7 @@ zopn login --token
 Put the PAT in the `Authorization` header:
 
 ```bash
-export ZOPN_TOKEN='mul_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+export ZOPN_TOKEN='zopn_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
 
 curl https://api.zopn.ai/api/me \
   -H "Authorization: Bearer $ZOPN_TOKEN"
@@ -91,7 +91,7 @@ The server also recognizes one credential used in internal scenarios:
 | --- | --- | --- |
 | `mdt_` | Workspace-scoped daemon authentication protocol | Internal server flows |
 
-Regular Cloud, self-hosted, and Desktop installations never need to create it manually. The user-side CLI and daemon always use `mul_` PATs; don't construct tokens with other prefixes yourself.
+Regular Cloud, self-hosted, and Desktop installations never need to create it manually. The user-side CLI and daemon always use `zopn_` PATs; don't construct tokens with other prefixes yourself.
 
 ## Next steps
 

@@ -56,13 +56,13 @@ function makeClient() {
 function seed(qc: QueryClient) {
   qc.setQueryData(issueDetailOptions("ws1", "i1").queryKey, {
     id: "i1",
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "Fix login",
     status: "in_progress",
   } as never);
   qc.setQueryData(issueDetailOptions("ws1", "i9").queryKey, {
     id: "i9",
-    identifier: "MUL-9",
+    identifier: "ZOPN-9",
     title: "Crash",
     status: "todo",
   } as never);
@@ -122,7 +122,7 @@ it("updates a tab's custom icon from the shared catalog cache without fetching",
   const qc = makeClient();
   seed(qc);
   qc.setQueryData(issueDetailOptions("ws1", "i1").queryKey, {
-    id: "i1", identifier: "MUL-1", title: "QA", status: "qa", status_category: "started",
+    id: "i1", identifier: "ZOPN-1", title: "QA", status: "qa", status_category: "started",
   } as never);
   qc.setQueryData(issueStatusListOptions("ws1").queryKey, {
     statuses: [{
@@ -151,9 +151,9 @@ describe("useTabPresentation — live from cache", () => {
   it("issue: live status glyph + identifier:title", () => {
     expect(presentationOf("/acme/issues/i1")).toEqual({
       // `category` travels with the visual so the tab strip never resolves a
-      // custom status key itself. (MUL-6243)
+      // custom status key itself. (ZOPN-6243)
       visual: { kind: "issue-status", status: "in_progress", category: "started" },
-      title: "MUL-1: Fix login",
+      title: "ZOPN-1: Fix login",
     });
   });
 
@@ -208,7 +208,7 @@ describe("useTabPresentation — live from cache", () => {
     // Selection key is issue_id ?? id — n1 links issue i9.
     expect(presentationOf("/acme/inbox?issue=i9")).toEqual({
       visual: { kind: "icon", icon: "Inbox" },
-      title: "MUL-9: Crash",
+      title: "ZOPN-9: Crash",
     });
   });
 
@@ -230,16 +230,16 @@ describe("useTabPresentation — live from cache", () => {
     // (see the deep-link fallback in inbox-page).
     expect(presentationOf("/acme/inbox?issue=i1")).toEqual({
       visual: { kind: "icon", icon: "Inbox" },
-      title: "MUL-1: Fix login",
+      title: "ZOPN-1: Fix login",
     });
     expect(presentationOf("/acme/inbox?view=archived&issue=i1")).toEqual({
       visual: { kind: "icon", icon: "Inbox" },
-      title: "MUL-1: Fix login",
+      title: "ZOPN-1: Fix login",
     });
   });
 
   it("issue-backed selection survives a cold inbox list", () => {
-    // Regression (MUL-6967): the badge no longer pre-warms the inbox list at
+    // Regression (ZOPN-6967): the badge no longer pre-warms the inbox list at
     // app start, so a restored tab may have the issue cached but no list. It
     // must still show the issue, not collapse to the container label.
     const qc = makeClient();
@@ -251,11 +251,11 @@ describe("useTabPresentation — live from cache", () => {
     );
 
     const { result } = renderHook(
-      () => useTabPresentation("/acme/inbox?issue=i9", "MUL-9: Crash"),
+      () => useTabPresentation("/acme/inbox?issue=i9", "ZOPN-9: Crash"),
       { wrapper },
     );
 
-    expect(result.current.title).toBe("MUL-9: Crash");
+    expect(result.current.title).toBe("ZOPN-9: Crash");
   });
 
   it("falls back to the persisted title while a selection is unresolved", () => {
@@ -279,7 +279,7 @@ describe("useTabPresentation — live from cache", () => {
     // The fallback is for a PENDING identity only. An Inbox tab with no
     // selection is fully resolved — it really is just "Inbox", and a stale
     // persisted title must not override it.
-    expect(presentationOf("/acme/inbox", "MUL-9: Crash").title).toBe("Inbox");
+    expect(presentationOf("/acme/inbox", "ZOPN-9: Crash").title).toBe("Inbox");
   });
 
   it("archived inbox: selected non-issue resolves against the archived list", () => {
@@ -328,9 +328,9 @@ describe("useTabPresentation — pending / fallback", () => {
   });
 
   it("pending issue keeps the issue-status slot and uses the persisted fallback", () => {
-    expect(presentationOf("/acme/issues/unloaded", "MUL-7: Prior")).toEqual({
+    expect(presentationOf("/acme/issues/unloaded", "ZOPN-7: Prior")).toEqual({
       visual: { kind: "issue-status", status: null },
-      title: "MUL-7: Prior",
+      title: "ZOPN-7: Prior",
     });
   });
 
@@ -402,7 +402,7 @@ describe("ResourceLeadingVisual", () => {
 describe("useTabPresentation — restored issue tabs", () => {
   const issue: Issue = {
     id: "cb240efb-154c-42a8-ae92-42b02676feca", workspace_id: "ws1",
-    number: 7, identifier: "MUL-7", title: "Restore tabs", description: null,
+    number: 7, identifier: "ZOPN-7", title: "Restore tabs", description: null,
     status: "in_progress", status_category: "started", priority: "medium",
     assignee_type: null, assignee_id: null, creator_type: "member", creator_id: "u1",
     parent_issue_id: null, project_id: null, position: 0, stage: null,
@@ -431,18 +431,18 @@ describe("useTabPresentation — restored issue tabs", () => {
 
   it("loads an identifier tab once and follows UUID realtime patches without opening its page", async () => {
     const { result } = renderHook(
-      () => useTabPresentation("/acme/issues/MUL-7", "Prior title", { fetch: true }),
+      () => useTabPresentation("/acme/issues/ZOPN-7", "Prior title", { fetch: true }),
       { wrapper },
     );
-    await waitFor(() => expect(result.current.title).toBe("MUL-7: Restore tabs"));
+    await waitFor(() => expect(result.current.title).toBe("ZOPN-7: Restore tabs"));
     expect(result.current.titleResolved).toBe(true);
-    expect(result.current.issueIdentity).toEqual({ id: issue.id, identifier: "MUL-7" });
+    expect(result.current.issueIdentity).toEqual({ id: issue.id, identifier: "ZOPN-7" });
     expect(qc.getQueryData(issueDetailOptions("ws1", issue.id).queryKey)).toEqual(issue);
-    expect(getIssue).toHaveBeenCalledExactlyOnceWith("MUL-7");
+    expect(getIssue).toHaveBeenCalledExactlyOnceWith("ZOPN-7");
 
     act(() => onIssueUpdated(qc, "ws1", { ...issue, status: "done", status_category: "done", title: "Fixed" }));
     await waitFor(() => expect(result.current.visual).toMatchObject({ status: "done", category: "done" }));
-    expect(result.current.title).toBe("MUL-7: Fixed");
+    expect(result.current.title).toBe("ZOPN-7: Fixed");
     expect(getIssue).toHaveBeenCalledTimes(1);
   });
 
@@ -451,7 +451,7 @@ describe("useTabPresentation — restored issue tabs", () => {
       useTabPresentation(`/acme/issues/${issue.id}`, undefined, { fetch: true }),
       useTabPresentation(`/acme/issues/${issue.id}`, undefined, { fetch: true }),
     ], { wrapper });
-    await waitFor(() => expect(result.current.every((tab) => tab.title === "MUL-7: Restore tabs")).toBe(true));
+    await waitFor(() => expect(result.current.every((tab) => tab.title === "ZOPN-7: Restore tabs")).toBe(true));
     expect(getIssue).toHaveBeenCalledExactlyOnceWith(issue.id);
     expect(listIssueStatuses).toHaveBeenCalledExactlyOnceWith(true);
   });
@@ -499,7 +499,7 @@ describe("useTabPresentation — restored issue tabs", () => {
     expect(listIssueStatuses).not.toHaveBeenCalled();
     ws.current = { id: "ws1", slug: "acme" };
     rerender();
-    await waitFor(() => expect(result.current.title).toBe("MUL-7: Restore tabs"));
+    await waitFor(() => expect(result.current.title).toBe("ZOPN-7: Restore tabs"));
     expect(getIssue).toHaveBeenCalledTimes(1);
   });
 
@@ -513,7 +513,7 @@ describe("useTabPresentation — restored issue tabs", () => {
     const { result } = renderHook(
       () => useTabPresentation(`/acme/inbox?issue=${issue.id}`, "Saved", { fetch: true }), { wrapper },
     );
-    await waitFor(() => expect(result.current.title).toBe("MUL-7: Restore tabs"));
+    await waitFor(() => expect(result.current.title).toBe("ZOPN-7: Restore tabs"));
     expect(getIssue).toHaveBeenCalledExactlyOnceWith(issue.id);
   });
 
@@ -538,10 +538,10 @@ describe("useTabPresentation — restored issue tabs", () => {
     const { result } = renderHook(
       () => useTabPresentation(`/acme/issues/${issue.id}`, undefined, { fetch: true }), { wrapper },
     );
-    await waitFor(() => expect(result.current.title).toBe("MUL-7: Restore tabs"));
+    await waitFor(() => expect(result.current.title).toBe("ZOPN-7: Restore tabs"));
     getIssue.mockResolvedValue({ ...issue, title: "Changed while offline", status: "done", status_category: "done" });
     await act(() => qc.invalidateQueries({ queryKey: ["issues", "ws1"] }));
-    await waitFor(() => expect(result.current.title).toBe("MUL-7: Changed while offline"));
+    await waitFor(() => expect(result.current.title).toBe("ZOPN-7: Changed while offline"));
     expect(result.current.visual).toMatchObject({ status: "done", category: "done" });
   });
 });

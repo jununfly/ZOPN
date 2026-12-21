@@ -402,7 +402,7 @@ class ApiClient {
 
   /**
    * Ask the server to extend this session if it has entered its renewal
-   * window (MUL-7436). The server owns that decision — the app never reads
+   * window (ZOPN-7436). The server owns that decision — the app never reads
    * `exp`, so a device with a skewed clock behaves exactly like one without.
    */
   async refreshSession(): Promise<RefreshSessionResponse> {
@@ -963,7 +963,7 @@ class ApiClient {
     );
   }
 
-  // --- Issue status catalog (MUL-6243) ---
+  // --- Issue status catalog (ZOPN-6243) ---
   /**
    * The workspace's issue statuses — the 7 built-ins plus any custom ones an
    * admin defined. Reads are open to every workspace member; the catalog

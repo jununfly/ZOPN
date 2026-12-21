@@ -144,7 +144,7 @@ export function useUpdateNotificationPreferences() {
       if (qc.isMutating({ mutationKey }) > 1) return;
       qc.invalidateQueries({ queryKey: context?.key ?? mutationKey });
       // Subscriber lists carry the server's delivery tier, which depends on
-      // these preferences (MUL-9360).
+      // these preferences (ZOPN-9360).
       qc.invalidateQueries({ queryKey: issueKeys.subscribersAll() });
     },
   });

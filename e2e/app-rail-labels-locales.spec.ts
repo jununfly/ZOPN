@@ -4,7 +4,7 @@ import { SUPPORTED_LOCALES } from "../packages/core/i18n/types";
 import { RAIL_SPACES as SPACES, type RailSpaceId } from "../packages/core/paths/spaces";
 import { TestApiClient } from "./fixtures";
 
-// MUL-9942: a rail space tile is 48px wide and its label gets 44px at the
+// ZOPN-9942: a rail space tile is 48px wide and its label gets 44px at the
 // default font size. "Autopilot", "オートパイロット", "Automatización" and
 // friends were cut to "Autop…" there, so each language's `rail.*` label is a
 // short name that must fit whole; the full name stays in the tooltip. A

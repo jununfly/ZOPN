@@ -1,11 +1,11 @@
 /**
- * The "large workspace" dataset behind the core-path benchmark (MUL-9539).
+ * The "large workspace" dataset behind the core-path benchmark (ZOPN-9539).
  *
  * Sizes come from production aggregates (counts only, read replica,
  * 2026-11-18): the non-zero p99 per issue is 54 comments, 36 runs, 38 direct
  * sub-issues and 54 images; the p99 user has ~1,800 notifications, ~950 of
  * them unread; a p99 workspace has ~1,000 issues. `large` is the long issue
- * people actually report as slow (MUL-9538 and friends); `p99` is the 99th
+ * people actually report as slow (ZOPN-9538 and friends); `p99` is the 99th
  * percentile issue.
  *
  * Everything is synthetic and deterministic: the same generator gives the same

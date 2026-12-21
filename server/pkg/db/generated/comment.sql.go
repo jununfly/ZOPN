@@ -607,7 +607,7 @@ type GetLatestMemberCommentForIssueSinceParams struct {
 	Since   pgtype.Timestamptz `json:"since"`
 }
 
-// MUL-4195 completion reconciliation: the newest MEMBER-authored comment on an
+// ZOPN-4195 completion reconciliation: the newest MEMBER-authored comment on an
 // issue created strictly after @since (a run's started_at). Used when a task
 // completes to detect deliberate user input that landed while the agent was
 // busy — or that was merged into the running task after its context was
@@ -1173,11 +1173,11 @@ type ListCommentsForIssueParams struct {
 // closed under "parent of": a reply is always newer than its parent, so an old
 // thread root can fall outside the window while a fresh reply to it stays
 // inside. Callers that render threads must close the parent chains afterwards —
-// see completeCommentThreads (MUL-5492).
+// see completeCommentThreads (ZOPN-5492).
 //
 // The cap is still purely defensive here — issue p99 is ~30 comments and the max
 // ever observed in prod is ~1.1k — but "defensive" is not a reason to drop the
-// newest rows when it does fire (MUL-5492).
+// newest rows when it does fire (ZOPN-5492).
 func (q *Queries) ListCommentsForIssue(ctx context.Context, arg ListCommentsForIssueParams) ([]Comment, error) {
 	rows, err := q.db.Query(ctx, listCommentsForIssue, arg.IssueID, arg.WorkspaceID, arg.Limit)
 	if err != nil {
@@ -1572,7 +1572,7 @@ type ListReconcilableCommentsForIssueSinceParams struct {
 	Since             pgtype.Timestamptz `json:"since"`
 }
 
-// MUL-4195 / MUL-4304 completion reconciliation: every MEMBER- or AGENT-authored
+// ZOPN-4195 / ZOPN-4304 completion reconciliation: every MEMBER- or AGENT-authored
 // comment on an issue created strictly after @since (the completing run's
 // created_at anchor), plus every id in its planned trigger/coalesced batch.
 // The one platform-authored exception is a delegated-failure recovery signal:
@@ -1585,7 +1585,7 @@ type ListReconcilableCommentsForIssueSinceParams struct {
 // needs reconciliation. The handler excludes only delivered_comment_ids, then
 // replays the remainder through the normal trigger pipeline oldest first.
 //
-// Author-type scope (MUL-4304): originally restricted to author_type = 'member'.
+// Author-type scope (ZOPN-4304): originally restricted to author_type = 'member'.
 // That left a gap — an explicit agent→agent @mention (agent A comments
 // `@agent B`) that landed while B already had a DISPATCHED task was dropped by
 // the create-time enqueue path (merge only folds into a QUEUED task, so a
@@ -2134,7 +2134,7 @@ type ListThreadMemberAuthorsParams struct {
 // The members who wrote any other comment in the thread @comment_id belongs
 // to: its root and every reply under that root, at any depth. Used by the
 // bystander delivery tier, so a reply in a thread you took part in still
-// reaches you on an issue you are only watching (MUL-9343).
+// reaches you on an issue you are only watching (ZOPN-9343).
 func (q *Queries) ListThreadMemberAuthors(ctx context.Context, arg ListThreadMemberAuthorsParams) ([]pgtype.UUID, error) {
 	rows, err := q.db.Query(ctx, listThreadMemberAuthors, arg.CommentID, arg.WorkspaceID)
 	if err != nil {

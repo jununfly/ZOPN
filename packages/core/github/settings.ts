@@ -13,7 +13,7 @@ export interface GitHubSettings {
 
 /**
  * Pure derivation from a workspace's settings JSONB. Defaults every flag to
- * true so workspaces predating MUL-2414 keep the historical "all on" behavior.
+ * true so workspaces predating ZOPN-2414 keep the historical "all on" behavior.
  */
 export function deriveGitHubSettings(
   workspace: Pick<Workspace, "settings"> | null | undefined,
@@ -32,7 +32,7 @@ export function deriveGitHubSettings(
 export const PR_MERGE_STATUS_NONE = "none";
 
 /**
- * What merging every PR linked to an issue does (MUL-7726): `"none"`, or the
+ * What merging every PR linked to an issue does (ZOPN-7726): `"none"`, or the
  * key of the status the issue moves to. Without the key it follows the retired
  * `pr_auto_complete_enabled` switch (off → none, else Done), as the server does.
  * Not GitHub-specific — self-hosted providers follow the same setting — so it

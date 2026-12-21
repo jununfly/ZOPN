@@ -1,5 +1,5 @@
 -- Move Triage off `issue.status` and onto the issue's own attribute
--- (MUL-7213, design MUL-7189).
+-- (ZOPN-7213, design ZOPN-7189).
 --
 -- `status` answers "how far along is this work"; Triage answers "is this work
 -- at all". Holding the second question in the first field makes every reader of

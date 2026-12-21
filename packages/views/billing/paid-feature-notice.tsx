@@ -9,7 +9,7 @@ import { useT } from "../i18n";
 
 /**
  * The one notice every paid feature shows when the workspace's plan does not
- * include it (MUL-9482): "read_only" where the resource already uses the
+ * include it (ZOPN-9482): "read_only" where the resource already uses the
  * feature, "unavailable" where it would be turned on. Both link to Billing.
  */
 export function PaidFeatureNotice({

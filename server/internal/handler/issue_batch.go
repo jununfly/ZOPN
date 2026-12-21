@@ -16,7 +16,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Label and property changes carried by a batch update (MUL-8882). They are
+// Label and property changes carried by a batch update (ZOPN-8882). They are
 // operations, not replacement values: add and remove leave every other label
 // on the issue alone, and clear + add is how a caller replaces the set.
 type BatchLabelOps struct {

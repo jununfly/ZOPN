@@ -184,7 +184,7 @@ type CreateAccountDeletionParams struct {
 	Report       []byte      `json:"report"`
 }
 
-// Self-service account deletion (MUL-10578). The deletion request commits the
+// Self-service account deletion (ZOPN-10578). The deletion request commits the
 // account tombstone and one account_deletion row; the cleanup job then claims
 // running rows and works through their remaining steps.
 func (q *Queries) CreateAccountDeletion(ctx context.Context, arg CreateAccountDeletionParams) (AccountDeletion, error) {
@@ -384,7 +384,7 @@ WHERE cancelled_by_id = $1
 // Rows that only ever belonged to the account, in every workspace it ever
 // joined: leaving a workspace keeps pins, unread markers and preferences, so
 // the current memberships do not find them all, so every table is matched by
-// user alone, each through an index that leads with the user (MUL-10631).
+// user alone, each through an index that leads with the user (ZOPN-10631).
 // cancelled_by_name is matched through idx_agent_task_queue_cancelled_by.
 func (q *Queries) DeletePersonalDataByUser(ctx context.Context, cancelledByID pgtype.UUID) error {
 	_, err := q.db.Exec(ctx, deletePersonalDataByUser, cancelledByID)

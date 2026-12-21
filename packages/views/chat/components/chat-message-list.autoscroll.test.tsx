@@ -23,7 +23,7 @@ import { resetRevealedLists } from "./stick-to-bottom";
 // captures `totalListHeightChanged` so the harness can report content growth
 // the way the real Virtuoso does, and answers `scrollToIndex` by moving the
 // scroller to the bottom — the real component's job, and the only route the
-// bottom-stick may take (MUL-6879).
+// bottom-stick may take (ZOPN-6879).
 let reportContentHeightChanged: (() => void) | undefined;
 let pinCalls: unknown[] = [];
 let scrollToLastItemEnd: (() => void) | undefined;
@@ -188,7 +188,7 @@ interface Scroller {
   browserScrollsListUp(px: number): void;
   /** Every `scrollToIndex` the bottom-stick asked Virtuoso for. */
   pinCalls(): unknown[];
-  /** Writes to `scrollTop` from outside Virtuoso — always a bug (MUL-6879). */
+  /** Writes to `scrollTop` from outside Virtuoso — always a bug (ZOPN-6879). */
   directScrollTopWrites(): number;
 }
 
@@ -474,7 +474,7 @@ describe("ChatMessageList auto-scroll", () => {
     expect(scroll.distanceFromBottom()).toBe(0);
   });
 
-  // MUL-6879: the pin used to write `scrollTop = scrollHeight - clientHeight`
+  // ZOPN-6879: the pin used to write `scrollTop = scrollHeight - clientHeight`
   // on the container. In a virtualised list that height is an estimate over
   // the unrendered rows, so the pin landed Virtuoso somewhere it then
   // re-measured, moving the estimate — and the next height change pinned
@@ -493,7 +493,7 @@ describe("ChatMessageList auto-scroll", () => {
     expect(scroll.directScrollTopWrites()).toBe(0);
   });
 
-  // MUL-6879: Virtuoso opens the list by scrolling to where it PREDICTS the
+  // ZOPN-6879: Virtuoso opens the list by scrolling to where it PREDICTS the
   // newest message is, paints there, and only then measures the rows and
   // corrects — so the first painted frame showed the wrong part of the
   // conversation and the next one jumped. Readiness is judged from the
@@ -533,7 +533,7 @@ describe("ChatMessageList auto-scroll", () => {
 
   // A row settling after its first paint — an image decoding, a code block
   // highlighting — moves the content under a reader pinned to the bottom.
-  // Reaching the live end once is not enough to reveal (MUL-6879).
+  // Reaching the live end once is not enough to reveal (ZOPN-6879).
   it("keeps waiting while rows are still changing size at the live end", () => {
     const { view, scroll } = renderStreamingChat();
 
@@ -558,7 +558,7 @@ describe("ChatMessageList auto-scroll", () => {
     expect(scroll.el.className).not.toContain("invisible");
   });
 
-  // MUL-8417: the floating window remounts its list on every open. A
+  // ZOPN-8417: the floating window remounts its list on every open. A
   // conversation already revealed in this page session has no cold content left
   // to settle, so it shows as soon as it lands — but it still has to land.
   describe("revealing a conversation again", () => {

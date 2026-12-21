@@ -9,7 +9,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/daemon/execenv"
 )
 
-// Composition tests for MUL-8145, in the style of
+// Composition tests for ZOPN-8145, in the style of
 // squad_parent_status_contract_test.go: the leader's status contract is split
 // between the squad protocol (Agent Identity, which outranks the workflow) and
 // the runtime brief. When the issue follows a project workflow, both halves
@@ -144,7 +144,7 @@ func TestGuestLeaderProtocolIgnoresWorkflow(t *testing.T) {
 
 // A current daemon's runtime brief states no built-in moves, so the protocol
 // forbids none; only an older daemon's brief, which still states them, gets
-// the override (MUL-8145).
+// the override (ZOPN-8145).
 func TestOwningLeaderInWorkflowOverridesBuiltInMovesOnlyForLegacyDaemons(t *testing.T) {
 	current := strings.Join(strings.Fields(squadOperatingProtocolFor(true, leaderWorkflowCurrentDaemon)), " ")
 	legacy := strings.Join(strings.Fields(squadOperatingProtocolFor(true, leaderWorkflowLegacyDaemon)), " ")

@@ -26,7 +26,7 @@ var (
 	ErrChatWakeupEnded    = errors.New("chat wakeup has ended")
 )
 
-// Limits agreed for chat wakeups (MUL-9439). Every wakeup ends: waits and
+// Limits agreed for chat wakeups (ZOPN-9439). Every wakeup ends: waits and
 // checks default to a day and last at most a week, a reminder is at most 30
 // days out, and a check runs at most chatWakeupMaxChecks times. Repeating
 // reminders belong to Autopilot.
@@ -185,7 +185,7 @@ func normalizeChatWakeupText(in ChatWakeupInput) (string, string, error) {
 	instruction := strings.TrimSpace(in.Instruction)
 	switch {
 	case title == "":
-		return "", "", chatWakeupInputError("--title is required: a short line the user sees on the card, e.g. \"Wait for MUL-9452's deploy to finish\"")
+		return "", "", chatWakeupInputError("--title is required: a short line the user sees on the card, e.g. \"Wait for ZOPN-9452's deploy to finish\"")
 	case utf8.RuneCountInString(title) > chatWakeupTitleMax:
 		return "", "", chatWakeupInputError("--title is limited to %d characters", chatWakeupTitleMax)
 	case instruction == "":

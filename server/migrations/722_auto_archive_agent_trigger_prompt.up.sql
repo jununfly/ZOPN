@@ -1,4 +1,4 @@
--- MUL-9820: the default auto-archive preset now archives when you complete an
+-- ZOPN-9820: the default auto-archive preset now archives when you complete an
 -- issue or trigger an agent, rather than on any comment, status advance or
 -- reassignment. Keep the one-time prompt rows seeded by migration 718 on their
 -- pre-release behavior (completing only) by also muting

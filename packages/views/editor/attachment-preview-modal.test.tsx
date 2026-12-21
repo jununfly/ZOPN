@@ -368,7 +368,7 @@ describe("AttachmentPreviewModal — dispatch", () => {
       const frame = document.querySelector("iframe[sandbox]") as HTMLIFrameElement | null;
       expect(frame).toBeTruthy();
       // `allow-scripts` is required so vanilla-JS chart libraries render
-      // (MUL-2330). The combination with `allow-same-origin` would defeat
+      // (ZOPN-2330). The combination with `allow-same-origin` would defeat
       // the sandbox, so this assertion must stay exact.
       expect(frame?.getAttribute("sandbox")).toBe("allow-scripts");
       // srcdoc carries the original HTML (with the width bridge,
@@ -465,7 +465,7 @@ describe("AttachmentPreviewModal — dispatch", () => {
   });
 });
 
-describe("AttachmentPreviewModal — server-relative download_url resolution (MUL-2976)", () => {
+describe("AttachmentPreviewModal — server-relative download_url resolution (ZOPN-2976)", () => {
   // The unified `/api/attachments/{id}/download` endpoint returns a
   // server-relative path on non-CloudFront deployments. The web app keeps
   // working same-origin because `apiBaseUrl=""`, but the desktop renderer
@@ -618,7 +618,7 @@ describe("AttachmentPreviewModal — error states", () => {
   });
 });
 
-describe("AttachmentPreviewModal — streamed media (MUL-8892)", () => {
+describe("AttachmentPreviewModal — streamed media (ZOPN-8892)", () => {
   it.each(["video", "audio"] as const)("restores %s and its playback position after signing recovers from an outage", async (kind) => {
     const id = "11111111-2222-3333-4444-555555555555";
     const now = Date.now();
@@ -927,7 +927,7 @@ describe("AttachmentPreviewModal — copy contents", () => {
   });
 });
 
-describe("AttachmentPreviewModal — copy image (MUL-7759)", () => {
+describe("AttachmentPreviewModal — copy image (ZOPN-7759)", () => {
   const image = () =>
     makeAttachment({
       filename: "screenshot.png",
@@ -1025,7 +1025,7 @@ describe("AttachmentPreviewModal — URL-only source", () => {
     expect(screen.getByText("This file type can't be previewed.")).toBeTruthy();
   });
 
-  it("renders an <img> for a caller-declared image whose filename is a caption (MUL-7518)", () => {
+  it("renders an <img> for a caller-declared image whose filename is a caption (ZOPN-7518)", () => {
     // A body image's "filename" is the markdown caption — prose, with no
     // extension to read. The caller knows the slot is an image and says so.
     const url = "https://cdn.example.test/chart.png?Signature=s";
@@ -1399,7 +1399,7 @@ describe("useAttachmentPreview — tryOpen gate", () => {
     expect(opened).toBe(false);
   });
 
-  it("accepts a URL source whose kind the caller declares, extension or not (MUL-7518)", () => {
+  it("accepts a URL source whose kind the caller declares, extension or not (ZOPN-7518)", () => {
     const { result } = renderHook(() => useAttachmentPreview());
     let opened = false;
     hookAct(() => {

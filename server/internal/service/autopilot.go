@@ -60,7 +60,7 @@ func NewAutopilotService(q *db.Queries, tx TxStarter, bus *events.Bus, taskSvc *
 
 // autopilotRuleConfigSummary captures the substantive (accountability-bearing)
 // config of an autopilot at publish time, stored on each rule-version snapshot for
-// audit display (MUL-4302 §7). Cosmetic fields (title / description / issue title
+// audit display (ZOPN-4302 §7). Cosmetic fields (title / description / issue title
 // template) are intentionally excluded — changing them does not transfer
 // accountability. Trigger config (cron / webhook / event_filters) lives in a
 // separate table and is not inlined here; a trigger edit still republishes the
@@ -74,7 +74,7 @@ type autopilotRuleConfigSummary struct {
 }
 
 // RecordAutopilotRuleVersion appends one rule-version snapshot for a substantive
-// publish (MUL-4302 §3.4), recording the publisher and the effective config. Shared
+// publish (ZOPN-4302 §3.4), recording the publisher and the effective config. Shared
 // by the handler publish paths (create / update / trigger edits / archive, run in
 // their tx) and the failure monitor's system-pause (a different package). q is the
 // caller's *db.Queries (tx-scoped where the caller wants atomicity). publishedByType
@@ -109,7 +109,7 @@ func RecordAutopilotRuleVersion(ctx context.Context, q *db.Queries, ap db.Autopi
 // Before run_only work is queued we run an admission check against the assignee
 // agent's runtime: if it is not online, we record a `skipped` run with a
 // failure_reason and return without enqueueing. This is the "触发时准入" gate
-// from MUL-1899 — without it a paused laptop / offline daemon causes scheduled
+// from ZOPN-1899 — without it a paused laptop / offline daemon causes scheduled
 // autopilots to pile thousands of doomed tasks onto agent_task_queue.
 //
 // create_issue mode is different: its primary contract is a durable audit
@@ -118,7 +118,7 @@ func RecordAutopilotRuleVersion(ctx context.Context, q *db.Queries, ap db.Autopi
 // can be claimed when the runtime returns.
 //
 // When assignee_type='squad' the gate runs against the squad leader (Path A
-// from MUL-2429: Autopilot-on-squad ≈ Autopilot-on-leader), with the same
+// from ZOPN-2429: Autopilot-on-squad ≈ Autopilot-on-leader), with the same
 // create_issue audit-trail exception for a merely offline leader runtime.
 func (s *AutopilotService) DispatchAutopilot(
 	ctx context.Context,
@@ -132,7 +132,7 @@ func (s *AutopilotService) DispatchAutopilot(
 	// created_by principal (trigger_owner; legacy semantics in
 	// ResolveAutopilotTriggerPrincipal), degrading to the audit-only rule_owner when
 	// the trigger has none — in which case it carries no authorization at all
-	// (MUL-6951).
+	// (ZOPN-6951).
 	// These callers don't surface a per-run reason code to a human, so it is
 	// dropped.
 	// webhookDeliveryID is invalid here — durable webhook deliveries admit through
@@ -143,10 +143,10 @@ func (s *AutopilotService) DispatchAutopilot(
 
 // DispatchAutopilotManual is the "run now" entry point for a manual trigger.
 // Scheduled / webhook / api dispatch acts as the firing trigger's created_by
-// principal (MUL-6951); a manual trigger is a direct human action by the human who ORDERED
+// principal (ZOPN-6951); a manual trigger is a direct human action by the human who ORDERED
 // it instead, so it need not consult the trigger at all: the run is attributed
 // direct_human to actorUserID, which becomes BOTH its originator (authorization)
-// and accountable human (MUL-4302 §4), across both execution modes.
+// and accountable human (ZOPN-4302 §4), across both execution modes.
 //
 // actorUserID is that ordering human — the clicking member, or, when an agent
 // triggers on someone's behalf, the originator it acts for. The HTTP entry point
@@ -224,7 +224,7 @@ func (s *AutopilotService) AdmitAutopilotWebhookDelivery(
 	}
 
 	// Webhook admission has no member actor → the automation principal is this
-	// trigger's created_by (MUL-6951; see ResolveAutopilotTriggerPrincipal); the
+	// trigger's created_by (ZOPN-6951; see ResolveAutopilotTriggerPrincipal); the
 	// per-run reason code is not surfaced to a human here, so it is dropped.
 	if reason, _, skip := s.shouldSkipDispatch(ctx, autopilot, pgtype.UUID{}, triggerID); skip {
 		run, err := s.recordSkippedRun(
@@ -375,7 +375,7 @@ func (s *AutopilotService) ensureWebhookCreateIssueTask(ctx context.Context, aut
 	}
 	// Repair only work that is still waiting to be picked up. Decided on
 	// lifecycle plus the two exact keys whose behavior does not generalize,
-	// the split MUL-7364 established (MUL-7379):
+	// the split ZOPN-7364 established (ZOPN-7379):
 	//
 	//   - the fixed in_progress key means an agent is already working, so the
 	//     lost task is still the right thing to create;
@@ -388,7 +388,7 @@ func (s *AutopilotService) ensureWebhookCreateIssueTask(ctx context.Context, aut
 	//     window. Starting an agent on it then is the surprise this guard
 	//     exists to prevent.
 	//
-	// Before MUL-7240 this read Effective() and compared against todo /
+	// Before ZOPN-7240 this read Effective() and compared against todo /
 	// in_progress, which also matched custom statuses because every one of them
 	// projected onto a built-in key. Collapsing to four categories left those
 	// custom keys raw, so the guard silently stopped repairing any workspace
@@ -552,7 +552,7 @@ func (s *AutopilotService) DispatchAutopilotForPlan(
 	}
 
 	// Scheduled dispatch has no member actor → it acts as the trigger's created_by
-	// principal (trigger_owner, MUL-6951), and has no human surface for a per-run reason
+	// principal (trigger_owner, ZOPN-6951), and has no human surface for a per-run reason
 	// code, so it is dropped. No webhook delivery on the scheduled-plan path.
 	key := "schedule:" + util.UUIDToString(triggerID) + ":" + plannedAt.UTC().Format(time.RFC3339Nano)
 	run, _, err := s.dispatchAutopilot(ctx, autopilot, triggerID, source, payload, plannedTS, pgtype.UUID{}, pgtype.UUID{}, key, meteredRun)
@@ -733,7 +733,7 @@ func (s *AutopilotService) dispatchAutopilotRun(
 }
 
 // guardAutopilotProjectAccess skips a run whose autopilot is bound to a
-// private project (MUL-8472) that the run's human or the executing agent's
+// private project (ZOPN-8472) that the run's human or the executing agent's
 // owner cannot see. It runs before any side effect, so neither mode writes an
 // issue into the project or hands its context to a run: create_issue used to
 // file the issue and only then have the enqueue refuse, and run_only had no
@@ -783,7 +783,7 @@ func dispatchFailReasonCode(err error) dispatch.ReasonCode {
 
 // dispatchCreateIssue creates an issue and enqueues a task for the agent.
 //
-// When the autopilot is assigned to a squad (Path A from MUL-2429), the
+// When the autopilot is assigned to a squad (Path A from ZOPN-2429), the
 // created issue inherits assignee_type='squad' + assignee_id=squad. The
 // existing issue listener chain (shouldEnqueueSquadLeaderOnAssign →
 // enqueueSquadLeaderTask) then routes the work to the squad leader, exactly
@@ -951,20 +951,20 @@ func (s *AutopilotService) dispatchCreateIssue(ctx context.Context, ap db.Autopi
 
 	// Enqueue agent task via the existing flow. Squad-assigned autopilots
 	// route to the resolved leader as the executing agent (Path A from
-	// MUL-2429); agent-assigned autopilots go through the standard issue
+	// ZOPN-2429); agent-assigned autopilots go through the standard issue
 	// path. Both code paths land in agent_task_queue with agent_id = leader.
 	// A MANUAL trigger (valid actorUserID) is a direct human action: enqueue via the
 	// actor-carrying entry points so attribution resolves direct_human to the
-	// triggering member (originator == accountable == actor, MUL-4302 §4). Schedule /
+	// triggering member (originator == accountable == actor, ZOPN-4302 §4). Schedule /
 	// webhook dispatch has no actor and takes the plain entry points, where the
 	// autopilot-origin issue resolves to the trigger's created_by principal
-	// (MUL-6951). The *ByActor variants are the actor-carrying enqueue methods.
+	// (ZOPN-6951). The *ByActor variants are the actor-carrying enqueue methods.
 	var dispatchTask db.AgentTaskQueue
 	if ap.AssigneeType == "squad" {
 		// Fail-closed invocation gate: verify the admission principal (manual
 		// clicker, else the trigger's created_by — see autopilotAdmitInvoke) may
 		// still invoke the leader. Catches configs that predate the save-time
-		// gate, and configs that no longer pass (MUL-3963 / MUL-4525).
+		// gate, and configs that no longer pass (ZOPN-3963 / ZOPN-4525).
 		if !s.autopilotAdmitInvoke(ctx, ap, leader, actorUserID, run.TriggerID) {
 			return fmt.Errorf("not allowed to invoke private squad leader")
 		}
@@ -1063,7 +1063,7 @@ var errWebhookRunAlreadyDispatched = errors.New("webhook run already dispatched"
 type errDispatchSkipped struct {
 	reason string
 	// code is the stable, typed admission reason decided at THIS branch and
-	// carried through to the response (MUL-4525) — never reverse-engineered from
+	// carried through to the response (ZOPN-4525) — never reverse-engineered from
 	// the human-readable reason string above.
 	code dispatch.ReasonCode
 }
@@ -1073,7 +1073,7 @@ func (e *errDispatchSkipped) Error() string { return e.reason }
 // dispatchRunOnly enqueues a direct agent task without creating an issue.
 //
 // For squad autopilots, the executing agent is the squad leader resolved at
-// trigger time (Path A from MUL-2429). The same archived / runtime-bound /
+// trigger time (Path A from ZOPN-2429). The same archived / runtime-bound /
 // runtime-online gates that the upstream admission check (shouldSkipDispatch)
 // applies also run here as belt-and-braces: if the leader changed between
 // admission and dispatch, or the runtime went offline in the gap, we still
@@ -1105,13 +1105,13 @@ func (s *AutopilotService) dispatchRunOnly(ctx context.Context, ap db.Autopilot,
 
 	// Attribution splits on the trigger only to pick WHICH human and which source
 	// label; both branches now produce a real originator. A MANUAL trigger is a
-	// direct human action: the triggering member is direct_human (MUL-4302 §4). A
+	// direct human action: the triggering member is direct_human (ZOPN-4302 §4). A
 	// schedule / webhook trigger resolves the firing trigger's created_by principal —
-	// trigger_owner, from run.TriggerID (MUL-4302; MUL-6951; for a legacy trigger a
+	// trigger_owner, from run.TriggerID (ZOPN-4302; ZOPN-6951; for a legacy trigger a
 	// backfilled inference, see ResolveAutopilotTriggerPrincipal) — degrading to the
 	// rule version publisher (rule_owner, audit-only) when it has none, then to
 	// unattributed. An edit of the trigger does NOT move this: published_by
-	// transfers, created_by does not. Since MUL-6951 that human is the originator
+	// transfers, created_by does not. Since ZOPN-6951 that human is the originator
 	// too, so an armed autopilot runs with its created_by principal's authorization
 	// instead of borrowing narrowly-scoped capabilities per surface; the source
 	// label is what keeps "fired on a schedule" distinguishable from "a human
@@ -1125,7 +1125,7 @@ func (s *AutopilotService) dispatchRunOnly(ctx context.Context, ap db.Autopilot,
 	}
 	// If no precise human resolved (a version-less autopilot), degrade to
 	// owner_fallback (accountable = agent owner), or skip the dispatch when the
-	// workspace is fail-closed (MUL-4302 §3.5).
+	// workspace is fail-closed (ZOPN-4302 §3.5).
 	autopilotAttr, err = s.TaskSvc.applyAttributionFallback(ctx, autopilotAttr, agent)
 	if err != nil {
 		return &errDispatchSkipped{reason: formatAdmissionReason(ap, "workspace fail-closed: no accountable human for autopilot run"), code: dispatch.ReasonAttributionBlocked}
@@ -1202,7 +1202,7 @@ func (s *AutopilotService) dispatchRunOnly(ctx context.Context, ap db.Autopilot,
 //
 // Both only apply while the run is still active (GetAutopilotRunByIssue
 // filters on issue_created/running), so a run already completed by its task
-// is never reopened or flipped by later issue status changes. (MUL-8200)
+// is never reopened or flipped by later issue status changes. (ZOPN-8200)
 func (s *AutopilotService) SyncRunFromIssue(ctx context.Context, issue db.Issue) {
 	if !issue.OriginType.Valid || issue.OriginType.String != "autopilot" {
 		return
@@ -1223,7 +1223,7 @@ func (s *AutopilotService) SyncRunFromIssue(ctx context.Context, issue db.Issue)
 	// completion remains exclusive to the fixed built-in key.
 	// The failure reason below deliberately keeps issue.Status, not the
 	// normalized key, so the audit trail names the status a human actually
-	// chose. (MUL-6243)
+	// chose. (ZOPN-6243)
 	effectiveStatus := issuestatus.Effective(ctx, s.Queries, issue.WorkspaceID, issue.Status)
 
 	switch effectiveStatus {
@@ -1330,7 +1330,7 @@ func (s *AutopilotService) SyncRunFromTask(ctx context.Context, task db.AgentTas
 // A completed task completes the run: the autopilot created the issue and the
 // agent ran to the end without error, which is what run success means. Any
 // later issue status change (blocked, cancelled, ...) no longer touches the
-// run. (MUL-8200)
+// run. (ZOPN-8200)
 //
 // Only the run's dispatch chain counts (see loadDispatchChain): tasks
 // started by @mentions or comments on the same issue are ignored.
@@ -1624,7 +1624,7 @@ func (s *AutopilotService) failRun(ctx context.Context, runID pgtype.UUID, reaso
 	}
 }
 
-// shouldSkipDispatch is the pre-flight admission check from MUL-1899.
+// shouldSkipDispatch is the pre-flight admission check from ZOPN-1899.
 // Returns (reason, true) when dispatching now would only enqueue a doomed
 // task — i.e. the assignee (or, for squad autopilots, the squad leader) is
 // gone, archived, has no runtime bound, or its runtime is not currently
@@ -1701,7 +1701,7 @@ func (s *AutopilotService) shouldSkipDispatch(ctx context.Context, ap db.Autopil
 			return formatAdmissionReason(ap, verdict.Detail), verdict.Reason, true
 		}
 	}
-	// Invocation gate at the autopilot layer (MUL-3963 / MUL-4525). The
+	// Invocation gate at the autopilot layer (ZOPN-3963 / ZOPN-4525). The
 	// admission principal depends on how the dispatch was triggered: a MANUAL
 	// "run now" (actorUserID valid) is a direct human action gated by the human
 	// who ORDERED it — the clicking member, or the originator an agent acts for,
@@ -1710,7 +1710,7 @@ func (s *AutopilotService) shouldSkipDispatch(ctx context.Context, ap db.Autopil
 	// never fork. Automation (schedule / webhook, actorUserID invalid) preserves
 	// that same property by resolving the trigger's created_by principal
 	// (ResolveAutopilotTriggerPrincipal), which is also the human the run will act
-	// as (MUL-6951). Admins do NOT bypass a private agent
+	// as (ZOPN-6951). Admins do NOT bypass a private agent
 	// they do not own, and no branch admits a principal-less dispatch. For squad
 	// autopilots the gate runs against the resolved leader.
 	if !s.autopilotAdmitInvoke(ctx, ap, agent, actorUserID, triggerID) {
@@ -1732,7 +1732,7 @@ func (s *AutopilotService) shouldSkipDispatch(ctx context.Context, ap db.Autopil
 // formatAdmissionReason rewrites the generic AgentReadiness reason into the
 // admission-gate phrasing the failure monitor and existing alerting are tuned
 // for. Keeping the prefix stable matters: dashboards group skip reasons by
-// substring ("offline at dispatch time" is how the MUL-1899 alert fires).
+// substring ("offline at dispatch time" is how the ZOPN-1899 alert fires).
 //
 // For squad autopilots the message names the squad so an operator looking at
 // the failure_reason field knows which squad's leader is down without
@@ -1749,7 +1749,7 @@ func formatAdmissionReason(ap db.Autopilot, raw string) string {
 		return prefix + "agent has no runtime bound"
 	default:
 		// raw is "agent runtime is X" — surface the runtime status while
-		// preserving the legacy "at dispatch time" suffix from MUL-1899
+		// preserving the legacy "at dispatch time" suffix from ZOPN-1899
 		// so alert queries do not need to change.
 		return raw + " at dispatch time"
 	}
@@ -1805,7 +1805,7 @@ func (s *AutopilotService) resolveAutopilotLeader(ctx context.Context, ap db.Aut
 // autopilotSquadAttribution returns the squad_id attribution hook for an
 // autopilot_run row. Only populated when assignee_type='squad'. First-version
 // reports do not consume this; it exists so a future squad-cost view does not
-// need to backfill — see RFC §4.e (MUL-2429).
+// need to backfill — see RFC §4.e (ZOPN-2429).
 func autopilotSquadAttribution(ap db.Autopilot) pgtype.UUID {
 	if ap.AssigneeType == "squad" && ap.AssigneeID.Valid {
 		return ap.AssigneeID
@@ -2270,18 +2270,18 @@ func (s *AutopilotService) getIssuePrefix(workspaceID pgtype.UUID) string {
 }
 
 // autopilotAdmitInvoke decides whether the dispatch's admission principal may
-// invoke the target agent (MUL-4525). A MANUAL "run now" (actorUserID valid) is
+// invoke the target agent (ZOPN-4525). A MANUAL "run now" (actorUserID valid) is
 // a direct human action gated by the CURRENT clicker's access, so admission and
 // attribution credit the same member. Automation (schedule / webhook / api,
 // actorUserID invalid) resolves the trigger's created_by principal — the same
-// human the run itself will act as (MUL-6951; legacy semantics in
+// human the run itself will act as (ZOPN-6951; legacy semantics in
 // ResolveAutopilotTriggerPrincipal). Both branches fail closed and never grant an
 // admin bypass.
 func (s *AutopilotService) autopilotAdmitInvoke(ctx context.Context, ap db.Autopilot, agent db.Agent, actorUserID, triggerID pgtype.UUID) bool {
 	if actorUserID.Valid {
 		return s.canMemberInvokeAgent(ctx, agent, actorUserID, ap.WorkspaceID)
 	}
-	// Automation admits as the SAME human the run will act as (MUL-6951). Before
+	// Automation admits as the SAME human the run will act as (ZOPN-6951). Before
 	// that, admission used the autopilot CREATOR while the run took its identity
 	// from the trigger, so A creating an autopilot over A's private agent and B
 	// owning the trigger produced a dispatch admitted as A but running as B —
@@ -2295,7 +2295,7 @@ func (s *AutopilotService) autopilotAdmitInvoke(ctx context.Context, ap db.Autop
 }
 
 // canMemberInvokeAgent checks whether a specific member may invoke the agent
-// under the invocation-permission model (MUL-3963). It mirrors
+// under the invocation-permission model (ZOPN-3963). It mirrors
 // handler.canInvokeAgent with a member effective user — used for a manual
 // autopilot "run now" where the clicker, not the creator, is the admission
 // principal. Fail-closed on any lookup error; no admin bypass.

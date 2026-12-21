@@ -12,7 +12,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/service"
 )
 
-// Dashboard history limit (MUL-9490).
+// Dashboard history limit (ZOPN-9490).
 //
 // Cloud sends dashboard_history_days per workspace: how many calendar days
 // back the dashboard may read. Only enforce limits anything. Self-hosted

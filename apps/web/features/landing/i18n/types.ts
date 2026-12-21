@@ -2,31 +2,21 @@ import type { SupportedLocale } from "@zopn/core/i18n";
 export { docsHrefForLocale } from "@/lib/docs-href";
 
 export type Locale = SupportedLocale;
-export type LandingDictionaryLocale = "en" | "zh" | "ko" | "ja";
+export type LandingDictionaryLocale = "en" | "zh";
 
-export const locales: Locale[] = ["en", "zh-Hans", "ko", "ja"];
+export const locales: Locale[] = ["en", "zh-Hans"];
 
 export const localeLabels: Record<Locale, string> = {
   en: "English",
-  "zh-Hans": "\u4e2d\u6587",
+  "zh-Hans": "中文",
   // The landing dictionary has no Traditional Chinese variant yet, so
   // `locales` above does not offer it and it reads the Simplified copy.
-  "zh-Hant": "\u7e41\u9ad4\u4e2d\u6587",
-  ko: "\ud55c\uad6d\uc5b4",
-  ja: "\u65e5\u672c\u8a9e",
-  // The landing dictionary has no French, Spanish, Russian or Brazilian Portuguese variant yet.
-  // `locales` above still offers four languages; these labels satisfy the Record type.
-  fr: "FR",
-  es: "ES",
-  ru: "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
-  "pt-BR": "Português (Brasil)",
+  "zh-Hant": "繁體中文",
 };
 
 export function toLandingDictionaryLocale(
   locale: Locale,
 ): LandingDictionaryLocale {
-  if (locale === "ko") return "ko";
-  if (locale === "ja") return "ja";
   return isZhLocale(locale) ? "zh" : "en";
 }
 
@@ -84,8 +74,6 @@ export type SiteDict = {
     language: string;
     /** `{year}` is the current year. */
     copyright: string;
-    /** Above the wordmark: how far every visitor together has blown the star. `{count}` is the number of turns. */
-    starTurns: string;
   };
   /** The bar offering a visitor's browser language on the English pages, written in that language. */
   localeSuggestion: { message: string; action: string; dismiss: string };
@@ -327,7 +315,6 @@ export type LandingDict = {
         linuxArm64AppImage: string;
       };
       /** The other Mac architecture, offered beside a guessed one. */
-      alternate: { macArm64Dmg: string; macX64Dmg: string };
       /** `{date}` is the release date. */
       released: string;
       whatsNew: string;
@@ -363,20 +350,6 @@ export type LandingDict = {
       install: { title: string; dmg: string; zip: string; exe: string; appImage: string; deb: string; rpm: string };
       signIn: { title: string; body: string; installed: string; open: string };
       agents: { title: string; body: string };
-      community: {
-        label: string;
-        githubTitle: string;
-        githubBody: string;
-        star: string;
-        /** `{count}` is the repo's star count. */
-        stars: string;
-        discordTitle: string;
-        discordBody: string;
-        join: string;
-        xTitle: string;
-        xBody: string;
-        follow: string;
-      };
     };
   };
   contactSales: {

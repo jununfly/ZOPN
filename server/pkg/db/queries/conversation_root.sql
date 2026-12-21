@@ -2,7 +2,7 @@
 -- Preserve the newest non-null squad per agent, including terminal tasks.
 -- A root folded into a queued task keeps its owner after the merge repoints
 -- trigger_comment_id at the newer comment and moves the root into
--- coalesced_comment_ids (MUL-8416).
+-- coalesced_comment_ids (ZOPN-8416).
 -- A delivered supplement establishes ownership even when the root did not
 -- start a separate task. Pending or failed delivery does not establish it.
 -- Routing does not need execution context, results, or other issue threads.

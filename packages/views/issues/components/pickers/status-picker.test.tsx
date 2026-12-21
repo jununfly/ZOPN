@@ -21,7 +21,7 @@ vi.mock("@zopn/core/issue-statuses/hooks", () => ({
   useIssueStatuses: () => buildIssueStatusCatalog(catalogEntries),
 }));
 
-// Project workflows (MUL-7420): the picker resolves the issue's project and its
+// Project workflows (ZOPN-7420): the picker resolves the issue's project and its
 // workflow through one hook, fed directly here like the catalog.
 let projectWorkflow: IssueWorkflow | null = null;
 let workspaceDefault: IssueWorkflow | null = null;
@@ -97,7 +97,7 @@ describe("StatusPicker trigger color", () => {
   // The bug: the trigger read the catalog entry's raw color while the list read
   // the resolved one, so a built-in rendered as the server's seeded #22c55e in
   // one and as the `text-status-in-review` token in the other — the same status in two
-  // visibly different greens, side by side. (MUL-6440)
+  // visibly different greens, side by side. (ZOPN-6440)
   it("paints a built-in from the token, exactly like its row in the list", () => {
     catalogEntries = [IN_REVIEW, { ...QA, icon: "slash" }];
     const { container } = renderWithI18n(
@@ -231,7 +231,7 @@ describe("StatusPicker in a project that uses a workflow", () => {
   });
 });
 
-describe("StatusPicker on an issue outside any project (MUL-8121)", () => {
+describe("StatusPicker on an issue outside any project (ZOPN-8121)", () => {
   const TODO = entry({ id: "todo", key: "todo", name: "Todo", category: "unstarted", is_system: true, position: 0 });
   const DONE = entry({ id: "done", key: "done", name: "Done", category: "done", is_system: true, position: 0 });
   const MERGED = entry({ id: "merged", key: "merged", name: "已合并", position: 2 });

@@ -29,10 +29,10 @@ func TestCommentMentionsAnyone(t *testing.T) {
 		{name: "member mention", content: "[@Bob](mention://member/22222222-2222-2222-2222-222222222222)", want: true},
 		{name: "squad mention", content: "[@Squad](mention://squad/44444444-4444-4444-4444-444444444444)", want: true},
 		{name: "mention all", content: "[@all](mention://all/all)", want: true},
-		{name: "issue mention only", content: "see [MUL-1](mention://issue/33333333-3333-3333-3333-333333333333)", want: false},
-		{name: "issue + plain text", content: "see [MUL-1](mention://issue/33333333-3333-3333-3333-333333333333) for context", want: false},
+		{name: "issue mention only", content: "see [ZOPN-1](mention://issue/33333333-3333-3333-3333-333333333333)", want: false},
+		{name: "issue + plain text", content: "see [ZOPN-1](mention://issue/33333333-3333-3333-3333-333333333333) for context", want: false},
 		{name: "agent plus member", content: "[@A](mention://agent/11111111-1111-1111-1111-111111111111) cc [@B](mention://member/22222222-2222-2222-2222-222222222222)", want: true},
-		{name: "issue plus member", content: "blocks [MUL-1](mention://issue/33333333-3333-3333-3333-333333333333) — [@Bob](mention://member/22222222-2222-2222-2222-222222222222)", want: true},
+		{name: "issue plus member", content: "blocks [ZOPN-1](mention://issue/33333333-3333-3333-3333-333333333333) — [@Bob](mention://member/22222222-2222-2222-2222-222222222222)", want: true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -151,7 +151,7 @@ func TestShouldEnqueueSquadLeaderOnComment_SkipsWhenMemberMentionsAnyone(t *test
 		},
 		{
 			name:        "member issue cross-reference only triggers leader",
-			content:     "blocked by [MUL-1](mention://issue/" + testUserID + ")",
+			content:     "blocked by [ZOPN-1](mention://issue/" + testUserID + ")",
 			authorType:  "member",
 			authorID:    testUserID,
 			want:        true,
@@ -219,7 +219,7 @@ func TestShouldEnqueueSquadLeaderOnComment_SkipsWhenMemberMentionsAnyone(t *test
 }
 
 // TestShouldEnqueueSquadLeaderOnComment_AgentAuthoredWorkerCommentsWakeLeader
-// pins the MUL-3879 restored behavior in the new MUL-3794 cascade: an
+// pins the ZOPN-3879 restored behavior in the new ZOPN-3794 cascade: an
 // agent-authored worker-result comment on a squad-assigned issue wakes the
 // assigned squad leader so the leader→worker→leader coordination loop stays
 // closed, while the leader's own self-trigger loop stays suppressed.
@@ -411,7 +411,7 @@ func TestCreateComment_SquadPlainReplyToMemberParentKeepsRootMentionOwner(t *tes
 	}
 }
 
-// TestCreateComment_DualRoleAgentWorkerCommentWakesLeader pins the MUL-3879
+// TestCreateComment_DualRoleAgentWorkerCommentWakesLeader pins the ZOPN-3879
 // restored coordination loop at the full-handler level. Scenario:
 //
 //   - Agent L is the leader of squad S and also runs worker tasks on issues
@@ -479,7 +479,7 @@ func TestCreateComment_DualRoleAgentWorkerCommentWakesLeader(t *testing.T) {
 }
 
 // TestCreateComment_SquadLeaderMentionTaskDoesNotSelfTriggerAssignedFallback
-// pins MUL-4024's direct-mention gap:
+// pins ZOPN-4024's direct-mention gap:
 //
 //   - The issue's assigned squad leader L runs a generic task on it
 //     (is_leader_task=false, squad_id=NULL).
@@ -570,7 +570,7 @@ func TestCreateComment_SquadLeaderMentionTaskDoesNotSelfTriggerAssignedFallback(
 
 // TestCreateComment_SquadLeaderThreadParentTaskDoesNotSelfTriggerAssignedFallback
 // pins the self-trigger guard across the thread-parent path: a member reply to
-// the leader's earlier comment continues L in the leader role (MUL-7006), and
+// the leader's earlier comment continues L in the leader role (ZOPN-7006), and
 // L's reply from THAT task must still not queue L again as the assigned squad
 // leader.
 func TestCreateComment_SquadLeaderThreadParentTaskDoesNotSelfTriggerAssignedFallback(t *testing.T) {
@@ -679,7 +679,7 @@ func TestCreateComment_SquadLeaderThreadParentTaskDoesNotSelfTriggerAssignedFall
 	}
 }
 
-// TestCreateComment_ReplyToAgentCommentContinuesAuthoringRole pins MUL-7006: a
+// TestCreateComment_ReplyToAgentCommentContinuesAuthoringRole pins ZOPN-7006: a
 // member reply to an agent comment continues the ROLE the replied-to comment
 // was written in. A comment authored by a squad-leader run continues as a
 // leader task — which is what keeps the squad briefing, the coordinator's
@@ -771,7 +771,7 @@ func TestCreateComment_ReplyToAgentCommentContinuesAuthoringRole(t *testing.T) {
 }
 
 // TestCreateRetryTask_InheritsIsLeaderTask locks the retry-clone contract for
-// MUL-2218: auto-retry of a leader-role task must produce a child task that is
+// ZOPN-2218: auto-retry of a leader-role task must produce a child task that is
 // also is_leader_task=true. Without this, MaybeRetryFailedTask silently
 // demotes a retried leader task to a worker task, and role-specific claim-time
 // briefing/self-mention guards lose the leader provenance.

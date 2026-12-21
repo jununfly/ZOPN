@@ -98,7 +98,7 @@ func TestBuildMetaSkillContentDocsFollowFlag(t *testing.T) {
 		if got := strings.Contains(out, "deliver those in your comment on the issue instead"); got != enabled {
 			t.Errorf("DocsEnabled=%v: issue Docs boundary points at the comment = %v\n---\n%s", enabled, got, out)
 		}
-		// MUL-10694: long deliverables stay in the comment body, where they
+		// ZOPN-10694: long deliverables stay in the comment body, where they
 		// can be annotated and searched, not in a `.md` attachment.
 		if strings.Contains(out, "<name>.md") {
 			t.Errorf("DocsEnabled=%v: issue brief routes long output to a Markdown attachment\n---\n%s", enabled, out)
@@ -138,7 +138,7 @@ func TestBuildMetaSkillContentIssueBodyFormatting(t *testing.T) {
 				"An issue title already serves as its H1.",
 				// The rule covers BOTH surfaces: `description` is the CLI/API
 				// field name, `body` the UI term — the alias is a cross-surface
-				// mapping, not prose (MUL-5442 stage-1 review).
+				// mapping, not prose (ZOPN-5442 stage-1 review).
 				"do not add a Markdown H1 (`# ...`) to an issue body or description",
 				"start with prose or `##` subheadings",
 				"Only add an H1 when the user specifically requests one",
@@ -223,7 +223,7 @@ func TestBuildMetaSkillContentSlimKindMatrix(t *testing.T) {
 // TestBriefDueDateTeachesCalendarDayFormat pins the --due-date synopsis to
 // the calendar-day format the server canonically accepts
 // (util.ParseCalendarDate: YYYY-MM-DD; an RFC3339 value passes only at exact
-// UTC midnight). MUL-5696 found the brief teaching `<RFC3339>` while the CLI
+// UTC midnight). ZOPN-5696 found the brief teaching `<RFC3339>` while the CLI
 // help and the projects skill say YYYY-MM-DD, steering agents that computed a
 // natural timestamp into 400s.
 func TestBriefDueDateTeachesCalendarDayFormat(t *testing.T) {
@@ -236,7 +236,7 @@ func TestBriefDueDateTeachesCalendarDayFormat(t *testing.T) {
 			t.Errorf("%s brief missing the calendar-day --due-date synopsis", name)
 		}
 		if strings.Contains(out, "--due-date <RFC3339>") {
-			t.Errorf("%s brief still teaches --due-date <RFC3339>, which the server rejects except at UTC midnight (MUL-5696)", name)
+			t.Errorf("%s brief still teaches --due-date <RFC3339>, which the server rejects except at UTC midnight (ZOPN-5696)", name)
 		}
 	}
 }
@@ -244,7 +244,7 @@ func TestBriefDueDateTeachesCalendarDayFormat(t *testing.T) {
 // TestBriefOwnsAutopilotIssueCommandsGuard pins the guard's single emission
 // point: the autopilot brief carries AutopilotIssueCommandsGuard, and the
 // per-turn prompt defers to it (daemon.TestBuildPromptAutopilotRunOnly pins
-// the deferral side). MUL-5696.
+// the deferral side). ZOPN-5696.
 func TestBriefOwnsAutopilotIssueCommandsGuard(t *testing.T) {
 	out := buildMetaSkillContent("claude", TaskContextForEnv{AutopilotRunID: "run-1"})
 	if !strings.Contains(out, AutopilotIssueCommandsGuard) {
@@ -253,7 +253,7 @@ func TestBriefOwnsAutopilotIssueCommandsGuard(t *testing.T) {
 }
 
 // TestQuickCreateBriefOwnsRunAndOutputRules pins the brief as the single
-// statement of how a quick-create run executes and what it prints (MUL-6984).
+// statement of how a quick-create run executes and what it prints (ZOPN-6984).
 //
 // The same five rules used to be written three times — the brief's Workflow
 // section, the brief's ## Output section, and the per-turn prompt's "Output
@@ -280,7 +280,7 @@ func TestQuickCreateBriefOwnsRunAndOutputRules(t *testing.T) {
 		// successful create must not read as failed
 		"`identifier` (preferred) or `id` (fallback)",
 		"Created <identifier-or-id>: <title>",
-		"never assume a workspace issue prefix such as `MUL-`",
+		"never assume a workspace issue prefix such as `ZOPN-`",
 		// failure path
 		"exit with that error as the only output",
 	} {
@@ -373,12 +373,12 @@ func TestAntigravityBackgroundTaskSafetyAllKinds(t *testing.T) {
 }
 
 // TestBackgroundTaskSafetySlimHardPins asserts the slim brief carries the
-// same hardened Background Task Safety pins as the legacy brief (MUL-4140).
+// same hardened Background Task Safety pins as the legacy brief (ZOPN-4140).
 // The verbose path is covered by
 // TestInjectRuntimeConfigBackgroundTaskSafetyProviderAgnostic; this locks
 // the compressed slim path so a future slim-brief trim can't quietly drop
 // the no-background-and-yield / no-"standing by" guardrails that address
-// the MUL-4091 mechanism.
+// the ZOPN-4091 mechanism.
 func TestBackgroundTaskSafetySlimHardPins(t *testing.T) {
 
 	out := buildMetaSkillContent("claude", TaskContextForEnv{
@@ -388,7 +388,7 @@ func TestBackgroundTaskSafetySlimHardPins(t *testing.T) {
 
 	for _, want := range []string{
 		"## Background Task Safety",
-		// MUL-5442 judgment rewrite (owner-authorized pin renegotiation): the
+		// ZOPN-5442 judgment rewrite (owner-authorized pin renegotiation): the
 		// section now states the one platform fact, the external-systems/CI
 		// boundary with its single exception, and the review-locked
 		// persistent-service contract. Enforcement-detail pins that only
@@ -403,7 +403,7 @@ func TestBackgroundTaskSafetySlimHardPins(t *testing.T) {
 		"run unobservable work synchronously",
 		"standing by",
 		"are not run-owned: do not wait",
-		// The full compound ban, not its first item — MUL-5223 made this a
+		// The full compound ban, not its first item — ZOPN-5223 made this a
 		// non-derivable boundary, so no member may be silently dropped.
 		"do not run `gh pr checks --watch`, `gh run watch`, or sleep/retry polls",
 		"GitHub Actions after a successful push",
@@ -437,7 +437,7 @@ func TestBackgroundTaskSafetySlimHardPins(t *testing.T) {
 	if strings.Contains(out, "e.g. `gh run watch`") {
 		t.Errorf("slim Background Task Safety should not suggest waiting for external GitHub CI\n---\n%s", out)
 	}
-	// MUL-5274 review: with the persistent-service exception in the list, a
+	// ZOPN-5274 review: with the persistent-service exception in the list, a
 	// "The rules above ..." scoping sentence would sweep in work that is
 	// precisely no longer run-owned after handoff.
 	if strings.Contains(out, "The rules above") {

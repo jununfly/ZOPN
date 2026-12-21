@@ -79,7 +79,7 @@ export interface DevRealtimeEvent {
   /** Event type such as `issue:updated`; `reconnect` for a reconnect. */
   type: string;
   issueId: string | null;
-  /** Issue key such as `MUL-12`, when the payload carries one. */
+  /** Issue key such as `ZOPN-12`, when the payload carries one. */
   issueKey: string | null;
   /** JSON payload with sensitive fields redacted; null for a reconnect. */
   payload: string | null;

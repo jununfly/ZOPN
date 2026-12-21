@@ -74,7 +74,7 @@ type AttachmentResponse struct {
 	// a presigned URL) and therefore MUST NOT be persisted, and it is emitted
 	// ONLY by the single-attachment endpoint (GetAttachmentByID), never in list
 	// responses. Empty when the server cannot mint one for the object's storage
-	// mode; clients fall back to DownloadURL. (MUL follow-up to #6092 / #6713.)
+	// mode; clients fall back to DownloadURL. (ZOPN follow-up to #6092 / #6713.)
 	AttachmentDownloadURL string `json:"attachment_download_url,omitempty"`
 	// MarkdownURL is the durable, absolute-when-possible URL the client
 	// SHOULD persist into markdown bodies (issue descriptions, comments,
@@ -95,7 +95,7 @@ type AttachmentResponse struct {
 	//     TTL. Private attachments require cookies or an authenticated byte
 	//     fetch; token-mode clients cannot use this URL as a bare native src.
 	//
-	// MUL-3192 — fixes the Desktop / mobile-webview regression where the
+	// ZOPN-3192 — fixes the Desktop / mobile-webview regression where the
 	// previous site-relative `/api/attachments/<id>/download` link only
 	// resolved when the document origin proxied /api to the API host.
 	MarkdownURL string `json:"markdown_url"`
@@ -121,7 +121,7 @@ type AttachmentResponse struct {
 
 // attachmentURLMode selects how DownloadURL is rendered on a response.
 //
-// MUL-5372 / GitHub #5999. A CloudFront-signed DownloadURL is ~800 chars, of
+// ZOPN-5372 / GitHub #5999. A CloudFront-signed DownloadURL is ~800 chars, of
 // which ~630 are a Policy+Signature pair that is re-minted on every request
 // (the policy embeds now+TTL at second granularity). Emitting it for every
 // attachment of every list response is expensive three times over: raw payload,
@@ -235,7 +235,7 @@ func (h *Handler) attachmentToResponse(a db.Attachment, mode attachmentURLMode) 
 //     - `a.Url` is itself an absolute http(s) URL with no signature
 //     query — defends against legacy rows backfilled while baseURL
 //     was unset, and against a freshly-signed `download_url` ever
-//     leaking into `a.Url` (the original MUL-3130 bug).
+//     leaking into `a.Url` (the original ZOPN-3130 bug).
 //
 //  2. Every other shape — CloudFront-signed mode, S3 presign /proxy
 //     against a private bucket without a CDN domain, raw S3 / R2 /
@@ -248,7 +248,7 @@ func (h *Handler) attachmentToResponse(a db.Attachment, mode attachmentURLMode) 
 //  3. Last-resort fallback (no `ZOPN_PUBLIC_URL` configured): emit
 //     the site-relative path. Web's Next.js rewrite handles this; non-
 //     web clients on a deployment without `PublicURL` configured were
-//     already broken before MUL-3192 and stay broken here, but we
+//     already broken before ZOPN-3192 and stay broken here, but we
 //     don't make them worse.
 func (h *Handler) buildMarkdownURL(a db.Attachment, id string) string {
 	relPath := util.AttachmentDownloadPath(id)
@@ -504,7 +504,7 @@ func (h *Handler) UploadFile(w http.ResponseWriter, r *http.Request) {
 			if !h.requireProjectVisible(w, r, workspaceID, issue.ProjectID, http.StatusForbidden, "invalid issue_id") {
 				return
 			}
-			// A guest's upload (MUL-9420) is a draft for its next comment, not
+			// A guest's upload (ZOPN-9420) is a draft for its next comment, not
 			// a change to the issue: it stays unbound, visible only to the
 			// guest, until CreateComment links it with the comment
 			// (LinkAttachmentsToComment accepts unbound rows). A member's
@@ -527,7 +527,7 @@ func (h *Handler) UploadFile(w http.ResponseWriter, r *http.Request) {
 			if !h.requireIssueIDVisible(w, r, workspaceID, comment.IssueID, http.StatusForbidden, "invalid comment_id") {
 				return
 			}
-			// A guest attaches files only to its own comments (MUL-9420);
+			// A guest attaches files only to its own comments (ZOPN-9420);
 			// seeing a comment is not enough to add to it.
 			if uploaderType == "member" && h.isGuest(r, workspaceID, userID) &&
 				(comment.AuthorType != "member" || uuidToString(comment.AuthorID) != userID) {
@@ -557,7 +557,7 @@ func (h *Handler) UploadFile(w http.ResponseWriter, r *http.Request) {
 			// chat_history.go:chatHistorySession). X-Task-ID is only trustworthy
 			// when the auth middleware set it from a task-scoped `mat_` token:
 			// that is the only branch that stamps it, because the middleware
-			// deletes any client-supplied agent/task identity first (MUL-3428).
+			// deletes any client-supplied agent/task identity first (ZOPN-3428).
 			// The gate is kept explicit because of what it protects — an
 			// attachment injected onto another chat task's assistant reply is a
 			// cross-session privacy leak, and this endpoint should say which
@@ -863,7 +863,7 @@ func (h *Handler) writeSignedAttachmentMetadata(w http.ResponseWriter, r *http.R
 		// Proxy mode has no signed storage URL to offer, so this response
 		// would otherwise hand back the auth-gated API path — which a
 		// native download on a token-mode client cannot authenticate,
-		// leaving the user with no file (MUL-5292). Mint a
+		// leaving the user with no file (ZOPN-5292). Mint a
 		// single-attachment, 60-second capability instead, so the same
 		// "replace the auth-gated path with something a native loader can
 		// fetch" contract holds in all three modes.

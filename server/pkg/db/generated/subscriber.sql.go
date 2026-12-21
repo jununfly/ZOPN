@@ -48,7 +48,7 @@ type AddDelegatedSubscriberParams struct {
 	WorkspaceID pgtype.UUID `json:"workspace_id"`
 }
 
-// The delegated rule's write (MUL-5483). Eligibility and insert are ONE
+// The delegated rule's write (ZOPN-5483). Eligibility and insert are ONE
 // statement so they share a snapshot; callers must hold LockSubscriberWrites
 // for the same (workspace, user), which is what makes that snapshot stable.
 //
@@ -109,7 +109,7 @@ type AddIssueSubscriberParams struct {
 //
 //  1. A tombstoned row is NEVER resurrected. The WHERE on the DO UPDATE fails
 //     for an opted-out row, which degrades to DO NOTHING — so unsubscribe still
-//     sticks on a tree an agent keeps adding to (MUL-5483).
+//     sticks on a tree an agent keeps adding to (ZOPN-5483).
 //
 //  2. An ACTIVE 'delegated' row is upgraded when the user becomes directly
 //     involved (assigned / mentioned / commented). Without this the reason
@@ -147,7 +147,7 @@ type DeleteSubscriptionsByMemberParams struct {
 }
 
 // Drop a departing member's subscriptions across the workspace, in the same tx
-// as the member-row delete (MUL-5483 review round 7).
+// as the member-row delete (ZOPN-5483 review round 7).
 //
 // Same application-layer cleanup rule the surrounding revoke path already
 // applies to channel bindings and invocation grants: issue_subscriber carries
@@ -202,18 +202,18 @@ type GetDelegatedSubscriptionFactsRow struct {
 
 // Loads the two facts the delegated-subscriber rule needs about the run that
 // filed an issue: the human that run carried, and HOW the delegation chain the
-// run belongs to acquired that human (MUL-5483, MUL-7051). One walk, so one
+// run belongs to acquired that human (ZOPN-5483, ZOPN-7051). One walk, so one
 // round trip and one tenant guard rather than two.
 //
 // WHY the second fact is needed. Attribution COPIES the originator across every
-// agent hop instead of chaining it (MUL-4302 §3.2), so originator_user_id alone
+// agent hop instead of chaining it (ZOPN-4302 §3.2), so originator_user_id alone
 // cannot say why a chain has a human: a member's own comment and an autopilot
 // trigger somebody armed months ago leave an identical value on every
-// descendant run. Until MUL-6951 the difference did not have to be read —
+// descendant run. Until ZOPN-6951 the difference did not have to be read —
 // direct_human was the only root that left an originator at all, so "has an
 // originator" WAS "a human asked for this". An armed trigger now carries its
 // creator's authorization too, and that equivalence is what silently turned the
-// rule into "subscribe whoever armed the automation" (MUL-7051).
+// rule into "subscribe whoever armed the automation" (ZOPN-7051).
 //
 // Only originator_source separates the two, and every hop relabels itself
 // 'delegation' / 'comment_source' — so it is the chain ROOT's label that has to
@@ -222,7 +222,7 @@ type GetDelegatedSubscriptionFactsRow struct {
 // on the run that actually resolved the human.
 //
 // Tenancy: every hop re-joins agent and re-checks workspace_id — the same guard
-// GetAgentTaskInWorkspace applies to a single task (MUL-4252) — so a foreign
+// GetAgentTaskInWorkspace applies to a single task (ZOPN-4252) — so a foreign
 // delegated_from_task_id can never pull a row from another tenant. Both hops
 // carry it: the anchor's predicate is the one an issue pointing straight at a
 // foreign run exercises, the recursive one is what stops a local run from
@@ -350,7 +350,7 @@ WHERE i.workspace_id = $1
   AND s.user_type = 'member'
   AND s.user_id = $2
   AND s.unsubscribed_at IS NULL
-  -- MUL-8472: private projects the caller cannot see.
+  -- ZOPN-8472: private projects the caller cannot see.
   AND ($3::uuid[] IS NULL OR NOT (COALESCE(i.project_id, '00000000-0000-0000-0000-000000000000'::uuid) = ANY($3::uuid[])))
 `
 
@@ -395,7 +395,7 @@ type LockActiveMemberParams struct {
 
 // Re-assert workspace membership INSIDE a serialized transaction, holding the
 // row so a concurrent revoke cannot complete underneath the caller
-// (MUL-5483 review round 8).
+// (ZOPN-5483 review round 8).
 //
 // The subtree-unsubscribe handler validates membership from its own MVCC
 // snapshot before it opens a transaction, which is only a statement about the
@@ -423,7 +423,7 @@ type LockSubscriberWritesParams struct {
 }
 
 // Transaction-scoped serialization boundary for (workspace, user) subscriber
-// state (MUL-5483 review round 7).
+// state (ZOPN-5483 review round 7).
 //
 // Three paths race over the same question — "should this user be an active
 // watcher?" — and each one is a check in one statement followed by a write in

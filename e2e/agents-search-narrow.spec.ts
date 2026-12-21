@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { loginAsDefault } from "./helpers";
 
 /**
- * MUL-8490: on a phone, the open agents search used to overflow its slot and
+ * ZOPN-8490: on a phone, the open agents search used to overflow its slot and
  * cover Reset (390px) and Display settings too (375px), so a tap on Reset
  * landed on the field. Every header control must keep its own box.
  *

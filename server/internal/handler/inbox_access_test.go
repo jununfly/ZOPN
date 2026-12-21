@@ -223,7 +223,7 @@ func TestListInboxHumanCredentialsAndReadOnlyIsolation(t *testing.T) {
 	own := newItem(testWorkspaceID, testUserID)
 	otherItem := newItem(testWorkspaceID, other)
 	foreign := newItem(foreignWorkspace, testUserID)
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{"user_id": testUserID, "name": "Inbox test", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12]})
 	jwtToken, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{"sub": testUserID, "exp": time.Now().Add(time.Hour).Unix()}).SignedString(auth.JWTSecret())
 	if err != nil {
@@ -333,7 +333,7 @@ func TestArchivedInboxOwnerReadIsolation(t *testing.T) {
 	own := newArchived(testWorkspaceID, testUserID)
 	otherItem := newArchived(testWorkspaceID, other)
 	foreign := newArchived(foreignWorkspace, testUserID)
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{"user_id": testUserID, "name": "Archived inbox test", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12]})
 	runtimeID := dbfx.Runtime(t, "Own archived inbox runtime")
 	agentID := dbfx.Agent(t, "Own archived inbox agent", runtimeID)

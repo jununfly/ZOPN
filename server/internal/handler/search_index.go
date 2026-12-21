@@ -25,7 +25,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Local search index sync (MUL-7754).
+// Local search index sync (ZOPN-7754).
 //
 // Web and Desktop keep a per-workspace copy of issue, comment, and project text
 // and search it locally. A client bootstraps with GET /manifest (which pins the
@@ -55,7 +55,7 @@ const (
 	// was issued under so that copy can be told to rebuild.
 	//
 	//	1: a private project is visible to its member list only. Before this,
-	//	   workspace owners and admins saw every private project (MUL-9284).
+	//	   workspace owners and admins saw every private project (ZOPN-9284).
 	searchIndexAccessRules = 1
 )
 

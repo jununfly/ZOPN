@@ -20,7 +20,7 @@ import (
 // (see loadBuiltinSkill). Tests must stay out of that payload.
 //
 // The same reasoning is what TestBuiltinSkillPayloadCarriesNoSourceReferences
-// enforces for the payload's CONTENT (MUL-6986). A shipped skill is read on a
+// enforces for the payload's CONTENT (ZOPN-6986). A shipped skill is read on a
 // machine that has no copy of this repository, so a file:line citation, a Go
 // identifier, or a `go test` command in it is not merely useless — it sends the
 // reader grepping for paths that do not exist. Evidence about how the server
@@ -46,7 +46,7 @@ const (
 	// Naming several domains is not the "content inventory" this rules out. The
 	// ban is on restating the BODY's section headings, which the agent reads for
 	// free once it opens the skill. Nouns like "squad" or "autopilot" are how
-	// the task arrives — they are trigger wording, and after MUL-6986 one
+	// the task arrives — they are trigger wording, and after ZOPN-6986 one
 	// description has to do the recall work eight used to.
 	maxDescriptionChars = 300
 )
@@ -132,7 +132,7 @@ func TestBuiltinSkillsConformToTemplate(t *testing.T) {
 	}
 }
 
-// TestBuiltinSkillsFrontmatterIsStrictYAML is the regression guard for MUL-3100
+// TestBuiltinSkillsFrontmatterIsStrictYAML is the regression guard for ZOPN-3100
 // / GitHub #3851: a built-in SKILL.md whose frontmatter is not valid YAML 1.2
 // (the canonical break is an unquoted `: ` inside the description) is silently
 // dropped by strict runtimes like Codex, so the agent runs without that
@@ -178,7 +178,7 @@ func TestBuiltinSkillsFrontmatterIsStrictYAML(t *testing.T) {
 }
 
 // TestBuiltinSkillPayloadCarriesNoSourceReferences is the regression guard for
-// MUL-6986: the shipped payload must not reference this repository's source.
+// ZOPN-6986: the shipped payload must not reference this repository's source.
 //
 // Every file in a skill directory is written into the workdir of every task
 // that receives the skill — on the user's own machine, which has no checkout of
@@ -256,7 +256,7 @@ func TestPlatformSkillRoutingTableMatchesItsReferences(t *testing.T) {
 }
 
 // TestLegacyRedirectsFollowTheDaemonsBrief pins the compatibility contract for
-// the merge (MUL-6986).
+// the merge (ZOPN-6986).
 //
 // The runtime brief is assembled by the DAEMON, so deploying a backend does not
 // rewrite an installed daemon's copy of it. A daemon released before the merge
@@ -312,7 +312,7 @@ func TestLegacyRedirectsFollowTheDaemonsBrief(t *testing.T) {
 	if !strings.Contains(body, PlatformSkillName) || !strings.Contains(body, "references/issues.md") {
 		t.Errorf("redirect stub does not name where the contracts went:\n%s", body)
 	}
-	// MUL-6966: the stub used to promise "Nothing was dropped in the move".
+	// ZOPN-6966: the stub used to promise "Nothing was dropped in the move".
 	// The metadata guidance since was dropped, and the daemons that reach
 	// this stub are exactly the ones whose frozen brief still sends them
 	// here for it — so the one place the claim is read is the one place it
@@ -335,7 +335,7 @@ func TestLegacyRedirectsFollowTheDaemonsBrief(t *testing.T) {
 }
 
 // TestPlatformSkillDescriptionNamesEveryDomain is the recall guard for the
-// nine-into-one merge (MUL-6986).
+// nine-into-one merge (ZOPN-6986).
 //
 // Before the merge, each domain advertised its own description in the
 // always-loaded listing, so an agent looking for "how does squad routing work"
@@ -354,8 +354,8 @@ func TestPlatformSkillDescriptionNamesEveryDomain(t *testing.T) {
 	triggerWords := map[string]string{
 		"references/issues.md":     "issue",
 		"references/sub-issues.md": "sub-issue",
-		// A dependency task arrives as an issue task ("make MUL-2 wait for
-		// MUL-1"), and the description has no room left under its cap.
+		// A dependency task arrives as an issue task ("make ZOPN-2 wait for
+		// ZOPN-1"), and the description has no room left under its cap.
 		"references/dependencies.md":  "issue",
 		"references/batch-changes.md": "batch",
 		"references/mentions.md":      "mention",
@@ -456,7 +456,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"Comment reads stay bounded",
 				"--roots-only --summary --compact",
 				"--thread <thread-id> --tail 30",
-				// MUL-7344: the per-turn `--since` delta IS a bounded read, so
+				// ZOPN-7344: the per-turn `--since` delta IS a bounded read, so
 				// the bounded-reads rule must name it rather than leave an
 				// agent choosing between two contradicting instructions.
 				"that read is the bounded scan",
@@ -486,18 +486,18 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"whether the installation is bound to this workspace",
 				"redelivered once the receiving side is fixed",
 				"include the PR URL when a PR exists",
-				"Closes MUL-123",
+				"Closes ZOPN-123",
 				// The link table is the only sanctioned source of PR state,
-				// and the guard against stale data survives MUL-6966 without
+				// and the guard against stale data survives ZOPN-6966 without
 				// naming the key it used to name: `issue get` still returns
 				// whatever an older run left on the issue, but a warning that
 				// spells out a metadata key teaches the key.
 				"stale values left on the issue by an earlier run",
-				// MUL-8441 moved the sub-issue playbook out. Daemons released
+				// ZOPN-8441 moved the sub-issue playbook out. Daemons released
 				// before the move still point their brief here for it, so the
 				// signpost must name where it went.
 				"references/sub-issues.md",
-				// MUL-6966 phase 1 retired the metadata write discipline
+				// ZOPN-6966 phase 1 retired the metadata write discipline
 				// along with the brief section that pointed here. What the
 				// bans were protecting still needs a home, so the
 				// where-state-belongs bullet under custom properties keeps
@@ -512,7 +512,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"`!=` is rejected (the server has no not-equal filter)",
 				"so they do not form a range",
 				// #7768: nothing about concurrent runs is pushed into the
-				// prompt any more (MUL-6984), so the skill has to carry the
+				// prompt any more (ZOPN-6984), so the skill has to carry the
 				// pull path itself. All three anchors are load-bearing — the
 				// command is the remedy, the cap disclosure stops a truncated
 				// answer from reading as an empty one, and the advisory line
@@ -530,10 +530,10 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 			},
 			notWant: []string{
 				"--no-start",
-				// MUL-10694: long deliverables stay in the comment body, where
+				// ZOPN-10694: long deliverables stay in the comment body, where
 				// they can be annotated and searched; no `.md` attachment routing.
 				"--attachment report.md",
-				// MUL-6966 phase 1: this reference must not teach the KV bag
+				// ZOPN-6966 phase 1: this reference must not teach the KV bag
 				// at all — not as a section, not as a command, and not as a
 				// named key inside a warning. A blanket ban on the vocabulary
 				// is the contract; anything that needs the word back needs
@@ -542,7 +542,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"Metadata",
 				"pr_url",
 				// A curated key list is the "recommended fields" concept the
-				// owner ruled out on MUL-5442.
+				// owner ruled out on ZOPN-5442.
 				"High-signal keys",
 				"reuse these names so queries stay consistent",
 				"scratchpad for run state",
@@ -559,7 +559,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 		{
 			file: "references/sub-issues.md",
 			want: []string{
-				// MUL-5442: the brief's Sub-issue Creation section is a
+				// ZOPN-5442: the brief's Sub-issue Creation section is a
 				// one-line map pointing here. These anchors are the demoted
 				// playbook — if they leave, the brief pointer dangles.
 				"todo starts once unblocked, backlog parks it",
@@ -567,20 +567,20 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"`--stage <N>`",
 				"wakes the parent assignee when a stage",
 				"zopn issue status <child-id> todo",
-				// MUL-8441: the brief's split rule is the short form of this
+				// ZOPN-8441: the brief's split rule is the short form of this
 				// section; the child-side half depends on the [Parent issue]
 				// block the daemon renders.
 				"Before splitting: one issue, one PR",
 				"Slice by user-visible behavior, never by layer",
 				"A PR that is large to review is not a reason to split",
 				"`[Parent issue]` block",
-				// MUL-10260: sibling order has one recipe; --blocked-by is
+				// ZOPN-10260: sibling order has one recipe; --blocked-by is
 				// only for waits stages cannot express.
 				"Order sub-issues of one parent with stages, not with `--blocked-by` chains",
 			},
 		},
 		{
-			// MUL-10260: blockers apply to any issue, so their contract has
+			// ZOPN-10260: blockers apply to any issue, so their contract has
 			// its own reference instead of living only under sub-issues.
 			file: "references/dependencies.md",
 			want: []string{
@@ -658,18 +658,18 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"mention://squad/<squad-id>",
 				"recording squad activity",
 				// The debugging entry point must stay a bounded two-step read
-				// (MUL-5442): a roots-only scan alone never returns reply
+				// (ZOPN-5442): a roots-only scan alone never returns reply
 				// bodies, where mention triggers and failure reasons live.
 				"--roots-only --summary",
 				"--thread <thread-id> --tail 30",
 				"scan the roots first, then open the threads",
-				// MUL-5850: the reads carry --compact, matching the brief and
+				// ZOPN-5850: the reads carry --compact, matching the brief and
 				// the router's bounded-reads rule.
 				"--roots-only --summary --compact --output json",
 				"--thread <thread-id> --tail 30 --compact --output json",
 			},
 			notWant: []string{
-				// MUL-5696: no unbounded comment pull. Both shapes contradict
+				// ZOPN-5696: no unbounded comment pull. Both shapes contradict
 				// the brief's "two bounded reads, never one bulk pull".
 				"zopn issue comment list <issue-id> --output json",
 				"--recent 10",
@@ -743,7 +743,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 			},
 		},
 		{
-			// MUL-9248: theme knowledge ships here instead of riding in a
+			// ZOPN-9248: theme knowledge ships here instead of riding in a
 			// per-request prompt, so any agent can build one from any chat
 			// or issue. The checker gate and the two delivery paths are what
 			// make a delivered theme installable; losing either strands it.
@@ -780,7 +780,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 			},
 		},
 		{
-			// MUL-9549: an agent manages only its triggering owner's inbox,
+			// ZOPN-9549: an agent manages only its triggering owner's inbox,
 			// cannot delete, and bulk sweeps need explicit confirmation.
 			file: "references/inbox.md",
 			want: []string{
@@ -788,7 +788,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"do not retry with another credential",
 				"Notifications cannot be deleted from the CLI",
 				"zopn inbox list --unread --output json",
-				"zopn inbox read --issue MUL-123",
+				"zopn inbox read --issue ZOPN-123",
 				"zopn inbox snooze <id>... --until 3h",
 				"zopn inbox read --all --yes",
 				"Only run a bulk change when the person asked for that sweep",
@@ -818,7 +818,7 @@ func TestPlatformSkillCoversPlatformContracts(t *testing.T) {
 				"zopn agent skills list <agent-id> --output json",
 				"replace-all",
 				"`set` is the replacement path",
-				// MUL-9874: shared skills are edited from a revision so one
+				// ZOPN-9874: shared skills are edited from a revision so one
 				// agent's save cannot silently erase another's.
 				"zopn skill update <skill-id> --content-file ./SKILL.md --base-revision <revision>",
 				"revision_conflict",
@@ -954,7 +954,7 @@ func TestPlatformSkillTeachesTheParserContract(t *testing.T) {
 	}
 }
 
-// TestOnboardingSkillIsScopedToMika pins the agent-scoping rule (MUL-6986).
+// TestOnboardingSkillIsScopedToMika pins the agent-scoping rule (ZOPN-6986).
 //
 // The onboarding walkthrough is one agent's procedure, not a platform contract.
 // Shipping it to every agent put its description in every agent's always-loaded

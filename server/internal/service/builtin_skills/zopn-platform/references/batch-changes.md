@@ -8,9 +8,9 @@ dates, parent, stage) plus label and property operations, and ids as
 arguments or one per line with `--ids-stdin`:
 
 ```bash
-zopn issue batch update MUL-12 MUL-13 MUL-14 --status in_review --add-label QA
-zopn issue batch update MUL-12 MUL-13 --clear-labels --add-label Backend   # replace labels
-zopn issue batch update MUL-12 MUL-13 --property "Severity=High" --unset-property Reviewer
+zopn issue batch update ZOPN-12 ZOPN-13 ZOPN-14 --status in_review --add-label QA
+zopn issue batch update ZOPN-12 ZOPN-13 --clear-labels --add-label Backend   # replace labels
+zopn issue batch update ZOPN-12 ZOPN-13 --property "Severity=High" --unset-property Reviewer
 zopn issue list --status todo --output json --fields identifier | jq -r '.issues[].identifier' \
   | zopn issue batch update --ids-stdin --priority high --dry-run
 ```

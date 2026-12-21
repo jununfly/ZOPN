@@ -106,14 +106,14 @@ describe("PinnedSection", () => {
     state.detail = {
       isPending: false,
       isError: false,
-      data: { identifier: "MUL-123", title: "Keep this pin", status: "todo" },
+      data: { identifier: "ZOPN-123", title: "Keep this pin", status: "todo" },
       error: null,
     };
-    renderWithI18n(<Harness pathname="/acme/issues/MUL-123" currentIssueId="issue-1" />);
+    renderWithI18n(<Harness pathname="/acme/issues/ZOPN-123" currentIssueId="issue-1" />);
     const row = (await screen.findByText("Keep this pin")).closest("a");
-    expect(row).toHaveAttribute("href", "/acme/issues/MUL-123");
+    expect(row).toHaveAttribute("href", "/acme/issues/ZOPN-123");
     expect(row).toHaveAttribute("aria-current", "page");
-    expect(screen.queryByText("MUL-123 Keep this pin")).toBeNull();
+    expect(screen.queryByText("ZOPN-123 Keep this pin")).toBeNull();
     expect(activePinnedRoute).toBe(true);
   });
 
@@ -121,7 +121,7 @@ describe("PinnedSection", () => {
     state.detail = {
       isPending: false,
       isError: false,
-      data: { identifier: "MUL-123", title: "Keep this pin", status: "todo" },
+      data: { identifier: "ZOPN-123", title: "Keep this pin", status: "todo" },
       error: null,
     };
     renderWithI18n(<Harness pathname="/acme/issues" />);
@@ -137,10 +137,10 @@ describe("PinnedSection", () => {
     state.detail = {
       isPending: false,
       isError: false,
-      data: { identifier: "MUL-1", title: "Pinned issue", status: "todo" },
+      data: { identifier: "ZOPN-1", title: "Pinned issue", status: "todo" },
       error: null,
     };
-    renderWithI18n(<Harness pathname="/acme/issues/MUL-6" currentIssueId="issue-6" />);
+    renderWithI18n(<Harness pathname="/acme/issues/ZOPN-6" currentIssueId="issue-6" />);
     const lastPin = () => document.querySelectorAll("a")[5] ?? null;
 
     expect(lastPin()).toBeNull();
@@ -158,10 +158,10 @@ describe("PinnedSection", () => {
     state.detail = {
       isPending: false,
       isError: false,
-      data: { identifier: "MUL-123", title: "Keep this pin", status: "todo" },
+      data: { identifier: "ZOPN-123", title: "Keep this pin", status: "todo" },
       error: null,
     };
-    renderWithI18n(<Harness pathname="/acme/issues/MUL-123" currentIssueId="issue-1" />);
+    renderWithI18n(<Harness pathname="/acme/issues/ZOPN-123" currentIssueId="issue-1" />);
     await screen.findByText("Keep this pin");
     expect(activePinnedRoute).toBe(true);
 
@@ -208,7 +208,7 @@ describe("PinnedSection", () => {
     state.detail = {
       isPending: false,
       isError: false,
-      data: { identifier: "MUL-123", title: "Keep this pin", status: "todo" },
+      data: { identifier: "ZOPN-123", title: "Keep this pin", status: "todo" },
       error: null,
     };
     renderWithI18n(<Harness pathname="/acme/issues" />);

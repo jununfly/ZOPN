@@ -2,7 +2,7 @@ import { defaultWorkflow, useIssueWorkflows, useProjectWorkflow } from "@zopn/co
 import type { IssueStatus, IssueWorkflow } from "@zopn/core/types";
 
 /**
- * The status columns of a surface whose columns follow a workflow (MUL-7420):
+ * The status columns of a surface whose columns follow a workflow (ZOPN-7420):
  * the workflow's steps, in workflow order, narrowed to `visible` (hidden-column
  * preferences and status filters). Without a workflow the catalog-ordered
  * `visible` list passes through unchanged. `visible === null` returns every
@@ -20,7 +20,7 @@ export function workflowColumns(
 }
 
 /**
- * The workflow a surface's columns follow (MUL-7420). A project surface shows
+ * The workflow a surface's columns follow (ZOPN-7420). A project surface shows
  * its project's columns. Elsewhere, columns follow Default.
  * A status outside the workflow is never a column; a status filter
  * that picks keys explicitly shows exactly those — on a project too, which is

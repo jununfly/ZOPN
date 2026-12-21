@@ -1,4 +1,4 @@
-// Package connectedapps owns how agents use external apps (MUL-8516): which
+// Package connectedapps owns how agents use external apps (ZOPN-8516): which
 // account a run acts as and what each tool call is allowed to do.
 //
 // Agents never see a provider credential. A run reaches its apps through the

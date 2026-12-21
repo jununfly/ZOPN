@@ -3,7 +3,7 @@ import { api } from "../api";
 import type { IssueWorkflow, IssueWorkflowStep, Project } from "../types";
 
 /**
- * Workspace workflows (MUL-7420).
+ * Workspace workflows (ZOPN-7420).
  *
  * A project's board is its workflow's columns — the named one it picked, or
  * the workspace Default — with that workflow's handoffs on them. Helpers
@@ -82,7 +82,7 @@ export function workflowMiddleKeys(workflow: Pick<IssueWorkflow, "steps">): stri
  * choice, else the next column, skipping blocked and closed ones; empty at the
  * end. With `categoryOf`, it matches the agent's brief for custom statuses
  * too: a closed column such as Won't Fix is never where finished work goes,
- * and a done or closed column routes only where its author chose (MUL-9913).
+ * and a done or closed column routes only where its author chose (ZOPN-9913).
  */
 export function workflowNextStatus(
   workflow: Pick<IssueWorkflow, "steps">,
@@ -118,7 +118,7 @@ export function resolveProjectWorkflow(
  * The workflow whose statuses an issue may take: its project's, or Default
  * for an issue outside any project. Only for statuses — outside a project
  * nothing hands off, so handoffs still come from `resolveProjectWorkflow`.
- * Null while workflows or the issue's project are unknown. (MUL-8250)
+ * Null while workflows or the issue's project are unknown. (ZOPN-8250)
  */
 export function issueStatusWorkflow(
   workflows: readonly IssueWorkflow[] | undefined,
@@ -164,7 +164,7 @@ export function stepHandsOff(step: IssueWorkflowStep | undefined): boolean {
 
 /**
  * Whether issues on `workflow` may enter a status: the ones it lists, Default
- * included (MUL-8250). An issue already on a status its workflow no longer
+ * included (ZOPN-8250). An issue already on a status its workflow no longer
  * lists keeps it, so callers exempt the issue's current status. Null —
  * workflows still loading — allows every status.
  */

@@ -13,11 +13,11 @@ import (
 )
 
 // Autopilot writes are judged as the human the caller acts for, and for an
-// agent caller that human is the run's ORIGINATOR (MUL-7108). That makes the
+// agent caller that human is the run's ORIGINATOR (ZOPN-7108). That makes the
 // question "is this really an agent?" load-bearing, so this test pins the
 // answer at the router: only a server-issued mat_ task token makes a request an
 // agent's. A member replaying an observable (agent_id, task_id) pair — both are
-// returned by GET /api/issues/{id}/task-runs — stays themselves (MUL-3428).
+// returned by GET /api/issues/{id}/task-runs — stays themselves (ZOPN-3428).
 //
 // The two halves are deliberately mirror images: the SAME live task, whose
 // originator may write this autopilot, is reached once by forgery and once by

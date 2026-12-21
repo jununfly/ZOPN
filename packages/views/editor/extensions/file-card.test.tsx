@@ -89,7 +89,7 @@ beforeEach(() => vi.clearAllMocks());
 afterEach(() => vi.restoreAllMocks());
 
 describe("FileCardView — HTML attachment", () => {
-  // Reverses the MUL-2330 pin: an HTML file is a file (MUL-7649), shown as the
+  // Reverses the ZOPN-2330 pin: an HTML file is a file (ZOPN-7649), shown as the
   // file-card row that opens the viewer. HTML meant to be read in place is a
   // ```html block.
   it("renders the file-card row, not an embedded preview, for an HTML attachment", () => {

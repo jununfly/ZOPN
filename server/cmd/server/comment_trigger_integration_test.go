@@ -22,7 +22,7 @@ import (
 // It used to send a member token plus X-Agent-ID / X-Task-ID headers. That
 // stopped working, on purpose: both middlewares now strip client-supplied agent
 // identity, because both ids are observable by any workspace member and the
-// pair therefore proved nothing (MUL-3428). A test that poses as an agent must
+// pair therefore proved nothing (ZOPN-3428). A test that poses as an agent must
 // hold the credential a real agent holds.
 func authRequestWithAgent(t *testing.T, method, path string, body any, agentID string) *http.Response {
 	t.Helper()
@@ -51,7 +51,7 @@ func authRequestWithAgent(t *testing.T, method, path string, body any, agentID s
 // callers pass no identity headers of their own.
 // boundUserID is the token's owning human — the runtime owner in production.
 // It is NOT the human an agent's request acts for; that is the task's
-// originator (MUL-6951), which is why the two are separable in tests.
+// originator (ZOPN-6951), which is why the two are separable in tests.
 func mintAgentTaskToken(t *testing.T, agentID, taskID, boundUserID string) string {
 	t.Helper()
 	raw := fmt.Sprintf("mat_test_%s_%d", strings.ReplaceAll(agentID, "-", ""), time.Now().UnixNano())
@@ -382,7 +382,7 @@ func TestCommentTriggerOnComment(t *testing.T) {
 		}
 	})
 
-	// MUL-8416: a reply that merges into the root's still-queued task takes
+	// ZOPN-8416: a reply that merges into the root's still-queued task takes
 	// over trigger_comment_id. Later replies under the root must still reach
 	// the agent once that task has finished.
 	t.Run("reply to member thread whose root was folded into a queued task continues agent", func(t *testing.T) {
@@ -473,7 +473,7 @@ func TestCommentTriggerAtAllSuppression(t *testing.T) {
 		}
 	})
 
-	// MUL-5411: @all suppresses only the IMPLICIT routes. An explicit @agent in
+	// ZOPN-5411: @all suppresses only the IMPLICIT routes. An explicit @agent in
 	// the same comment is a direct request and must still enqueue that agent.
 	t.Run("@all with explicit @agent still triggers the agent", func(t *testing.T) {
 		clearTasks(t, issueID)

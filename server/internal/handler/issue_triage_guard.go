@@ -11,7 +11,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Write protection for a Triage entry (MUL-7189 §2.1, §2.2).
+// Write protection for a Triage entry (ZOPN-7189 §2.1, §2.2).
 //
 // Triage is not a status — it lives in issue.triage_state — so status, project,
 // assignee, priority and labels on a Triage entry are the triager's PROPOSAL,

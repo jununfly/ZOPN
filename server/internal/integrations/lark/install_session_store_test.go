@@ -230,7 +230,7 @@ func TestInstallSessionStoreRetentionExpires(t *testing.T) {
 	})
 }
 
-// TestRedisInstallSessionStoreIsSharedAcrossClients is the MUL-7340
+// TestRedisInstallSessionStoreIsSharedAcrossClients is the ZOPN-7340
 // regression at the storage layer: two store instances with SEPARATE
 // Redis clients — standing in for two API replicas — must see one
 // session. This is the property the old in-process map did not have, and

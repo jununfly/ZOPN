@@ -112,14 +112,14 @@ export function BatchActionToolbar({
 
   // A selection inside one project offers that project's workflow statuses;
   // one spanning projects offers the statuses every selected issue's
-  // workflow allows. (MUL-7420)
+  // workflow allows. (ZOPN-7420)
   const sharedProjectId = useMemo(() => {
     const first = selectedIssues[0]?.project_id ?? null;
     return first && selectedIssues.every((i) => i.project_id === first) ? first : null;
   }, [selectedIssues]);
   const wsId = useWorkspaceId();
   const { canDelete, offersDelete } = useIssueDeletion(wsId);
-  // A guest (MUL-9420) edits no issue; its selection only copies links.
+  // A guest (ZOPN-9420) edits no issue; its selection only copies links.
   const guest = useIsGuest(wsId);
   const canDeleteSelection = selectedIssues.every(canDelete);
   const { workflows } = useIssueWorkflows(wsId);
@@ -217,10 +217,10 @@ export function BatchActionToolbar({
   const handleLabels = (labels: BatchIssueLabelOps) => handleBatchUpdate({}, { labels }, { quiet: !labels.clear });
   const handleProperties = (properties: BatchIssuePropertyOps) => handleBatchUpdate({}, { properties });
 
-  // Batch status changes apply directly — no run-confirm modal (MUL-4155).
+  // Batch status changes apply directly — no run-confirm modal (ZOPN-4155).
   // done/cancelled can never start a run, and a backlog → active promotion now
   // starts its run the same way a single-issue status change or the CLI does,
-  // without an extra confirmation step (product decision on MUL-4155). The
+  // without an extra confirmation step (product decision on ZOPN-4155). The
   // status change was previously routed through the pre-trigger modal, which for
   // the common done/cancelled case only rendered a misleading "现在开始处理？ →
   // 不会开始处理" box. Agent/squad assignment still confirms via
@@ -365,7 +365,7 @@ export function BatchActionToolbar({
         <StatusPicker
           status={common.status}
           // No shared project spans projects (or none): not the Default-only
-          // list of a single issue outside a project. (MUL-8121)
+          // list of a single issue outside a project. (ZOPN-8121)
           projectId={sharedProjectId ?? undefined}
           allowedStatuses={allowedStatuses}
           onUpdate={handleBatchStatus}

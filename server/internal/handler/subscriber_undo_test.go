@@ -11,7 +11,7 @@ import (
 // Undo of an unsubscribe restores the subscription as it was. Subscribing
 // again would rewrite every reason to manual: a commenter or delegated
 // watcher would start getting every event, and a project watcher would pick
-// up a direct row that outlives the project subscription (MUL-9343).
+// up a direct row that outlives the project subscription (ZOPN-9343).
 func TestUndoUnsubscribeRestoresTheSubscription(t *testing.T) {
 	f := newPrivateProjectFixture(t)
 	ctx := context.Background()

@@ -7,7 +7,7 @@ import { WorkflowHandoffConfirmDialog } from "../workflows/handoff-confirm-dialo
 
 /**
  * The workflow handoff confirmation for entry points that cannot host the
- * dialog themselves, such as an issue's context menu (MUL-7420). Applies the
+ * dialog themselves, such as an issue's context menu (ZOPN-7420). Applies the
  * status change once confirmed.
  */
 export function WorkflowHandoffModal({

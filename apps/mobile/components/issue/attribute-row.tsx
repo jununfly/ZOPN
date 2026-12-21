@@ -15,7 +15,7 @@
  *   project   →  issue/[id]/picker/project
  *   due_date  →  issue/[id]/picker/due-date
  *
- * `readOnly` (a guest, MUL-9420) renders the same chips without pickers and
+ * `readOnly` (a guest, ZOPN-9420) renders the same chips without pickers and
  * drops the empty label / due-date placeholders, which only invite an edit.
  */
 import { useMemo } from "react";
@@ -96,7 +96,7 @@ export function AttributeRow({
   const { t } = useT("issues");
   // The chip shows the issue's own status, which may be a custom one — name
   // and colour come from the workspace catalog, the glyph from its category.
-  // (MUL-6243)
+  // (ZOPN-6243)
   const { categoryOf, colorOf, labelOf, iconOf } = useIssueStatuses();
 
   // Project read-only — fetch list to look up the title + icon. Cheap

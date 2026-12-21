@@ -208,7 +208,7 @@ func (f issueInboxFixture) read(id string) bool {
 }
 
 // Items that need handling are read with the rest: opening the issue shows
-// all of it (MUL-8618).
+// all of it (ZOPN-8618).
 func TestMarkIssueInboxReadReadsItemsThatNeedHandling(t *testing.T) {
 	for _, pending := range []struct{ notifType, severity string }{
 		{"issue_assigned", "action_required"},
@@ -231,7 +231,7 @@ func TestMarkIssueInboxReadReadsItemsThatNeedHandling(t *testing.T) {
 	}
 }
 
-// The MUL-8618 report: an assignment under a later comment. Opening the row
+// The ZOPN-8618 report: an assignment under a later comment. Opening the row
 // in the inbox reads the comment it shows and the assignment under it, so no
 // unread row is left behind where the inbox never shows it again.
 func TestMarkInboxReadReadsEveryActiveRowOnTheIssue(t *testing.T) {

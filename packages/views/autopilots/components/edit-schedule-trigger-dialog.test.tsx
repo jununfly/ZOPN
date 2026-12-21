@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AutopilotTrigger } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 
-// The editor a trigger row opens (MUL-7478). Before it, an existing schedule
+// The editor a trigger row opens (ZOPN-7478). Before it, an existing schedule
 // could only be deleted and recreated: the autopilot dialog's panel speaks for
 // one schedule, and the detail page listed triggers read-only.
 
@@ -99,7 +99,7 @@ describe("EditScheduleTriggerDialog", () => {
 
     // The stored zone and interval, read back from the row — seeding the editor
     // with its own 09:00 default would be a proposal dressed as the trigger's
-    // state, which is how MUL-5649 lost a save under a success toast.
+    // state, which is how ZOPN-5649 lost a save under a success toast.
     expect(screen.getByTestId("timezone-picker")).toHaveTextContent("Asia/Bangkok");
     expect(screen.getByRole("button", { name: "At an interval", pressed: true })).toBeInTheDocument();
     expect(screen.getByDisplayValue("3")).toBeInTheDocument();
@@ -141,7 +141,7 @@ describe("EditScheduleTriggerDialog", () => {
 // The PATCH is partial on purpose. A changed cron / timezone / enabled reads
 // server-side as a substantive edit: it republishes the rule version and moves
 // this trigger's accountability to whoever saved (`UpdateAutopilotTrigger` in
-// server/internal/handler/autopilot.go, MUL-4302). Since `parseCron` → `toCron`
+// server/internal/handler/autopilot.go, ZOPN-4302). Since `parseCron` → `toCron`
 // hands an untouched schedule back normalized — `TZ=` prefix and all, textually
 // different from the stored row — resending it would make a rename look like a
 // schedule change and carry that responsibility along with it.

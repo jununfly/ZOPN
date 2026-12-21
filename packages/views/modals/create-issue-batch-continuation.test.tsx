@@ -31,7 +31,7 @@ const TEST_RESOURCES = {
 const { SOURCE_CONTEXT_PREVIEW } = vi.hoisted(() => ({ SOURCE_CONTEXT_PREVIEW: {
   source_issue: {
     id: "issue-source",
-    identifier: "MUL-9",
+    identifier: "ZOPN-9",
     number: 9,
     title: "Source",
     description: "Historical body",
@@ -447,7 +447,7 @@ beforeEach(() => {
   mockListProperties.mockResolvedValue({ properties: [] });
   const createdIssue = {
     id: "issue-1",
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "Created",
     status: "todo",
     labels: [],

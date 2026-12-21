@@ -13,7 +13,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/agent"
 )
 
-// Runtime rate limits (MUL-9427). The agent backend hands every rate-limit
+// Runtime rate limits (ZOPN-9427). The agent backend hands every rate-limit
 // change the CLI reports to ExecOptions.OnRateLimits; this reporter forwards
 // the newest snapshot to the server, which keeps it as the runtime's latest
 // state. Only the newest snapshot matters, so a lost post is simply replaced

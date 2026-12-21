@@ -14,7 +14,7 @@ export function issueRecord(number: number, title: string, description: string |
     id: `issue-${number}`,
     workspace_id: "ws",
     number,
-    identifier: `MUL-${number}`,
+    identifier: `ZOPN-${number}`,
     title,
     description,
     status: "todo",

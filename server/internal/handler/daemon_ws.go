@@ -73,7 +73,7 @@ func (h *Handler) buildDaemonWebSocketIdentity(w http.ResponseWriter, r *http.Re
 			return daemonws.ClientIdentity{}, false
 		}
 		rt := rows[index]
-		// Same runtime-level rule as the HTTP daemon routes (MUL-8154): a
+		// Same runtime-level rule as the HTTP daemon routes (ZOPN-8154): a
 		// daemon token must match the runtime's daemon_id, a user credential
 		// must own the runtime. The leases seeded below authorize every later
 		// WS heartbeat for this runtime, so this is the only check they get.

@@ -1,5 +1,5 @@
 -- name: UpsertRuntimeRateLimit :exec
--- One snapshot per runtime (MUL-9427). Concurrent runs on the same runtime
+-- One snapshot per runtime (ZOPN-9427). Concurrent runs on the same runtime
 -- each report their own view; the newest observation wins, so a late report
 -- from an older run cannot roll the snapshot back.
 INSERT INTO runtime_rate_limit (runtime_id, workspace_id, snapshot, observed_at)

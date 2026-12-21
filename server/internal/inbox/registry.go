@@ -55,7 +55,7 @@ var typeGroups = map[string]string{
 	"quick_create_unconfirmed": "",
 	"autopilot_paused":         "",
 	"autopilot_quota_exceeded": "",
-	// The workspace used its monthly app calls (MUL-10047); owners and admins.
+	// The workspace used its monthly app calls (ZOPN-10047); owners and admins.
 	"app_tool_calls_quota_exceeded": "",
 	"children_done":                 "",
 	"blockers_done":                 "",
@@ -99,7 +99,7 @@ func Group(notifType string) (group string, ok bool) {
 // so a missing key means its group's default.
 //
 // Status changes are routine churn on most issues, so they start muted
-// (MUL-9449). An explicit "all" is how a member opts back in.
+// (ZOPN-9449). An explicit "all" is how a member opts back in.
 var mutedByDefault = map[string]bool{
 	GroupStatusChanges: true,
 }
@@ -122,7 +122,7 @@ func WithLegacyDefaults(prefs map[string]string) map[string]string {
 
 // SquadHandoffsPref narrows the comments group: "muted" drops the new_comment
 // rows the comment listener marked with SquadHandoffDetail, the agents of an
-// issue's squad handing work to each other (MUL-10008). Absent means "all".
+// issue's squad handing work to each other (ZOPN-10008). Absent means "all".
 const SquadHandoffsPref = "squad_handoffs"
 
 // SquadHandoffDetail is the new_comment details key, set to "true", that
@@ -133,7 +133,7 @@ const SquadHandoffDetail = "squad_handoff"
 // SquadResultDetail is the new_comment details key, set to "true", on the row
 // that delivers the handoff a squad's chain ended with: its leader's run
 // finished without passing the work on, so that report is the result
-// (MUL-10054). Only members who muted squad handoffs receive it; everyone
+// (ZOPN-10054). Only members who muted squad handoffs receive it; everyone
 // else already has the report's own row.
 const SquadResultDetail = "squad_result"
 

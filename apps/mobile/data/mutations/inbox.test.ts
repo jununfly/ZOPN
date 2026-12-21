@@ -82,7 +82,7 @@ describe("useMarkInboxRead", () => {
     ]);
   });
 
-  // MUL-8618: the server reads the issue's other unread active rows with the
+  // ZOPN-8618: the server reads the issue's other unread active rows with the
   // one the row shows; the optimistic patch covers the same rows.
   it("reads the item and every other active item on its issue", async () => {
     vi.mocked(api.markInboxRead).mockResolvedValue(item({ id: "comment", read: true }));

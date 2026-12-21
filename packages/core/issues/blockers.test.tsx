@@ -14,7 +14,7 @@ import { issueKeys } from "./queries";
 const WS_ID = "ws-1";
 
 // A blocker write must settle once the open issue's detail is fresh, without
-// waiting for every other issue query in the workspace (MUL-10169).
+// waiting for every other issue query in the workspace (ZOPN-10169).
 function setup() {
   const updateIssue = vi.fn(async () => ({ id: "issue-1" }));
   setApiInstance({ updateIssue } as unknown as ApiClient);

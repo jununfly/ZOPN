@@ -126,7 +126,7 @@ func opencodeModelArg(model, thinkingLevel string) (string, bool) {
 // MCP server the agent was configured with, which is harder to diagnose than a
 // refusal naming the cause.
 //
-// The way out is known and measured, and wants its own change (MUL-7523):
+// The way out is known and measured, and wants its own change (ZOPN-7523):
 // `--standalone` gives the run a private server that inherits the daemon's
 // environment, and 2.x then resolves `{env:NAME}` placeholders inside the
 // config, so the file can carry references while the secrets stay in the

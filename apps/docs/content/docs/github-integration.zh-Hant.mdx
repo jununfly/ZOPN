@@ -60,14 +60,14 @@ GitHub 整合只讀取安裝時授權的倉庫，不會提交程式碼、評論�
 
 ## 讓 PR 關聯到任務
 
-最簡單的做法，是把任務編號寫進分支名或 PR 標題。例如任務為 `MUL-123`：
+最簡單的做法，是把任務編號寫進分支名或 PR 標題。例如任務為 `ZOPN-123`：
 
 ```text
-mul-123-fix-login-redirect
+zopn-123-fix-login-redirect
 ```
 
 ```text
-MUL-123 修復登入後的跳轉
+ZOPN-123 修復登入後的跳轉
 ```
 
 Zopn 會忽略大小寫，並且只匹配當前工作區的任務字首。一個 PR 可以關聯多個任務。
@@ -75,12 +75,12 @@ Zopn 會忽略大小寫，並且只匹配當前工作區的任務字首。一個
 只在 PR 正文中寫編號時，需要使用 GitHub 的關閉語句：
 
 ```text
-Closes MUL-123
-Fixes MUL-123
-Resolves MUL-123
+Closes ZOPN-123
+Fixes ZOPN-123
+Resolves ZOPN-123
 ```
 
-正文中的普通提及，例如 `Related to MUL-123`，不會與該任務建立關聯。Commit message 和 PR 評論也不會觸發關聯。
+正文中的普通提及，例如 `Related to ZOPN-123`，不會與該任務建立關聯。Commit message 和 PR 評論也不會觸發關聯。
 
 也可以手動關聯：在任務的 **Pull requests** 區塊點 **+**，貼上 PR 連結。任務還沒有 PR 時這個區塊不顯示，改用側欄底部以「新增」開頭的那一列，例如**新增 Pull Request**或**新增喚醒或 Pull Request**。要把 PR 從任務上移除，開啟這一行的 **⋯** 選單，選擇 **移除關聯**；之後 Zopn 不會再根據標題或分支把它關聯回來。
 
@@ -111,7 +111,7 @@ PR 合併不一定代表任務已完成，所以由工作區決定合併後做�
 
 <PrLinkDemo />
 
-PR 是怎麼關聯上的，不影響結果：標題、分支名和正文裡的 `Closes MUL-123` 只負責關聯。如果一個 PR 只交付了任務的一部分，或者合併後還要釋出、驗證，就在這個任務的 **Pull requests** 選單裡設定合併後不改狀態。
+PR 是怎麼關聯上的，不影響結果：標題、分支名和正文裡的 `Closes ZOPN-123` 只負責關聯。如果一個 PR 只交付了任務的一部分，或者合併後還要釋出、驗證，就在這個任務的 **Pull requests** 選單裡設定合併後不改狀態。
 
 只有 PR 事件會觸發判斷：關聯 PR 合併、新增關聯或移除關聯。重新開啟任務後，它不會被改回去，下一個關聯 PR 合併時才會。修改這項設定，也不會改動此前已合併的任務。
 
@@ -121,7 +121,7 @@ PR 是怎麼關聯上的，不影響結果：標題、分支名和正文裡的 `
 
 同一個 GitHub App installation 可以連線到多個 Zopn 工作區。GitHub 事件會分別進入每個工作區，再按照各自的任務字首匹配。
 
-例如一個 PR 同時引用 `MUL-1` 和 `ENG-2`，它可以在兩個不同字首的工作區中分別關聯。工作區之間不會看到對方的任務。
+例如一個 PR 同時引用 `ZOPN-1` 和 `ENG-2`，它可以在兩個不同字首的工作區中分別關聯。工作區之間不會看到對方的任務。
 
 如果同一個編號在多個已連線的工作區中都對應到任務（字首相同時可能出現），Zopn 不會在任何一個工作區自動關聯，避免合併時完成無關的任務。請在正確的工作區手動關聯。
 
@@ -218,7 +218,7 @@ make migrate-up
 - **連線按鈕不可用**：檢查以上六個 GitHub 變數、第一個 Callback URL，以及 **Request user authorization (OAuth) during installation**。
 - **Webhook 返回 401**：確認 GitHub App 與 API 使用同一個 Webhook secret，然後在 GitHub 的 **Recent Deliveries** 中重新投遞。
 - **PR 沒有關聯**：檢查倉庫是否在 App 授權範圍內、自動關聯是否開啟、編號是否屬於當前工作區，以及是否有人把它從任務上移除過。
-- **正文寫了編號但沒關聯**：改用 `Closes MUL-123`，或把編號放到分支名、PR 標題中，或者手動關聯。
+- **正文寫了編號但沒關聯**：改用 `Closes ZOPN-123`，或把編號放到分支名、PR 標題中，或者手動關聯。
 - **沒有 CI 狀態**：確認 `GITHUB_APP_ID` 和 `GITHUB_APP_PRIVATE_KEY` 已配置，App 具有 Pull requests、Checks 與 Commit statuses 的只讀權限並訂閱了對應事件。不需要 Contents 權限。給已安裝的 App 補加權限後，需要各 installation 的所有者在 GitHub 上批准才會生效。
 - **PR 合併後任務狀態沒變**：看任務 **Pull requests** 列表下方的說明，它會指出仍未合併或已關閉未合併的 PR，或者說明此任務合併後不改狀態。沒有這行說明，表示工作區設定為**不改變**，或者任務已經是目標狀態。
 

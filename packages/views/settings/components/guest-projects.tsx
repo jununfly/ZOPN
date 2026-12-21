@@ -31,7 +31,7 @@ export function useShareableProjects(wsId: string): Project[] {
 }
 
 /**
- * The projects a guest (MUL-9420) can see, as removable chips with an
+ * The projects a guest (ZOPN-9420) can see, as removable chips with an
  * "Add project…" menu. A guest needs at least one.
  */
 export function GuestProjectsField({

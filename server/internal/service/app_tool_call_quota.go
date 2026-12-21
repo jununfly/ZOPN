@@ -22,7 +22,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/dbid"
 )
 
-// Monthly app tool call limit (MUL-10047).
+// Monthly app tool call limit (ZOPN-10047).
 //
 // Cloud sends the calls a workspace may send to the app provider in a period
 // through the "app_tool_calls" gate. Every call the gateway is about to send

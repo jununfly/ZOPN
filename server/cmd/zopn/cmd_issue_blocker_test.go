@@ -20,16 +20,16 @@ func TestIssueBlockerFlagsResolveBeforeMutation(t *testing.T) {
 			_ = json.NewEncoder(w).Encode(map[string]bool{"issue_blockers_supported": true})
 			return
 		}
-		if r.Method != "GET" || r.URL.Path != "/api/issues/MUL-123" {
+		if r.Method != "GET" || r.URL.Path != "/api/issues/ZOPN-123" {
 			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "MUL-123", "title": "Contract"})
+		_ = json.NewEncoder(w).Encode(map[string]any{"id": id, "identifier": "ZOPN-123", "title": "Contract"})
 	}))
 	defer server.Close()
 	cmd := &cobra.Command{}
 	cmd.Flags().StringArray("blocked-by", nil, "")
 	cmd.Flags().StringArray("remove-blocked-by", nil, "")
-	_ = cmd.Flags().Set("blocked-by", "MUL-123")
+	_ = cmd.Flags().Set("blocked-by", "ZOPN-123")
 	_ = cmd.Flags().Set("blocked-by", id)
 	_ = cmd.Flags().Set("remove-blocked-by", id)
 	body := map[string]any{}
@@ -51,7 +51,7 @@ func TestIssueBlockerFlagsRefuseOlderServers(t *testing.T) {
 	defer server.Close()
 	cmd := &cobra.Command{}
 	cmd.Flags().StringArray("blocked-by", nil, "")
-	_ = cmd.Flags().Set("blocked-by", "MUL-123")
+	_ = cmd.Flags().Set("blocked-by", "ZOPN-123")
 	body := map[string]any{}
 	if err := applyIssueBlockerFlags(context.Background(), cli.NewAPIClient(server.URL, "workspace", "token"), cmd, body); err == nil {
 		t.Fatal("older server silently accepted blocker flags")
@@ -72,7 +72,7 @@ func TestIssueBlockerFlagsRefusalNamesBothVersions(t *testing.T) {
 	defer server.Close()
 	cmd := &cobra.Command{}
 	cmd.Flags().StringArray("blocked-by", nil, "")
-	_ = cmd.Flags().Set("blocked-by", "MUL-123")
+	_ = cmd.Flags().Set("blocked-by", "ZOPN-123")
 	err := applyIssueBlockerFlags(context.Background(), cli.NewAPIClient(server.URL, "workspace", "token"), cmd, map[string]any{})
 	if err == nil || !strings.Contains(err.Error(), "(server v0.6.3, CLI 0.14.1)") {
 		t.Fatalf("refusal should name both versions, got %v", err)

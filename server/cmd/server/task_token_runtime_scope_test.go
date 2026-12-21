@@ -54,7 +54,7 @@ func TestTaskTokenCannotAccessRuntimesInOtherWorkspace(t *testing.T) {
 		"custom_name":  "Original B",
 	})
 
-	humanPAT := "mul_runtime_scope_" + strings.ReplaceAll(uuid.NewString(), "-", "")
+	humanPAT := "zopn_runtime_scope_" + strings.ReplaceAll(uuid.NewString(), "-", "")
 	db.Insert(t, "personal_access_token", dbfx.Cols{
 		"user_id":      db.UserID,
 		"name":         "runtime-scope-test",

@@ -78,7 +78,7 @@ const (
 	// staleThresholdSeconds): a running task whose runtime is still
 	// heartbeating is NEVER killed by this wall clock, even after the timeout
 	// elapses. This is what lets healthy multi-hour research / training runs
-	// survive on self-hosted deployments (MUL-4107) — the daemon itself
+	// survive on self-hosted deployments (ZOPN-4107) — the daemon itself
 	// decides stuck-vs-long-running via its inactivity watchdogs (idle/tool),
 	// so the server-side wall clock is only a defensive backstop for the
 	// pathological case where a runtime row somehow retains status='online'
@@ -89,7 +89,7 @@ const (
 	runningTimeoutSeconds = 9000.0
 	// queuedExpireBatchSize caps how many queued rows a single sweeper tick
 	// transitions to failed. Keeps the sweep transaction short even when
-	// the historical backlog is large (~89k at MUL-1899 baseline). At 30s
+	// the historical backlog is large (~89k at ZOPN-1899 baseline). At 30s
 	// ticks and 500 rows/tick we drain 60k rows/hour worst case — plenty
 	// of headroom for the documented backlog without monopolising DB CPU.
 	queuedExpireBatchSize = 500
@@ -591,7 +591,7 @@ func gcRuntime(ctx context.Context, txStarter runtimeGCTxStarter, queries *db.Qu
 // The daemon-dead case is primarily handled upstream by sweepStaleRuntimes
 // in the same tick; this function is a defensive backstop for the residual
 // edge where a runtime row lingers online-with-stale-heartbeat past the
-// wall clock (MUL-4107).
+// wall clock (ZOPN-4107).
 func sweepStaleTasks(ctx context.Context, queries *db.Queries, taskSvc *service.TaskService, bus *events.Bus, reconnectGrace time.Duration) (stats runtimeSweepStageStats) {
 	startedAt := time.Now()
 	defer func() {
@@ -639,10 +639,10 @@ func sweepStaleTasks(ctx context.Context, queries *db.Queries, taskSvc *service.
 }
 
 // sweepExpiredQueuedTasks fails queued tasks whose runtime has stopped proving
-// it is alive. Companion to the dispatch-time admission gate added in MUL-1899:
+// it is alive. Companion to the dispatch-time admission gate added in ZOPN-1899:
 // that gate prevents new doomed enqueues; this one retires work already queued
 // against a runtime that then went away. It deliberately does NOT expire on
-// queue age — a heartbeating runtime is busy, not dead, and MUL-6558 showed a
+// queue age — a heartbeating runtime is busy, not dead, and ZOPN-6558 showed a
 // wall clock killing healthy work behind a slow queue. Capped to
 // queuedExpireBatchSize per tick so a big backlog can't monopolise the DB.
 func sweepExpiredQueuedTasks(ctx context.Context, queries *db.Queries, taskSvc *service.TaskService, reconnectGrace time.Duration) (stats runtimeSweepStageStats) {
@@ -727,7 +727,7 @@ func broadcastFailedTasks(ctx context.Context, queries *db.Queries, taskSvc *ser
 				workspaceID = util.UUIDToString(issue.WorkspaceID)
 				issueKey := util.UUIDToString(t.IssueID)
 				// Only issues whose status means "an agent is actively working"
-				// get reset, which since MUL-7240 is the fixed in_progress key
+				// get reset, which since ZOPN-7240 is the fixed in_progress key
 				// alone. in_review and blocked are deliberately excluded — they
 				// mean a human or an external dependency owns the issue now,
 				// and resetting those to todo would re-trigger an agent on work
@@ -735,7 +735,7 @@ func broadcastFailedTasks(ctx context.Context, queries *db.Queries, taskSvc *ser
 				// because custom statuses inherit lifecycle only, not the
 				// active-status recovery rule; Effective() no longer projects a
 				// nonterminal custom key onto a built-in, so this is a key
-				// comparison on purpose. (MUL-6243, MUL-7240)
+				// comparison on purpose. (ZOPN-6243, ZOPN-7240)
 				effectiveStatus := issuestatus.Effective(ctx, queries, issue.WorkspaceID, issue.Status)
 				if effectiveStatus == "in_progress" && !processedIssues[issueKey] {
 					processedIssues[issueKey] = true

@@ -24,7 +24,7 @@ const POLL_INTERVAL_MS = 500;
 // ~69s — past a 60s client budget, while the server is still holding the record
 // open. The user would be shown a generic client-side "timed out" instead of the
 // reason the daemon was about to deliver, which for hermes names the exact
-// command to run (MUL-6606). Budgeting for the sum removes that whole class of
+// command to run (ZOPN-6606). Budgeting for the sum removes that whole class of
 // premature give-up, and lets the server's own timeout text ("daemon did not
 // respond within 30 seconds") win instead of ours — it is the more specific of
 // the two.
@@ -62,7 +62,7 @@ export const MODELS_GC_TIME_MS = 30 * 60_000;
 // wouldn't be honoured at runtime.
 //
 // `cached` reports that the server answered from its catalog cache rather than
-// a live daemon round trip (MUL-5444). It is not cosmetic: it feeds the
+// a live daemon round trip (ZOPN-5444). It is not cosmetic: it feeds the
 // staleTime policy below so the client never extends the server's staleness
 // window past what the server itself promises.
 export async function resolveRuntimeModels(
@@ -118,7 +118,7 @@ export async function resolveRuntimeModels(
 // bound at the server's window alone: the next mount / focus revalidates, the
 // refreshed snapshot is picked up, and because the query already holds data
 // React Query refetches in the background — `isLoading` stays false, so no
-// picker flashes an empty loading state (MUL-5444).
+// picker flashes an empty loading state (ZOPN-5444).
 export function staleTimeFor(data: RuntimeModelsResult | undefined): number {
   if (!data) return 0;
   return data.cached ? 0 : LIVE_MODELS_STALE_TIME_MS;

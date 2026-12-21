@@ -10,7 +10,7 @@ import enEditor from "../../locales/en/editor.json";
 import enIssues from "../../locales/en/issues.json";
 
 // Without live editing the body reaches the local draft after a pause in
-// typing, not on every keystroke (MUL-10424). A page that goes away inside
+// typing, not on every keystroke (ZOPN-10424). A page that goes away inside
 // that pause must still hand the typed text to the draft.
 const { apiMock, ApiError } = vi.hoisted(() => {
   class ApiError extends Error {

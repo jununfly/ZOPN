@@ -10,7 +10,7 @@ import { SettingsTab, SettingsViewTabs } from "./settings-layout";
 
 /**
  * The workspace's label catalogs. Issue and skill labels are separate lists;
- * agent labels were removed from the product (MUL-5600) even though the
+ * agent labels were removed from the product (ZOPN-5600) even though the
  * backend still models the `agent` resource type.
  *
  * The open catalog lives in `?scope=`, so a label picker's "Manage labels…"

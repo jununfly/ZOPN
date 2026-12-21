@@ -199,7 +199,7 @@ func cloudFrontPolicies(rec *httptest.ResponseRecorder) []*http.Cookie {
 	return out
 }
 
-// MUL-8190: CLI and daemon never keep cookies, so signing for them was pure
+// ZOPN-8190: CLI and daemon never keep cookies, so signing for them was pure
 // RSA cost on every request. Browser-family platforms must keep receiving
 // cookies, including when the header is absent.
 func TestRefreshCloudFrontCookies_SkipsCookielessClients(t *testing.T) {

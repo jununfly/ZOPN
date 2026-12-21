@@ -163,7 +163,7 @@ func TestResolveTextFlag(t *testing.T) {
 	// Reading the body straight off disk skips the shell entirely.
 	// See issues #2198, #2236, #2376.
 	t.Run("file body is preserved verbatim with non-ASCII content", func(t *testing.T) {
-		// The workdir guardrail (MUL-4252) requires the file to live inside the
+		// The workdir guardrail (ZOPN-4252) requires the file to live inside the
 		// current working directory, so chdir into a scratch dir and reference
 		// it by a relative name — the mainline agents actually use.
 		dir := t.TempDir()
@@ -212,7 +212,7 @@ func TestResolveTextFlag(t *testing.T) {
 		}
 	})
 
-	// MUL-4252: a --<name>-file path that resolves outside the working
+	// ZOPN-4252: a --<name>-file path that resolves outside the working
 	// directory is rejected, so a stale file left in a machine-shared path
 	// (e.g. /tmp) by another run/environment cannot silently become this
 	// issue's content.
@@ -343,7 +343,7 @@ func withWorkdirShape(t *testing.T, canonical bool) (outside string) {
 }
 
 // TestFileWithinWorkingDir covers the containment predicate behind the
-// MUL-4252 guardrail directly, because the callers only ever exercise it with
+// ZOPN-4252 guardrail directly, because the callers only ever exercise it with
 // files that already exist — and existence is precisely what used to hide the
 // bug. A candidate that does not exist yet cannot go through
 // filepath.EvalSymlinks, and the fallbacks it used to have (one filepath.Dir
@@ -503,7 +503,7 @@ func TestExternalFileErrorLeadsWithMissingFile(t *testing.T) {
 	}
 }
 
-// TestEnsureAttachmentWithinWorkdir covers the MUL-4252 guardrail extended to
+// TestEnsureAttachmentWithinWorkdir covers the ZOPN-4252 guardrail extended to
 // --attachment: a local attachment path outside the task workdir is rejected
 // (so an agent can't attach another run's stale /tmp file), with the same
 // --allow-external-file escape hatch as the text flags.
@@ -777,7 +777,7 @@ func TestRunIssueCommentAddTimeoutSaysRerunIsSafe(t *testing.T) {
 }
 
 func TestRunIssueCommentAddUploadsAttachmentWithoutIssueID(t *testing.T) {
-	const issueRef = "MUL-1"
+	const issueRef = "ZOPN-1"
 	t.Chdir(t.TempDir())
 	attachmentPath := "comment.txt"
 	if err := os.WriteFile(attachmentPath, []byte("comment attachment"), 0o644); err != nil {
@@ -1108,7 +1108,7 @@ func TestRunIssueCommentUpdateWrapsAPIError(t *testing.T) {
 	}
 }
 
-// TestRunIssueCommentAddRejectsExternalAttachmentWithZeroUploads is the MUL-4252
+// TestRunIssueCommentAddRejectsExternalAttachmentWithZeroUploads is the ZOPN-4252
 // P2 guard: `comment add` must validate every --attachment BEFORE uploading any,
 // so a valid attachment followed by an invalid (external) one aborts the call
 // with ZERO upload requests and no comment — the pre-refactor loop uploaded the
@@ -1246,7 +1246,7 @@ func TestRunIssueCreateSendsCanonicalIDKeyedProperties(t *testing.T) {
 				t.Errorf("decode create body: %v", err)
 			}
 			json.NewEncoder(w).Encode(map[string]any{
-				"id": "issue-1", "identifier": "MUL-1", "title": "With properties",
+				"id": "issue-1", "identifier": "ZOPN-1", "title": "With properties",
 				"status": "todo", "priority": "none", "properties": createBody["properties"],
 			})
 		default:
@@ -1344,7 +1344,7 @@ func TestRunIssueCreateSendsAllowDuplicate(t *testing.T) {
 		}
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":         "issue-1",
-			"identifier": "MUL-1",
+			"identifier": "ZOPN-1",
 			"title":      "Duplicate allowed",
 			"status":     "todo",
 			"priority":   "none",
@@ -1379,7 +1379,7 @@ func TestRunIssueCreateSendsExistingAttachmentIDs(t *testing.T) {
 		}
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":         "issue-1",
-			"identifier": "MUL-1",
+			"identifier": "ZOPN-1",
 			"title":      "With attachments",
 			"status":     "todo",
 			"priority":   "none",
@@ -1471,7 +1471,7 @@ func newIssueCreateAttachmentServer(t *testing.T) *issueCreateAttachmentServer {
 			}
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 				"title":      "With attachments",
 				"status":     "todo",
 				"priority":   "none",
@@ -1487,7 +1487,7 @@ func newIssueCreateAttachmentServer(t *testing.T) *issueCreateAttachmentServer {
 }
 
 // writeIssueCreateAttachment writes a file in the current working directory so
-// it passes the MUL-4252 workdir guard.
+// it passes the ZOPN-4252 workdir guard.
 func writeIssueCreateAttachment(t *testing.T, name string) string {
 	t.Helper()
 	if err := os.WriteFile(name, []byte("payload"), 0o600); err != nil {
@@ -1496,7 +1496,7 @@ func writeIssueCreateAttachment(t *testing.T, name string) string {
 	return name
 }
 
-// TestRunIssueCreateAppendsAttachmentReferencesToDescription is the MUL-7600 /
+// TestRunIssueCreateAppendsAttachmentReferencesToDescription is the ZOPN-7600 /
 // #8692 regression: a file passed to `issue create --attachment` was uploaded
 // with an issue_id but never referenced from the description, and an issue
 // renders only the files its description references — so the file existed
@@ -1651,10 +1651,10 @@ func TestRunIssuePullRequestsListsLinkedPRsAsJSON(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotPaths = append(gotPaths, r.URL.Path)
 		switch r.URL.Path {
-		case "/api/issues/MUL-2818":
+		case "/api/issues/ZOPN-2818":
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-uuid",
-				"identifier": "MUL-2818",
+				"identifier": "ZOPN-2818",
 				"title":      "CLI PR lookup",
 			})
 		case "/api/issues/issue-uuid/pull-requests":
@@ -1664,7 +1664,7 @@ func TestRunIssuePullRequestsListsLinkedPRsAsJSON(t *testing.T) {
 						"url":    "https://github.com/jununfly/zopn/pull/42",
 						"number": float64(42),
 						"state":  "open",
-						"title":  "MUL-2818 add issue PR CLI",
+						"title":  "ZOPN-2818 add issue PR CLI",
 					},
 				},
 			})
@@ -1685,7 +1685,7 @@ func TestRunIssuePullRequestsListsLinkedPRsAsJSON(t *testing.T) {
 	os.Stdout = w
 	drainCh := make(chan []byte, 1)
 	go func() { b, _ := io.ReadAll(r); drainCh <- b }()
-	err := runIssuePullRequests(cmd, []string{"MUL-2818"})
+	err := runIssuePullRequests(cmd, []string{"ZOPN-2818"})
 	_ = w.Close()
 	os.Stdout = old
 	out := <-drainCh
@@ -1693,7 +1693,7 @@ func TestRunIssuePullRequestsListsLinkedPRsAsJSON(t *testing.T) {
 		t.Fatalf("runIssuePullRequests: %v", err)
 	}
 
-	if want := []string{"/api/issues/MUL-2818", "/api/issues/issue-uuid/pull-requests"}; fmt.Sprint(gotPaths) != fmt.Sprint(want) {
+	if want := []string{"/api/issues/ZOPN-2818", "/api/issues/issue-uuid/pull-requests"}; fmt.Sprint(gotPaths) != fmt.Sprint(want) {
 		t.Fatalf("paths = %v, want %v", gotPaths, want)
 	}
 	var payload map[string]any
@@ -1705,7 +1705,7 @@ func TestRunIssuePullRequestsListsLinkedPRsAsJSON(t *testing.T) {
 		t.Fatalf("pull_requests length = %d, want 1", len(prs))
 	}
 	pr, _ := prs[0].(map[string]any)
-	if pr["url"] != "https://github.com/jununfly/zopn/pull/42" || pr["number"] != float64(42) || pr["state"] != "open" || pr["title"] != "MUL-2818 add issue PR CLI" {
+	if pr["url"] != "https://github.com/jununfly/zopn/pull/42" || pr["number"] != float64(42) || pr["state"] != "open" || pr["title"] != "ZOPN-2818 add issue PR CLI" {
 		t.Fatalf("unexpected PR payload: %#v", pr)
 	}
 }
@@ -1721,10 +1721,10 @@ func TestRunIssueUsageReturnsTokenSummaryAsJSON(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotPaths = append(gotPaths, r.URL.Path)
 		switch r.URL.Path {
-		case "/api/issues/MUL-2818":
+		case "/api/issues/ZOPN-2818":
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-uuid",
-				"identifier": "MUL-2818",
+				"identifier": "ZOPN-2818",
 				"title":      "CLI usage lookup",
 			})
 		case "/api/issues/issue-uuid/usage":
@@ -1755,7 +1755,7 @@ func TestRunIssueUsageReturnsTokenSummaryAsJSON(t *testing.T) {
 	os.Stdout = w
 	drainCh := make(chan []byte, 1)
 	go func() { b, _ := io.ReadAll(r); drainCh <- b }()
-	err := runIssueUsage(cmd, []string{"MUL-2818"})
+	err := runIssueUsage(cmd, []string{"ZOPN-2818"})
 	_ = w.Close()
 	os.Stdout = old
 	out := <-drainCh
@@ -1763,7 +1763,7 @@ func TestRunIssueUsageReturnsTokenSummaryAsJSON(t *testing.T) {
 		t.Fatalf("runIssueUsage: %v", err)
 	}
 
-	if want := []string{"/api/issues/MUL-2818", "/api/issues/issue-uuid/usage"}; fmt.Sprint(gotPaths) != fmt.Sprint(want) {
+	if want := []string{"/api/issues/ZOPN-2818", "/api/issues/issue-uuid/usage"}; fmt.Sprint(gotPaths) != fmt.Sprint(want) {
 		t.Fatalf("paths = %v, want %v", gotPaths, want)
 	}
 	var payload map[string]any
@@ -1808,10 +1808,10 @@ func TestFormatIssueUsageTokensDistinguishesUnreportedRuns(t *testing.T) {
 func TestRunIssueUsageTableKeepsNonterminalUsage(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/api/issues/MUL-2818":
+		case "/api/issues/ZOPN-2818":
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-uuid",
-				"identifier": "MUL-2818",
+				"identifier": "ZOPN-2818",
 				"title":      "CLI usage lookup",
 			})
 		case "/api/issues/issue-uuid/usage":
@@ -1836,7 +1836,7 @@ func TestRunIssueUsageTableKeepsNonterminalUsage(t *testing.T) {
 	t.Setenv("ZOPN_TOKEN", "mat_test-token")
 
 	out, err := captureStdout(t, func() error {
-		return runIssueUsage(newIssueUsageTestCmd(), []string{"MUL-2818"})
+		return runIssueUsage(newIssueUsageTestCmd(), []string{"ZOPN-2818"})
 	})
 	if err != nil {
 		t.Fatalf("runIssueUsage: %v", err)
@@ -1849,10 +1849,10 @@ func TestRunIssueUsageTableKeepsNonterminalUsage(t *testing.T) {
 func TestRunIssueUsageTableSeparatesRunsFromMeteredRuns(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/api/issues/MUL-2818":
+		case "/api/issues/ZOPN-2818":
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-uuid",
-				"identifier": "MUL-2818",
+				"identifier": "ZOPN-2818",
 				"title":      "CLI usage lookup",
 			})
 		case "/api/issues/issue-uuid/usage":
@@ -1877,7 +1877,7 @@ func TestRunIssueUsageTableSeparatesRunsFromMeteredRuns(t *testing.T) {
 	t.Setenv("ZOPN_TOKEN", "mat_test-token")
 
 	out, err := captureStdout(t, func() error {
-		return runIssueUsage(newIssueUsageTestCmd(), []string{"MUL-2818"})
+		return runIssueUsage(newIssueUsageTestCmd(), []string{"ZOPN-2818"})
 	})
 	if err != nil {
 		t.Fatalf("runIssueUsage: %v", err)
@@ -1894,7 +1894,7 @@ func TestRunIssuePullRequestsTableIncludesCoreFields(t *testing.T) {
 		"url":    "https://github.com/jununfly/zopn/pull/42",
 		"number": float64(42),
 		"state":  "open",
-		"title":  "MUL-2818 add issue PR CLI",
+		"title":  "ZOPN-2818 add issue PR CLI",
 	}}
 
 	old := os.Stdout
@@ -1907,7 +1907,7 @@ func TestRunIssuePullRequestsTableIncludesCoreFields(t *testing.T) {
 	os.Stdout = old
 	out := <-drainCh
 	text := string(out)
-	for _, want := range []string{"NUMBER", "STATE", "TITLE", "URL", "42", "open", "MUL-2818 add issue PR CLI", "https://github.com/jununfly/zopn/pull/42"} {
+	for _, want := range []string{"NUMBER", "STATE", "TITLE", "URL", "42", "open", "ZOPN-2818 add issue PR CLI", "https://github.com/jununfly/zopn/pull/42"} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("table output missing %q:\n%s", want, text)
 		}
@@ -2070,7 +2070,7 @@ func TestResolveIDByPrefix(t *testing.T) {
 func TestResolveIssueRef(t *testing.T) {
 	issue := map[string]any{
 		"id":         "1881a167-4bb6-4602-944b-f40ce4192fe6",
-		"identifier": "MUL-1852",
+		"identifier": "ZOPN-1852",
 		"title":      "Short ID bug",
 	}
 
@@ -2078,7 +2078,7 @@ func TestResolveIssueRef(t *testing.T) {
 		listCalled := false
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			switch r.URL.Path {
-			case "/api/issues/MUL-1852":
+			case "/api/issues/ZOPN-1852":
 				json.NewEncoder(w).Encode(issue)
 			case "/api/issues":
 				listCalled = true
@@ -2090,14 +2090,14 @@ func TestResolveIssueRef(t *testing.T) {
 		defer srv.Close()
 
 		client := cli.NewAPIClient(srv.URL, "ws-1", "test-token")
-		got, err := resolveIssueRef(context.Background(), client, "MUL-1852")
+		got, err := resolveIssueRef(context.Background(), client, "ZOPN-1852")
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
 		if listCalled {
 			t.Fatal("identifier path should not call issue list")
 		}
-		if got.ID != issue["id"] || got.Display != "MUL-1852" {
+		if got.ID != issue["id"] || got.Display != "ZOPN-1852" {
 			t.Fatalf("got %#v", got)
 		}
 	})
@@ -2150,7 +2150,7 @@ func TestResolveIssueRef(t *testing.T) {
 		if msg := err.Error(); !strings.Contains(msg, "short UUID prefix") {
 			t.Fatalf("expected error to flag the short-prefix case, got: %s", msg)
 		}
-		if msg := err.Error(); !strings.Contains(msg, "MUL-") {
+		if msg := err.Error(); !strings.Contains(msg, "ZOPN-") {
 			t.Fatalf("expected error to suggest the issue key form, got: %s", msg)
 		}
 		if len(hits) != 0 {
@@ -2199,7 +2199,7 @@ func TestResolveIssueRef(t *testing.T) {
 	})
 
 	t.Run("non-hex gibberish is rejected with key/UUID guidance", func(t *testing.T) {
-		// Inputs that are neither MUL-key, full UUID, nor a hex prefix
+		// Inputs that are neither ZOPN-key, full UUID, nor a hex prefix
 		// fall through to the generic guidance path and must not hit the
 		// network either.
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -2325,10 +2325,10 @@ func TestRunIssueRunMessagesResolvesShortTaskPrefix(t *testing.T) {
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/api/issues/MUL-1852":
+		case "/api/issues/ZOPN-1852":
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         issueID,
-				"identifier": "MUL-1852",
+				"identifier": "ZOPN-1852",
 			})
 		case "/api/issues/" + issueID + "/task-runs":
 			json.NewEncoder(w).Encode([]map[string]any{{"id": taskID}})
@@ -2353,7 +2353,7 @@ func TestRunIssueRunMessagesResolvesShortTaskPrefix(t *testing.T) {
 	cmd.Flags().String("output", "json", "")
 	cmd.Flags().Int("since", 0, "")
 	cmd.Flags().String("issue", "", "")
-	_ = cmd.Flags().Set("issue", "MUL-1852")
+	_ = cmd.Flags().Set("issue", "ZOPN-1852")
 	if err := runIssueRunMessages(cmd, []string{"abcd"}); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -2414,7 +2414,7 @@ func TestResolveAssignee(t *testing.T) {
 		}
 	})
 
-	// MUL-6286: the CLI documents member email as a way to address an actor
+	// ZOPN-6286: the CLI documents member email as a way to address an actor
 	// property value ("--value alice@example.com"), so email has to resolve.
 	t.Run("match member by email", func(t *testing.T) {
 		aType, aID, err := resolveAssignee(ctx, client, "alice@example.com", memberOnlyKinds)
@@ -2476,7 +2476,7 @@ func TestResolveAssignee(t *testing.T) {
 		}
 	})
 
-	// MUL-2165: squad names must resolve to (squad, <id>) so the autopilot
+	// ZOPN-2165: squad names must resolve to (squad, <id>) so the autopilot
 	// quick-create prompt can route work to a squad (e.g. "Super Human")
 	// instead of falling through to "Unrecognized assignee".
 	t.Run("match squad by exact name", func(t *testing.T) {
@@ -2637,7 +2637,7 @@ func TestNormalizeAssigneeLookupInput(t *testing.T) {
 	}
 }
 
-// TestResolveAssigneeRespectsKinds covers the MUL-2165 follow-up: callers
+// TestResolveAssigneeRespectsKinds covers the ZOPN-2165 follow-up: callers
 // whose target schema is member-or-agent-only (project.lead_type DB CHECK
 // at server/migrations/034_projects.up.sql:10, and the subscriber handler's
 // isWorkspaceEntity switch at server/internal/handler/handler.go:414) must
@@ -2890,7 +2890,7 @@ func TestResolveAssigneeByIDStrict(t *testing.T) {
 	ctx := context.Background()
 
 	t.Run("full UUID resolves the right agent in a substring-collision workspace", func(t *testing.T) {
-		// This is the MUL-1254 scenario: agent "J" is unreachable by name
+		// This is the ZOPN-1254 scenario: agent "J" is unreachable by name
 		// because every other agent has "J" in it. UUID lookup must
 		// deterministically pick the right one.
 		aType, aID, err := resolveAssigneeByID(ctx, client, "5fb87ac7-23b5-4a7a-81fa-ed295a54545d", issueAssigneeKinds)
@@ -2922,7 +2922,7 @@ func TestResolveAssigneeByIDStrict(t *testing.T) {
 		}
 	})
 
-	// MUL-2165: --assignee-id <squad-uuid> must resolve to (squad, <id>) so
+	// ZOPN-2165: --assignee-id <squad-uuid> must resolve to (squad, <id>) so
 	// scripts that read the squad list and pin its UUID can assign work to a
 	// squad in a single deterministic call.
 	t.Run("UUID resolves a squad", func(t *testing.T) {
@@ -3140,7 +3140,7 @@ func TestPickAssigneeFromFlags(t *testing.T) {
 }
 
 // TestPickAssigneeFromFlagsMemberOrAgentKinds is the call-site regression
-// for the MUL-2165 follow-up. Subscriber add/remove and project lead pass
+// for the ZOPN-2165 follow-up. Subscriber add/remove and project lead pass
 // memberOrAgentKinds because their target schema rejects squads
 // (subscriber: server/internal/handler/handler.go:414;
 // project: server/migrations/034_projects.up.sql:10). Without this gating,
@@ -3526,10 +3526,10 @@ func TestRunIssueGetIncludesPinnedComments(t *testing.T) {
 		t.Helper()
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			switch r.URL.Path {
-			case "/api/issues/MUL-1":
-				json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1"})
+			case "/api/issues/ZOPN-1":
+				json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1"})
 			case "/api/issues/issue-1":
-				json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "title": "t"})
+				json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "title": "t"})
 			case "/api/issues/issue-1/pinned-comments":
 				pinnedHandler(w, r)
 			default:
@@ -3541,7 +3541,7 @@ func TestRunIssueGetIncludesPinnedComments(t *testing.T) {
 		t.Setenv("ZOPN_WORKSPACE_ID", "ws-1")
 		t.Setenv("ZOPN_TOKEN", "test-token")
 
-		out, err := captureStdout(t, func() error { return runIssueGet(newIssueGetTestCmd("json", false), []string{"MUL-1"}) })
+		out, err := captureStdout(t, func() error { return runIssueGet(newIssueGetTestCmd("json", false), []string{"ZOPN-1"}) })
 		if err != nil {
 			t.Fatalf("runIssueGet: %v", err)
 		}
@@ -3612,7 +3612,7 @@ func TestRunIssueCommentListFlagGuards(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -3731,7 +3731,7 @@ func TestRunIssueCommentListFlagGuards(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			cmd := newIssueCommentListTestCmd()
 			tc.setup(cmd)
-			err := runIssueCommentList(cmd, []string{"MUL-1"})
+			err := runIssueCommentList(cmd, []string{"ZOPN-1"})
 			if err == nil {
 				t.Fatalf("expected error containing %q, got nil", tc.wantMsg)
 			}
@@ -3751,7 +3751,7 @@ func TestRunIssueCommentList_RootsOnlyPassesThroughWithSince(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -3776,7 +3776,7 @@ func TestRunIssueCommentList_RootsOnlyPassesThroughWithSince(t *testing.T) {
 	if err := cmd.Flags().Set("since", "2026-01-01T00:00:00Z"); err != nil {
 		t.Fatalf("set since: %v", err)
 	}
-	if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueCommentList: %v", err)
 	}
 
@@ -3798,7 +3798,7 @@ func TestRunIssueCommentList_SummaryPassesThrough(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -3823,7 +3823,7 @@ func TestRunIssueCommentList_SummaryPassesThrough(t *testing.T) {
 	if err := cmd.Flags().Set("roots-only", "true"); err != nil {
 		t.Fatalf("set roots-only: %v", err)
 	}
-	if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueCommentList: %v", err)
 	}
 
@@ -3836,7 +3836,7 @@ func TestRunIssueCommentList_SummaryPassesThrough(t *testing.T) {
 }
 
 // TestRunIssueCommentList_FoldDefaultAndFullEscape pins the CLI's resolve-aware
-// fold default and its --full escape hatch (MUL-3555):
+// fold default and its --full escape hatch (ZOPN-3555):
 //
 //   - the complete-thread reads (default list, --recent, untailed --thread) send
 //     fold=true by default, so an agent skips settled discussion automatically;
@@ -3850,7 +3850,7 @@ func TestRunIssueCommentList_FoldDefaultAndFullEscape(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -3900,7 +3900,7 @@ func TestRunIssueCommentList_FoldDefaultAndFullEscape(t *testing.T) {
 			gotQuery = nil
 			cmd := newIssueCommentListTestCmd()
 			tc.setup(cmd)
-			if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+			if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 				t.Fatalf("runIssueCommentList: %v", err)
 			}
 			gotFold := gotQuery.Get("fold") == "true"
@@ -3922,7 +3922,7 @@ func TestRunIssueCommentList_ThreadTailPassesThroughAndPrintsReplyCursor(t *test
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -3957,7 +3957,7 @@ func TestRunIssueCommentList_ThreadTailPassesThroughAndPrintsReplyCursor(t *test
 	if err := cmd.Flags().Set("tail", "5"); err != nil {
 		t.Fatalf("set tail: %v", err)
 	}
-	if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueCommentList: %v", err)
 	}
 
@@ -3982,7 +3982,7 @@ func TestRunIssueCommentList_RecentStillLabelsCursorAsThread(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -4003,7 +4003,7 @@ func TestRunIssueCommentList_RecentStillLabelsCursorAsThread(t *testing.T) {
 	if err := cmd.Flags().Set("recent", "3"); err != nil {
 		t.Fatalf("set recent: %v", err)
 	}
-	if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueCommentList: %v", err)
 	}
 
@@ -4023,7 +4023,7 @@ func TestRunIssueCommentList_DoesNotPrintShowingPreamble(t *testing.T) {
 		if r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/api/issues/") && !strings.Contains(r.URL.Path, "/comments") {
 			json.NewEncoder(w).Encode(map[string]any{
 				"id":         "issue-1",
-				"identifier": "MUL-1",
+				"identifier": "ZOPN-1",
 			})
 			return
 		}
@@ -4042,7 +4042,7 @@ func TestRunIssueCommentList_DoesNotPrintShowingPreamble(t *testing.T) {
 	if err := cmd.Flags().Set("output", "json"); err != nil {
 		t.Fatalf("set output: %v", err)
 	}
-	if err := runIssueCommentList(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueCommentList(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueCommentList: %v", err)
 	}
 
@@ -4051,7 +4051,7 @@ func TestRunIssueCommentList_DoesNotPrintShowingPreamble(t *testing.T) {
 	}
 }
 
-// TestValidateIssueStatus pins the post-MUL-6243 contract: the CLI validates
+// TestValidateIssueStatus pins the post-ZOPN-6243 contract: the CLI validates
 // the SHAPE of a status key, not its membership. A workspace can define custom
 // statuses, so only the server knows the valid set; rejecting an unknown key
 // locally would make every custom status unreachable from the CLI.
@@ -4125,7 +4125,7 @@ func TestValidateIssuePriority(t *testing.T) {
 	}
 }
 
-// The status must be MALFORMED, not merely unknown: since MUL-6243 a workspace
+// The status must be MALFORMED, not merely unknown: since ZOPN-6243 a workspace
 // can define custom statuses, so an unknown-but-well-formed key is the server's
 // call, not the CLI's. What still has to hold is that a malformed one never
 // costs a network round trip.
@@ -4158,7 +4158,7 @@ func TestRunIssueCreateRejectsInvalidPriorityBeforeRequest(t *testing.T) {
 func TestRunIssueUpdateRejectsInvalidStatusBeforeRequest(t *testing.T) {
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("status", "not a status")
-	err := runIssueUpdate(cmd, []string{"MUL-1"})
+	err := runIssueUpdate(cmd, []string{"ZOPN-1"})
 	if err == nil {
 		t.Fatal("runIssueUpdate should reject a malformed status")
 	}
@@ -4170,7 +4170,7 @@ func TestRunIssueUpdateRejectsInvalidStatusBeforeRequest(t *testing.T) {
 func TestRunIssueUpdateRejectsInvalidPriorityBeforeRequest(t *testing.T) {
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("priority", "P1")
-	err := runIssueUpdate(cmd, []string{"MUL-1"})
+	err := runIssueUpdate(cmd, []string{"ZOPN-1"})
 	if err == nil {
 		t.Fatal("runIssueUpdate should reject invalid priority")
 	}
@@ -4409,16 +4409,16 @@ func TestRunIssueUpdateSendsPosition(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
 			json.NewEncoder(w).Encode(map[string]any{
-				"id": "issue-1", "identifier": "MUL-1", "status": "todo",
+				"id": "issue-1", "identifier": "ZOPN-1", "status": "todo",
 			})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
 			json.NewEncoder(w).Encode(map[string]any{
-				"id": "issue-1", "identifier": "MUL-1", "status": "todo", "priority": "none",
+				"id": "issue-1", "identifier": "ZOPN-1", "status": "todo", "priority": "none",
 			})
 		default:
 			http.NotFound(w, r)
@@ -4432,7 +4432,7 @@ func TestRunIssueUpdateSendsPosition(t *testing.T) {
 
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("position", "7.5")
-	if err := runIssueUpdate(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueUpdate(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueUpdate: %v", err)
 	}
 	if got := body["position"]; got != float64(7.5) {
@@ -4444,8 +4444,8 @@ func TestRunIssueUpdateSendsDescriptionBaseRevision(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
@@ -4464,7 +4464,7 @@ func TestRunIssueUpdateSendsDescriptionBaseRevision(t *testing.T) {
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("description", "new text")
 	_ = cmd.Flags().Set("description-base-revision", "4")
-	err := runIssueUpdate(cmd, []string{"MUL-1"})
+	err := runIssueUpdate(cmd, []string{"ZOPN-1"})
 	if got := body["description_base_revision"]; got != float64(4) {
 		t.Fatalf("description_base_revision = %#v, want 4", got)
 	}
@@ -4480,7 +4480,7 @@ func TestRunIssueUpdateRejectsDescriptionBaseRevisionWithoutDescription(t *testi
 	t.Setenv("ZOPN_SERVER_URL", "http://127.0.0.1:1")
 	t.Setenv("ZOPN_WORKSPACE_ID", "ws-1")
 	t.Setenv("ZOPN_TOKEN", "test-token")
-	if err := runIssueUpdate(cmd, []string{"MUL-1"}); err == nil || !strings.Contains(err.Error(), "needs a new description") {
+	if err := runIssueUpdate(cmd, []string{"ZOPN-1"}); err == nil || !strings.Contains(err.Error(), "needs a new description") {
 		t.Fatalf("err = %v, want a refusal before any request", err)
 	}
 }
@@ -4500,13 +4500,13 @@ func TestRunIssueEditDescriptionPostsEdit(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodPost && r.URL.Path == "/api/issues/issue-1/description/edits":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "description_revision": 3})
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "description_revision": 3})
 		default:
 			http.NotFound(w, r)
 		}
@@ -4520,7 +4520,7 @@ func TestRunIssueEditDescriptionPostsEdit(t *testing.T) {
 	_ = cmd.Flags().Set("old", "Status: draft")
 	_ = cmd.Flags().Set("new", "Status: ready")
 	_ = cmd.Flags().Set("replace-all", "true")
-	if err := runIssueEditDescription(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueEditDescription(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueEditDescription: %v", err)
 	}
 	edits, _ := body["edits"].([]any)
@@ -4536,8 +4536,8 @@ func TestRunIssueEditDescriptionPostsEdit(t *testing.T) {
 func TestRunIssueEditDescriptionExplainsAMissingQuote(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodPost:
 			w.WriteHeader(http.StatusConflict)
 			json.NewEncoder(w).Encode(map[string]any{"code": "issue_description_edit_failed", "failure": map[string]any{"reason": "not_found"}})
@@ -4553,7 +4553,7 @@ func TestRunIssueEditDescriptionExplainsAMissingQuote(t *testing.T) {
 	cmd := newIssueEditDescriptionTestCmd()
 	_ = cmd.Flags().Set("old", "gone")
 	_ = cmd.Flags().Set("new", "x")
-	err := runIssueEditDescription(cmd, []string{"MUL-1"})
+	err := runIssueEditDescription(cmd, []string{"ZOPN-1"})
 	if err == nil || !strings.Contains(err.Error(), "does not match the description exactly once") {
 		t.Fatalf("err = %v", err)
 	}
@@ -4563,13 +4563,13 @@ func TestRunIssueUpdateNoStartSendsSuppressRun(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "in_progress"})
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "in_progress"})
 		default:
 			http.NotFound(w, r)
 		}
@@ -4582,7 +4582,7 @@ func TestRunIssueUpdateNoStartSendsSuppressRun(t *testing.T) {
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("status", "in_progress")
 	_ = cmd.Flags().Set("no-start", "true")
-	if err := runIssueUpdate(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueUpdate(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueUpdate: %v", err)
 	}
 	if got := body["suppress_run"]; got != true {
@@ -4594,13 +4594,13 @@ func TestRunIssueStatusNoStartSendsSuppressRun(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "backlog"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "backlog"})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "in_progress"})
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "in_progress"})
 		default:
 			http.NotFound(w, r)
 		}
@@ -4612,7 +4612,7 @@ func TestRunIssueStatusNoStartSendsSuppressRun(t *testing.T) {
 
 	cmd := newIssueStatusTestCmd()
 	_ = cmd.Flags().Set("no-start", "true")
-	if err := runIssueStatus(cmd, []string{"MUL-1", "in_progress"}); err != nil {
+	if err := runIssueStatus(cmd, []string{"ZOPN-1", "in_progress"}); err != nil {
 		t.Fatalf("runIssueStatus: %v", err)
 	}
 	if got := body["status"]; got != "in_progress" {
@@ -4623,24 +4623,24 @@ func TestRunIssueStatusNoStartSendsSuppressRun(t *testing.T) {
 	}
 }
 
-// newDuplicateMarkTestServer serves MUL-1 (the original) and MUL-2 (the
-// duplicate) and records the body of the PUT to MUL-2. With recorded=false it
+// newDuplicateMarkTestServer serves ZOPN-1 (the original) and ZOPN-2 (the
+// duplicate) and records the body of the PUT to ZOPN-2. With recorded=false it
 // answers like a server older than the duplicate mark: no duplicate_of field.
 func newDuplicateMarkTestServer(t *testing.T, recorded bool, body *map[string]any) *httptest.Server {
 	t.Helper()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-2":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-2", "identifier": "MUL-2", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-2":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-2", "identifier": "ZOPN-2", "status": "todo"})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-2":
 			if err := json.NewDecoder(r.Body).Decode(body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			resp := map[string]any{"id": "issue-2", "identifier": "MUL-2", "status": "cancelled"}
+			resp := map[string]any{"id": "issue-2", "identifier": "ZOPN-2", "status": "cancelled"}
 			if recorded {
-				resp["duplicate_of"] = map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"}
+				resp["duplicate_of"] = map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"}
 			}
 			json.NewEncoder(w).Encode(resp)
 		default:
@@ -4660,8 +4660,8 @@ func TestRunIssueStatusDuplicateOfSendsMark(t *testing.T) {
 	newDuplicateMarkTestServer(t, true, &body)
 
 	cmd := newIssueStatusTestCmd()
-	_ = cmd.Flags().Set("duplicate-of", "MUL-1")
-	if err := runIssueStatus(cmd, []string{"MUL-2", "cancelled"}); err != nil {
+	_ = cmd.Flags().Set("duplicate-of", "ZOPN-1")
+	if err := runIssueStatus(cmd, []string{"ZOPN-2", "cancelled"}); err != nil {
 		t.Fatalf("runIssueStatus: %v", err)
 	}
 	want := map[string]any{"status": "cancelled", "duplicate_of_issue_id": "issue-1"}
@@ -4675,8 +4675,8 @@ func TestRunIssueUpdateDuplicateOfSendsMark(t *testing.T) {
 	newDuplicateMarkTestServer(t, true, &body)
 
 	cmd := newIssueUpdateTestCmd()
-	_ = cmd.Flags().Set("duplicate-of", "MUL-1")
-	if err := runIssueUpdate(cmd, []string{"MUL-2"}); err != nil {
+	_ = cmd.Flags().Set("duplicate-of", "ZOPN-1")
+	if err := runIssueUpdate(cmd, []string{"ZOPN-2"}); err != nil {
 		t.Fatalf("runIssueUpdate: %v", err)
 	}
 	// The server cancels the issue with the mark; no status is needed.
@@ -4691,15 +4691,15 @@ func TestRunIssueDuplicateOfFailsWhenServerDropsMark(t *testing.T) {
 	newDuplicateMarkTestServer(t, false, &body)
 
 	statusCmd := newIssueStatusTestCmd()
-	_ = statusCmd.Flags().Set("duplicate-of", "MUL-1")
-	err := runIssueStatus(statusCmd, []string{"MUL-2", "cancelled"})
+	_ = statusCmd.Flags().Set("duplicate-of", "ZOPN-1")
+	err := runIssueStatus(statusCmd, []string{"ZOPN-2", "cancelled"})
 	if err == nil || !strings.Contains(err.Error(), "did not record the duplicate mark") {
 		t.Fatalf("runIssueStatus error = %v, want a missing-mark error", err)
 	}
 
 	updateCmd := newIssueUpdateTestCmd()
-	_ = updateCmd.Flags().Set("duplicate-of", "MUL-1")
-	err = runIssueUpdate(updateCmd, []string{"MUL-2"})
+	_ = updateCmd.Flags().Set("duplicate-of", "ZOPN-1")
+	err = runIssueUpdate(updateCmd, []string{"ZOPN-2"})
 	if err == nil || !strings.Contains(err.Error(), "did not record the duplicate mark") {
 		t.Fatalf("runIssueUpdate error = %v, want a missing-mark error", err)
 	}
@@ -4717,8 +4717,8 @@ func TestRunIssueDuplicateOfRejectsInvalidCombinationsBeforeRequest(t *testing.T
 
 	t.Run("status other than cancelled", func(t *testing.T) {
 		cmd := newIssueStatusTestCmd()
-		_ = cmd.Flags().Set("duplicate-of", "MUL-1")
-		err := runIssueStatus(cmd, []string{"MUL-2", "done"})
+		_ = cmd.Flags().Set("duplicate-of", "ZOPN-1")
+		err := runIssueStatus(cmd, []string{"ZOPN-2", "done"})
 		if err == nil || !strings.Contains(err.Error(), "must be cancelled") {
 			t.Fatalf("error = %v, want a must-be-cancelled error", err)
 		}
@@ -4726,7 +4726,7 @@ func TestRunIssueDuplicateOfRejectsInvalidCombinationsBeforeRequest(t *testing.T
 	t.Run("empty reference", func(t *testing.T) {
 		cmd := newIssueStatusTestCmd()
 		_ = cmd.Flags().Set("duplicate-of", " ")
-		err := runIssueStatus(cmd, []string{"MUL-2", "cancelled"})
+		err := runIssueStatus(cmd, []string{"ZOPN-2", "cancelled"})
 		if err == nil || !strings.Contains(err.Error(), "requires the original issue") {
 			t.Fatalf("error = %v, want a missing-reference error", err)
 		}
@@ -4744,9 +4744,9 @@ func TestRunIssueDuplicateOfRejectsInvalidCombinationsBeforeRequest(t *testing.T
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cmd := newIssueUpdateTestCmd()
-			_ = cmd.Flags().Set("duplicate-of", "MUL-1")
+			_ = cmd.Flags().Set("duplicate-of", "ZOPN-1")
 			_ = cmd.Flags().Set(tc.flag, tc.value)
-			err := runIssueUpdate(cmd, []string{"MUL-2"})
+			err := runIssueUpdate(cmd, []string{"ZOPN-2"})
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("error = %v, want %q", err, tc.want)
 			}
@@ -4759,8 +4759,8 @@ func TestRunIssueAssignNoStartSendsSuppressRun(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodGet && r.URL.Path == "/api/workspaces/ws-1/members":
 			json.NewEncoder(w).Encode([]map[string]any{})
 		case r.Method == http.MethodGet && r.URL.Path == "/api/agents":
@@ -4771,7 +4771,7 @@ func TestRunIssueAssignNoStartSendsSuppressRun(t *testing.T) {
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		default:
 			http.NotFound(w, r)
 		}
@@ -4784,7 +4784,7 @@ func TestRunIssueAssignNoStartSendsSuppressRun(t *testing.T) {
 	cmd := newIssueAssignTestCmd()
 	_ = cmd.Flags().Set("to-id", agentID)
 	_ = cmd.Flags().Set("no-start", "true")
-	if err := runIssueAssign(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueAssign(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueAssign: %v", err)
 	}
 	if got := body["suppress_run"]; got != true {
@@ -4796,7 +4796,7 @@ func TestRunIssueAssignRejectsNoStartWithUnassign(t *testing.T) {
 	cmd := newIssueAssignTestCmd()
 	_ = cmd.Flags().Set("unassign", "true")
 	_ = cmd.Flags().Set("no-start", "true")
-	err := runIssueAssign(cmd, []string{"MUL-1"})
+	err := runIssueAssign(cmd, []string{"ZOPN-1"})
 	if err == nil || !strings.Contains(err.Error(), "--no-start") {
 		t.Fatalf("expected --no-start validation error, got %v", err)
 	}
@@ -4816,7 +4816,7 @@ func TestIssueReadCommandsUseInjectedTaskToken(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(ownerPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(ownerPath, []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"workspace_id\": \"owner-workspace-sentinel\",\n  \"token\": \"mul_owner_sentinel\"\n}\n"), 0o600); err != nil {
+	if err := os.WriteFile(ownerPath, []byte("{\n  \"server_url\": \"https://owner.invalid\",\n  \"workspace_id\": \"owner-workspace-sentinel\",\n  \"token\": \"zopn_owner_sentinel\"\n}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -4832,10 +4832,10 @@ func TestIssueReadCommandsUseInjectedTaskToken(t *testing.T) {
 				t.Errorf("workspace_id = %q, want task workspace", got)
 			}
 			_ = json.NewEncoder(w).Encode(map[string]any{"issues": []any{}, "total": 0})
-		case "/api/issues/MUL-46":
-			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "MUL-46", "title": "Task isolation"})
+		case "/api/issues/ZOPN-46":
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "ZOPN-46", "title": "Task isolation"})
 		case "/api/issues/issue-uuid":
-			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "MUL-46", "title": "Task isolation"})
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "ZOPN-46", "title": "Task isolation"})
 		case "/api/issues/issue-uuid/task-runs":
 			_ = json.NewEncoder(w).Encode([]map[string]any{})
 		default:
@@ -4853,14 +4853,14 @@ func TestIssueReadCommandsUseInjectedTaskToken(t *testing.T) {
 
 	getCmd := &cobra.Command{Use: "get"}
 	getCmd.Flags().String("output", "json", "")
-	if _, err := captureStdout(t, func() error { return runIssueGet(getCmd, []string{"MUL-46"}) }); err != nil {
+	if _, err := captureStdout(t, func() error { return runIssueGet(getCmd, []string{"ZOPN-46"}) }); err != nil {
 		t.Fatalf("issue get: %v", err)
 	}
 
 	runsCmd := &cobra.Command{Use: "runs"}
 	runsCmd.Flags().String("output", "json", "")
 	runsCmd.Flags().Bool("full-id", false, "")
-	if _, err := captureStdout(t, func() error { return runIssueRuns(runsCmd, []string{"MUL-46"}) }); err != nil {
+	if _, err := captureStdout(t, func() error { return runIssueRuns(runsCmd, []string{"ZOPN-46"}) }); err != nil {
 		t.Fatalf("issue runs: %v", err)
 	}
 
@@ -4883,7 +4883,7 @@ func TestIssueReadCommandsFailClosedWithoutTaskToken(t *testing.T) {
 	if err := os.MkdirAll(filepath.Dir(ownerPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(ownerPath, []byte("{\n  \"token\": \"mul_owner_sentinel\"\n}\n"), 0o600); err != nil {
+	if err := os.WriteFile(ownerPath, []byte("{\n  \"token\": \"zopn_owner_sentinel\"\n}\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -5059,7 +5059,7 @@ func sampleIssueResponse() handler.IssueResponse {
 		ID:             "iss-1",
 		WorkspaceID:    "ws-1",
 		Number:         42,
-		Identifier:     "MUL-42",
+		Identifier:     "ZOPN-42",
 		Title:          "Test issue",
 		Description:    &desc,
 		Status:         "in_progress",
@@ -5373,7 +5373,7 @@ func TestIssueReorderTargetFlagGroup(t *testing.T) {
 
 	t.Run("no target flag", func(t *testing.T) {
 		cmd := newCmd()
-		cmd.SetArgs([]string{"MUL-1"})
+		cmd.SetArgs([]string{"ZOPN-1"})
 		err := cmd.Execute()
 		if err == nil {
 			t.Fatal("expected an error when no target flag is set")
@@ -5385,7 +5385,7 @@ func TestIssueReorderTargetFlagGroup(t *testing.T) {
 
 	t.Run("two bool targets", func(t *testing.T) {
 		cmd := newCmd()
-		cmd.SetArgs([]string{"MUL-1", "--top", "--bottom"})
+		cmd.SetArgs([]string{"ZOPN-1", "--top", "--bottom"})
 		err := cmd.Execute()
 		if err == nil {
 			t.Fatal("expected an error when --top and --bottom are combined")
@@ -5397,7 +5397,7 @@ func TestIssueReorderTargetFlagGroup(t *testing.T) {
 
 	t.Run("before and after together", func(t *testing.T) {
 		cmd := newCmd()
-		cmd.SetArgs([]string{"MUL-1", "--before", "MUL-2", "--after", "MUL-3"})
+		cmd.SetArgs([]string{"ZOPN-1", "--before", "ZOPN-2", "--after", "ZOPN-3"})
 		err := cmd.Execute()
 		if err == nil {
 			t.Fatal("expected an error when --before and --after are combined")
@@ -5427,7 +5427,7 @@ func TestRunIssueReorderRejectsNoOpTargetValues(t *testing.T) {
 			if err := cmd.Flags().Set(tc.flag, tc.value); err != nil {
 				t.Fatalf("set --%s=%q: %v", tc.flag, tc.value, err)
 			}
-			err := runIssueReorder(cmd, []string{"MUL-1"})
+			err := runIssueReorder(cmd, []string{"ZOPN-1"})
 			if err == nil {
 				t.Fatalf("expected an error when --%s is passed %q", tc.flag, tc.value)
 			}
@@ -5446,15 +5446,15 @@ func reorderTestServer(t *testing.T, gotPosition *float64) *httptest.Server {
 	issue := func(id, key, status string, pos float64) map[string]any {
 		return map[string]any{"id": id, "identifier": key, "status": status, "position": pos}
 	}
-	a := issue("a-id", "MUL-1", "todo", 1)
-	b := issue("b-id", "MUL-2", "todo", 9)
-	target := issue("t-id", "MUL-9", "todo", 20)
-	c := issue("c-id", "MUL-3", "in_progress", 4)
+	a := issue("a-id", "ZOPN-1", "todo", 1)
+	b := issue("b-id", "ZOPN-2", "todo", 9)
+	target := issue("t-id", "ZOPN-9", "todo", 20)
+	c := issue("c-id", "ZOPN-3", "in_progress", 4)
 	byRef := map[string]map[string]any{
-		"MUL-1": a, "a-id": a,
-		"MUL-2": b, "b-id": b,
-		"MUL-9": target, "t-id": target,
-		"MUL-3": c, "c-id": c,
+		"ZOPN-1": a, "a-id": a,
+		"ZOPN-2": b, "b-id": b,
+		"ZOPN-9": target, "t-id": target,
+		"ZOPN-3": c, "c-id": c,
 	}
 	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/issues" && r.Method == http.MethodGet {
@@ -5502,8 +5502,8 @@ func TestRunIssueReorderComputesPosition(t *testing.T) {
 	}{
 		{"top of column", "top", "true", 0},            // pos(a) - 1 = 0
 		{"bottom of column", "bottom", "true", 10},     // pos(b) + 1 = 10
-		{"before another issue", "before", "MUL-2", 5}, // midpoint(a=1, b=9)
-		{"after another issue", "after", "MUL-2", 10},  // moves below b (the bottom)
+		{"before another issue", "before", "ZOPN-2", 5}, // midpoint(a=1, b=9)
+		{"after another issue", "after", "ZOPN-2", 10},  // moves below b (the bottom)
 	}
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
@@ -5517,7 +5517,7 @@ func TestRunIssueReorderComputesPosition(t *testing.T) {
 
 			cmd := newIssueReorderTestCmd()
 			_ = cmd.Flags().Set(tc.flag, tc.val)
-			if err := runIssueReorder(cmd, []string{"MUL-9"}); err != nil {
+			if err := runIssueReorder(cmd, []string{"ZOPN-9"}); err != nil {
 				t.Fatalf("runIssueReorder: %v", err)
 			}
 			if gotPosition != tc.want {
@@ -5536,8 +5536,8 @@ func TestRunIssueReorderRejectsCrossColumnTarget(t *testing.T) {
 	t.Setenv("ZOPN_TOKEN", "test-token")
 
 	cmd := newIssueReorderTestCmd()
-	_ = cmd.Flags().Set("before", "MUL-3") // MUL-3 lives in the in_progress column
-	err := runIssueReorder(cmd, []string{"MUL-9"})
+	_ = cmd.Flags().Set("before", "ZOPN-3") // ZOPN-3 lives in the in_progress column
+	err := runIssueReorder(cmd, []string{"ZOPN-9"})
 	if err == nil {
 		t.Fatal("expected error when the --before target is in another column")
 	}
@@ -5555,7 +5555,7 @@ func TestReorderTargetNotInColumnErrorUsesFetchedIssueKey(t *testing.T) {
 		}
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":         otherID,
-			"identifier": "MUL-3",
+			"identifier": "ZOPN-3",
 			"status":     "in_progress",
 		})
 	}))
@@ -5566,10 +5566,10 @@ func TestReorderTargetNotInColumnErrorUsesFetchedIssueKey(t *testing.T) {
 		context.Background(),
 		client,
 		resolvedID{ID: otherID, Display: otherID},
-		"MUL-9",
+		"ZOPN-9",
 		"todo",
 	)
-	if msg := err.Error(); !strings.Contains(msg, "issue MUL-3") || !strings.Contains(msg, "MUL-9") {
+	if msg := err.Error(); !strings.Contains(msg, "issue ZOPN-3") || !strings.Contains(msg, "ZOPN-9") {
 		t.Fatalf("error = %q, want fetched issue keys for both issues", msg)
 	}
 	if strings.Contains(err.Error(), otherID) {
@@ -5583,9 +5583,9 @@ func mkIssue(id, key, status string, pos float64) map[string]any {
 
 func TestFetchIssueColumnPaginates(t *testing.T) {
 	all := []map[string]any{
-		mkIssue("i1", "MUL-1", "todo", 1),
-		mkIssue("i2", "MUL-2", "todo", 2),
-		mkIssue("i3", "MUL-3", "todo", 3),
+		mkIssue("i1", "ZOPN-1", "todo", 1),
+		mkIssue("i2", "ZOPN-2", "todo", 2),
+		mkIssue("i3", "ZOPN-3", "todo", 3),
 	}
 	var pageRequests int
 	var sawProject string
@@ -5639,13 +5639,13 @@ func TestRunIssueReorderNoOpSkipsPut(t *testing.T) {
 	// Column order by position: a(0), target(5), b(10). Asking for the target
 	// to go --before b computes (0+10)/2 = 5, which it already holds, so the
 	// command should short-circuit without issuing a PUT.
-	a := mkIssue("a-id", "MUL-1", "todo", 0)
-	b := mkIssue("b-id", "MUL-2", "todo", 10)
-	target := mkIssue("t-id", "MUL-9", "todo", 5)
+	a := mkIssue("a-id", "ZOPN-1", "todo", 0)
+	b := mkIssue("b-id", "ZOPN-2", "todo", 10)
+	target := mkIssue("t-id", "ZOPN-9", "todo", 5)
 	byRef := map[string]map[string]any{
-		"MUL-1": a, "a-id": a,
-		"MUL-2": b, "b-id": b,
-		"MUL-9": target, "t-id": target,
+		"ZOPN-1": a, "a-id": a,
+		"ZOPN-2": b, "b-id": b,
+		"ZOPN-9": target, "t-id": target,
 	}
 	putCalled := false
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -5672,8 +5672,8 @@ func TestRunIssueReorderNoOpSkipsPut(t *testing.T) {
 	t.Setenv("ZOPN_TOKEN", "test-token")
 
 	cmd := newIssueReorderTestCmd()
-	_ = cmd.Flags().Set("before", "MUL-2")
-	if err := runIssueReorder(cmd, []string{"MUL-9"}); err != nil {
+	_ = cmd.Flags().Set("before", "ZOPN-2")
+	if err := runIssueReorder(cmd, []string{"ZOPN-9"}); err != nil {
 		t.Fatalf("runIssueReorder: %v", err)
 	}
 	if putCalled {
@@ -5682,15 +5682,15 @@ func TestRunIssueReorderNoOpSkipsPut(t *testing.T) {
 }
 
 func TestRunIssueReorderSingleItemColumnValidatesTarget(t *testing.T) {
-	// The "todo" column holds only the issue being moved; MUL-3 lives in a
+	// The "todo" column holds only the issue being moved; ZOPN-3 lives in a
 	// different column. A relative move must still validate its target rather
 	// than reporting a successful no-op (regression guard for the single-item
 	// fast path running before target resolution).
-	target := mkIssue("t-id", "MUL-9", "todo", 5)
-	other := mkIssue("c-id", "MUL-3", "in_progress", 2)
+	target := mkIssue("t-id", "ZOPN-9", "todo", 5)
+	other := mkIssue("c-id", "ZOPN-3", "in_progress", 2)
 	byRef := map[string]map[string]any{
-		"MUL-9": target, "t-id": target,
-		"MUL-3": other, "c-id": other,
+		"ZOPN-9": target, "t-id": target,
+		"ZOPN-3": other, "c-id": other,
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/issues" && r.Method == http.MethodGet {
@@ -5712,8 +5712,8 @@ func TestRunIssueReorderSingleItemColumnValidatesTarget(t *testing.T) {
 
 	t.Run("cross-column target errors", func(t *testing.T) {
 		cmd := newIssueReorderTestCmd()
-		_ = cmd.Flags().Set("after", "MUL-3")
-		err := runIssueReorder(cmd, []string{"MUL-9"})
+		_ = cmd.Flags().Set("after", "ZOPN-3")
+		err := runIssueReorder(cmd, []string{"ZOPN-9"})
 		if err == nil {
 			t.Fatal("expected an error, not a silent no-op")
 		}
@@ -5724,8 +5724,8 @@ func TestRunIssueReorderSingleItemColumnValidatesTarget(t *testing.T) {
 
 	t.Run("self target errors", func(t *testing.T) {
 		cmd := newIssueReorderTestCmd()
-		_ = cmd.Flags().Set("before", "MUL-9")
-		err := runIssueReorder(cmd, []string{"MUL-9"})
+		_ = cmd.Flags().Set("before", "ZOPN-9")
+		err := runIssueReorder(cmd, []string{"ZOPN-9"})
 		if err == nil {
 			t.Fatal("expected an error when targeting itself")
 		}
@@ -5738,7 +5738,7 @@ func TestRunIssueReorderSingleItemColumnValidatesTarget(t *testing.T) {
 func TestRunIssueReorderOnlyIssueInColumnIsNoOp(t *testing.T) {
 	// A --top/--bottom move on a single-issue column has nowhere to go, so it
 	// short-circuits without a PUT instead of rewriting the position.
-	target := mkIssue("t-id", "MUL-9", "todo", 5)
+	target := mkIssue("t-id", "ZOPN-9", "todo", 5)
 	putCalled := false
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/issues" && r.Method == http.MethodGet {
@@ -5751,7 +5751,7 @@ func TestRunIssueReorderOnlyIssueInColumnIsNoOp(t *testing.T) {
 			return
 		}
 		ref, _ := url.PathUnescape(strings.TrimPrefix(r.URL.Path, "/api/issues/"))
-		if ref == "MUL-9" || ref == "t-id" {
+		if ref == "ZOPN-9" || ref == "t-id" {
 			json.NewEncoder(w).Encode(target)
 			return
 		}
@@ -5765,7 +5765,7 @@ func TestRunIssueReorderOnlyIssueInColumnIsNoOp(t *testing.T) {
 
 	cmd := newIssueReorderTestCmd()
 	_ = cmd.Flags().Set("top", "true")
-	if err := runIssueReorder(cmd, []string{"MUL-9"}); err != nil {
+	if err := runIssueReorder(cmd, []string{"ZOPN-9"}); err != nil {
 		t.Fatalf("runIssueReorder: %v", err)
 	}
 	if putCalled {
@@ -5779,13 +5779,13 @@ func TestRunIssueUpdateOmitsPositionWhenUnset(t *testing.T) {
 	var body map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "status": "todo"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "status": "todo"})
 		case r.Method == http.MethodPut && r.URL.Path == "/api/issues/issue-1":
 			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 				t.Errorf("decode body: %v", err)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1", "title": "Renamed"})
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1", "title": "Renamed"})
 		default:
 			http.NotFound(w, r)
 		}
@@ -5798,7 +5798,7 @@ func TestRunIssueUpdateOmitsPositionWhenUnset(t *testing.T) {
 
 	cmd := newIssueUpdateTestCmd()
 	_ = cmd.Flags().Set("title", "Renamed")
-	if err := runIssueUpdate(cmd, []string{"MUL-1"}); err != nil {
+	if err := runIssueUpdate(cmd, []string{"ZOPN-1"}); err != nil {
 		t.Fatalf("runIssueUpdate: %v", err)
 	}
 	if _, present := body["position"]; present {
@@ -5807,7 +5807,7 @@ func TestRunIssueUpdateOmitsPositionWhenUnset(t *testing.T) {
 }
 
 // TestCompactCommentsDropsReaderNoise pins the --compact contract (#5999
-// follow-up, MUL-5442): reader-noise fields go — the echoed issue_id,
+// follow-up, ZOPN-5442): reader-noise fields go — the echoed issue_id,
 // source_task_id, updated_at when identical to created_at, null values,
 // empty arrays — while information-carrying fields and content pass
 // through untouched, and a REAL edit timestamp or non-empty array is
@@ -5955,7 +5955,7 @@ func TestRunIssueCommentListCompactWiring(t *testing.T) {
 }
 
 // TestIsTerminalChildIssue pins the stage-progress terminal test used by
-// `zopn issue children --output json`. Since MUL-6243 a workspace can define
+// `zopn issue children --output json`. Since ZOPN-6243 a workspace can define
 // custom statuses, so counting only the literal done/cancelled would report
 // wrong progress to an agent reading the stage summary.
 func TestIsTerminalChildIssue(t *testing.T) {
@@ -6102,7 +6102,7 @@ func TestRunIssueRunsSiblingsTableRendersFamilyColumns(t *testing.T) {
 				_ = json.NewEncoder(w).Encode([]map[string]any{{
 					"task_id":          "abcd1234-0000-0000-0000-000000000000",
 					"issue_id":         "5678abcd-0000-0000-0000-000000000000",
-					"issue_identifier": "MUL-7001",
+					"issue_identifier": "ZOPN-7001",
 					"issue_title":      "sibling work",
 					"agent_id":         "agent-1",
 					"status":           "running",
@@ -6136,7 +6136,7 @@ func TestRunIssueRunsSiblingsTableRendersFamilyColumns(t *testing.T) {
 	}
 	// The task id has to survive the new payload's task_id key — reading `id`
 	// here would render a column of blanks and lose the run-messages target.
-	for _, want := range []string{"RUN", "ISSUE", "MUL-7001", "abcd1234"} {
+	for _, want := range []string{"RUN", "ISSUE", "ZOPN-7001", "abcd1234"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("family table missing %q:\n%s", want, out)
 		}
@@ -6221,7 +6221,7 @@ func fakeIssueRows(n int) []map[string]any {
 	for i := 0; i < n; i++ {
 		rows = append(rows, map[string]any{
 			"id":         fmt.Sprintf("issue-%d", i+1),
-			"identifier": fmt.Sprintf("MUL-%d", i+1),
+			"identifier": fmt.Sprintf("ZOPN-%d", i+1),
 			"title":      fmt.Sprintf("Issue %d", i+1),
 			"status":     "todo",
 			"priority":   "none",
@@ -6834,8 +6834,8 @@ func (s *issuePullRequestServer) start(t *testing.T) {
 	}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.URL.Path == "/api/issues/MUL-9" && r.Method == http.MethodGet:
-			json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "MUL-9"})
+		case r.URL.Path == "/api/issues/ZOPN-9" && r.Method == http.MethodGet:
+			json.NewEncoder(w).Encode(map[string]any{"id": "issue-uuid", "identifier": "ZOPN-9"})
 		case r.URL.Path == "/api/issues/issue-uuid/pull-requests" && r.Method == http.MethodGet:
 			json.NewEncoder(w).Encode(listed)
 		case r.URL.Path == "/api/issues/issue-uuid/pull-requests" && r.Method == http.MethodPost:
@@ -6877,7 +6877,7 @@ func TestRunIssuePullRequestsLinkPostsURL(t *testing.T) {
 	s.start(t)
 
 	out, err := runQuiet(t, func() error {
-		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"MUL-9", "https://github.com/acme/app/pull/42/files"})
+		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"ZOPN-9", "https://github.com/acme/app/pull/42/files"})
 	})
 	if err != nil {
 		t.Fatalf("link: %v", err)
@@ -6896,7 +6896,7 @@ func TestRunIssuePullRequestsLinkByIDRestoresUnlinkedPR(t *testing.T) {
 	s.start(t)
 
 	if _, err := runQuiet(t, func() error {
-		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"MUL-9", "22222222-2222-2222-2222-222222222222"})
+		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"ZOPN-9", "22222222-2222-2222-2222-222222222222"})
 	}); err != nil {
 		t.Fatalf("link: %v", err)
 	}
@@ -6919,7 +6919,7 @@ func TestRunIssuePullRequestsUnlinkResolvesPR(t *testing.T) {
 			s := &issuePullRequestServer{}
 			s.start(t)
 			if _, err := runQuiet(t, func() error {
-				return runIssuePullRequestsUnlink(newIssuePullRequestsTestCmd(), []string{"MUL-9", tc.ref})
+				return runIssuePullRequestsUnlink(newIssuePullRequestsTestCmd(), []string{"ZOPN-9", tc.ref})
 			}); err != nil {
 				t.Fatalf("unlink: %v", err)
 			}
@@ -6943,7 +6943,7 @@ func TestRunIssuePullRequestsUnlinkRefusesAmbiguousOrUnknownPR(t *testing.T) {
 			s := &issuePullRequestServer{}
 			s.start(t)
 			_, err := runQuiet(t, func() error {
-				return runIssuePullRequestsUnlink(newIssuePullRequestsTestCmd(), []string{"MUL-9", tc.ref})
+				return runIssuePullRequestsUnlink(newIssuePullRequestsTestCmd(), []string{"ZOPN-9", tc.ref})
 			})
 			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
 				t.Fatalf("err = %v, want it to mention %q", err, tc.wantErr)
@@ -6960,7 +6960,7 @@ func TestRunIssuePullRequestsLinkExplainsUnsyncedPR(t *testing.T) {
 	s.start(t)
 
 	_, err := runQuiet(t, func() error {
-		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"MUL-9", "https://github.com/acme/app/pull/999"})
+		return runIssuePullRequestsLink(newIssuePullRequestsTestCmd(), []string{"ZOPN-9", "https://github.com/acme/app/pull/999"})
 	})
 	if err == nil || !strings.Contains(err.Error(), "not in this workspace yet") {
 		t.Fatalf("err = %v, want the not-synced explanation", err)
@@ -6983,7 +6983,7 @@ func TestRunIssueCommentAddRefusesOverLimitContentLocally(t *testing.T) {
 	}
 	cmd := newIssueCommentAddTestCmd()
 	_ = cmd.Flags().Set("content-file", "long.md")
-	err := runIssueCommentAdd(cmd, []string{"MUL-1"})
+	err := runIssueCommentAdd(cmd, []string{"ZOPN-1"})
 	if err == nil || !strings.Contains(err.Error(), "65537 characters") || !strings.Contains(err.Error(), "--attachment") {
 		t.Fatalf("err = %v, want a local refusal pointing to --attachment", err)
 	}

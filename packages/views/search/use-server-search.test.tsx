@@ -7,7 +7,7 @@ const index = vi.hoisted(() => ({
   searchProjects: vi.fn(),
 }));
 vi.mock("@zopn/core/search-index", () => index);
-vi.mock("@zopn/core/paths", () => ({ useCurrentWorkspace: () => ({ issue_prefix: "MUL" }) }));
+vi.mock("@zopn/core/paths", () => ({ useCurrentWorkspace: () => ({ issue_prefix: "ZOPN" }) }));
 
 import { isWorkspaceIdentifier, useServerSearch } from "./use-server-search";
 
@@ -22,35 +22,35 @@ afterEach(() => vi.useRealTimers());
 
 describe("isWorkspaceIdentifier", () => {
   it.each([
-    ["MUL-123", true],
-    ["mul-7", true],
-    ["MUL-", false],
-    ["MUL-0", false],
-    ["MUL-12a", false],
-    ["MUL-1234567890", false],
+    ["ZOPN-123", true],
+    ["zopn-7", true],
+    ["ZOPN-", false],
+    ["ZOPN-0", false],
+    ["ZOPN-12a", false],
+    ["ZOPN-1234567890", false],
     ["ABC-123", false],
-    ["MULX-1", false],
+    ["ZOPNX-1", false],
     ["123", false],
   ])("%s → %s", (q, want) => {
-    expect(isWorkspaceIdentifier(q, "MUL")).toBe(want);
+    expect(isWorkspaceIdentifier(q, "ZOPN")).toBe(want);
   });
 
   it("never matches without a workspace prefix", () => {
-    expect(isWorkspaceIdentifier("MUL-1", undefined)).toBe(false);
-    expect(isWorkspaceIdentifier("MUL-1", "")).toBe(false);
+    expect(isWorkspaceIdentifier("ZOPN-1", undefined)).toBe(false);
+    expect(isWorkspaceIdentifier("ZOPN-1", "")).toBe(false);
   });
 });
 
 describe("server search debounce", () => {
   it("sends a full identifier without waiting", async () => {
-    renderHook(() => useServerSearch("MUL-123", { projects: false }));
+    renderHook(() => useServerSearch("ZOPN-123", { projects: false }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(0);
     });
-    expect(index.searchIssues).toHaveBeenCalledWith(expect.objectContaining({ q: "MUL-123" }));
+    expect(index.searchIssues).toHaveBeenCalledWith(expect.objectContaining({ q: "ZOPN-123" }));
   });
 
-  it.each(["MUL-", "ABC-123", "123"])("debounces %s", async (q) => {
+  it.each(["ZOPN-", "ABC-123", "123"])("debounces %s", async (q) => {
     renderHook(() => useServerSearch(q, { projects: false }));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(299);

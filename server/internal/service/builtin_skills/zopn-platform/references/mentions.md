@@ -30,7 +30,7 @@ So the link target is a real entity UUID (or `all`), never a display name. The
 label between the brackets must contain visible text. Put the human-readable
 name there. The `@` prefix is optional; issue references commonly omit it:
 
-    [MUL-123](mention://issue/<uuid>)
+    [ZOPN-123](mention://issue/<uuid>)
 
 Only canonical inline links with visible label text count as mentions. Empty
 or invisible labels, reference links, images, autolinks, titles, and

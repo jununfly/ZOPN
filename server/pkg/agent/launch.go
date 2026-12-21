@@ -50,7 +50,7 @@ func newAgentCommandLogArgs(invocationArgs []string, trustedPositionals ...trust
 // the argv prefix that belongs to the command itself rather than to any single
 // invocation.
 //
-// A custom runtime profile (MUL-3284) is configured as `command_name` plus
+// A custom runtime profile (ZOPN-3284) is configured as `command_name` plus
 // `fixed_args`, and for a wrapper like `ccms start q36` those two fixed_args
 // tokens are part of *what the program is*, not options passed to it. The
 // wrapper only reaches the real Claude binary after its `start` subcommand has
@@ -101,7 +101,7 @@ type Command struct {
 // On a slow network that outlasts detectVersionTimeout, the kill leaves a
 // partial `tmp_pack_*` in the Hermes checkout on every registration round, and
 // because Hermes caches the update result only after the check finishes, the
-// next round fetches again (MUL-9132). `hermes acp --version` prints the same
+// next round fetches again (ZOPN-9132). `hermes acp --version` prints the same
 // version from the local install stamp or `git rev-parse` and never checks for
 // updates. It is also the entry point the backend launches.
 func (c Command) ForVersionProbe(provider string) Command {
@@ -241,7 +241,7 @@ func runOwned(cmd *exec.Cmd, logger *slog.Logger) error {
 	// caller's context before any task timeout exists.
 	//
 	// A caller that set its own bound keeps it; detectCLIVersion has had one
-	// since MUL-3812 for this exact shape.
+	// since ZOPN-3812 for this exact shape.
 	if cmd.WaitDelay == 0 {
 		cmd.WaitDelay = probeWaitDelay
 	}

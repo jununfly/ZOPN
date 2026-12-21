@@ -93,7 +93,7 @@ export function getInboxDisplayTitle(item: InboxItem): string {
       return i18n.t("inbox:type.app_tool_calls_quota_exceeded");
   }
   if (item.type === "quick_create_done") {
-    // The live issue title never carries the "Created MUL-1:" wrapper; only
+    // The live issue title never carries the "Created ZOPN-1:" wrapper; only
     // the notification snapshot does, so clean just the fallback.
     const issueTitle = singleLine(item.issue_title);
     if (issueTitle) return issueTitle;

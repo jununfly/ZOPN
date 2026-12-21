@@ -134,7 +134,7 @@ const RUN_VISUAL: Record<RunStatus, { color: string; icon: typeof CheckCircle2; 
   issue_created: { color: "text-info", icon: Clock },
   running: { color: "text-info", icon: Loader2, spin: true },
   // `skipped` (admission check found the assignee runtime offline,
-  // MUL-1899) is muted so it doesn't read as a failure-ratio inflator.
+  // ZOPN-1899) is muted so it doesn't read as a failure-ratio inflator.
   // The row still shows failure_reason which carries the skip context.
   skipped: { color: "text-muted-foreground", icon: Ban },
   completed: { color: "text-success", icon: CheckCircle2 },
@@ -454,7 +454,7 @@ export function TriggerRow({
   // Each schedule and webhook row edits itself, riding alongside Delete so the
   // row that states a trigger is also the row that can change it. The
   // autopilot dialog speaks for one schedule and for a first-and-only webhook;
-  // without these, two schedules (MUL-7478), a webhook added beside a schedule
+  // without these, two schedules (ZOPN-7478), a webhook added beside a schedule
   // or a second webhook had no editor at all. Api rows have nothing to edit.
   const editLabel =
     trigger.kind === "schedule"
@@ -982,7 +982,7 @@ function AutopilotProperties({ autopilot, canWrite }: { autopilot: Autopilot; ca
           </>
         )}
       </ObjectProperty>
-      {/* Shown for BOTH output modes (MUL-6681): a run_only autopilot's
+      {/* Shown for BOTH output modes (ZOPN-6681): a run_only autopilot's
           project decides its execution environment (repository /
           local_directory, and therefore worktree isolation), so an
           operator debugging a run needs to see it here. */}

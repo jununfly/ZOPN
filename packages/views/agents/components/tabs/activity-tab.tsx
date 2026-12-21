@@ -790,7 +790,7 @@ const RecentTaskRow = memo(function RecentTaskRow({
           </span>
         )}
       </div>
-      {/* Accountable member (MUL-4302 §9): whose behalf this run is on. */}
+      {/* Accountable member (ZOPN-4302 §9): whose behalf this run is on. */}
       {task.attribution?.initiator && (
         <AttributionBadge attribution={task.attribution} variant="avatar" />
       )}

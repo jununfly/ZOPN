@@ -61,7 +61,7 @@ function renderEditor(value: AgentRuntime) {
 const membersButton = () => screen.getByRole("button", { name: "Members" });
 const BADGE = enBilling.paid_feature.badge_label;
 
-describe("RuntimeAccessEditor member sharing (MUL-9491)", () => {
+describe("RuntimeAccessEditor member sharing (ZOPN-9491)", () => {
   beforeEach(() => {
     api.listMembers.mockResolvedValue(MEMBERS);
     api.updateRuntime.mockResolvedValue(runtime());

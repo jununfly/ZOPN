@@ -58,7 +58,7 @@ type CreatePATRequest struct {
 }
 
 // CreatePersonalAccessToken mints a PAT for the caller. Machine credentials
-// are refused here as a backstop to the router guard (MUL-8154): a PAT may be
+// are refused here as a backstop to the router guard (ZOPN-8154): a PAT may be
 // non-expiring, so minting one from an agent task token would escalate a
 // 24-hour scoped credential into permanent account access.
 func (h *Handler) CreatePersonalAccessToken(w http.ResponseWriter, r *http.Request) {
@@ -160,7 +160,7 @@ type RenewPATResponse struct {
 // (auth.AuthCacheTTL ≤ 10m) that the cache catches up to the new expiry on
 // the next cache miss without an explicit invalidation.
 //
-// Only mul_ PATs may be renewed: a cookie/JWT session has no PAT row to
+// Only zopn_ PATs may be renewed: a cookie/JWT session has no PAT row to
 // extend, and an mat_ task token is single-purpose and short-lived.
 func (h *Handler) RenewCurrentPersonalAccessToken(w http.ResponseWriter, r *http.Request) {
 	userID, ok := requireUserID(w, r)
@@ -173,7 +173,7 @@ func (h *Handler) RenewCurrentPersonalAccessToken(w http.ResponseWriter, r *http
 	// and we need the row, not just the user.
 	authHeader := r.Header.Get("Authorization")
 	rawToken := strings.TrimPrefix(authHeader, "Bearer ")
-	if rawToken == "" || rawToken == authHeader || !strings.HasPrefix(rawToken, "mul_") {
+	if rawToken == "" || rawToken == authHeader || !strings.HasPrefix(rawToken, "zopn_") {
 		writeError(w, http.StatusBadRequest, "only personal access tokens can be renewed")
 		return
 	}

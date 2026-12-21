@@ -1087,7 +1087,7 @@ func newAutopilotTriggerListTestCmd(output string) *cobra.Command {
 	return cmd
 }
 
-// TestRunAutopilotTriggerListSurfacesIDs covers MUL-6680: the trigger ids that
+// TestRunAutopilotTriggerListSurfacesIDs covers ZOPN-6680: the trigger ids that
 // trigger-update / trigger-delete / trigger-rotate-url require must be readable
 // from a command of their own, not only by knowing that `get --output json`
 // returns "triggers" as a sibling of "autopilot".
@@ -1273,7 +1273,7 @@ func TestRelativeTimestampAt(t *testing.T) {
 		want string
 	}{
 		// An autopilot with no schedule must read as visibly different from
-		// one that is scheduled — that ambiguity is the MUL-6680 misdiagnosis.
+		// one that is scheduled — that ambiguity is the ZOPN-6680 misdiagnosis.
 		{"empty", "", "—"},
 		{"unparseable", "not-a-timestamp", "—"},
 		{"seconds ahead", at(30 * time.Second), "in 30s"},
@@ -1335,7 +1335,7 @@ func TestAutopilotRunStarted(t *testing.T) {
 // It runs the real cli.FormatError for the same reason: FormatError collapses
 // every 403 into "no access", which for an agent caller is a statement about
 // the WRONG person — the fact worth printing is that the refusal belongs to
-// whoever asked (MUL-7108).
+// whoever asked (ZOPN-7108).
 func TestAutopilotWriteRequestError_SurfacesRefusalToTheUser(t *testing.T) {
 	forbidden := func(body string) error {
 		return &cli.HTTPError{

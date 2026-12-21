@@ -65,7 +65,7 @@ func TestAuth_PATLookupErrors(t *testing.T) {
 				t.Error("next handler called after failed PAT lookup")
 			}))
 			req := httptest.NewRequest(http.MethodGet, "/api/me", nil)
-			req.Header.Set("Authorization", "Bearer mul_lookup_error_test_token")
+			req.Header.Set("Authorization", "Bearer zopn_lookup_error_test_token")
 			w := httptest.NewRecorder()
 			handler.ServeHTTP(w, req)
 

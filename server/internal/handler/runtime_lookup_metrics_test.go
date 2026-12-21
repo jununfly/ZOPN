@@ -89,7 +89,7 @@ func TestAgentRuntimeLookupWSHotPathIsZeroRead(t *testing.T) {
 	}
 }
 
-// TestAgentRuntimeLookupBatchClaimIsAttributed pins the MUL-6788 review fix at
+// TestAgentRuntimeLookupBatchClaimIsAttributed pins the ZOPN-6788 review fix at
 // the handler level: the batch claim endpoint must report its runtime reads on
 // zopn_agent_runtime_lookup_total like every other reader.
 //

@@ -19,7 +19,7 @@ import { isFloatingChatRouteSuppressed } from "./floating-chat-visibility";
  *     owns the conversation, so a floating copy of the same `activeSessionId`
  *     would be pure duplication — hide it there.
  *
- * A guest (MUL-9420) never chats with agents, so it gets no overlay.
+ * A guest (ZOPN-9420) never chats with agents, so it gets no overlay.
  */
 export function FloatingChat() {
   const enabled = useChatStore((s) => s.floatingChatEnabled);

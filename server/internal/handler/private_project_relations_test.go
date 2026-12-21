@@ -16,7 +16,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// Relations and indirect ids (MUL-8472): an object a request reaches through
+// Relations and indirect ids (ZOPN-8472): an object a request reaches through
 // another issue, a comment or an attachment id must answer for a private
 // project exactly as the direct issue route does.
 

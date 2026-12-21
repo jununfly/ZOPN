@@ -1,4 +1,4 @@
--- Controlling an issue's local environments from the sidebar (MUL-8923).
+-- Controlling an issue's local environments from the sidebar (ZOPN-8923).
 --
 -- repo is the checkout directory a declared environment runs from, which
 -- tells apart two repositories in one run that declare the same name.

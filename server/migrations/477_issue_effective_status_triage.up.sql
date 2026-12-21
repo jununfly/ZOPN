@@ -1,4 +1,4 @@
--- Intentionally empty (MUL-7400).
+-- Intentionally empty (ZOPN-7400).
 --
 -- This file added `triage` to the fast path of issue_effective_status(), the
 -- SQL mirror of issuestatus.Effective, on the premise that no catalog row could

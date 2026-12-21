@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * RichCodeBlock — the ONLY fenced-code dispatcher in the product (MUL-4922).
+ * RichCodeBlock — the ONLY fenced-code dispatcher in the product (ZOPN-4922).
  *
  * Every product surface (Chat, Issue description, Comment) reaches fenced code
  * through this file. Adding a language branch anywhere else — a per-surface
@@ -18,7 +18,7 @@
  *
  * Upgraded fences render as dynamic blocks (MermaidBlock / HtmlBlockPreview):
  * one frame with an always-visible title bar, content height and in-place
- * loading and error states (MUL-7649). The frame and its leaves live in
+ * loading and error states (ZOPN-7649). The frame and its leaves live in
  * `editor/` next to the Tiptap NodeViews that share the leaves. They are
  * imported by direct path — never through the `editor` barrel — so this module
  * does not pull the editor's Tiptap graph into Chat.

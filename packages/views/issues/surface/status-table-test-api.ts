@@ -21,7 +21,7 @@ type LegacyListIssues = (
 
 /** One agent holding running issue tasks, as the working-agents projection
  *  reports it. `issue_ids` may name issues outside the queried surface — the
- *  facet is expected to drop those, which is the whole point of MUL-5525. */
+ *  facet is expected to drop those, which is the whole point of ZOPN-5525. */
 export interface WorkingTaskFixture {
   id: string;
   issue_ids: readonly string[];
@@ -42,7 +42,7 @@ export interface WorkingAgentsFixture {
  * Group-key axis for a status grouping. Board / list / swimlane surfaces page by
  * CATEGORY (`status_category:<category>`); the table still groups by concrete
  * status key. This fixture holds built-in statuses and folds them through the
- * same five-category mapping as production. (MUL-6243)
+ * same five-category mapping as production. (ZOPN-6243)
  */
 function statusAxis(group: { kind: string }): string {
   return group.kind === "status_category" ? "status_category" : "status";

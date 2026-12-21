@@ -146,7 +146,7 @@ type GetRealtimeMembershipsRow struct {
 	WorkspaceID pgtype.UUID `json:"workspace_id"`
 }
 
-// Guests (MUL-9420) get no realtime stream: workspace fanout is not narrowed
+// Guests (ZOPN-9420) get no realtime stream: workspace fanout is not narrowed
 // to their projects, so a socket that becomes a guest's is closed. Neither
 // does a role this build does not know (see GetMemberByUserAndWorkspace).
 func (q *Queries) GetRealtimeMemberships(ctx context.Context, arg GetRealtimeMembershipsParams) ([]GetRealtimeMembershipsRow, error) {

@@ -18,7 +18,7 @@ import { ALLOW, deny, type Decision, type PermissionContext } from "./types";
  * tooltip, banner copy — read the same `reason` and stay consistent without
  * sprinkling copy through the view layer.
  *
- * Guests (MUL-9420) are deny-by-default, like the server's route allowlist in
+ * Guests (ZOPN-9420) are deny-by-default, like the server's route allowlist in
  * `server/internal/middleware/guest.go`: a rule allows a guest only for what
  * that list lets through, even on a resource the guest created or owned
  * before it became a guest. Add every new rule to the guest table in
@@ -52,7 +52,7 @@ export function canEditAgent(agent: Agent, ctx: PermissionContext): Decision {
 
 /**
  * Invoke an agent — assign it to an issue, @mention it, chat with it, or
- * otherwise trigger a run. Mirrors the MUL-3963 backend invocation gate,
+ * otherwise trigger a run. Mirrors the ZOPN-3963 backend invocation gate,
  * which reads `permission_mode` + `invocation_targets` (NOT the derived
  * `visibility` field):
  *

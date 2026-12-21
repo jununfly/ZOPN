@@ -256,7 +256,7 @@ describe("TabBar hover action buttons", () => {
     expect(within(pinnedTab).getByText("Issues")).toBeTruthy();
   });
 
-  // MUL-4370: each tab renders the shared ResourceLeadingVisual keyed off its
+  // ZOPN-4370: each tab renders the shared ResourceLeadingVisual keyed off its
   // URL. (Which visual/title a URL resolves to is covered by the views
   // tab-presentation tests; here we only assert the strip wires it in.)
   it("renders the resource leading visual for every tab", () => {
@@ -308,15 +308,15 @@ describe("TabBar title persistence", () => {
   });
 
   it("loads tab identities and persists resolved titles for background tabs too", () => {
-    pres.title = "MUL-1: Fixed";
+    pres.title = "ZOPN-1: Fixed";
     state.byWorkspace.acme.tabs = [
       { id: "tA", url: "/acme/issues/i1", title: "Issues", pinned: false },
       { id: "tB", url: "/acme/projects", title: "Projects", pinned: false },
     ];
     state.byWorkspace.acme.activeTabId = "tA";
     render(<TabBar />);
-    expect(state.updateTab).toHaveBeenCalledWith("tA", { title: "MUL-1: Fixed" });
-    expect(state.updateTab).toHaveBeenCalledWith("tB", { title: "MUL-1: Fixed" });
+    expect(state.updateTab).toHaveBeenCalledWith("tA", { title: "ZOPN-1: Fixed" });
+    expect(state.updateTab).toHaveBeenCalledWith("tB", { title: "ZOPN-1: Fixed" });
     expect(state.updateTab).toHaveBeenCalledTimes(2);
     expect(useTabPresentation).toHaveBeenCalledWith("/acme/issues/i1", "Issues", { fetch: true });
   });
@@ -676,18 +676,18 @@ describe("TabBar context menu", () => {
       {
         id: "tA",
         url: "/acme/issues/issue-1?comment=comment-1",
-        title: "MUL-1: Fix tabs",
+        title: "ZOPN-1: Fix tabs",
         pinned: false,
       },
     ];
 
     const { findByText, getByLabelText } = render(<TabBar />);
-    fireEvent.contextMenu(getByLabelText("MUL-1: Fix tabs"));
+    fireEvent.contextMenu(getByLabelText("ZOPN-1: Fix tabs"));
     fireEvent.click(await findByText("Open as new window"));
 
     expect(state.openIssueWindow).toHaveBeenCalledWith({
       path: "/acme/issues/issue-1?comment=comment-1",
-      title: "MUL-1: Fix tabs",
+      title: "ZOPN-1: Fix tabs",
     });
   });
 
@@ -765,60 +765,6 @@ describe("TabBar locale", () => {
       openWindow: "在新視窗開啟",
       newTab: "新建標籤頁",
       pinned: "Issues（已固定）",
-    },
-    ja: {
-      pin: "タブをピン留め",
-      unpin: "タブのピン留めを解除",
-      close: "タブを閉じる",
-      closeOthers: "他のタブを閉じる",
-      openWindow: "新しいウィンドウで開く",
-      newTab: "新しいタブ",
-      pinned: "Issues（ピン留め）",
-    },
-    ko: {
-      pin: "탭 고정",
-      unpin: "탭 고정 해제",
-      close: "탭 닫기",
-      closeOthers: "다른 탭 닫기",
-      openWindow: "새 창에서 열기",
-      newTab: "새 탭",
-      pinned: "Issues (고정됨)",
-    },
-    fr: {
-      pin: "Épingler l'onglet",
-      unpin: "Désépingler l'onglet",
-      close: "Fermer l'onglet",
-      closeOthers: "Fermer les autres onglets",
-      openWindow: "Ouvrir dans une nouvelle fenêtre",
-      newTab: "Nouvel onglet",
-      pinned: "Issues (épinglé)",
-    },
-    es: {
-      pin: "Fijar pestaña",
-      unpin: "Dejar de fijar pestaña",
-      close: "Cerrar pestaña",
-      closeOthers: "Cerrar las demás pestañas",
-      openWindow: "Abrir en ventana nueva",
-      newTab: "Pestaña nueva",
-      pinned: "Issues (fijada)",
-    },
-    ru: {
-      pin: "Закрепить вкладку",
-      unpin: "Открепить вкладку",
-      close: "Закрыть вкладку",
-      closeOthers: "Закрыть другие вкладки",
-      openWindow: "Открыть в новом окне",
-      newTab: "Новая вкладка",
-      pinned: "Issues (закреплено)",
-    },
-    "pt-BR": {
-      pin: "Fixar aba",
-      unpin: "Desafixar aba",
-      close: "Fechar aba",
-      closeOthers: "Fechar outras abas",
-      openWindow: "Abrir em nova janela",
-      newTab: "Nova aba",
-      pinned: "Issues (fixada)",
     },
   } as const satisfies Record<
     Exclude<SupportedLocale, "en">,

@@ -159,7 +159,7 @@ export function InboxWorkbench({
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const [items, setItems] = useState<DemoInboxIssue[]>(() => createSeedIssues());
-  const [selectedId, setSelectedId] = useState<string | null>("mul-9865");
+  const [selectedId, setSelectedId] = useState<string | null>("zopn-9865");
   const [collapsingIds, setCollapsingIds] = useState<string[]>([]);
   const [enteringRowId, setEnteringRowId] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -170,7 +170,7 @@ export function InboxWorkbench({
   // - `warmIds`: issues whose detail + timeline are in TanStack Query cache.
   // - `warmImageIds`: issues whose images have already been decoded in browser cache (only reused in B/C/D/E or repeat visits).
   const [warmIds, setWarmIds] = useState<Set<string>>(() => initialWarmSet(createSeedIssues()));
-  const [warmImageIds, setWarmImageIds] = useState<Set<string>>(() => new Set(["mul-9865"]));
+  const [warmImageIds, setWarmImageIds] = useState<Set<string>>(() => new Set(["zopn-9865"]));
   const [warmingNextId, setWarmingNextId] = useState<string | null>(null);
 
   // Transition & network load state

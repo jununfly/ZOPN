@@ -14,7 +14,7 @@ import (
 // run really produces through the runner's filter. The server's own chatter
 // cannot be filtered by condition code — "does not exist, skipping" and the
 // USING INDEX rename carry SQLSTATE 00000 just like a plain RAISE — so only
-// the explicit report marker may pass. (MUL-7212)
+// the explicit report marker may pass. (ZOPN-7212)
 func TestMigrationReportForwardsOnlyMarkedNotices(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()

@@ -6,7 +6,7 @@ import { sessionActivityResponderConfig } from "@/data/session-activity";
 
 /**
  * Notices that someone is actually using the app, so the sliding session can
- * follow use rather than a clock (MUL-7436).
+ * follow use rather than a clock (ZOPN-7436).
  *
  * Launch and foreground transitions alone are not enough: an app opened once
  * and then used continuously in the foreground for longer than the renewal

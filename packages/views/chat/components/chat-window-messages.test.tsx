@@ -92,7 +92,7 @@ beforeEach(() => {
   listProps.current = null;
 });
 
-// MUL-8417: the window fades in around this area, so it must say when the area
+// ZOPN-8417: the window fades in around this area, so it must say when the area
 // has something to show rather than an empty, hidden list.
 describe("floating chat message readiness", () => {
   it("is ready at once for the empty state of a new chat", () => {

@@ -26,7 +26,7 @@ export type BuiltInIssueStatus =
  * while accepting any catalog key, which is what the server has always been
  * able to send. Anything that needs presentation (label, colour, board column)
  * must resolve the key to its CATEGORY first — `useIssueStatuses(wsId)` in a
- * component, `statusCategoryOfKey` in a pure path. (MUL-6243)
+ * component, `statusCategoryOfKey` in a pure path. (ZOPN-6243)
  */
 export type IssueStatus = BuiltInIssueStatus | (string & {});
 
@@ -212,7 +212,7 @@ export interface Issue {
    * which handles both and stays correct when an admin renames a status.
    *
    * Optional only for compatibility with a server that predates it; a current
-   * server always sends the field. (MUL-6749)
+   * server always sends the field. (ZOPN-6749)
    */
   status_name?: string;
   priority: IssuePriority;
@@ -223,7 +223,7 @@ export interface Issue {
   requester_id?: string | null;
   parent_issue_id: string | null;
   /**
-   * The original this issue duplicates (MUL-7349): present only while the
+   * The original this issue duplicates (ZOPN-7349): present only while the
    * issue is cancelled and the original still exists, resolved by the server.
    * Absent when connected to an older backend.
    */

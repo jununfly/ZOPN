@@ -61,7 +61,7 @@ function shortDate(dateStr: string, locale: string): string {
 // The label sits in a one-line, ellipsis-truncated row. Keep it plain inline
 // content with the icon flowing in the text: an `inline-flex` wrapper is a
 // single atomic box, and when it does not fit the browser hides the whole box
-// behind the ellipsis, leaving only "Name …" on the row. (MUL-9407)
+// behind the ellipsis, leaving only "Name …" on the row. (ZOPN-9407)
 const INLINE_ICON_CLASS = "inline-block h-3 w-3 align-[-0.125em]";
 
 export function InboxDetailLabel({ item }: { item: InboxItem }) {
@@ -71,7 +71,7 @@ export function InboxDetailLabel({ item }: { item: InboxItem }) {
   const typeLabels = useTypeLabels();
   const { getActorName } = useActorName();
   // Inbox is a cross-workspace surface, so the catalog is read per item's own
-  // workspace rather than from the route. (MUL-6243)
+  // workspace rather than from the route. (ZOPN-6243)
   const { categoryOf, colorOf, iconOf } = useIssueStatuses(item.workspace_id);
   const statusLabelOf = useStatusLabel(item.workspace_id);
   const details = item.details ?? {};

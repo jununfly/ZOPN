@@ -3,7 +3,7 @@
 /**
  * Open a link that points at one of this deployment's attachments inside the
  * app — the surface's viewer, the standalone preview, or a download — instead
- * of handing the raw storage URL to the browser (MUL-9566).
+ * of handing the raw storage URL to the browser (ZOPN-9566).
  *
  * A plain link is how agents and pasted content most often reference a file:
  * `[demo.mp4](https://static.zopn.ai/workspaces/<ws>/<id>.mp4)` written

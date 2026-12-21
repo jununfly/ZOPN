@@ -101,7 +101,7 @@ var corsAllowedHeaders = []string{
 // exactly like the server never sent it.
 //
 // Referencing the handler constant rather than re-typing the string keeps a
-// rename from quietly switching the signal off (MUL-5492).
+// rename from quietly switching the signal off (ZOPN-5492).
 var corsExposedHeaders = []string{
 	"ETag",
 	"X-Request-ID",
@@ -600,7 +600,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		h.InvitationRateLimiters = handler.NewRedisInvitationRateLimiters(rdb, invitationRateLimits)
 	}
 
-	// Channel engine (MUL-3620): the platform-agnostic inbound runtime.
+	// Channel engine (ZOPN-3620): the platform-agnostic inbound runtime.
 	// Built UNCONDITIONALLY — it drives any channel.Channel, not just
 	// Feishu, so it must not depend on the Lark master key (a future
 	// Slack-only deployment has no Lark key). Platform adapters register a
@@ -616,7 +616,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		Logger: slog.Default(), Lifecycle: h,
 	})
 	// Debounce the per-session run trigger so a burst of messages collapses
-	// into one agent run instead of one per message (MUL-2968).
+	// into one agent run instead of one per message (ZOPN-2968).
 	channelRouter.EnableRunBatching(engine.DefaultChatRunBatchWindow)
 	h.ChannelRouter = channelRouter
 	// Media intent-ledger reconciler: settles uploaded-but-unbound objects.
@@ -696,7 +696,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				h.LarkAPIClient = larkClient
 
 				// Channel-backed store: routes the lark package's DB seams
-				// onto the channel_* tables (MUL-3515). Interface-wired
+				// onto the channel_* tables (ZOPN-3515). Interface-wired
 				// consumers (patcher, typing indicator, dispatcher, hub,
 				// backfills) take it directly; the constructor-based services
 				// wrap *db.Queries internally, so they keep taking queries.
@@ -750,7 +750,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					resolverReplier = replier
 				}
 
-				// Feishu adapter (MUL-3620): the WSLongConnConnector talks
+				// Feishu adapter (ZOPN-3620): the WSLongConnConnector talks
 				// Lark's long-conn protocol over gorilla/websocket and wraps
 				// every read with a ctx-cancel watchdog so lease loss /
 				// shutdown breaks the blocking ReadMessage in bounded time —
@@ -784,7 +784,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				// HTTP listener boot. New installs already write
 				// bot_union_id during the device-flow finalize, so this
 				// is bridge code — it will simply find no rows to update
-				// on a fresh deployment and exit. MUL-2671.
+				// on a fresh deployment and exit. ZOPN-2671.
 				go lark.BackfillBotUnionIDs(context.Background(), cs, larkClient, installSvc, slog.Default())
 				go lark.BackfillLegacyInboundReceipts(context.Background(), cs, slog.Default())
 
@@ -795,7 +795,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				// so relabel them to 'lark' (their true cloud) before the
 				// operator clears the override. No-op on mainland / fresh
 				// deployments. Off the hot startup path like the union_id
-				// backfill. MUL-3083.
+				// backfill. ZOPN-3083.
 				go lark.BackfillRegionFromLegacyOverride(context.Background(), cs,
 					strings.TrimSpace(os.Getenv("ZOPN_LARK_HTTP_BASE_URL")),
 					strings.TrimSpace(os.Getenv("ZOPN_LARK_CALLBACK_BASE_URL")),
@@ -834,7 +834,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					// ~5s and any replica can receive that poll. With the
 					// state in one process's memory, a poll routed
 					// elsewhere 404'd and the dialog reported "session
-					// lost" ~5s after the QR rendered (MUL-7340).
+					// lost" ~5s after the QR rendered (ZOPN-7340).
 					//
 					// Without Redis the service keeps its in-process
 					// store. That is correct for local development and a
@@ -855,10 +855,10 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		logSecretboxGateDisabled("lark integration", "ZOPN_LARK_SECRET_KEY", err)
 	}
 
-	// Slack integration. Multi-tenant B2 model (MUL-3666): Zopn hosts ONE
+	// Slack integration. Multi-tenant B2 model (ZOPN-3666): Zopn hosts ONE
 	// Slack app, workspaces self-install via OAuth, and inbound runs on a single
 	// deployment-level Socket Mode connection routed by team_id — replacing the
-	// stage-3 per-installation connection model (MUL-3516).
+	// stage-3 per-installation connection model (ZOPN-3516).
 	//
 	// Two deployment-level env vars gate the two halves:
 	//   - ZOPN_SLACK_SECRET_KEY decrypts the per-installation bot token
@@ -882,7 +882,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		if err != nil {
 			slog.Error("slack: secretbox.New failed; slack integration disabled", "error", err)
 		} else {
-			// Outbound replier (MUL-3666): delivers NeedsBinding prompt /
+			// Outbound replier (ZOPN-3666): delivers NeedsBinding prompt /
 			// AgentOffline / AgentArchived / issue-created notices. The binding
 			// token service mints the single-use token embedded in the prompt's
 			// redeem link; the redeem endpoint (registered below, public) binds
@@ -899,7 +899,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				Queries: queries,
 				Logger:  slog.Default(),
 			})
-			// Typing indicator (MUL-3874): a 👀 reaction on the user's message
+			// Typing indicator (ZOPN-3874): a 👀 reaction on the user's message
 			// while the agent works, cleared when the run finishes or fails.
 			// Best-effort; failures are logged only. Registered before the
 			// outbound reply subscriber so, on EventChatDone, the reaction clears
@@ -924,7 +924,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			slack.NewOutbound(queries, box.Open, slog.Default()).Register(bus)
 
 			// On-demand history reader behind the unified `zopn chat history`
-			// command (MUL-3871): pull the session's Slack conversation when the
+			// command (ZOPN-3871): pull the session's Slack conversation when the
 			// agent asks, instead of force-assembling it on every inbound.
 			h.SlackHistory = slack.NewHistory(queries, box.Open, slog.Default())
 
@@ -1417,7 +1417,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		logSecretboxGateDisabled("telegram integration", "ZOPN_TELEGRAM_SECRET_KEY", err)
 	}
 
-	// Composio integration (MUL-3720). Gated by COMPOSIO_API_KEY plus the
+	// Composio integration (ZOPN-3720). Gated by COMPOSIO_API_KEY plus the
 	// composio_mcp_apps feature flag. The env var is the project-scoped key the
 	// standalone SDK authenticates Composio with (sent as x-api-key; the project
 	// is resolved from the key, so NO project id is configured). When unset or
@@ -1460,10 +1460,10 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 						slog.Error("composio: service init failed; composio integration disabled", "error", serr)
 					} else {
 						h.Composio = svc
-						// Team Apps accounts are a paid feature (MUL-9491): the
+						// Team Apps accounts are a paid feature (ZOPN-9491): the
 						// callback re-checks it right before writing an account.
 						svc.SetTeamConnectGate(h.TeamAppConnectGate)
-						// Connected Apps v2 (MUL-8516): runs reach their apps
+						// Connected Apps v2 (ZOPN-8516): runs reach their apps
 						// through the Zopn gateway, which holds the Composio
 						// key and applies account rules and confirmations.
 						appsCfg := connectedapps.Config{
@@ -1474,14 +1474,14 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 							PublicBaseURL: callbackBase,
 							Bus:           bus,
 						}
-						// Monthly app calls (MUL-10047) are metered only
+						// Monthly app calls (ZOPN-10047) are metered only
 						// while Zopn Cloud is connected.
 						if h.Entitlements != nil {
 							appsCfg.CallQuota = service.AppToolCallQuota{
 								Queries: queries, Entitlements: h.Entitlements, TxStarter: pool, Bus: bus,
 							}
 						}
-						// Remote MCP apps (MUL-9792) store OAuth tokens, so
+						// Remote MCP apps (ZOPN-9792) store OAuth tokens, so
 						// they need their own at-rest key; without it they
 						// stay off and Composio apps work as before.
 						if appsKey, kerr := secretbox.LoadKey("ZOPN_APPS_SECRET_KEY"); kerr == nil {
@@ -1501,7 +1501,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 							appsSvc.SetTeamConnectGate(h.TeamAppConnectGate)
 							h.ConnectedApps = appsSvc
 						}
-						// Stage 3 (MUL-3721) hook: feed the per-task MCP
+						// Stage 3 (ZOPN-3721) hook: feed the per-task MCP
 						// overlay builder into TaskService so every Enqueue*
 						// path attaches the initiator user's Composio session
 						// URL to the task row before the daemon claims it.
@@ -1589,7 +1589,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		h.HeartbeatScheduler = opts.HeartbeatScheduler
 	}
 	// Auth caches: PAT cache is shared between the regular Auth middleware,
-	// the DaemonAuth fallback (mul_) path, and the revoke handler
+	// the DaemonAuth fallback (zopn_) path, and the revoke handler
 	// (invalidate). DaemonTokenCache backs the DaemonAuth mdt_ path. Both
 	// constructors return nil when rdb is nil — every consumer handles that
 	// as "no cache, always hit DB".
@@ -1612,7 +1612,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	// Wire WS heartbeat after stores are finalized so the WS path uses the
 	// same (possibly Redis-backed) stores as the HTTP path.
 	daemonHub.SetHeartbeatHandler(h.HandleDaemonWSHeartbeat)
-	// WS-first claim (MUL-4257): route daemon:rpc_request frames (e.g.
+	// WS-first claim (ZOPN-4257): route daemon:rpc_request frames (e.g.
 	// tasks.claim) through the same handlers as the HTTP endpoints.
 	daemonHub.SetRPCHandler(h.DaemonRPCHandler)
 	health := newServerHealth(pool)
@@ -1655,9 +1655,9 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	// Realtime subsystem metrics — connection counts, slow-client evictions,
 	// and per-event-type send QPS counters. Exposed as JSON so it can be
 	// scraped by ops or surfaced in the admin UI without adding a Prometheus
-	// dependency. See MUL-1138 (Phase 0).
+	// dependency. See ZOPN-1138 (Phase 0).
 	//
-	// Access is restricted (MUL-1342): when REALTIME_METRICS_TOKEN is set,
+	// Access is restricted (ZOPN-1342): when REALTIME_METRICS_TOKEN is set,
 	// callers must present it via Authorization: Bearer <token>. When the
 	// env var is unset the handler only serves loopback callers so local
 	// dev keeps working without exposing the metrics on a public listener.
@@ -1694,7 +1694,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		})
 	}
 
-	// Capability-authenticated attachment download (MUL-5292). Public by
+	// Capability-authenticated attachment download (ZOPN-5292). Public by
 	// necessity: a native download (Electron's webContents.downloadURL, a
 	// cross-site webview <img>) carries neither Authorization nor a session
 	// cookie, so there is nothing here for middleware.Auth to read. The
@@ -1710,7 +1710,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	// be a native <img src> from Desktop / mobile webview or a split-origin
 	// self-hosted web app. The HMAC signature in the path is the credential.
 	// It covers the storage key, only image keys resolve, and the object must
-	// be avatar-class — see server/internal/handler/avatar.go (MUL-5393 /
+	// be avatar-class — see server/internal/handler/avatar.go (ZOPN-5393 /
 	// #6024).
 	r.Get("/api/avatars/{sig}/*", h.ServeAvatar)
 
@@ -1787,7 +1787,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	// HandleCloudBillingStripeWebhook for the rationale).
 	r.Post("/api/webhooks/stripe", h.HandleCloudBillingStripeWebhook)
 
-	// Composio OAuth callback (MUL-3843). NOT under the Auth group on purpose:
+	// Composio OAuth callback (ZOPN-3843). NOT under the Auth group on purpose:
 	// Composio 302-redirects the user's browser here at the end of the OAuth
 	// flow, and the cookie session is frequently absent (expired session,
 	// SameSite=Strict / Safari ITP stripping cross-site cookies, private
@@ -1798,11 +1798,11 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 	// Auth group made a missing cookie a hard 401, breaking the flow for exactly
 	// the browsers above; the other four composio endpoints stay session-gated.
 	r.Get("/api/integrations/composio/callback", h.ComposioCallback)
-	// Apps MCP gateway (MUL-8516). Outside the Auth group: a run presents its
+	// Apps MCP gateway (ZOPN-8516). Outside the Auth group: a run presents its
 	// task-scoped bearer token, verified by the gateway itself.
 	r.Post("/api/apps/mcp", h.AppsGateway)
 	r.Post("/api/apps/mcp/{app}", h.AppsRemoteGateway)
-	// Remote MCP app OAuth callback (MUL-9792). Public for the same reason
+	// Remote MCP app OAuth callback (ZOPN-9792). Public for the same reason
 	// as the Composio callback; the sealed state identifies the handshake.
 	r.Get("/api/apps/oauth/callback", h.AppsOAuthCallback)
 
@@ -1827,7 +1827,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		r.Get("/tasks/{id}/plugin-mcp/{contributionId}/credential", h.ResolvePluginMCPCredential)
 
 		r.Post("/runtimes/{runtimeId}/tasks/claim", h.ClaimTaskByRuntime)
-		// Canonical machine-level batch claim (MUL-4257). `/claim` is a
+		// Canonical machine-level batch claim (ZOPN-4257). `/claim` is a
 		// transitional alias; the daemon coordinator targets the canonical
 		// path.
 		r.Post("/tasks/claim", h.ClaimTasksByRuntime)
@@ -1926,25 +1926,25 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		r.With(h.RequireTrigger).Post("/api/me/whats-new/seen", h.MarkWhatsNewSeen)
 		r.With(handler.RequireHumanActor).Post("/api/me/star-prompt/claim", h.ClaimStarPromptShowing)
 		r.With(handler.RequireHumanActor).Post("/api/me/star-prompt/starred", h.MarkStarPromptStarred)
-		// Account deletion (MUL-10578) is for the person themselves, signed in
+		// Account deletion (ZOPN-10578) is for the person themselves, signed in
 		// through a session: the handlers also refuse personal access tokens.
 		r.With(handler.RequireHumanActor).Get("/api/me/deletion/preflight", h.GetAccountDeletionPreflight)
 		r.With(handler.RequireHumanActor).Post("/api/me/deletion/code", h.SendAccountDeletionCode)
 		r.With(handler.RequireHumanActor).Post("/api/me/deletion", h.DeleteAccount)
-		// Credential minting is human-only (MUL-8154): an agent task token
+		// Credential minting is human-only (ZOPN-8154): an agent task token
 		// (mat_) authenticates as its owner, so
 		// without this guard a prompt-injected agent could trade its scoped,
 		// short-lived credential for a 30-day session JWT.
 		r.With(handler.RequireHumanActor).Post("/api/cli-token", h.IssueCliToken)
 		// Sliding session renewal for clients that hold the session as a
 		// string (Desktop, mobile). Browsers get theirs re-issued inline by
-		// middleware.Auth and never call this (MUL-7436).
+		// middleware.Auth and never call this (ZOPN-7436).
 		r.Post("/api/auth/refresh", h.RefreshSession)
 		r.Post("/api/upload-file", h.UploadFile)
 		r.Post("/api/feedback", h.CreateFeedback)
 		r.With(handler.RequireHumanActor).Post("/api/client-usage", h.UpsertClientUsage)
 
-		// Note (MUL-4309): the generic OpenAI-compatible passthrough endpoints
+		// Note (ZOPN-4309): the generic OpenAI-compatible passthrough endpoints
 		// (POST /api/llm/v1/chat/completions[/stream]) were intentionally
 		// removed. Exposing a general LLM proxy backed by the deployment's own
 		// key let any logged-in user run arbitrary completions on our dime.
@@ -1958,7 +1958,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		// this route is callable as a native browser <img>/<video>
 		// src that cannot attach X-Workspace-Slug / X-Workspace-ID
 		// headers. Persisting `/api/attachments/<id>/download` into
-		// comment markdown depends on this — see MUL-3130. The
+		// comment markdown depends on this — see ZOPN-3130. The
 		// metadata / delete endpoints below stay workspace-scoped
 		// because they are JSON-API consumers that always have
 		// workspace context.
@@ -2121,7 +2121,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				// is per-agent and enforced inside each handler via
 				// canManageAgent (agent owner OR workspace owner/admin), so an
 				// agent's owner can bind/manage their own agent's Bot without
-				// being a workspace admin (MUL-4213). The router can't make
+				// being a workspace admin (ZOPN-4213). The router can't make
 				// that call itself: begin identifies the agent by an
 				// `agent_id` query param and revoke by an installation id,
 				// neither of which is a URL param the role middleware sees.
@@ -2145,7 +2145,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					r.Get("/lark/install/{sessionId}/status", h.GetLarkInstallStatus)
 				})
 
-				// Slack integration (MUL-3666). Same admin/member split as
+				// Slack integration (ZOPN-3666). Same admin/member split as
 				// Lark: listing is member-visible; OAuth begin + revoke are
 				// admin-only. The OAuth callback itself is a public route (it is
 				// hit by Slack's browser redirect with no workspace in the path)
@@ -2234,11 +2234,11 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 		// "this Telegram user id requested binding".
 		r.With(handler.RequireHumanActor).Post("/api/telegram/binding/redeem", h.RedeemTelegramBindingToken)
 
-		// Composio integration (MUL-3720). User-scoped (no workspace context):
+		// Composio integration (ZOPN-3720). User-scoped (no workspace context):
 		// a connection belongs to a user. These four require a logged-in
 		// session; the OAuth callback is the outlier and lives outside the Auth
 		// group (registered above with the other public OAuth/webhook routes —
-		// see MUL-3843). All return 503 when COMPOSIO_API_KEY is unset.
+		// see ZOPN-3843). All return 503 when COMPOSIO_API_KEY is unset.
 		r.Route("/api/integrations/composio", func(r chi.Router) {
 			r.Use(handler.RequireHumanActor)
 			r.Post("/connect/init", h.ComposioConnectInit)
@@ -2260,9 +2260,9 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			r.Post("/api/share-links/join", h.JoinByShareLink)
 		})
 
-		// PAT management is human-only (MUL-8154): a machine credential must
+		// PAT management is human-only (ZOPN-8154): a machine credential must
 		// not mint a non-expiring PAT, enumerate the owner's PATs, or revoke
-		// them. /current/renew already accepts only mul_ PATs, which are human
+		// them. /current/renew already accepts only zopn_ PATs, which are human
 		// credentials, so the group-wide guard does not change its behavior.
 		r.Route("/api/tokens", func(r chi.Router) {
 			r.Use(handler.RequireHumanActor)
@@ -2344,7 +2344,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			// Assignee frequency
 			r.Get("/api/assignee-frequency", h.GetAssigneeFrequency)
 
-			// Local search index sync for Web/Desktop (MUL-7754). Human clients
+			// Local search index sync for Web/Desktop (ZOPN-7754). Human clients
 			// only: agents search through /api/issues/search.
 			r.Route("/api/search-index", func(r chi.Router) {
 				r.Use(handler.RequireHumanActor)
@@ -2485,7 +2485,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				})
 			})
 
-			// Issue status catalog (MUL-6243). Reads are open to any member —
+			// Issue status catalog (ZOPN-6243). Reads are open to any member —
 			// every client needs the catalog to render a status. Writes are
 			// gated to workspace owner/admin inside the handlers.
 			r.Route("/api/issue-statuses", func(r chi.Router) {
@@ -2498,9 +2498,9 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				})
 			})
 
-			// Project workflows (MUL-7420). Reads and creates are open to any
+			// Project workflows (ZOPN-7420). Reads and creates are open to any
 			// member; edits and deletes are gated inside the handlers to the
-			// workflow's owner and workspace owners/admins (MUL-8120), and
+			// workflow's owner and workspace owners/admins (ZOPN-8120), and
 			// switching a project's workflow to admins and the project's lead.
 			r.Route("/api/issue-workflows", func(r chi.Router) {
 				r.Get("/", h.ListIssueWorkflows)
@@ -2647,7 +2647,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				r.Delete("/{itemType}/{itemId}", h.DeletePin)
 			})
 
-			// Saved issue views (MUL-4796). A run of someone's own agent reads
+			// Saved issue views (ZOPN-4796). A run of someone's own agent reads
 			// and manages that person's views (PreferTrigger); other runs see
 			// shared views only.
 			r.With(h.RequireTrigger).Get("/api/issue-view-preferences", h.GetIssueViewPreference)
@@ -2669,7 +2669,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			// /api/attachments/{id}/download is registered in the
 			// outer Auth-only group above so it can be loaded as a
 			// native <img>/<video> src without workspace headers
-			// (MUL-3130). The handler self-resolves the workspace
+			// (ZOPN-3130). The handler self-resolves the workspace
 			// from the attachment row.
 			r.Get("/api/attachments/{id}/content", h.GetAttachmentContent)
 			r.Delete("/api/attachments/{id}", h.DeleteAttachment)
@@ -2733,7 +2733,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					// Dedicated env-management endpoint. Admits the agent
 					// owner or a workspace owner/admin; agent actors are
 					// denied. Every reveal / write is audited to
-					// activity_log. See MUL-2600, MUL-5438 and
+					// activity_log. See ZOPN-2600, ZOPN-5438 and
 					// internal/handler/agent_env.go.
 					r.Get("/env", h.GetAgentEnv)
 					r.Put("/env", h.UpdateAgentEnv)
@@ -2825,7 +2825,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					// atomically after the owner reviews it.
 					r.Post("/revoke-workspace-access", h.RevokeRuntimeWorkspaceAccess)
 					// Legacy path for installed clients built against the
-					// archive-and-delete contract (MUL-5559 renamed the
+					// archive-and-delete contract (ZOPN-5559 renamed the
 					// behaviour, not just the route). Same handler.
 					r.Post("/archive-agents-and-delete", h.UnbindAgentsAndDeleteRuntime)
 				})
@@ -2869,7 +2869,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 					r.Post("/messages", h.SendChatMessage)
 					r.Post("/onboarding", h.StartMikaOnboarding)
 					// Explicit "refresh" of a turn's quick actions: re-runs the
-					// daemon suggestion pass for the latest assistant reply (MUL-5149).
+					// daemon suggestion pass for the latest assistant reply (ZOPN-5149).
 					r.Post("/quick-actions/regenerate", h.RegenerateChatQuickActions)
 					r.Get("/messages", h.ListChatMessages)
 					r.Get("/messages/page", h.ListChatMessagesPage)
@@ -2896,7 +2896,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 			r.With(h.RequireTrigger).Post("/api/chat/pinned-agents", h.PinChatAgent)
 			r.With(h.RequireTrigger).Delete("/api/chat/pinned-agents/{agentId}", h.UnpinChatAgent)
 
-			// Agent-facing channel reads (MUL-3871). The caller's task-scoped token
+			// Agent-facing channel reads (ZOPN-3871). The caller's task-scoped token
 			// resolves to its own chat session; no session/channel id is passed, so
 			// an agent can only read its own conversation. `history` is the channel
 			// overview (top-level messages + thread metadata); `thread` reads one
@@ -2914,7 +2914,7 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				r.Post("/{wakeupId}/checkin", h.CheckInChatTurnWakeup)
 			})
 
-			// Connected Apps (MUL-8516)
+			// Connected Apps (ZOPN-8516)
 			// Connected Apps management and decisions are for people; runs
 			// reach apps only through /api/apps/mcp.
 			r.Route("/api/apps", func(r chi.Router) {
@@ -2961,10 +2961,10 @@ func NewRouterWithOptions(pool *pgxpool.Pool, hub *realtime.Hub, bus *events.Bus
 				r.Post("/archive-all", h.ArchiveAllInbox)
 				r.Post("/archive-all-read", h.ArchiveAllReadInbox)
 				r.Post("/archive-completed", h.ArchiveCompletedInbox)
-				// The caller's snoozed issues, for the Snoozed view (MUL-9333).
+				// The caller's snoozed issues, for the Snoozed view (ZOPN-9333).
 				r.Get("/snoozed", h.ListSnoozedInbox)
 				// Every unread notification on one issue, for reading the issue
-				// outside the inbox (MUL-8588).
+				// outside the inbox (ZOPN-8588).
 				r.Post("/issues/{issueId}/read", h.MarkIssueInboxRead)
 				r.Post("/{id}/read", h.MarkInboxRead)
 				r.Post("/{id}/unread", h.MarkInboxUnread)
@@ -3036,7 +3036,7 @@ func buildLarkConnector(installSvc *lark.InstallationService, apiClient lark.API
 		return creds, nil
 	})
 	// Inbound enricher: expands quoted replies / forwarded bundles AND
-	// prefetches a window of surrounding group history (MUL-3084) into the
+	// prefetches a window of surrounding group history (ZOPN-3084) into the
 	// agent's body via the IM API before dispatch. It shares the
 	// connector's resolved credentials and runs under the connector's
 	// EnrichTimeout so it cannot overrun the Lark long-conn ACK budget.
@@ -3065,7 +3065,7 @@ type membershipChecker struct {
 	queries *db.Queries
 }
 
-// IsMember answers for realtime, which guests (MUL-9420) do not get: see
+// IsMember answers for realtime, which guests (ZOPN-9420) do not get: see
 // GetRealtimeMemberships.
 func (mc *membershipChecker) IsMember(ctx context.Context, userID, workspaceID string) (bool, error) {
 	member, err := mc.queries.GetMemberByUserAndWorkspace(ctx, db.GetMemberByUserAndWorkspaceParams{

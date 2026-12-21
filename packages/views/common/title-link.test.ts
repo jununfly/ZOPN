@@ -39,7 +39,7 @@ describe("titleLinkPayload", () => {
     "renders <%s> in the Markdown link as literal title text",
     (tag) => {
       const { text } = titleLinkPayload(
-        `MUL-1 Support <${tag}> & text`,
+        `ZOPN-1 Support <${tag}> & text`,
         "https://x.test/i/1",
       );
       const rendered = renderToStaticMarkup(
@@ -47,7 +47,7 @@ describe("titleLinkPayload", () => {
       );
 
       expect(rendered).toBe(
-        `<p><a href="https://x.test/i/1">MUL-1 Support &lt;${tag}&gt; &amp; text</a></p>`,
+        `<p><a href="https://x.test/i/1">ZOPN-1 Support &lt;${tag}&gt; &amp; text</a></p>`,
       );
     },
   );

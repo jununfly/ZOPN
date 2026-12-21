@@ -1,0 +1,62 @@
+{
+  "schema_version": "ontology-model/v1",
+  "repository": "ZOPN",
+  "notes": "Module D instance model for the Zopn engineering docs map. Meta layer (legality) is owned by the skill's ontology-meta-schema.json; this file is the repository's own entity/attribute/relation/rule vocabulary the map-covered pages decompose into. Each map page carries a matching model-elements anchor in its frontmatter.",
+  "entities": [
+    { "id": "entity.theme", "name": "Theme", "bounded_question": "What is a Zopn theme and what format must it follow?" },
+    { "id": "entity.secret-seal", "name": "Sealed agent credential", "bounded_question": "How are agent credentials stored encrypted at rest?" },
+    { "id": "entity.inbox-read-budget", "name": "Inbox read budget", "bounded_question": "How are inbox reads protected from overloading the database?" },
+    { "id": "entity.lark-inbound", "name": "Lark inbound media", "bounded_question": "How does the Lark integration collect and bind inbound context media?" },
+    { "id": "entity.lark-outbound", "name": "Lark outbound media", "bounded_question": "How does the Lark integration deliver outbound attachments?" },
+    { "id": "entity.lark-typing", "name": "Lark typing reaction", "bounded_question": "How are typing reactions registered and cleaned up?" },
+    { "id": "entity.maintenance-job", "name": "Maintenance job", "bounded_question": "How is operator-driven maintenance run and gated?" },
+    { "id": "entity.issue-status-lifecycle", "name": "Issue status lifecycle", "bounded_question": "What are the four status categories and their contract?" },
+    { "id": "entity.locale-retirement", "name": "Locale retirement boundary", "bounded_question": "Which surfaces retire UI languages, and which language surfaces stay separate?" }
+  ],
+  "attributes": [
+    { "id": "attr.theme-manifest", "name": "Theme manifest fields", "owner": "entity.theme" },
+    { "id": "attr.theme-css-vars", "name": "Public CSS variables and stable anchors", "owner": "entity.theme" },
+    { "id": "attr.secret-columns", "name": "Sealed column mapping", "owner": "entity.secret-seal" },
+    { "id": "attr.secret-algorithm", "name": "Encryption algorithm", "owner": "entity.secret-seal" },
+    { "id": "attr.inbox-exec-budget", "name": "Execution budget", "owner": "entity.inbox-read-budget" },
+    { "id": "attr.inbox-timeouts", "name": "Deadline set", "owner": "entity.inbox-read-budget" },
+    { "id": "attr.lark-inbound-sources", "name": "Inbound media sources", "owner": "entity.lark-inbound" },
+    { "id": "attr.lark-outbound-limits", "name": "Outbound size limits", "owner": "entity.lark-outbound" },
+    { "id": "attr.lark-typing-ledger", "name": "Typing registration ledger", "owner": "entity.lark-typing" },
+    { "id": "attr.maintenance-listener", "name": "Maintenance listener", "owner": "entity.maintenance-job" },
+    { "id": "attr.maintenance-processor", "name": "Registered processor", "owner": "entity.maintenance-job" },
+    { "id": "attr.status-categories", "name": "Category set", "owner": "entity.issue-status-lifecycle" },
+    { "id": "attr.status-archive-rule", "name": "Archive precondition", "owner": "entity.issue-status-lifecycle" },
+    { "id": "attr.locale-supported-set", "name": "Per-surface supported locale set", "owner": "entity.locale-retirement" },
+    { "id": "attr.locale-independent-surfaces", "name": "Content / ASR / API-contract language surfaces", "owner": "entity.locale-retirement" }
+  ],
+  "relations": [
+    { "id": "rel.lark-direction-shared-binding", "type": "shares-attachment-binding", "from": "entity.lark-outbound", "to": "entity.lark-inbound" },
+    { "id": "rel.maintenance-acts-on-issue-status", "type": "operates-on", "from": "entity.maintenance-job", "to": "entity.issue-status-lifecycle" }
+  ],
+  "rules": [
+    { "id": "rule.theme-no-js", "statement": "Themes never run JavaScript.", "traces": ["docs/references/theming.md"] },
+    { "id": "rule.secret-authoritative-sealed", "statement": "A non-NULL sealed column is authoritative; the plaintext column keeps a placeholder.", "traces": ["docs/references/agent-secret-encryption.md"] },
+    { "id": "rule.inbox-read-only-txn", "statement": "Every expensive inbox query runs in a read-only transaction with a statement timeout.", "traces": ["docs/references/inbox-read-protection.md"] },
+    { "id": "rule.lark-auto-history-not-collected", "statement": "Automatic recent group context never collects, downloads, stores or binds historical media.", "traces": ["docs/references/lark-inbound-media.md"] },
+    { "id": "rule.lark-outbound-size-fallback", "statement": "Images over the format allowlist or size limit fall back to file upload.", "traces": ["docs/references/lark-outbound-media.md"] },
+    { "id": "rule.lark-typing-operator-app", "statement": "Cleanup deletes only reactions whose operator type is app and whose operator ID matches the installation App ID.", "traces": ["docs/references/lark-typing-cleanup.md"] },
+    { "id": "rule.maintenance-loopback-only", "statement": "The maintenance listener binds 127.0.0.1, has no application authentication, and is never published or proxied.", "traces": ["docs/references/maintenance-jobs.md"] },
+    { "id": "rule.done-not-toward-closed", "statement": "Done is not an intermediate step toward Closed.", "traces": ["docs/designs/issue-status-lifecycle-rollout.md"] },
+    { "id": "rule.archive-requires-empty", "statement": "A custom status can be archived only after every referencing issue has been moved elsewhere.", "traces": ["docs/designs/issue-status-lifecycle-rollout.md"] },
+    { "id": "rule.locale-retire-ui-not-asr", "statement": "Retiring UI languages edits only the interface selectable set, never the raw ASR model capability list.", "traces": ["docs/designs/locale-retirement-boundaries.md"] },
+    { "id": "rule.locale-zh-hant-product-only", "statement": "zh-Hant exists in product and docs surfaces but never in the landing dictionary or site language dropdown.", "traces": ["docs/designs/locale-retirement-boundaries.md"] },
+    { "id": "rule.locale-content-contract-separate", "statement": "Content/template, ASR and backend-contract language surfaces are independent of the UI SupportedLocale enum and are not retired with it.", "traces": ["docs/designs/locale-retirement-boundaries.md"] }
+  ],
+  "pages": [
+    { "path": "docs/references/theming.md", "elements": ["entity.theme", "attr.theme-manifest", "attr.theme-css-vars", "rule.theme-no-js"] },
+    { "path": "docs/references/agent-secret-encryption.md", "elements": ["entity.secret-seal", "attr.secret-columns", "attr.secret-algorithm", "rule.secret-authoritative-sealed"] },
+    { "path": "docs/references/inbox-read-protection.md", "elements": ["entity.inbox-read-budget", "attr.inbox-exec-budget", "attr.inbox-timeouts", "rule.inbox-read-only-txn"] },
+    { "path": "docs/references/lark-inbound-media.md", "elements": ["entity.lark-inbound", "attr.lark-inbound-sources", "rel.lark-direction-shared-binding", "rule.lark-auto-history-not-collected"] },
+    { "path": "docs/references/lark-outbound-media.md", "elements": ["entity.lark-outbound", "attr.lark-outbound-limits", "rule.lark-outbound-size-fallback"] },
+    { "path": "docs/references/lark-typing-cleanup.md", "elements": ["entity.lark-typing", "attr.lark-typing-ledger", "rule.lark-typing-operator-app"] },
+    { "path": "docs/references/maintenance-jobs.md", "elements": ["entity.maintenance-job", "attr.maintenance-listener", "attr.maintenance-processor", "rel.maintenance-acts-on-issue-status", "rule.maintenance-loopback-only"] },
+    { "path": "docs/designs/issue-status-lifecycle-rollout.md", "elements": ["entity.issue-status-lifecycle", "attr.status-categories", "attr.status-archive-rule", "rule.done-not-toward-closed", "rule.archive-requires-empty"] },
+    { "path": "docs/designs/locale-retirement-boundaries.md", "elements": ["entity.locale-retirement", "attr.locale-supported-set", "attr.locale-independent-surfaces", "rule.locale-retire-ui-not-asr", "rule.locale-zh-hant-product-only", "rule.locale-content-contract-separate"] }
+  ]
+}

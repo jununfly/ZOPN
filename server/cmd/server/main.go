@@ -175,7 +175,7 @@ const maxLLMRetriesLimit = 5
 // Unlike the envFooInt helpers above it returns an error instead of warning and
 // falling back to a default. A retry budget silently corrected to something the
 // operator did not ask for is the failure this knob exists to remove
-// (MUL-6364): a typo'd "3x" or a negative must stop the boot, not quietly
+// (ZOPN-6364): a typo'd "3x" or a negative must stop the boot, not quietly
 // restore the default and look configured.
 func parseLLMMaxRetries(raw string) (*llm.RetryOverride, error) {
 	raw = strings.TrimSpace(raw)
@@ -449,7 +449,7 @@ func main() {
 	wecomSenders := wecom.NewSendersRegistry()
 	var wecomRelayOutbound *wecom.RelayOutbound
 
-	// MUL-1138: when REDIS_URL is set, route fanout through a Redis relay so
+	// ZOPN-1138: when REDIS_URL is set, route fanout through a Redis relay so
 	// multiple API nodes can deliver each other's events. Without it the hub
 	// is the sole broadcaster and the server stays single-node (legacy).
 	// Runtime local-skill stores and realtime relay traffic use separate Redis
@@ -703,7 +703,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	// Every credential check refuses a deleted account (MUL-10578). Set
+	// Every credential check refuses a deleted account (ZOPN-10578). Set
 	// before the router starts serving, like the access allowlist above.
 	auth.SetAccountStates(auth.NewAccountStates(storeRedis, accountDeletedLookup(queries)))
 
@@ -829,11 +829,11 @@ func main() {
 	if h.WeixinInstall != nil {
 		go h.WeixinInstall.RunCleanup(sweepCtx)
 	}
-	// GitHub PR-card API snapshot pipeline (MUL-5265): worker pool + TTL sweeper.
+	// GitHub PR-card API snapshot pipeline (ZOPN-5265): worker pool + TTL sweeper.
 	// No-op when unconfigured (no App private key).
 	h.PRRefresh.Start(sweepCtx)
 
-	// Channel inbound supervisor (MUL-3620): holds the §4.4 WS lease per
+	// Channel inbound supervisor (ZOPN-3620): holds the §4.4 WS lease per
 	// installation and drives each channel.Channel. It is channel-agnostic,
 	// not Lark-specific, but remains nil when lease startup validation fails
 	// (notably Redis fail-closed readiness). With no platform registered or no
@@ -870,7 +870,7 @@ func main() {
 		go h.WecomInstallWorker.Run(sweepCtx)
 	}
 
-	// MUL-2957: DB-backed execution scheduler. The scheduler turns the
+	// ZOPN-2957: DB-backed execution scheduler. The scheduler turns the
 	// `sys_cron_executions` table into the distributed lease + audit
 	// log for internal periodic jobs. The first job is
 	// `rollup_task_usage_hourly`, which replaces the previously
@@ -888,7 +888,7 @@ func main() {
 	if err := schedulerMgr.Register(scheduler.TaskUsageHourlyJob(pool)); err != nil {
 		slog.Warn("scheduler: failed to register task_usage_hourly rollup job", "error", err)
 	}
-	// MUL-3551: scheduled-Autopilot dispatch runs on the same DB-backed
+	// ZOPN-3551: scheduled-Autopilot dispatch runs on the same DB-backed
 	// scheduler. The job owns its plan_times via PlansForScope (each
 	// trigger has its own cron expression, so the Cadence planner does
 	// not fit). Crash recovery, occurrence-level idempotency, lease
@@ -914,7 +914,7 @@ func main() {
 	if err := schedulerMgr.Register(scheduler.PluginHookScheduleDispatchJob(queries, h.PluginService)); err != nil {
 		slog.Warn("scheduler: failed to register plugin_hook_schedule_dispatch job", "error", err)
 	}
-	// MUL-10578: finishes account deletions — leaving or deleting the
+	// ZOPN-10578: finishes account deletions — leaving or deleting the
 	// account's workspaces and removing its personal data — and retries any
 	// the deletion request's own pass did not finish.
 	if err := schedulerMgr.Register(scheduler.AccountDeletionCleanupJob(func(ctx context.Context) int {

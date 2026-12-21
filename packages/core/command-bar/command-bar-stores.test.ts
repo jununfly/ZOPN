@@ -3,7 +3,7 @@ import type { Issue, Project } from "../types";
 import { selectCommandBarContexts, useCommandBarContextStore } from "./context-store";
 import { selectRecentVisits, useRecentVisitsStore } from "./recent-store";
 
-const issue = { id: "issue-1", identifier: "MUL-1" } as Issue;
+const issue = { id: "issue-1", identifier: "ZOPN-1" } as Issue;
 const project = { id: "project-1", title: "Launch" } as Project;
 
 describe("useCommandBarContextStore", () => {

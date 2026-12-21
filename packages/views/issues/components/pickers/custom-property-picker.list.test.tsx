@@ -19,7 +19,7 @@ const property: IssueProperty = {
   created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z",
 };
 const issue: Issue = {
-  id: "issue-1", workspace_id: "ws-1", number: 1, identifier: "MUL-1",
+  id: "issue-1", workspace_id: "ws-1", number: 1, identifier: "ZOPN-1",
   title: "Related links", description: null, status: "todo", priority: "none",
   assignee_type: null, assignee_id: null, creator_type: "member", creator_id: "member-1",
   parent_issue_id: null, project_id: null, position: 1, stage: null,

@@ -87,7 +87,7 @@ type GitHubPullRequestResponse struct {
 	// Mergeable state mirrors GitHub's REST `mergeable_state` field, retained
 	// for compatibility. The card now reads the richer GraphQL fields below.
 	MergeableState *string `json:"mergeable_state"`
-	// ── GitHub API snapshot (MUL-5265, Plan C) ──────────────────────────────
+	// ── GitHub API snapshot (ZOPN-5265, Plan C) ──────────────────────────────
 	// These come from an authenticated GraphQL query, the single source of
 	// truth. All are null / empty / 0 when no snapshot has landed (or the
 	// GitHub App private key is unconfigured), so the card hides the CI / merge
@@ -1143,7 +1143,7 @@ func (h *Handler) ListPullRequestsForIssue(w http.ResponseWriter, r *http.Reques
 		resp := issuePullRequestRowToResponse(row, h.PRRefresh.Enabled())
 		resp.LinkSource = prLinkSource(row.LinkedByType, identifier, row.Title, row.Branch.String)
 		out = append(out, resp)
-		// Page-visit trigger (MUL-5265): if this card's snapshot is missing or
+		// Page-visit trigger (ZOPN-5265): if this card's snapshot is missing or
 		// older than the view TTL, kick an async refresh. Non-blocking — the
 		// current (possibly stale) response is returned immediately and the
 		// fresh snapshot arrives via the pull_request:updated realtime event.
@@ -1268,19 +1268,19 @@ func (h *Handler) broadcastPRSnapshotApplied(ctx context.Context, prID pgtype.UU
 
 // ── Webhook ─────────────────────────────────────────────────────────────────
 
-// identifierRe extracts identifiers like "MUL-1510" from text. Case-insensitive
+// identifierRe extracts identifiers like "ZOPN-1510" from text. Case-insensitive
 // because branch names are conventionally lowercase but issue prefixes are
 // uppercase. Word boundary on the left prevents matching inside email-style
-// strings (e.g. "abc@MUL-1") and the digit anchor on the right rules out
+// strings (e.g. "abc@ZOPN-1") and the digit anchor on the right rules out
 // version numbers like "v1.2-3".
 var identifierRe = regexp.MustCompile(`(?i)\b([a-z][a-z0-9]{0,9})-(\d+)\b`)
 
 // closingIdentifierRe extracts identifiers that appear immediately after a
 // GitHub-style closing keyword ("close[sd]?", "fix(e[sd])?", "resolve[sd]?"),
 // optionally separated by a colon and whitespace. Matching is intentionally
-// strict on adjacency — "Fix MUL-1" names MUL-1, but "Fix login MUL-1" does
+// strict on adjacency — "Fix ZOPN-1" names ZOPN-1, but "Fix login ZOPN-1" does
 // not. It is the one way a PR body links an issue; a bare body mention links
-// nothing. Since MUL-7726 the keyword only links: what a merge does is the
+// nothing. Since ZOPN-7726 the keyword only links: what a merge does is the
 // workspace's choice, not the PR text's.
 var closingIdentifierRe = regexp.MustCompile(
 	`(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)[:\s]+([a-z][a-z0-9]{0,9})-(\d+)\b`,
@@ -1319,7 +1319,7 @@ func (h *Handler) HandleGitHubWebhook(w http.ResponseWriter, r *http.Request) {
 	case "pull_request":
 		h.handlePullRequestEvent(ctx, body)
 	case "check_suite", "check_run", "status", "workflow_run":
-		// CI events are pure triggers under Plan C (MUL-5265): their payload is
+		// CI events are pure triggers under Plan C (ZOPN-5265): their payload is
 		// never read for display. Each just asks the API pipeline to re-fetch
 		// the authoritative snapshot for the PR(s) it concerns.
 		h.triggerPRRefreshFromCIEvent(ctx, body)
@@ -1517,7 +1517,7 @@ func (h *Handler) handlePullRequestEvent(ctx context.Context, body []byte) {
 	// own issues (its own prefix + github toggle). Repo scope is whatever GitHub
 	// authorized the installation for; we deliberately don't gate on the
 	// workspace.repos registry — that list is "code the agent clones", not a
-	// webhook subscription (MUL-4343).
+	// webhook subscription (ZOPN-4343).
 	//
 	// Fanning out means an identifier can resolve in more than one workspace at
 	// once (issue prefixes are not globally unique and issue numbers restart at
@@ -1532,7 +1532,7 @@ func (h *Handler) handlePullRequestEvent(ctx context.Context, body []byte) {
 	// The PR row(s) now carry the new head; ask the API pipeline for the
 	// authoritative CI + mergeability snapshot for that head. The webhook is
 	// only the doorbell — its own mergeable/checks payload is not used for
-	// display anymore (MUL-5265).
+	// display anymore (ZOPN-5265).
 	h.PRRefresh.Enqueue(p.Installation.ID, p.Repository.Owner.Login, p.Repository.Name, p.PullRequest.Number)
 	if p.Action == "closed" && p.PullRequest.Merged {
 		h.PRRefresh.RefreshConflictWatchers(ctx, p.Installation.ID, p.Repository.Owner.Login, p.Repository.Name, p.PullRequest.Number)
@@ -1840,7 +1840,7 @@ func (h *Handler) mirrorPullRequestForWorkspace(ctx context.Context, wsID pgtype
 	resp := githubPullRequestToResponse(pr, h.PRRefresh.Enabled())
 	linkedIssueIDs := make([]string, 0)
 
-	// RFC MUL-2414 §4.8: the PR mirror upsert above always runs (so re-enabling
+	// RFC ZOPN-2414 §4.8: the PR mirror upsert above always runs (so re-enabling
 	// GitHub features restores history without backfill), but links and status
 	// changes are side-effects gated by the master `github_enabled` switch.
 	ws, err := h.Queries.GetWorkspace(ctx, wsID)
@@ -2087,7 +2087,7 @@ func extractMatchedIdentifiers(re *regexp.Regexp, parts ...string) []string {
 
 // prClaimedIdentifiers returns the identifiers a PR claims. The title and
 // branch name link an issue, and so does a closing keyword in the body
-// ("Closes MUL-1"). A bare mention in the body claims nothing.
+// ("Closes ZOPN-1"). A bare mention in the body claims nothing.
 func prClaimedIdentifiers(title, body, branch string) []string {
 	idents := extractIdentifiers(title, branch)
 	for _, id := range extractClosingIdentifiers(title, body) {
@@ -2100,7 +2100,7 @@ func prClaimedIdentifiers(title, body, branch string) []string {
 
 // autoLinkPRsEnabledForWorkspace reports whether the workspace allows the
 // GitHub webhook to create issue ↔ PR link rows. Defaults to true so that
-// workspaces predating RFC MUL-2414 keep the historical "auto-link on"
+// workspaces predating RFC ZOPN-2414 keep the historical "auto-link on"
 // behavior, and short-circuits to false whenever the master GitHub switch
 // is explicitly off — mirroring the precedence used on the client side.
 //

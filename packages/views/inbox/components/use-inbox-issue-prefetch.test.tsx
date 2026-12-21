@@ -14,8 +14,8 @@ vi.mock("@zopn/core/permissions", () => ({ useIsGuest: () => viewer.guest }));
 vi.mock("@zopn/core/api", () => ({
   api: {
     getIssue: vi.fn(async (ref: string) => {
-      const id = ref.replace(/^MUL-/, "");
-      return { id, identifier: `MUL-${id}` };
+      const id = ref.replace(/^ZOPN-/, "");
+      return { id, identifier: `ZOPN-${id}` };
     }),
     listTimeline: vi.fn(async () => []),
     listTasksByIssue: vi.fn(async () => []),
@@ -25,7 +25,7 @@ vi.mock("@zopn/core/api", () => ({
 }));
 
 function row(id: string, read = false): InboxItem {
-  return { id: `n-${id}`, issue_id: id, issue_identifier: `MUL-${id}`, read } as InboxItem;
+  return { id: `n-${id}`, issue_id: id, issue_identifier: `ZOPN-${id}`, read } as InboxItem;
 }
 
 function setup(rows: InboxItem[], openKey?: string | null) {
@@ -58,14 +58,14 @@ describe("useInboxIssuePrefetch", () => {
 
     // Read rows are skipped; three unread issues are warmed, the fourth is left for hover.
     // By identifier, the key a link to the issue warms too, so the two share a request.
-    expect(vi.mocked(api.getIssue).mock.calls.map(([id]) => id)).toEqual(["MUL-a", "MUL-c", "MUL-d"]);
+    expect(vi.mocked(api.getIssue).mock.calls.map(([id]) => id)).toEqual(["ZOPN-a", "ZOPN-c", "ZOPN-d"]);
     expect(vi.mocked(api.listTimeline).mock.calls.map(([id]) => id)).toEqual(["a", "c", "d"]);
     expect(vi.mocked(api.listTasksByIssue).mock.calls.map(([id]) => id)).toEqual(["a", "c", "d"]);
     expect(vi.mocked(api.listChildIssues).mock.calls.map(([id]) => id)).toEqual(["a", "c", "d"]);
-    expect(prefetchRoute.mock.calls.map(([href]) => href)).toEqual(["/ws/issues/MUL-a", "/ws/issues/MUL-c", "/ws/issues/MUL-d"]);
+    expect(prefetchRoute.mock.calls.map(([href]) => href)).toEqual(["/ws/issues/ZOPN-a", "/ws/issues/ZOPN-c", "/ws/issues/ZOPN-d"]);
     // An identifier URL resolves from cache, and the page reads the issue by UUID.
-    expect(qc.getQueryData(issueKeys.detail("ws", "MUL-a"))).toEqual({ id: "a", identifier: "MUL-a" });
-    expect(qc.getQueryData(issueKeys.detail("ws", "a"))).toEqual({ id: "a", identifier: "MUL-a" });
+    expect(qc.getQueryData(issueKeys.detail("ws", "ZOPN-a"))).toEqual({ id: "a", identifier: "ZOPN-a" });
+    expect(qc.getQueryData(issueKeys.detail("ws", "a"))).toEqual({ id: "a", identifier: "ZOPN-a" });
   });
 
   it("warms a pointed-at row on demand, and never fetches a warm issue twice", async () => {
@@ -74,7 +74,7 @@ describe("useInboxIssuePrefetch", () => {
     await act(async () => { await hook.result.current(row("e", true)); });
     await act(async () => { await hook.result.current(row("a")); });
 
-    expect(vi.mocked(api.getIssue).mock.calls.map(([id]) => id)).toEqual(["MUL-a", "MUL-e"]);
+    expect(vi.mocked(api.getIssue).mock.calls.map(([id]) => id)).toEqual(["ZOPN-a", "ZOPN-e"]);
     expect(vi.mocked(api.listTimeline).mock.calls.map(([id]) => id)).toEqual(["a", "e"]);
   });
 
@@ -112,11 +112,11 @@ describe("useInboxIssuePrefetch", () => {
 
     // next1 ("e", read) and next2 ("f", read) warm first, followed by the top unread rows.
     expect(vi.mocked(api.getIssue).mock.calls.map(([id]) => id)).toEqual([
-      "MUL-e",
-      "MUL-f",
-      "MUL-a",
-      "MUL-b",
-      "MUL-c",
+      "ZOPN-e",
+      "ZOPN-f",
+      "ZOPN-a",
+      "ZOPN-b",
+      "ZOPN-c",
     ]);
   });
 });

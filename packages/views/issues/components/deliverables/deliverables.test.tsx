@@ -250,7 +250,7 @@ describe("DeliverablesOverview", () => {
         <DeliverablesOverview
           open
           onClose={onClose}
-          identifier="MUL-7588"
+          identifier="ZOPN-7588"
           files={FILES}
           commentById={commentById}
           onLocate={onLocate}
@@ -283,7 +283,7 @@ describe("DeliverablesOverview", () => {
 
   it("counts exactly what the sidebar counts", () => {
     renderOverview();
-    const dialog = screen.getByRole("dialog", { name: "MUL-7588 deliverables" });
+    const dialog = screen.getByRole("dialog", { name: "ZOPN-7588 deliverables" });
     expect(within(dialog).getByText(/^3 deliverables/)).toBeInTheDocument();
     expect(within(dialog).getByRole("button", { name: /^All\s*3$/ })).toBeInTheDocument();
     // One group per posting comment; the report sits with its v2.
@@ -318,7 +318,7 @@ describe("DeliverablesOverview", () => {
   it("copies a tile's latest-version link without opening it", () => {
     const onCopyLink = vi.fn();
     const { onClose } = renderOverview({ onCopyLink });
-    const dialog = screen.getByRole("dialog", { name: "MUL-7588 deliverables" });
+    const dialog = screen.getByRole("dialog", { name: "ZOPN-7588 deliverables" });
     const buttons = within(dialog).getAllByRole("button", { name: "Copy link to latest version" });
     expect(buttons).toHaveLength(3);
     // Groups are in page order: the screenshot comes first.
@@ -357,7 +357,7 @@ describe("DeliverablesOverview focus", () => {
           <DeliverablesOverview
             open={open}
             onClose={() => setOpen(false)}
-            identifier="MUL-7588"
+            identifier="ZOPN-7588"
             files={FILES}
             commentById={new Map(TIMELINE.map((entry) => [entry.id, entry]))}
             onLocate={vi.fn()}
@@ -371,7 +371,7 @@ describe("DeliverablesOverview focus", () => {
     opener.focus();
     fireEvent.click(opener);
 
-    const dialog = await screen.findByRole("dialog", { name: "MUL-7588 deliverables" });
+    const dialog = await screen.findByRole("dialog", { name: "ZOPN-7588 deliverables" });
     await waitFor(() => expect(dialog.contains(document.activeElement)).toBe(true));
 
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
@@ -492,7 +492,7 @@ describe("a thumbnail tile's right-click menu", () => {
         <DeliverablesOverview
           open
           onClose={vi.fn()}
-          identifier="MUL-9563"
+          identifier="ZOPN-9563"
           files={IMAGE_FILES}
           commentById={new Map()}
           onLocate={vi.fn()}

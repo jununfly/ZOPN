@@ -24,7 +24,7 @@ import (
 // session while NO .gc_meta.json exists. That absence is the whole point: the
 // server marks the prior task completed, reconciles the follow-up, and wakes
 // the runtime before the prior task's handler writes .gc_meta.json, so a
-// successor can be claimed inside that window (MUL-4886). Reuse must therefore
+// successor can be claimed inside that window (ZOPN-4886). Reuse must therefore
 // hinge on the Prepare-time .managed_env.json provenance, not the terminal GC
 // file. runTask writes that provenance via execenv.Prepare; this test never
 // writes .gc_meta.json, so it fails against the pre-fix GC-meta-keyed gate.
@@ -36,7 +36,7 @@ func TestRunTaskSquadLeaderReusesWorkdirBeforeGCMetaWritten(t *testing.T) {
 
 	first := leaderReuseTestTask("task-first")
 	first.WorkspaceSlug = "original-workspace"
-	first.IssueIdentifier = "MUL-6063"
+	first.IssueIdentifier = "ZOPN-6063"
 	firstResult, err := d.runTask(context.Background(), first, "claude", 0, d.logger)
 	if err != nil {
 		t.Fatalf("first runTask: %v", err)
@@ -138,7 +138,7 @@ func TestShouldReusePriorWorkdirChatAcceptsMatchingConversation(t *testing.T) {
 }
 
 // A doc discussion run continues in the env its agent last used on the same
-// doc (MUL-9933), and never in one from another doc.
+// doc (ZOPN-9933), and never in one from another doc.
 func TestShouldReusePriorWorkdirDocAcceptsMatchingDoc(t *testing.T) {
 	t.Parallel()
 
@@ -176,7 +176,7 @@ func TestShouldReusePriorWorkdirDocAcceptsMatchingDoc(t *testing.T) {
 }
 
 // TestShouldReusePriorWorkdirDeclinesRemovedDirectory covers an automatic retry
-// whose parent's workdir was GC'd between the failure and the claim (MUL-7034):
+// whose parent's workdir was GC'd between the failure and the claim (ZOPN-7034):
 // the server still offers the recorded path, and the daemon must decline it so
 // the run prepares a fresh environment instead.
 func TestShouldReusePriorWorkdirDeclinesRemovedDirectory(t *testing.T) {
@@ -205,7 +205,7 @@ func TestShouldReusePriorWorkdirDeclinesRemovedDirectory(t *testing.T) {
 // TestRunTaskReusesPriorWorkdirForFreshSession drives real runTask calls
 // through what the server hands an automatic retry after a
 // conversation-poisoning failure: the parent's workdir and no session
-// (MUL-7034). The run continues in that directory; once the directory has been
+// (ZOPN-7034). The run continues in that directory; once the directory has been
 // GC'd, it prepares a fresh one instead.
 func TestRunTaskReusesPriorWorkdirForFreshSession(t *testing.T) {
 	t.Parallel()
@@ -678,7 +678,7 @@ func TestLockReusablePriorEnvRootLocksAValidatedRoot(t *testing.T) {
 	again.Release()
 }
 
-// TestLockReusablePriorEnvRootWaitsOutTheDyingPredecessor is MUL-6880.
+// TestLockReusablePriorEnvRootWaitsOutTheDyingPredecessor is ZOPN-6880.
 //
 // Editing a comment cancels the run it triggered and enqueues the replacement
 // in the same request. The server considers the predecessor finished the moment

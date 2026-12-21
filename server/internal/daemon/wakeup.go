@@ -155,7 +155,7 @@ func (d *Daemon) runTaskWakeupConnection(ctx context.Context, runtimeIDs []strin
 	// them until the next tick. The reconcile broadcaster nudges those loops to
 	// re-check immediately — including workspace settings, which the sync loop
 	// re-reads for tracked workspaces on reconcile precisely because a settings
-	// edit made during the gap left no hint behind (MUL-6921). broadcast() debounces back-to-back
+	// edit made during the gap left no hint behind (ZOPN-6921). broadcast() debounces back-to-back
 	// calls so a flapping connection cannot fan out into a request stampede.
 	if d.reconcile != nil {
 		d.reconcile.broadcast()
@@ -176,7 +176,7 @@ func (d *Daemon) runTaskWakeupConnection(ctx context.Context, runtimeIDs []strin
 	writerDone := make(chan struct{})
 	go d.runWSWriter(conn, writes, writerDone)
 
-	// Attach the generic WS RPC sender (MUL-4257) to this connection's write
+	// Attach the generic WS RPC sender (ZOPN-4257) to this connection's write
 	// channel. Guarded so a Call racing teardown never sends on the closed
 	// `writes` channel: teardown flips sendClosed under sendMu before
 	// close(writes), and the sender holds sendMu across its non-blocking send.
@@ -197,7 +197,7 @@ func (d *Daemon) runTaskWakeupConnection(ctx context.Context, runtimeIDs []strin
 		}
 	})
 	// A (re)connect may be a freshly-upgraded server: re-probe the batch claim
-	// route rather than staying on the legacy fallback forever (MUL-4257).
+	// route rather than staying on the legacy fallback forever (ZOPN-4257).
 	d.batchClaimUnsupported.Store(false)
 
 	heartbeatCtx, cancelHeartbeat := context.WithCancel(ctx)
@@ -228,7 +228,7 @@ func (d *Daemon) runTaskWakeupConnection(ctx context.Context, runtimeIDs []strin
 		// runtimeSetCh reconnect) still-alive socket AFTER attach(nil) has made
 		// the RPC fall over to HTTP — the server would then commit that WS
 		// claim on top of the HTTP fallback, double-claiming the same free
-		// slots (MUL-4257, Sol-Boy review). With the conn closed here,
+		// slots (ZOPN-4257, Sol-Boy review). With the conn closed here,
 		// runWSWriter's next write errors and it DISCARDS the queue instead of
 		// delivering it.
 		conn.Close()
@@ -266,7 +266,7 @@ func (d *Daemon) runWSWriter(conn *websocket.Conn, writes <-chan *wsOutbound, do
 	defer close(done)
 	for item := range writes {
 		// Skip frames whose RPC caller already gave up: delivering them after a
-		// fallback would double-claim (MUL-4257). beginWrite also marks the
+		// fallback would double-claim (ZOPN-4257). beginWrite also marks the
 		// frame sent so a racing cancel() can no longer reclaim it.
 		if !item.beginWrite() {
 			continue

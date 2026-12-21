@@ -1,13 +1,4 @@
-export type DialogLocale =
-  | "en"
-  | "zh-Hans"
-  | "zh-Hant"
-  | "ja"
-  | "ko"
-  | "fr"
-  | "es"
-  | "ru"
-  | "pt-BR";
+export type DialogLocale = "en" | "zh-Hans" | "zh-Hant";
 
 let appLocaleOverride: string | null = null;
 
@@ -39,11 +30,5 @@ export function resolveDialogLocale(preferredLanguage: string): DialogLocale {
       .some((sub) => sub === "hant" || sub === "tw" || sub === "hk" || sub === "mo");
     return isTraditional ? "zh-Hant" : "zh-Hans";
   }
-  if (lang === "ja") return "ja";
-  if (lang === "ko") return "ko";
-  if (lang === "fr") return "fr";
-  if (lang === "es") return "es";
-  if (lang === "ru") return "ru";
-  if (lang === "pt") return "pt-BR";
   return "en";
 }

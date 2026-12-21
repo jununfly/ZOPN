@@ -34,7 +34,7 @@ import { useReopenOnReveal, useSidebarRevealMotion } from "./use-sidebar-reveal-
  * The issue sidebar's Pull requests section: the linked PRs, what merging them
  * will do to this issue's status, and the two exceptions a person can make —
  * link a PR by hand, or keep this one issue's status when its PRs merge
- * (MUL-7429, MUL-7726).
+ * (ZOPN-7429, ZOPN-7726).
  */
 export function PullRequestsSection({
   issueId,

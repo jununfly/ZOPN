@@ -245,7 +245,7 @@ export function InboxSection({
 
   const scrollRef = usePanelScrollRef();
   // Rows are memoized and re-render only when their own props change, not on
-  // every navigation that re-renders this section (MUL-9609); the handlers
+  // every navigation that re-renders this section (ZOPN-9609); the handlers
   // keep one identity and read this render's state when they run.
   const archivedOpenKey = pageTab === "archived" ? pageKey : null;
   const restoreArchivedItem = (item: InboxItem) => {

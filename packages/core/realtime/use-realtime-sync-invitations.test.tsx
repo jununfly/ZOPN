@@ -281,7 +281,7 @@ it.each(["invitation:accepted", "invitation:declined"] as const)(
 );
 
 // A declined invitation frees its member slot: an admin watching Members must
-// not keep seeing the workspace as full (MUL-9488). Accepting already refreshes
+// not keep seeing the workspace as full (ZOPN-9488). Accepting already refreshes
 // it through the member list, which the limit's key sits under.
 it("refreshes the member and guest limits when an invitation is declined", async () => {
   const qc = createQueryClient();

@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// MUL-8218 / GH #9492: a resumed session may quote the pre-edit text of the
+// ZOPN-8218 / GH #9492: a resumed session may quote the pre-edit text of the
 // trigger comment. The prompt must say which version is current without
 // claiming the earlier run's work was undone.
 func TestBuildCommentPromptEditedTrigger(t *testing.T) {

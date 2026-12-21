@@ -96,12 +96,12 @@ func TestDocDeletionPermissions(t *testing.T) {
 	}
 }
 
-// A mul_ personal access token authenticates as its human, but Auth sets no
+// A zopn_ personal access token authenticates as its human, but Auth sets no
 // X-Actor-Source for it, so the handler-level cases above cannot tell it from
 // a login session. Go through the real Auth middleware: a PAT must not delete
 // even what its owner may delete in the app, while a login session still can.
 func TestDocDeletionRefusesPersonalAccessTokens(t *testing.T) {
-	pat := "mul_" + uuid.NewString()
+	pat := "zopn_" + uuid.NewString()
 	dbfx.Insert(t, "personal_access_token", testutil.Cols{"user_id": testUserID, "name": "Doc delete test", "token_hash": auth.HashToken(pat), "token_prefix": pat[:12]})
 	session, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{"sub": testUserID, "exp": time.Now().Add(time.Hour).Unix()}).SignedString(auth.JWTSecret())
 	if err != nil {

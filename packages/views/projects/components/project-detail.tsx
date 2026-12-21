@@ -274,7 +274,7 @@ export function ProjectDetail({ projectId }: { projectId: string }) {
   });
   const isPinned = pinnedItems.some((p) => p.item_type === "project" && p.item_id === projectId);
   const role = members.find((m) => m.user_id === userId)?.role ?? null;
-  // A guest (MUL-9420) reads the project, follows it and pins it; it changes
+  // A guest (ZOPN-9420) reads the project, follows it and pins it; it changes
   // nothing about it.
   const guest = role === "guest";
   const canDelete = !!project && canDeleteProject(project, userId ?? null, role, agents);

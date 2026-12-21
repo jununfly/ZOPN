@@ -39,7 +39,7 @@ interface ClickedIssue {
 
 /**
  * The `{id}` of a `{base}/{id}` route — for `/issues/{id}`, a UUID or an
- * identifier like `MUL-123`.
+ * identifier like `ZOPN-123`.
  */
 export function routeSegment(pathname: string, base: string): string | null {
   if (!pathname.startsWith(base + "/")) return null;

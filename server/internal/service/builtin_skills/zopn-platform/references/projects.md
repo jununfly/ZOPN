@@ -42,7 +42,7 @@ into the agent's brief under `## Project Context` and written to
 `.zopn/project/resources.json` as `project_description`. Use it for
 project-wide rules/context that should apply to every task in the project.
 Point at docs, issues and projects with mention links
-(`[Doc Title](mention://doc/<doc-id>)`, `[MUL-123](mention://issue/<uuid>)`),
+(`[Doc Title](mention://doc/<doc-id>)`, `[ZOPN-123](mention://issue/<uuid>)`),
 not bare IDs: the project page renders them as links, and agents read the same
 ID out of the link.
 
@@ -156,7 +156,7 @@ Archive and restore need the same permission as editing the project.
 
 ## Referring to a project in a comment
 
-A project has no `MUL-123`-style identifier, so writing its title as prose
+A project has no `ZOPN-123`-style identifier, so writing its title as prose
 produces dead text — there is nothing for the reader's client to autolink. Use
 the mention-link form instead, with the project UUID from
 `zopn project list --output json`:

@@ -64,7 +64,7 @@ function renderSection(
       <I18nProvider resources={TEST_RESOURCES} locale="en">
         <PullRequestsSection
           issueId="issue-1"
-          identifier="MUL-1"
+          identifier="ZOPN-1"
           open
           onOpenChange={() => {}}
           reveal={reveal}
@@ -82,7 +82,7 @@ const decision: PRAutoComplete = {
   workspace_enabled: true,
 };
 
-describe("PullRequestsSection (MUL-7429)", () => {
+describe("PullRequestsSection (ZOPN-7429)", () => {
   beforeEach(() => {
     queryFails = false;
     mockAutoComplete = decision;
@@ -114,7 +114,7 @@ describe("PullRequestsSection (MUL-7429)", () => {
     function Revealed() {
       const [reveal, setReveal] = useState(true);
       return (
-        <PullRequestsSection issueId="issue-1" identifier="MUL-1" open onOpenChange={() => {}}
+        <PullRequestsSection issueId="issue-1" identifier="ZOPN-1" open onOpenChange={() => {}}
           reveal={reveal} onRevealEnd={() => setReveal(false)} />
       );
     }
@@ -149,7 +149,7 @@ describe("PullRequestsSection (MUL-7429)", () => {
     fireEvent.change(await screen.findByRole("textbox", { name: "Link pull request" }), {
       target: { value: "https://github.com/acme/widget/pull/41" },
     });
-    expect(screen.getByText("PRs with MUL-1 in the title or branch name link automatically.")).toBeInTheDocument();
+    expect(screen.getByText("PRs with ZOPN-1 in the title or branch name link automatically.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Link" }));
     await waitFor(() =>
       expect(apiMock.linkIssuePullRequest).toHaveBeenCalledWith("issue-1", {
@@ -209,7 +209,7 @@ describe("PullRequestsSection (MUL-7429)", () => {
     mockWorkspaceSettings = { github_auto_link_prs_enabled: false };
     renderSection();
     await screen.findByRole("textbox", { name: "Link pull request" });
-    expect(screen.queryByText("PRs with MUL-1 in the title or branch name link automatically.")).toBeNull();
+    expect(screen.queryByText("PRs with ZOPN-1 in the title or branch name link automatically.")).toBeNull();
   });
 
   it("hides the actions on a backend without auto-complete", async () => {

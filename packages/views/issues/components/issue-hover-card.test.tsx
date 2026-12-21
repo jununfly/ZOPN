@@ -154,7 +154,7 @@ const minutesAgo = (m: number) => new Date(NOW - m * 60_000).toISOString();
 
 const BASE_ISSUE: Issue = {
   id: "issue-1",
-  identifier: "MUL-3405",
+  identifier: "ZOPN-3405",
   title: "A very long issue title that the inline chip never shows",
   status: "todo",
   priority: "none",
@@ -166,7 +166,7 @@ const BASE_ISSUE: Issue = {
 
 const PARENT_ISSUE = {
   id: "parent-1",
-  identifier: "MUL-3400",
+  identifier: "ZOPN-3400",
   title: "Weekly GitHub triage",
 };
 
@@ -231,7 +231,7 @@ function mockIssue(issue: Issue, fixtures?: Fixtures): void {
 function renderCard(fallbackLabel?: string): void {
   renderWithI18n(
     <IssueHoverCard issueId="issue-1" delay={0} fallbackLabel={fallbackLabel}>
-      <span>MUL-3405</span>
+      <span>ZOPN-3405</span>
     </IssueHoverCard>,
   );
 }
@@ -239,15 +239,15 @@ function renderCard(fallbackLabel?: string): void {
 async function openCard(): Promise<void> {
   const user = userEvent.setup();
   renderCard();
-  await user.hover(screen.getByText("MUL-3405"));
+  await user.hover(screen.getByText("ZOPN-3405"));
   await screen.findByTestId("status-icon");
 }
 
 /** Opens a card whose detail query never resolves into an issue. */
-async function openFailedCard(fallbackLabel = "MUL-7"): Promise<void> {
+async function openFailedCard(fallbackLabel = "ZOPN-7"): Promise<void> {
   const user = userEvent.setup();
   renderCard(fallbackLabel);
-  await user.hover(screen.getByText("MUL-3405"));
+  await user.hover(screen.getByText("ZOPN-3405"));
   await screen.findByText(NOT_FOUND_TEXT);
 }
 
@@ -275,7 +275,7 @@ describe("IssueHoverCard", () => {
     // Assert the trigger actually rendered BEFORE asserting the absent fetch.
     // Without this, a component that throws or renders nothing would satisfy
     // the deferred-fetch assertion and the guarantee would be untested.
-    expect(screen.getByText("MUL-3405")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-3405")).toBeInTheDocument();
     expect(mockUseQuery).not.toHaveBeenCalled();
   });
 
@@ -283,7 +283,7 @@ describe("IssueHoverCard", () => {
     const user = userEvent.setup();
     renderCard();
 
-    await user.hover(screen.getByText("MUL-3405"));
+    await user.hover(screen.getByText("ZOPN-3405"));
 
     expect(
       await screen.findByText("A very long issue title that the inline chip never shows"),
@@ -447,7 +447,7 @@ describe("IssueHoverCard", () => {
 
     expect(within(propertyValue("Project")).getByText("Runtimes")).toBeInTheDocument();
     const parent = propertyValue("Parent issue");
-    expect(within(parent).getByText("MUL-3400")).toBeInTheDocument();
+    expect(within(parent).getByText("ZOPN-3400")).toBeInTheDocument();
     expect(within(parent).getByText("Weekly GitHub triage")).toBeInTheDocument();
   });
 
@@ -567,9 +567,9 @@ describe("IssueHoverCard", () => {
   it("keeps the skeleton while the detail query is pending", async () => {
     mockQueries({ phase: "pending" });
     const user = userEvent.setup();
-    renderCard("MUL-7");
+    renderCard("ZOPN-7");
 
-    await user.hover(screen.getByText("MUL-3405"));
+    await user.hover(screen.getByText("ZOPN-3405"));
 
     expect(await screen.findByTestId("issue-hover-card-skeleton")).toBeInTheDocument();
     expect(screen.queryByText(NOT_FOUND_TEXT)).not.toBeInTheDocument();
@@ -581,7 +581,7 @@ describe("IssueHoverCard", () => {
     await openFailedCard();
 
     expect(screen.queryByTestId("issue-hover-card-skeleton")).not.toBeInTheDocument();
-    expect(screen.getByText("MUL-7")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-7")).toBeInTheDocument();
   });
 
   it("offers no Preview action outside a peek host", async () => {
@@ -600,7 +600,7 @@ describe("IssueHoverCard", () => {
     renderWithI18n(
       <IssuePeekActionsContext.Provider value={peek}>
         <IssueHoverCard issueId="issue-1" delay={0}>
-          <span>MUL-3405</span>
+          <span>ZOPN-3405</span>
         </IssueHoverCard>
       </IssuePeekActionsContext.Provider>,
     );
@@ -610,7 +610,7 @@ describe("IssueHoverCard", () => {
   it("opens the side peek from Preview, growing out of the card, and closes itself", async () => {
     const user = userEvent.setup();
     const peek = renderInPeekHost();
-    await user.hover(screen.getByText("MUL-3405"));
+    await user.hover(screen.getByText("ZOPN-3405"));
 
     await user.click(await screen.findByRole("button", { name: "Preview" }));
 
@@ -626,6 +626,6 @@ describe("IssueHoverCard", () => {
     await openFailedCard();
 
     expect(screen.queryByTestId("issue-hover-card-skeleton")).not.toBeInTheDocument();
-    expect(screen.getByText("MUL-7")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-7")).toBeInTheDocument();
   });
 });

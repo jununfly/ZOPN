@@ -79,7 +79,7 @@ type HealthResponse struct {
 	//
 	// Without it, "CLI not installed" and "CLI installed but rejected" both
 	// render as an absent runtime, which is what made GH #6077 unactionable for
-	// the reporter (MUL-5439).
+	// the reporter (ZOPN-5439).
 	SkippedAgents map[string]string `json:"skipped_agents,omitempty"`
 	// ReloadPendingReason explains why the daemon has confirmed a zopn
 	// version change on disk but hasn't restarted into it yet — it was busy at
@@ -322,7 +322,7 @@ func resolveRepoCheckoutWorkDir(activeRoot, requested string) (root, workdir str
 // one. The CLI sends the agent's shell directory, which persists across
 // commands, so re-running checkout from inside an existing checkout would
 // otherwise create a second worktree nested in it — one a later `git add -A`
-// in the outer checkout commits as an embedded repository (MUL-9099).
+// in the outer checkout commits as an embedded repository (ZOPN-9099).
 // Climbing out makes the re-run land on the existing checkout and reuse it.
 // Checkouts of other repositories are not climbed out of, so checking one
 // repository out inside another still places it there.

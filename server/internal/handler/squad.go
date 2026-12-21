@@ -121,7 +121,7 @@ func applySquadMemberSummary(resp *SquadResponse, summary *squadMemberSummary) {
 // they created. Squads stay creator-scoped for management while remaining
 // visible workspace-wide (ListSquads is unfiltered). Mirrors the front-end
 // per-squad `canManage` gate so the UI and API agree on who can rename / add
-// members / archive (MUL-4223).
+// members / archive (ZOPN-4223).
 func (h *Handler) canManageSquad(r *http.Request, member db.Member, squad db.Squad) bool {
 	if roleAllowed(member.Role, "owner", "admin") {
 		return true
@@ -137,7 +137,7 @@ func (h *Handler) canManageSquad(r *http.Request, member db.Member, squad db.Squ
 // agents on their allow-list and their own private agents pass, while other
 // members' private / non-allow-listed agents are rejected. This stops a
 // creator from smuggling an agent they cannot invoke into a squad and reaching
-// it through squad routing (MUL-4223). An agent run wires only agents every
+// it through squad routing (ZOPN-4223). An agent run wires only agents every
 // person behind it could invoke.
 func (h *Handler) memberCanWireAgent(r *http.Request, member db.Member, agent db.Agent, workspaceID string) bool {
 	if roleAllowed(member.Role, "owner", "admin") {
@@ -270,7 +270,7 @@ func (h *Handler) CreateSquad(w http.ResponseWriter, r *http.Request) {
 	workspaceID := workspaceIDFromURL(r, "workspaceId")
 	// Any workspace member can create a squad and becomes its creator
 	// (CreatorID below). This aligns squads with agents/projects, which are
-	// also member-creatable; management stays creator-scoped (MUL-4223).
+	// also member-creatable; management stays creator-scoped (ZOPN-4223).
 	member, ok := h.requireWorkspaceMember(w, r, workspaceID, "workspace not found")
 	if !ok {
 		return
@@ -314,7 +314,7 @@ func (h *Handler) CreateSquad(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// A non-admin creator may only lead their squad with an agent they can
-	// @-trigger; admins may wire any workspace agent (MUL-4223).
+	// @-trigger; admins may wire any workspace agent (ZOPN-4223).
 	if !h.memberCanWireAgent(r, member, leaderAgent, workspaceID) {
 		writeError(w, http.StatusForbidden, "you can only use an agent you have access to as leader")
 		return
@@ -568,7 +568,7 @@ func (h *Handler) DeleteSquad(w http.ResponseWriter, r *http.Request) {
 	// archived squad row and every subsequent dispatch would skip with
 	// "assignee squad is archived" — visible to ops but useless to the
 	// owner. Rewriting to the leader keeps the autopilot semantics
-	// unchanged (Path A from MUL-2429 is leader-only execution anyway).
+	// unchanged (Path A from ZOPN-2429 is leader-only execution anyway).
 	if err := h.Queries.TransferSquadAutopilotsToLeader(r.Context(), db.TransferSquadAutopilotsToLeaderParams{
 		AssigneeID:   squad.ID,
 		AssigneeID_2: squad.LeaderID,
@@ -690,7 +690,7 @@ func deriveRuntimeAvailability(
 // runtime row or task — they should appear in the list but never look
 // like they're still working or merely offline (a leftover online
 // runtime row would otherwise read as "offline" and hide the fact that
-// the agent has been archived). Per the RFC decision (see MUL-2319), we
+// the agent has been archived). Per the RFC decision (see ZOPN-2319), we
 // surface archived agents in this endpoint rather than filtering them
 // out in the SQL.
 func deriveSquadMemberStatus(
@@ -730,7 +730,7 @@ func (h *Handler) ListSquadMemberStatus(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	// Issues in private projects the caller cannot see (MUL-8472) are left
+	// Issues in private projects the caller cannot see (ZOPN-8472) are left
 	// out of active_issues; the member's working status stays.
 	hidden, ok := h.requestHiddenProjects(w, r, uuidToString(squad.WorkspaceID))
 	if !ok {
@@ -910,7 +910,7 @@ func (h *Handler) AddSquadMember(w http.ResponseWriter, r *http.Request) {
 		}
 		// A non-admin creator may only add agents they can @-trigger (public
 		// or their own / allow-listed agents); admins may add any workspace
-		// agent (MUL-4223).
+		// agent (ZOPN-4223).
 		if !h.memberCanWireAgent(r, member, agent, workspaceID) {
 			writeError(w, http.StatusForbidden, "you can only add an agent you have access to")
 			return
@@ -1087,7 +1087,7 @@ func (h *Handler) UpdateSquadMemberRole(w http.ResponseWriter, r *http.Request) 
 // the X-Task-ID row), the SAME source the claim path uses to inject the squad
 // briefing and the mandatory-recording instruction. The target issue's own
 // assignee is deliberately NOT consulted: leaders legitimately run on issues
-// that are not squad-assigned. See MUL-6622 / GH #7487.
+// that are not squad-assigned. See ZOPN-6622 / GH #7487.
 //
 // Two authorization gates, in this order: the caller must own the task, and must
 // still be the squad's leader. The first is what makes it safe to quote the
@@ -1114,7 +1114,7 @@ func (h *Handler) RecordSquadLeaderEvaluation(w http.ResponseWriter, r *http.Req
 	}
 
 	// Authority for "is this run a squad leader turn" is the TASK ROW, not the
-	// target issue's assignee (MUL-6622 / GH #7487). is_leader_task + squad_id
+	// target issue's assignee (ZOPN-6622 / GH #7487). is_leader_task + squad_id
 	// are stamped at enqueue time and are exactly what the claim path keys the
 	// squad briefing and the mandatory-`squad activity` instruction off
 	// (handler/daemon.go, daemon/prompt.go taskIsSquadLeader). Gating this
@@ -1172,7 +1172,7 @@ func (h *Handler) RecordSquadLeaderEvaluation(w http.ResponseWriter, r *http.Req
 		return
 	}
 	if !task.SquadID.Valid {
-		// Pre-MUL-3730 rows can be leader tasks without a stamped squad. Log it
+		// Pre-ZOPN-3730 rows can be leader tasks without a stamped squad. Log it
 		// rather than failing silently from the operator's point of view.
 		slog.Warn("squad leader evaluation: leader task has no squad_id",
 			append(logger.RequestAttrs(r),
@@ -1294,7 +1294,7 @@ func commentMentionsAnyone(content string) bool {
 }
 
 // The squad-leader assign/promotion readiness decision now lives in the single
-// service.IssueService.WillEnqueueRun predicate (MUL-3375), shared by the issue
+// service.IssueService.WillEnqueueRun predicate (ZOPN-3375), shared by the issue
 // write paths and the preview endpoint. The former handler-local mirrors
 // (shouldEnqueueSquadLeaderOnAssign / isSquadLeaderReady) were removed to stop
 // the four-entry-point drift. The squad enqueue side effect still flows through
@@ -1317,7 +1317,7 @@ func (h *Handler) enqueueSquadLeaderTask(ctx context.Context, issue db.Issue, au
 
 	// The gate must judge the SAME top-of-chain human the enqueue path will
 	// persist on the leader task row, or it drifts: an agent-created issue that
-	// correctly inherits its originator (MUL-4305) would still be denied here
+	// correctly inherits its originator (ZOPN-4305) would still be denied here
 	// if the gate used an empty originator. Member authors are their own
 	// originator; for agent/system-triggered assigns we resolve the originator
 	// exactly like EnqueueTaskForSquadLeader* does (via the issue's origin
@@ -1357,7 +1357,7 @@ func (h *Handler) enqueueSquadLeaderTask(ctx context.Context, issue db.Issue, au
 	}
 
 	// The member who performed the assign/promote is the accountable human for the
-	// leader run (MUL-4302 §4) — the same principal the gate above judged. An agent
+	// leader run (ZOPN-4302 §4) — the same principal the gate above judged. An agent
 	// author is not a human, so only a member actor is threaded.
 	if workflowHandoff {
 		_, err = h.TaskService.EnqueueTaskForWorkflowSquadLeader(ctx, issue, squad.LeaderID, squad.ID, handoffNote, memberActorUserID(authorType, authorID))

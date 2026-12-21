@@ -159,8 +159,8 @@ describe("PreferencesTab — Language switcher", () => {
   });
 
   it.each([
-    { name: "한국어", locale: "ko" },
-    { name: "日本語", locale: "ja" },
+    { name: "简体中文", locale: "zh-Hans" },
+    { name: "繁體中文", locale: "zh-Hant" },
   ])("when not logged in: persists $locale and reloads, no PATCH", async ({ name, locale }) => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(<PreferencesTab />, { wrapper: I18nWrapper });
@@ -178,8 +178,6 @@ describe("PreferencesTab — Language switcher", () => {
   it.each([
     { name: "简体中文", locale: "zh-Hans" },
     { name: "繁體中文", locale: "zh-Hant" },
-    { name: "Français", locale: "fr" },
-    { name: "Español", locale: "es" },
   ])("when logged in: saves $locale before reloading", async ({ name, locale }) => {
     userRef.current = { id: "user-1" };
     mockUpdateMe.mockResolvedValueOnce({});
@@ -219,7 +217,7 @@ describe("PreferencesTab — Language switcher", () => {
 
 describe("PreferencesTab — Time zone", () => {
   // Shrink the picker to the curated COMMON_TIMEZONES fallback so the list
-  // stays small enough for fast userEvent traversal (MUL-4427). Everything
+  // stays small enough for fast userEvent traversal (ZOPN-4427). Everything
   // these tests pick — Asia/Tokyo and the "(browser)" entry — exists in the
   // fallback list too.
   const intlWithValues = Intl as typeof Intl & {

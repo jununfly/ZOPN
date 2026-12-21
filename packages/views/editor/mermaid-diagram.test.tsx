@@ -219,7 +219,7 @@ describe("MermaidDiagram theme changes", () => {
 
     // What the Dialog's scroll lock writes on every open and close. Taken for a
     // theme switch, it re-rendered every diagram on the page as the viewer
-    // closed, and that stall made the page flash (MUL-7760).
+    // closed, and that stall made the page flash (ZOPN-7760).
     await act(async () => {
       document.body.style.overflow = "hidden";
       await Promise.resolve();
@@ -397,7 +397,7 @@ describe("MermaidDiagram inline presentation", () => {
   });
 });
 
-// Kim's acceptance (MUL-4908): a still click opens, a horizontal drag moves a
+// Kim's acceptance (ZOPN-4908): a still click opens, a horizontal drag moves a
 // wide diagram, and no gesture past the threshold may open the viewer on
 // release. Before this, every attempt to drag a wide diagram ended in a click
 // and the viewer opened on top of the user.

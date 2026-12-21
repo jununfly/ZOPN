@@ -40,19 +40,19 @@ func TestClient_IdentityHeaders_PostJSON(t *testing.T) {
 			protocol.DaemonCapabilityCoalescedCommentsV1,
 			// The worktree gate is decided entirely from this header: if the
 			// daemon stops advertising it, every worktree task on this machine
-			// is cancelled with an upgrade prompt (MUL-5707). Pin it here so
+			// is cancelled with an upgrade prompt (ZOPN-5707). Pin it here so
 			// dropping it from the list can never be a silent change.
 			protocol.DaemonCapabilityLocalWorktreeV1,
 			// Same shape, opposite default: this daemon's brief names the
 			// merged zopn-platform skill, and advertising that is what
 			// stops the server shipping it a redirect stub under the old name
-			// (MUL-6986). Dropping it would silently hand every task on this
+			// (ZOPN-6986). Dropping it would silently hand every task on this
 			// machine a skill it does not need; the failure is extra payload
 			// and a stale signpost, neither of which any other test would
 			// notice.
 			protocol.DaemonCapabilityPlatformSkillV1,
 			// Gates whether an automatic retry is handed its parent's workdir
-			// (MUL-7034). Dropping it silently sends those retries back to a
+			// (ZOPN-7034). Dropping it silently sends those retries back to a
 			// fresh directory, losing the continuity nothing else would flag.
 			protocol.DaemonCapabilityCheckoutKeepsWorkV1,
 			// Without it the server never hands this daemon the wakeups that
@@ -60,7 +60,7 @@ func TestClient_IdentityHeaders_PostJSON(t *testing.T) {
 			protocol.DaemonCapabilityJoinedWakeupsV1,
 			// Without it the server keeps adding the lines that override the
 			// built-in in_progress / in_review rules to [Project workflow],
-			// rules this daemon's brief no longer states (MUL-8145).
+			// rules this daemon's brief no longer states (ZOPN-8145).
 			protocol.DaemonCapabilityWorkflowStatusRulesV1,
 		} {
 			if !capabilities[want] {
@@ -187,7 +187,7 @@ func TestClient_ResolveRemoteMCPCredentialUsesExplicitDaemonToken(t *testing.T) 
 	defer srv.Close()
 
 	c := NewClient(srv.URL)
-	c.SetToken("mul_owner_pat")
+	c.SetToken("zopn_owner_pat")
 	headers, err := c.ResolveRemoteMCPCredential(context.Background(), "mdt_task_broker", "task-1", "contribution-1")
 	if err != nil {
 		t.Fatalf("ResolveRemoteMCPCredential: %v", err)
@@ -195,7 +195,7 @@ func TestClient_ResolveRemoteMCPCredentialUsesExplicitDaemonToken(t *testing.T) 
 	if got := headers.Get("Authorization"); got != "Bearer upstream" {
 		t.Fatalf("resolved credential = %q", got)
 	}
-	if got := c.Token(); got != "mul_owner_pat" {
+	if got := c.Token(); got != "zopn_owner_pat" {
 		t.Fatalf("client PAT was mutated to %q", got)
 	}
 }
@@ -422,7 +422,7 @@ func TestPostJSONWithRetry_TransientThenSuccess(t *testing.T) {
 }
 
 // TestFailTask_RetriesOnTransient5xxThenSucceeds pins the callback half of
-// MUL-5305 Must-fix 1: FailTask's terminal transaction is now the sole
+// ZOPN-5305 Must-fix 1: FailTask's terminal transaction is now the sole
 // persistence point for the withheld session and continuity-gap flag, so if the
 // server returns a transient 5xx (the terminal tx rolled back), the daemon MUST
 // retry until it lands — a 400 would make it bail immediately

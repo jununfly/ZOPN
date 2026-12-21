@@ -156,7 +156,7 @@ describe("run comment motion", () => {
     expect(disconnect).toHaveBeenCalledTimes(1);
   });
 
-  it("keeps ambient run motion when one notification ends in view (MUL-7729)", async () => {
+  it("keeps ambient run motion when one notification ends in view (ZOPN-7729)", async () => {
     let notify!: IntersectionObserverCallback;
     const observe = vi.fn();
     vi.stubGlobal("IntersectionObserver", class {

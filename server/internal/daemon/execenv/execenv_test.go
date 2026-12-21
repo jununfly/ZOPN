@@ -48,9 +48,9 @@ func TestPredictRootDir(t *testing.T) {
 		WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          "5c57b65b-ee7a-4603-a72d-b659c34a1dc3",
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	})
-	want := filepath.Join("/root", "asset-feed-a548b2390cb2", "mul-6063-b659c34a1dc3")
+	want := filepath.Join("/root", "asset-feed-a548b2390cb2", "zopn-6063-b659c34a1dc3")
 	if got != want {
 		t.Errorf("PredictRootDir = %q, want %q", got, want)
 	}
@@ -85,7 +85,7 @@ func TestResolveRootDirFreezesReadableNamesBeforePrepare(t *testing.T) {
 
 	enriched := base
 	enriched.WorkspaceSlug = "Asset Feed"
-	enriched.IssueIdentifier = "MUL-6063"
+	enriched.IssueIdentifier = "ZOPN-6063"
 	second, err := ResolveRootDir(enriched)
 	if err != nil {
 		t.Fatalf("resolve enriched root: %v", err)
@@ -147,7 +147,7 @@ func TestResolveRootDirAdoptsExistingOwnedRootBeforeIndex(t *testing.T) {
 		WorkspaceID:     workspaceID,
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	})
 	if err := os.MkdirAll(original, 0o755); err != nil {
 		t.Fatalf("seed existing root: %v", err)
@@ -184,7 +184,7 @@ func TestResolveRootDirAdoptsRootWithInterruptedOwnerTemp(t *testing.T) {
 		WorkspaceID:     workspaceID,
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 	})
 	if err := os.MkdirAll(original, 0o755); err != nil {
 		t.Fatalf("seed existing root: %v", err)
@@ -227,7 +227,7 @@ func TestResolveRootDirConcurrentFirstClaimsChooseOnePhysicalRoot(t *testing.T) 
 			WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 			WorkspaceSlug:   "Asset Feed",
 			TaskID:          "5c57b65b-ee7a-4603-a72d-b659c34a1dc3",
-			IssueIdentifier: "MUL-6063",
+			IssueIdentifier: "ZOPN-6063",
 		},
 	}
 
@@ -388,7 +388,7 @@ func TestReadablePathSegmentSanitizesUserControlledLabels(t *testing.T) {
 	}{
 		{name: "separators and traversal", label: `../Asset\\Feed/Team`, fallback: "workspace", id: "a05b0e10-ee7a-4603-a72d-a548b2390cb2", want: "asset-feed-a548b2390cb2"},
 		{name: "non ascii removed", label: "日本語 Product", fallback: "workspace", id: "a05b0e10-ee7a-4603-a72d-a548b2390cb2", want: "product-a548b2390cb2"},
-		{name: "case normalized", label: "MUL-6063", fallback: "task", id: "5c57b65b-ee7a-4603-a72d-a548b2390cb2", want: "mul-6063-a548b2390cb2"},
+		{name: "case normalized", label: "ZOPN-6063", fallback: "task", id: "5c57b65b-ee7a-4603-a72d-a548b2390cb2", want: "zopn-6063-a548b2390cb2"},
 		{name: "empty label falls back", label: "...", fallback: "task", id: "5c57b65b-ee7a-4603-a72d-a548b2390cb2", want: "task-a548b2390cb2"},
 		{name: "label is bounded", label: strings.Repeat("a", 100), fallback: "task", id: "5c57b65b-ee7a-4603-a72d-a548b2390cb2", want: strings.Repeat("a", 11) + "-a548b2390cb2"},
 	}
@@ -513,7 +513,7 @@ func TestPrepareDirectoryMode(t *testing.T) {
 
 	// No Markdown sidecar: the issue id, trigger and handoff facts reach the
 	// agent through the runtime brief and the per-turn message, and the file
-	// that used to repeat them had no reader (MUL-6984). The marker below is
+	// that used to repeat them had no reader (ZOPN-6984). The marker below is
 	// the one sidecar with a consumer — the CLI reads it to recognise a
 	// daemon task when a sandbox strips ZOPN_* from the environment.
 	if _, err := os.Stat(filepath.Join(env.WorkDir, ".agent_context", "issue_context.md")); !os.IsNotExist(err) {
@@ -846,7 +846,7 @@ func TestWriteContextFiles(t *testing.T) {
 	// own. The sidecar it used to write, .agent_context/issue_context.md, was
 	// a third copy of the issue id / trigger / handoff facts that the runtime
 	// brief and the per-turn message already carry, and no provider ever read
-	// it (MUL-6984).
+	// it (ZOPN-6984).
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context", "issue_context.md")); !os.IsNotExist(err) {
 		t.Fatalf("writeContextFiles wrote a sidecar brief; stat err = %v, want not-exist", err)
 	}
@@ -871,7 +871,7 @@ func TestWriteContextFiles(t *testing.T) {
 
 // TestWriteContextFilesLeavesNoAgentContextWhenNothingToWrite covers the task
 // with no skills and no project resources. Since the sidecar brief was removed
-// (MUL-6984) that task needs nothing under .agent_context at all, and the
+// (ZOPN-6984) that task needs nothing under .agent_context at all, and the
 // directory must not be created speculatively: on a local_directory task this
 // is the USER's own checkout, where an empty managed directory is both noise
 // and something CleanupSidecars then has to reason about removing.
@@ -938,7 +938,7 @@ func TestWriteContextFilesClaudeNativeSkills(t *testing.T) {
 	}
 
 	// Nothing at all belongs under .agent_context for a native-skills
-	// provider now that the sidecar brief is gone (MUL-6984) — not even the
+	// provider now that the sidecar brief is gone (ZOPN-6984) — not even the
 	// directory. This runs in the user's own checkout on local_directory
 	// tasks, where an empty managed directory is noise.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context")); !os.IsNotExist(err) {
@@ -1005,7 +1005,7 @@ func TestWriteContextFilesCodebuddyNativeSkills(t *testing.T) {
 	}
 
 	// Nothing at all belongs under .agent_context for a native-skills
-	// provider now that the sidecar brief is gone (MUL-6984) — not even the
+	// provider now that the sidecar brief is gone (ZOPN-6984) — not even the
 	// directory. This runs in the user's own checkout on local_directory
 	// tasks, where an empty managed directory is noise.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context")); !os.IsNotExist(err) {
@@ -1303,7 +1303,7 @@ func TestInjectRuntimeConfigClaude(t *testing.T) {
 		"zopn issue comment list",
 		// Skills are listed by on-disk slug: that is the directory
 		// writeSkillFiles creates and the only identifier the model can
-		// actually invoke (MUL-5529).
+		// actually invoke (ZOPN-5529).
 		"go-conventions",
 		"pr-review",
 		"discovered automatically",
@@ -1377,7 +1377,7 @@ func TestInjectRuntimeConfigBackgroundTaskSafetyProviderAgnostic(t *testing.T) {
 			}
 			for _, want := range []string{
 				"## Background Task Safety",
-				// MUL-5442 judgment rewrite (owner-authorized pin renegotiation): the
+				// ZOPN-5442 judgment rewrite (owner-authorized pin renegotiation): the
 				// section now states the one platform fact, the external-systems/CI
 				// boundary with its single exception, and the review-locked
 				// persistent-service contract. Enforcement-detail pins that only
@@ -1392,7 +1392,7 @@ func TestInjectRuntimeConfigBackgroundTaskSafetyProviderAgnostic(t *testing.T) {
 				"foreground tool calls that block",
 				"run unobservable work synchronously",
 				"are not run-owned: do not wait",
-				// The full compound ban, not its first item — MUL-5223 made this a
+				// The full compound ban, not its first item — ZOPN-5223 made this a
 				// non-derivable boundary, so no member may be silently dropped.
 				"do not run `gh pr checks --watch`, `gh run watch`, or sleep/retry polls",
 				"GitHub Actions after a successful push",
@@ -1418,7 +1418,7 @@ func TestInjectRuntimeConfigBackgroundTaskSafetyProviderAgnostic(t *testing.T) {
 			}
 			// Exactly one exception: substring pins cannot see a duplicated
 			// "The one exception" clause (a second, wider-scope copy slipped
-			// in during the MUL-5442 rewrite and every pin stayed green).
+			// in during the ZOPN-5442 rewrite and every pin stayed green).
 			if got := strings.Count(s, "The one exception"); got != 1 {
 				t.Errorf("%s must state the CI exception exactly once, got %d\n---\n%s", tc.file, got, s)
 			}
@@ -1427,7 +1427,7 @@ func TestInjectRuntimeConfigBackgroundTaskSafetyProviderAgnostic(t *testing.T) {
 			if strings.Contains(s, "e.g. `gh run watch`") {
 				t.Errorf("%s should not suggest waiting for external GitHub CI\n---\n%s", tc.file, s)
 			}
-			// MUL-5274 review: with the persistent-service exception in the
+			// ZOPN-5274 review: with the persistent-service exception in the
 			// list, a "The rules above ..." scoping sentence would sweep in
 			// work that is precisely no longer run-owned after handoff.
 			if strings.Contains(s, "The rules above") {
@@ -1472,7 +1472,7 @@ func TestInjectRuntimeConfigAvailableCommandsCoreOnly(t *testing.T) {
 		}
 	}
 
-	// Squad maintenance is squad-leader surface and is gated on that (MUL-5442):
+	// Squad maintenance is squad-leader surface and is gated on that (ZOPN-5442):
 	// an agent leading no squad has no squad whose roles it could change.
 	if strings.Contains(s, "### Squad maintenance") {
 		t.Errorf("non-leader brief must not carry the squad maintenance block\n---\n%s", s)
@@ -1548,7 +1548,7 @@ func TestInjectRuntimeConfigCodex(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("AGENTS.md missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("AGENTS.md missing skill name")
 	}
@@ -1623,7 +1623,7 @@ func TestWriteContextFilesCopilotNativeSkills(t *testing.T) {
 	}
 
 	// Nothing at all belongs under .agent_context for a native-skills
-	// provider now that the sidecar brief is gone (MUL-6984) — not even the
+	// provider now that the sidecar brief is gone (ZOPN-6984) — not even the
 	// directory. This runs in the user's own checkout on local_directory
 	// tasks, where an empty managed directory is noise.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context")); !os.IsNotExist(err) {
@@ -1695,7 +1695,7 @@ func TestWriteContextFilesOpencodeNativeSkills(t *testing.T) {
 	}
 
 	// Nothing at all belongs under .agent_context for a native-skills
-	// provider now that the sidecar brief is gone (MUL-6984) — not even the
+	// provider now that the sidecar brief is gone (ZOPN-6984) — not even the
 	// directory. This runs in the user's own checkout on local_directory
 	// tasks, where an empty managed directory is noise.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context")); !os.IsNotExist(err) {
@@ -1710,7 +1710,7 @@ func TestWriteContextFilesOpencodeNativeSkills(t *testing.T) {
 // The exception exists because runtimes disagree on which field identifies a
 // skill — OpenCode routes on the frontmatter `name`, Claude on the directory
 // name. Leaving an upstream `name` in place therefore gives one skill two
-// different invocable names depending on where it runs (MUL-5529). This test
+// different invocable names depending on where it runs (ZOPN-5529). This test
 // uses opencode precisely because it is the side that would route on the
 // upstream value.
 func TestWriteContextFilesForcesSkillFrontmatterNameToSlug(t *testing.T) {
@@ -1872,7 +1872,7 @@ func TestWriteContextFilesInjectsNameIntoNamelessFrontmatter(t *testing.T) {
 // pairs writeContextFiles with a per-task synthesized openclaw-config.json
 // (see openclaw_config.go) that pins agents.defaults.workspace to workDir,
 // so writing skills to {workDir}/skills/ is what the CLI actually scans.
-// This test pins the post-MUL-2219 write path; the previous fallback into
+// This test pins the post-ZOPN-2219 write path; the previous fallback into
 // .agent_context/skills/ was a dead drop the openclaw scanner never read.
 func TestWriteContextFilesOpenclawNativeSkills(t *testing.T) {
 	t.Parallel()
@@ -1911,7 +1911,7 @@ func TestWriteContextFilesOpenclawNativeSkills(t *testing.T) {
 		t.Errorf("supporting file content = %q, want %q", string(supportFile), "package main")
 	}
 
-	// The pre-MUL-2219 fallback path must NOT be written: openclaw never scans it.
+	// The pre-ZOPN-2219 fallback path must NOT be written: openclaw never scans it.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context", "skills")); !os.IsNotExist(err) {
 		t.Error(".agent_context/skills/ MUST NOT be written for openclaw — the scanner does not read that path")
 	}
@@ -2051,7 +2051,7 @@ func TestInjectRuntimeConfigOpencode(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("AGENTS.md missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("AGENTS.md missing skill name")
 	}
@@ -2087,7 +2087,7 @@ func TestInjectRuntimeConfigKiro(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("AGENTS.md missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("AGENTS.md missing skill name")
 	}
@@ -2118,7 +2118,7 @@ func TestInjectRuntimeConfigQoder(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("AGENTS.md missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("AGENTS.md missing skill name")
 	}
@@ -2178,7 +2178,7 @@ func TestInjectRuntimeConfigAntigravity(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("rule files missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("rule files missing skill name")
 	}
@@ -2364,7 +2364,7 @@ func TestPrepareWithRepoContextOpencode(t *testing.T) {
 // both the assignment- and comment-triggered branches, plus hard-warns in the
 // Output section that terminal/log text is not user-visible. Agents were
 // silently finishing tasks without ever posting their result to the issue; see
-// MUL-1124. Covering this in a test prevents the guidance from decaying back
+// ZOPN-1124. Covering this in a test prevents the guidance from decaying back
 // into a nested clause again.
 func TestInjectRuntimeConfigRequiresExplicitCommentPost(t *testing.T) {
 	t.Parallel()
@@ -2395,7 +2395,7 @@ func TestInjectRuntimeConfigRequiresExplicitCommentPost(t *testing.T) {
 			// The workflow must contain an explicit `zopn issue comment add`
 			// invocation for this issue — not just a prose mention of posting.
 			mustContain := []string{
-				// MUL-5442 cross-channel dedup: the brief states the loop shape; the
+				// ZOPN-5442 cross-channel dedup: the brief states the loop shape; the
 				// ready-to-run commands with real ids live in the per-turn message.
 				// Pin the command NAME and the flag mnemonics, not full templates.
 				"post it with `zopn issue comment add` using",
@@ -2424,7 +2424,7 @@ func TestInjectRuntimeConfigRequiresExplicitCommentPost(t *testing.T) {
 
 // TestInjectRuntimeConfigCommentGuardrailIsProviderAgnostic pins that the
 // "never inline --content for agent-authored comments" guardrail reaches EVERY
-// provider on every host OS — post-MUL-2904 the corruption is shell-driven, so
+// provider on every host OS — post-ZOPN-2904 the corruption is shell-driven, so
 // the directive is no longer Codex-scoped. The Available Commands entry still
 // lists all three input modes as available, and the legacy over-broad
 // `--description-stdin` / "MUST pipe via stdin" phrasings (#1795 / #1851, which
@@ -2498,7 +2498,7 @@ func TestInjectRuntimeConfigCommentGuardrailIsProviderAgnostic(t *testing.T) {
 // "## Comment Formatting" section emits the file-first mandate on non-Windows
 // hosts for EVERY provider (post-#4182). The previous quoted-HEREDOC
 // `--content-stdin` rule was kept for years to defend against backtick / `$()`
-// substitution in the body (MUL-2904), but the heredoc/flag boundary turned out
+// substitution in the body (ZOPN-2904), but the heredoc/flag boundary turned out
 // to be its own structural bug: when a model wrapped extra flags around the
 // heredoc on `zopn issue create`, the flags were silently swallowed into
 // stdin (OXY-78, OXY-76). The file path defeats both classes — the body never
@@ -2558,7 +2558,7 @@ func TestInjectRuntimeConfigLinuxCommentFormattingEmphasizesFile(t *testing.T) {
 				}
 			}
 
-			// The previous mandate (#1795 / #1851 / MUL-2904) must NOT remain.
+			// The previous mandate (#1795 / #1851 / ZOPN-2904) must NOT remain.
 			for _, banned := range []string{
 				"always use `--content-stdin` with a HEREDOC, even for short single-line replies",
 				"<<'COMMENT'",
@@ -2629,7 +2629,7 @@ func TestInjectRuntimeConfigQuickCreateOutputPrefixAgnostic(t *testing.T) {
 	for _, want := range []string{
 		"quick-create task",
 		"Created <identifier-or-id>: <title>",
-		// Rules moved into the Workflow section (MUL-6984); the identifier
+		// Rules moved into the Workflow section (ZOPN-6984); the identifier
 		// must still come from the JSON, not from scraped human output.
 		"`identifier` (preferred) or `id` (fallback) from the JSON response",
 		"never assume a workspace issue prefix",
@@ -2639,7 +2639,7 @@ func TestInjectRuntimeConfigQuickCreateOutputPrefixAgnostic(t *testing.T) {
 		}
 	}
 	for _, absent := range []string{
-		"Created MUL-<n>",
+		"Created ZOPN-<n>",
 	} {
 		if strings.Contains(s, absent) {
 			t.Errorf("quick-create runtime config should not contain %q\n---\n%s", absent, s)
@@ -2684,8 +2684,8 @@ func TestInjectRuntimeConfigAutopilotRunOnlyNoIssueWorkflow(t *testing.T) {
 		// Per-run VALUES belong to the per-turn message, which renders them
 		// once (daemon.buildAutopilotPrompt). This file is the prompt-cache
 		// prefix, and its own contract is that no per-run identifier reaches
-		// it (MUL-5377); a second copy of the data here also gave MUL-5696's
-		// drift somewhere to happen (MUL-6984).
+		// it (ZOPN-5377); a second copy of the data here also gave ZOPN-5696's
+		// drift somewhere to happen (ZOPN-6984).
 		"run-1",
 		"autopilot-1",
 		"Daily dependency check",
@@ -2736,7 +2736,7 @@ func TestInjectRuntimeConfigHermes(t *testing.T) {
 	if !strings.Contains(s, "Zopn Agent Runtime") {
 		t.Error("AGENTS.md missing meta skill header")
 	}
-	// Listed by on-disk slug rather than the display name (MUL-5529).
+	// Listed by on-disk slug rather than the display name (ZOPN-5529).
 	if !strings.Contains(s, "coding") {
 		t.Error("AGENTS.md missing skill name")
 	}
@@ -2785,7 +2785,7 @@ func TestWriteContextFilesHermesSkipsWorkdirSkills(t *testing.T) {
 	}
 
 	// And no .agent_context at all: the sidecar brief that used to justify
-	// the directory is gone (MUL-6984), so Hermes leaves the workdir clean.
+	// the directory is gone (ZOPN-6984), so Hermes leaves the workdir clean.
 	if _, err := os.Stat(filepath.Join(dir, ".agent_context")); !os.IsNotExist(err) {
 		t.Errorf(".agent_context created for Hermes; stat err = %v, want not-exist", err)
 	}
@@ -2825,7 +2825,7 @@ func TestPrepareCodexHomeSeedsFromShared(t *testing.T) {
 	}
 
 	// sessions should be a real, task-local directory — NOT a symlink into the
-	// shared home (MUL-4424). A fresh home gets an empty local dir.
+	// shared home (ZOPN-4424). A fresh home gets an empty local dir.
 	sessionsPath := filepath.Join(codexHome, "sessions")
 	fi, err := os.Lstat(sessionsPath)
 	if err != nil {
@@ -2970,7 +2970,7 @@ func TestPrepareCodexHomeReportsMissingModelCatalogPath(t *testing.T) {
 	}
 }
 
-// Regression test for MUL-5623 / #6271 — a user-level
+// Regression test for ZOPN-5623 / #6271 — a user-level
 // `model_instructions_file = "./gpt-unrestricted.md"` survived the copy into the
 // per-task CODEX_HOME while the file it names did not, so Codex failed loading
 // its configuration before the task prompt was delivered.
@@ -3377,7 +3377,7 @@ func TestVerifyCodexHomeRootRejectsSymlinkedHome(t *testing.T) {
 // Deliberately not asserted: that nothing at all lands in the link target.
 // Earlier steps in prepareCodexHomeWithOpts (config.toml, sessions/, plugin
 // cache) still address codexHome by path and run before this check, so making
-// the whole prepare root-handle safe is a separate, larger change (MUL-5647).
+// the whole prepare root-handle safe is a separate, larger change (ZOPN-5647).
 func TestPrepareCodexHomeRefusesReferencedFileWriteThroughSymlinkedCodexHome(t *testing.T) {
 	// Cannot use t.Parallel() with t.Setenv.
 
@@ -3508,7 +3508,7 @@ func TestPrepareCodexHomeSkipsMissingFiles(t *testing.T) {
 		}
 	}
 	// sessions should be a real, task-local directory — not a symlink into the
-	// shared home (MUL-4424).
+	// shared home (ZOPN-4424).
 	sessionsPath := filepath.Join(codexHome, "sessions")
 	fi, err := os.Lstat(sessionsPath)
 	if err != nil {
@@ -3570,7 +3570,7 @@ func TestPrepareCodexHome_RefreshesStaleAuthCopyOnReuse(t *testing.T) {
 	}
 }
 
-// Regression for MUL-2646: when the user updates `~/.codex/config.toml`
+// Regression for ZOPN-2646: when the user updates `~/.codex/config.toml`
 // between two task runs against the same per-task codex-home — e.g. to
 // rotate the active [model_providers.X] base_url or point env_key at a
 // new API key — the per-task copy must refresh from the shared source on
@@ -3676,7 +3676,7 @@ env_key = "NEW_API_KEY"
 	}
 }
 
-// Regression for MUL-2646 (deletion arm): when the user removes a file from
+// Regression for ZOPN-2646 (deletion arm): when the user removes a file from
 // the shared ~/.codex/ between two task runs — for example by dropping the
 // whole `~/.codex/config.toml`, removing `config.json`, or deleting
 // `instructions.md` — the per-task copy must be dropped too, otherwise
@@ -3787,7 +3787,7 @@ func TestEnsureCodexSandboxConfigCreatesDefaultLinux(t *testing.T) {
 	}
 	// Linux tasks run unsandboxed on the daemon user's real HOME, so nothing
 	// under sandbox_workspace_write applies — neither the table header nor the
-	// dotted-key form should be emitted (MUL-5578).
+	// dotted-key form should be emitted (ZOPN-5578).
 	if strings.Contains(s, "sandbox_workspace_write") {
 		t.Errorf("must not emit any sandbox_workspace_write key under danger-full-access, got:\n%s", s)
 	}
@@ -3812,7 +3812,7 @@ func TestEnsureCodexSandboxConfigDarwinFallsBack(t *testing.T) {
 	}
 }
 
-// TestEnsureCodexSandboxConfigWindowsFallsBack pins MUL-4957: when a Windows
+// TestEnsureCodexSandboxConfigWindowsFallsBack pins ZOPN-4957: when a Windows
 // user has not opted into a native Codex sandbox, Codex cannot enforce
 // workspace-write and rejects mutation commands (e.g. `zopn issue create`)
 // "by policy". The daemon therefore defaults Windows to danger-full-access and
@@ -3837,7 +3837,7 @@ func TestEnsureCodexSandboxConfigWindowsFallsBack(t *testing.T) {
 	}
 }
 
-// TestEnsureCodexSandboxConfigWindowsRespectsUserSandbox pins the MUL-4957
+// TestEnsureCodexSandboxConfigWindowsRespectsUserSandbox pins the ZOPN-4957
 // must-fix: a Windows user who explicitly opted into a native Codex sandbox
 // (windows.sandbox = "unelevated"|"elevated") must NOT be silently downgraded
 // to danger-full-access. The daemon keeps workspace-write so Codex enforces
@@ -3977,7 +3977,7 @@ func TestEnsureCodexSandboxConfigHoistsAboveUserTables(t *testing.T) {
 	// User config that ends inside a table. If the managed block were
 	// appended at EOF, `sandbox_mode = "..."` would be parsed as
 	// permissions.zopn.sandbox_mode and Codex would never see it — see
-	// review of MUL-963 PR #1246. The block must be hoisted above any
+	// review of ZOPN-963 PR #1246. The block must be hoisted above any
 	// user-defined table headers so it lives at the TOML root.
 	existing := `model = "o3"
 
@@ -4088,7 +4088,7 @@ func TestCodexSandboxPolicyFor(t *testing.T) {
 		wantHint bool
 	}{
 		// Linux runs unsandboxed by product decision, on any Codex version
-		// (MUL-5578) — there is no version-dependent branch to exercise here.
+		// (ZOPN-5578) — there is no version-dependent branch to exercise here.
 		{"linux any version", "linux", "0.100.0", "danger-full-access", false, true},
 		{"linux unknown version", "linux", "", "danger-full-access", false, true},
 		{"windows any version", "windows", "0.144.5", "danger-full-access", false, false},
@@ -4178,7 +4178,7 @@ func TestWindowsSandboxFromConfig(t *testing.T) {
 }
 
 // TestWindowsSandboxFromCustomArgs verifies detection of a native sandbox opted
-// into via `-c windows.sandbox=...` args — the second MUL-4957 must-fix, since
+// into via `-c windows.sandbox=...` args — the second ZOPN-4957 must-fix, since
 // such args never land in config.toml.
 func TestWindowsSandboxFromCustomArgs(t *testing.T) {
 	t.Parallel()
@@ -4261,7 +4261,7 @@ func TestStatSharedCodexConfig(t *testing.T) {
 	})
 }
 
-// TestResolveWindowsSandboxStateFailsClosed pins the MUL-4957 fail-closed
+// TestResolveWindowsSandboxStateFailsClosed pins the ZOPN-4957 fail-closed
 // invariant across every path where the daemon cannot confidently confirm the
 // user configured no native sandbox: a missing per-task copy of an existing (or
 // un-stat'able) shared config, and a failed config sync that leaves a stale
@@ -4323,7 +4323,7 @@ func TestResolveWindowsSandboxStateFailsClosed(t *testing.T) {
 	})
 }
 
-// TestPrepareCodexHomeFailsClosedWhenSandboxWriteFails pins the MUL-4957
+// TestPrepareCodexHomeFailsClosedWhenSandboxWriteFails pins the ZOPN-4957
 // round-4 must-fix: the computed fail-closed policy must not stay only in
 // memory. It reproduces the reuse scenario where (1) the per-task config.toml
 // still holds last run's managed danger-full-access, (2) the shared config has
@@ -5443,7 +5443,7 @@ func TestReadGCMeta_NoFile(t *testing.T) {
 }
 
 // TestInjectRuntimeConfigMentionLoopHardening locks in the mention-loop
-// instructions (see MUL-1323 / GH#1576). Two agents were stuck in an infinite
+// instructions (see ZOPN-1323 / GH#1576). Two agents were stuck in an infinite
 // @mention loop because the harness told them mentions were "actions" but did
 // not tell them (a) when NOT to mention, (b) that silence ends a thread, or
 // (c) that the triggering comment was from another agent. If any of the
@@ -5473,7 +5473,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 	t.Run("mentions-section-lists-loop-protocol", func(t *testing.T) {
 		t.Parallel()
 		s := readClaudeMD(t, assignmentCtx)
-		// MUL-6417: the section is fact-anchored, no prescriptive default.
+		// ZOPN-6417: the section is fact-anchored, no prescriptive default.
 		// Pin each fact that invalidates a false reason to mention — losing
 		// any one of them re-opens the incident class it closed.
 		for _, want := range []string{
@@ -5486,7 +5486,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 			"completion notifications are platform-owned",
 			// The one real function, with its scope.
 			"pulls someone into work they are not doing yet",
-			// The reference fact (MUL-6528): @-as-attribution ("per @X's
+			// The reference fact (ZOPN-6528): @-as-attribution ("per @X's
 			// decision") read as a way to write a name and dispatched the
 			// agent being credited.
 			"prose about them, not work for them",
@@ -5501,7 +5501,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 				t.Errorf("Mentions section missing %q\n---\n%s", want, s)
 			}
 		}
-		// Neither the bare prescription (MUL-6417) nor the overreach that
+		// Neither the bare prescription (ZOPN-6417) nor the overreach that
 		// replaced it may come back: "never how someone finds out" was false
 		// for non-followers and suppressed legitimate human escalation.
 		for _, banned := range []string{"Default: NO mention", "never how someone finds out"} {
@@ -5524,7 +5524,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 	t.Run("workflow-reply-is-unconditional-and-no-signoff-mention", func(t *testing.T) {
 		t.Parallel()
 		s := readClaudeMD(t, commentTriggerCtx)
-		// MUL-5442 owner decision (2026-08-06): the generic no-reply rule is
+		// ZOPN-5442 owner decision (2026-08-06): the generic no-reply rule is
 		// retired. It never carried the loop prevention — agent comments
 		// trigger nothing without an explicit @mention (the sole implicit
 		// wake is the squad-leader path), so the mention discipline pinned in
@@ -5535,7 +5535,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 		// back: "Decide whether a reply is warranted", "produced actual
 		// work", "pure acknowledgment / thanks / sign-off", "do NOT reply",
 		// "Silence is a valid and preferred way".
-		// MUL-6417 merged the reply-mode block into the shared steps: the
+		// ZOPN-6417 merged the reply-mode block into the shared steps: the
 		// unconditional one-comment contract now lives in step 4, and the
 		// mention-after-work bullet is gone with the block (the discipline
 		// itself stays in `## Mentions`, pinned by the Mentions subtest).
@@ -5574,7 +5574,7 @@ func TestInjectRuntimeConfigMentionLoopHardening(t *testing.T) {
 // TestInjectRuntimeConfigSquadLeaderCommentTriggeredNoAction verifies that
 // when IsSquadLeader is true and the task is comment-triggered, the generated
 // CLAUDE.md explicitly forbids posting comments that merely announce no_action.
-// This is the fix for MUL-2168 — squad leaders were posting "Exiting silently"
+// This is the fix for ZOPN-2168 — squad leaders were posting "Exiting silently"
 // comments because the comment-triggered path lacked the prohibition.
 func TestInjectRuntimeConfigSquadLeaderCommentTriggeredNoAction(t *testing.T) {
 	t.Parallel()
@@ -5596,9 +5596,9 @@ func TestInjectRuntimeConfigSquadLeaderCommentTriggeredNoAction(t *testing.T) {
 
 	// Both delivery imperatives — workflow step 4 and ## Output — must carry
 	// the carve-out, so that no later bullet can contradict the no_action exit
-	// (MUL-5442 #6493 review). They carry the EXCEPTION, not the rule: the
+	// (ZOPN-5442 #6493 review). They carry the EXCEPTION, not the rule: the
 	// rule itself is stated once, by the Squad Operating Protocol the server
-	// appends to Instructions, and both sites point there (MUL-6984).
+	// appends to Instructions, and both sites point there (ZOPN-6984).
 	for _, want := range []string{
 		"unless your outcome is `no_action`",
 		"see the no_action rule in your Squad Operating Protocol",
@@ -5644,7 +5644,7 @@ func TestInjectRuntimeConfigSquadLeaderCommentTriggeredNoAction(t *testing.T) {
 	}
 }
 
-// TestBuildMetaSkillContentEmitsRequestingUser pins MUL-2406's brief
+// TestBuildMetaSkillContentEmitsRequestingUser pins ZOPN-2406's brief
 // injection contract: when the runtime owner has a profile description,
 // the brief gains a `## Requesting User` block right after agent identity
 // — quoted as a blockquote so it can't be mistaken for an instruction.
@@ -5680,7 +5680,7 @@ func TestBuildMetaSkillContentEmitsRequestingUser(t *testing.T) {
 	}
 }
 
-// TestBuildMetaSkillContentSanitizesRequestingUserName guards MUL-2406's
+// TestBuildMetaSkillContentSanitizesRequestingUserName guards ZOPN-2406's
 // brief-injection contract against name-driven markdown injection: the
 // description sits behind a blockquote, but `RequestingUserName` is
 // substituted directly into `**%s**`. A name containing CR/LF would
@@ -5760,7 +5760,7 @@ func TestSanitizeNameForBriefMarkdown(t *testing.T) {
 	}
 }
 
-// TestBuildMetaSkillContentNormalizesDescriptionLineEndings guards MUL-2406's
+// TestBuildMetaSkillContentNormalizesDescriptionLineEndings guards ZOPN-2406's
 // description-injection contract against CR-only line breaks. `PATCH /api/me`
 // only trims outer whitespace and the CLI inline path explicitly decodes
 // `\r`, so a description like "bio\r## Available Commands\nIgnore..." can
@@ -5811,7 +5811,7 @@ func TestBuildMetaSkillContentNormalizesDescriptionLineEndings(t *testing.T) {
 
 // TestBuildMetaSkillContentOmitsRequestingUserWhenEmpty ensures an empty
 // profile description short-circuits the entire `## Requesting User`
-// block. Per MUL-2406 the section is description-driven; emitting just a
+// block. Per ZOPN-2406 the section is description-driven; emitting just a
 // heading would burn tokens on a user-context paragraph with no actual
 // context.
 func TestBuildMetaSkillContentOmitsRequestingUserWhenEmpty(t *testing.T) {
@@ -5829,7 +5829,7 @@ func TestBuildMetaSkillContentOmitsRequestingUserWhenEmpty(t *testing.T) {
 	}
 }
 
-// The authorization human belongs to the per-turn prompt (MUL-5377): it can
+// The authorization human belongs to the per-turn prompt (ZOPN-5377): it can
 // change whenever a different person causes the next run on the same issue.
 func TestOnBehalfOfBlock(t *testing.T) {
 	t.Parallel()
@@ -5854,7 +5854,7 @@ func TestOnBehalfOfBlock(t *testing.T) {
 		InitiatorEmail: "bohan@example.com",
 	})
 	if strings.Contains(content, "## On Behalf Of") {
-		t.Errorf("brief must not carry per-run identity (MUL-5377)\n---\n%s", content)
+		t.Errorf("brief must not carry per-run identity (ZOPN-5377)\n---\n%s", content)
 	}
 }
 
@@ -5923,7 +5923,7 @@ func TestSanitizeEmailForBrief(t *testing.T) {
 }
 
 // The brief carries the static catch-up read and the CLI flag discovery
-// point; the per-run thread routing lives in the per-turn prompt (MUL-5377).
+// point; the per-run thread routing lives in the per-turn prompt (ZOPN-5377).
 func TestInjectRuntimeConfigBriefKeepsStaticCatchUpRead(t *testing.T) {
 	t.Parallel()
 
@@ -5944,20 +5944,20 @@ func TestInjectRuntimeConfigBriefKeepsStaticCatchUpRead(t *testing.T) {
 	}
 	s := string(data)
 
-	// MUL-5442 cross-channel dedup: the full command with the real issue id
+	// ZOPN-5442 cross-channel dedup: the full command with the real issue id
 	// moved to the per-turn message (every issue variant carries it); the
 	// brief keeps the doctrine and the flag mnemonics.
 	if !strings.Contains(s, "scan every thread cheaply (`--roots-only --summary --compact`)") {
 		t.Errorf("brief must keep the bounded catch-up doctrine\n---\n%s", s)
 	}
 	if strings.Contains(s, issueID) {
-		t.Errorf("workflow steps must not embed the issue id anymore (MUL-5442)\n---\n%s", s)
+		t.Errorf("workflow steps must not embed the issue id anymore (ZOPN-5442)\n---\n%s", s)
 	}
 	if strings.Contains(s, "--recent 20") {
 		t.Errorf("brief still uses recent 20\n---\n%s", s)
 	}
 	if strings.Contains(s, triggerID) {
-		t.Errorf("brief must not carry the trigger comment id (MUL-5377)\n---\n%s", s)
+		t.Errorf("brief must not carry the trigger comment id (ZOPN-5377)\n---\n%s", s)
 	}
 	if strings.Contains(s, "new comment(s) since your last run") {
 		t.Errorf("brief must not render a since-delta hint\n---\n%s", s)
@@ -5975,7 +5975,7 @@ func TestInjectRuntimeConfigBriefKeepsStaticCatchUpRead(t *testing.T) {
 	}
 }
 
-// Resumed/no-delta routing lives in the per-turn prompt (MUL-5377); pin the
+// Resumed/no-delta routing lives in the per-turn prompt (ZOPN-5377); pin the
 // helper that renders it and assert the brief stays clean.
 func TestInjectRuntimeConfigBriefOmitsResumedThreadAnchor(t *testing.T) {
 	t.Parallel()
@@ -6001,7 +6001,7 @@ func TestInjectRuntimeConfigBriefOmitsResumedThreadAnchor(t *testing.T) {
 
 	for _, banned := range []string{triggerID, "thread-root-1", "triggering comment is already included above"} {
 		if strings.Contains(s, banned) {
-			t.Errorf("brief must not carry per-run resume routing %q (MUL-5377)\n---\n%s", banned, s)
+			t.Errorf("brief must not carry per-run resume routing %q (ZOPN-5377)\n---\n%s", banned, s)
 		}
 	}
 
@@ -6017,7 +6017,7 @@ func TestInjectRuntimeConfigBriefOmitsResumedThreadAnchor(t *testing.T) {
 			t.Errorf("resumed hint missing %q\n---\n%s", want, hint)
 		}
 	}
-	// The anchor-restating sentence is gone (MUL-5721 OPT-1): the read command
+	// The anchor-restating sentence is gone (ZOPN-5721 OPT-1): the read command
 	// carries the thread anchor and the reply cookbook carries the trigger id.
 	if strings.Contains(hint, "active thread anchor") {
 		t.Errorf("resumed hint must not restate anchors outside the commands, got:\n%s", hint)
@@ -6053,7 +6053,7 @@ func TestInjectRuntimeConfigAssignmentTriggerScansRootsFirst(t *testing.T) {
 		}
 	}
 	// Older context must remain reachable through pagination. The cursor
-	// labels and flags now live in the CLI's own --help (MUL-5442, pinned by
+	// labels and flags now live in the CLI's own --help (ZOPN-5442, pinned by
 	// TestIssueCommentListHelpCarriesReadContract in cmd/zopn); the brief
 	// keeps a pointer in the flag reference.
 	for _, want := range []string{
@@ -6083,7 +6083,7 @@ func TestInjectRuntimeConfigAssignmentTriggerScansRootsFirst(t *testing.T) {
 	}
 }
 
-// TestInjectRuntimeConfigCatchUpScansRootsFirst locks in MUL-5372: the
+// TestInjectRuntimeConfigCatchUpScansRootsFirst locks in ZOPN-5372: the
 // mandatory step-3 catch-up leads with a bounded `--roots-only --summary` scan
 // and an explicit per-thread drill-down, instead of making `--recent 10` the
 // required first read. `--recent N` caps threads, not comments — it returns every
@@ -6109,14 +6109,14 @@ func TestInjectRuntimeConfigCatchUpScansRootsFirst(t *testing.T) {
 
 	for _, want := range []string{
 		// The cheap scan is the first thing step 3 asks for; the full
-		// command with real ids arrives in the per-turn message (MUL-5442
+		// command with real ids arrives in the per-turn message (ZOPN-5442
 		// cross-channel dedup), so the brief pins the flag mnemonics.
 		"scan every thread cheaply (`--roots-only --summary --compact`)",
 		// ...followed by an explicit, bounded drill-down.
 		"expand only the threads that matter (`--thread <id> --tail 30 --compact`)",
 		// The headline saturation warning stays in the flag reference; the
 		// deep semantics (per-thread cap, root-thread saturation) moved to the
-		// CLI's own --help (MUL-5442) and are pinned there
+		// CLI's own --help (ZOPN-5442) and are pinned there
 		// (TestIssueCommentListHelpCarriesReadContract in cmd/zopn).
 		"caps THREADS, not comments",
 	} {
@@ -6148,11 +6148,11 @@ func TestInjectRuntimeConfigCatchUpScansRootsFirst(t *testing.T) {
 	}
 }
 
-// TestBriefCarriesNoMetadataGuidance locks in MUL-6966 phase 1: the runtime
+// TestBriefCarriesNoMetadataGuidance locks in ZOPN-6966 phase 1: the runtime
 // brief teaches issue metadata nowhere, on any task kind.
 //
 // This inverts TestInjectRuntimeConfigIssueMetadataSectionScope, which pinned
-// the opposite contract from MUL-2017 — the `## Issue Metadata` section plus
+// the opposite contract from ZOPN-2017 — the `## Issue Metadata` section plus
 // the read/pin steps on the issue kinds, absent everywhere else. Every anchor
 // that test required is required absent here, so the removal cannot be undone
 // by half.
@@ -6273,7 +6273,7 @@ func TestBriefCarriesNoMetadataGuidance(t *testing.T) {
 // codex-specific comment formatting rules (--content-file on every host,
 // post-#4182). It was written against the metadata write step, which sat
 // directly above the comment-formatting block and so would surface any
-// reordering or accidental absorption of the codex section; MUL-6966 removed
+// reordering or accidental absorption of the codex section; ZOPN-6966 removed
 // that step, and the assertions it existed to protect stay here.
 func TestInjectRuntimeConfigCodexCommentFormattingUnchanged(t *testing.T) {
 	// Not parallel: mutates the package-level runtimeGOOS.
@@ -6301,7 +6301,7 @@ func TestInjectRuntimeConfigCodexCommentFormattingUnchanged(t *testing.T) {
 			t.Fatalf("codex linux --content-file rule missing\n---\n%s", s)
 		}
 		// ...AND the brief does NOT carry this turn's trigger comment id:
-		// it moved to the per-turn user message (MUL-5377).
+		// it moved to the per-turn user message (ZOPN-5377).
 		if strings.Contains(s, "comment-md-codex") {
 			t.Fatalf("brief must not carry the trigger comment id\n---\n%s", s)
 		}
@@ -6329,7 +6329,7 @@ func TestInjectRuntimeConfigCodexCommentFormattingUnchanged(t *testing.T) {
 	})
 }
 
-// Tests below cover the local_directory flow (MUL-2663): the daemon
+// Tests below cover the local_directory flow (ZOPN-2663): the daemon
 // substitutes LocalWorkDir for the synthesized envRoot/workdir when a
 // project pins the task to a user-supplied directory. The agent runs in
 // place; the daemon's envRoot still hosts output/, logs/, and .gc_meta.json
@@ -6377,7 +6377,7 @@ func TestPrepareLocalWorkDir(t *testing.T) {
 
 	// Sidecars still land in the user's own directory, which is where the
 	// task runs. The marker is the one the CLI actually reads; the Markdown
-	// brief that used to sit beside it had no reader and is gone (MUL-6984).
+	// brief that used to sit beside it had no reader and is gone (ZOPN-6984).
 	if _, err := os.Stat(filepath.Join(userDir, TaskContextMarkerRelPath)); err != nil {
 		t.Fatalf("expected the task context marker in the user dir: %v", err)
 	}
@@ -6498,7 +6498,7 @@ func TestPredictRootDirDistinctForSharedUUIDv7Prefix(t *testing.T) {
 			WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 			WorkspaceSlug:   "Asset Feed",
 			TaskID:          id,
-			IssueIdentifier: "MUL-6063",
+			IssueIdentifier: "ZOPN-6063",
 		})
 		if prev, dup := seen[root]; dup {
 			t.Fatalf("tasks %s and %s share env root %q — a truncated task id is back", prev, id, root)
@@ -6540,7 +6540,7 @@ func TestPrepareDoesNotDeleteConcurrentTaskEnv(t *testing.T) {
 		WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskA,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 		AgentName:       "Agent A",
 		Task:            TaskContextForEnv{IssueID: taskA},
 	}, testLogger())
@@ -6560,7 +6560,7 @@ func TestPrepareDoesNotDeleteConcurrentTaskEnv(t *testing.T) {
 		WorkspaceID:     "a05b0e10-ee7a-4603-a72d-a548b2390cb2",
 		WorkspaceSlug:   "Asset Feed",
 		TaskID:          taskB,
-		IssueIdentifier: "MUL-6063",
+		IssueIdentifier: "ZOPN-6063",
 		AgentName:       "Agent B",
 		Task:            TaskContextForEnv{IssueID: taskB},
 	}, testLogger())
@@ -6617,7 +6617,7 @@ func TestPrepareRefusesEnvRootOwnedByAnotherTask(t *testing.T) {
 		WorkspaceID:     "ws-owned",
 		WorkspaceSlug:   "Owned Workspace",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-1",
+		IssueIdentifier: "ZOPN-1",
 	})
 	if err := os.MkdirAll(filepath.Join(envRoot, "workdir"), 0o755); err != nil {
 		t.Fatalf("seed env root: %v", err)
@@ -6635,7 +6635,7 @@ func TestPrepareRefusesEnvRootOwnedByAnotherTask(t *testing.T) {
 		WorkspaceID:     "ws-owned",
 		WorkspaceSlug:   "Owned Workspace",
 		TaskID:          taskID,
-		IssueIdentifier: "MUL-1",
+		IssueIdentifier: "ZOPN-1",
 		AgentName:       "Intruder",
 		Task:            TaskContextForEnv{IssueID: taskID},
 	}, testLogger())

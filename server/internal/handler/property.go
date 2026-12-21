@@ -27,10 +27,10 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Custom issue properties (MUL-4463): workspace-level typed property
+// Custom issue properties (ZOPN-4463): workspace-level typed property
 // definitions plus a per-issue value bag.
 //
-// Contract highlights (decided on MUL-4463):
+// Contract highlights (decided on ZOPN-4463):
 //   - Definitions are managed by human owner/admin members only. Agent actors
 //     are rejected even when the runtime owner has the role — otherwise field
 //     sprawl becomes something agents can mass-produce.
@@ -277,7 +277,7 @@ func propertyOptionIDs(cfg PropertyConfig) map[string]int {
 	return ids
 }
 
-// Actor values (MUL-6286)
+// Actor values (ZOPN-6286)
 
 // Compatibility aliases keep the focused handler tests on the same helper
 // names while the implementation is shared with IssueService.Create.
@@ -369,7 +369,7 @@ func parseIssueProperties(raw []byte) map[string]any {
 // requirePropertyAdmin gates definition writes: human owner/admin members
 // only. Agent actors are rejected before the role check — an agent inherits
 // its runtime owner's credentials, and without this check an admin's agent
-// could mass-create definitions (MUL-4463 decision: agents propose via
+// could mass-create definitions (ZOPN-4463 decision: agents propose via
 // comments, humans confirm).
 func (h *Handler) requirePropertyAdmin(w http.ResponseWriter, r *http.Request) (workspaceID, userID string, ok bool) {
 	workspaceID = h.resolveWorkspaceID(r)
@@ -410,7 +410,7 @@ func (h *Handler) ListProperties(w http.ResponseWriter, r *http.Request) {
 	var usage map[string]int64
 	if r.URL.Query().Get("include_usage") != "false" {
 		// Issues in private projects the caller cannot see are not counted
-		// (MUL-8472), as in label usage counts.
+		// (ZOPN-8472), as in label usage counts.
 		hidden, ok := h.requestHiddenProjects(w, r, workspaceID)
 		if !ok {
 			return

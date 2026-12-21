@@ -46,7 +46,7 @@ const MAX_STACK_HEADS = 4;
 interface CommentTriggerChipsProps {
   recipients: RecipientEntry[];
   // Explicit @agent / @squad mentions that will NOT trigger if posted as-is
-  // (MUL-4525 §2). Each renders as a named warning chip so the user sees WHICH
+  // (ZOPN-4525 §2). Each renders as a named warning chip so the user sees WHICH
   // target won't run and why, not a silent no-op after sending.
   blocked?: CommentTriggerOutcome[];
   /** Whether the draft contains the structured @all member broadcast. */

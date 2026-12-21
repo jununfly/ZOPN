@@ -2,7 +2,7 @@ import { skipToken, useQuery, type QueryClient } from "@tanstack/react-query";
 import { workspaceFeatureKeys, workspaceFeaturesOptions } from "../billing/paid-features";
 
 /**
- * Dashboard history limit (MUL-9490).
+ * Dashboard history limit (ZOPN-9490).
  *
  * The plan caps how many calendar days back the dashboard can read. The
  * server cuts every dashboard response to it and reports it in a response

@@ -1,7 +1,7 @@
 -- name: ListLabels :many
 SELECT l.*,
     CASE l.resource_type
-        -- MUL-8472: issues in private projects the caller cannot see are not counted.
+        -- ZOPN-8472: issues in private projects the caller cannot see are not counted.
         WHEN 'issue' THEN (SELECT COUNT(*) FROM issue_to_label x WHERE x.label_id = l.id
             AND (sqlc.narg('hidden_project_ids')::uuid[] IS NULL OR NOT EXISTS (
                 SELECT 1 FROM issue hidden_issue
@@ -76,7 +76,7 @@ DELETE FROM skill_to_label WHERE skill_id = $1;
 
 -- name: DeleteAgentLabelAssignmentsBySystemRuntimeAgents :exec
 -- Runtime teardown hard-deletes the system agents bound to the runtime (user
--- agents are unbound and kept since MUL-5559). Clear only those agents' label
+-- agents are unbound and kept since ZOPN-5559). Clear only those agents' label
 -- links so none survive the agent hard-delete — a surviving unbound agent must
 -- keep its labels.
 DELETE FROM agent_to_label

@@ -822,7 +822,7 @@ var repoCheckoutModes = []struct {
 
 // Re-running checkout from inside the checkout it created, as an agent whose
 // shell stayed there does, reuses that checkout instead of nesting a new
-// worktree on a new branch inside it (MUL-9099).
+// worktree on a new branch inside it (ZOPN-9099).
 func TestRepoCheckoutFromInsideExistingCheckoutReusesIt(t *testing.T) {
 	t.Parallel()
 

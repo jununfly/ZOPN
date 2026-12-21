@@ -79,7 +79,7 @@ func thinkingCatalogs() map[string]agent.Catalog {
 }
 
 // TestResolveTaskModelSelectionReadsTheCatalogAtMostOnce is the production
-// path the previous round left unguarded (MUL-6471 review): a task that both
+// path the previous round left unguarded (ZOPN-6471 review): a task that both
 // qualifies its model and validates a capability override must not pay for
 // discovery twice. It also pins the other half — the tasks that must not
 // reach discovery at all.
@@ -223,7 +223,7 @@ func TestResolveTaskModelSelectionFailsOpenOnDiscoveryError(t *testing.T) {
 // cannot say what the runtime supports, so every provider launches with the
 // saved selection untouched, even where the stand-in disagrees with it. The
 // installed binary's own effort vocabulary is the only thing still enforced
-// (MUL-7691).
+// (ZOPN-7691).
 func TestResolveTaskModelSelectionPassesThroughUnverifiedCatalogs(t *testing.T) {
 	levels := func(values ...string) *agent.ModelThinking {
 		out := &agent.ModelThinking{}

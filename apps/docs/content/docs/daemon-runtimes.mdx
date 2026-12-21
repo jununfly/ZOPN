@@ -292,7 +292,7 @@ When injected directly into the process environment (including custom runtime pr
 
 ### Secrets managers in the launch command [#secrets-managers]
 
-Some teams start the agent through a secrets manager, with a command such as `doppler run -- claude`. The secrets manager starts after the daemon and rebuilds the agent's environment from your secrets project. If that project also stores a `ZOPN_TOKEN`, often a personal `mul_` token kept for scripts, it replaces the task token, and every Zopn CLI call inside the task fails with `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. When the CLI sees a `mul_` token next to `ZOPN_TASK_ID`, the error points to this section.
+Some teams start the agent through a secrets manager, with a command such as `doppler run -- claude`. The secrets manager starts after the daemon and rebuilds the agent's environment from your secrets project. If that project also stores a `ZOPN_TOKEN`, often a personal `zopn_` token kept for scripts, it replaces the task token, and every Zopn CLI call inside the task fails with `agent execution context requires ZOPN_TOKEN to be a task-scoped mat_ token`. When the CLI sees a `zopn_` token next to `ZOPN_TASK_ID`, the error points to this section.
 
 Let the daemon's values win:
 

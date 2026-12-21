@@ -241,9 +241,9 @@ export function AttachmentList({
   if (!attachments?.length) return null;
   // Skip attachments whose URL (stable or legacy) is already referenced in the
   // markdown content, and duplicates of the same file that are referenced.
-  // Shared with the image-sequence builder (MUL-5752) so the cards rendered
+  // Shared with the image-sequence builder (ZOPN-5752) so the cards rendered
   // here and the images the viewer pages through can't disagree — as is the
-  // grouping below, so paging follows the screen (MUL-7649).
+  // grouping below, so paging follows the screen (ZOPN-7649).
   const standalone = orderStandaloneAttachments(
     selectStandaloneAttachments(content, attachments),
   );
@@ -265,9 +265,9 @@ export function AttachmentList({
     );
   };
 
-  // Images stack at full size so they read without opening (MUL-7736), or —
+  // Images stack at full size so they read without opening (ZOPN-7736), or —
   // under the timeline's "thumbnails" image preference — sit in a row of
-  // thumbnails (editor/styles/attachment.css, MUL-9037). Every other file —
+  // thumbnails (editor/styles/attachment.css, ZOPN-9037). Every other file —
   // HTML too: an uploaded file is a deliverable to open, not part of the
   // text — is a card in a grid, not a full-width row each.
   return (
@@ -341,7 +341,7 @@ function TaskCommentRetryButton({
     try {
       await api.rerunIssue(issueId, taskId);
     } catch (e) {
-      // Rerun re-checks the operator's invoke permission (MUL-4525); a
+      // Rerun re-checks the operator's invoke permission (ZOPN-4525); a
       // structured 403 is a permission block, not a transient failure.
       toast.error(
         dispatchReasonCode(e) === "invocation_not_allowed"
@@ -397,7 +397,7 @@ function useEditAttachmentState(
   const uploadGate = useUploadGate(editorRef);
   const cancelledRef = useRef(false);
   const [content, setContent] = useState(entry.content ?? "");
-  // Uploads for this edit session (MUL-5181) — coordinator-owned, persisted in
+  // Uploads for this edit session (ZOPN-5181) — coordinator-owned, persisted in
   // the draft store keyed by the edit draft so scroll-out/close no longer drops
   // an in-flight upload.
   const draftKey = `edit:${issueId}:${entry.id}` as const;
@@ -482,11 +482,11 @@ function useEditAttachmentState(
     setRevisionConflict(false);
   };
 
-  // Await-then-render save (MUL-5181): shared submit contract, with the edit-
+  // Await-then-render save (ZOPN-5181): shared submit contract, with the edit-
   // only concerns folded into onSubmit — the cancel-race guard, the no-op
   // short-circuit, and the failure toast. The hook owns the empty guard,
   // upload re-check, single-flight, and lock/spin via `submitting`.
-  // Stale-submit guard (MUL-5181 P0) — see CommentInput. The edit hook lives
+  // Stale-submit guard (ZOPN-5181 P0) — see CommentInput. The edit hook lives
   // in CommentRow, so "unmounted" here means the issue detail closed.
   const editMountedRef = useRef(true);
   useEffect(() => {
@@ -510,7 +510,7 @@ function useEditAttachmentState(
       const activeIds = collectActiveAttachmentIds(
         trimmed,
         [...(entry.attachments ?? []), ...pendingAttachments],
-        // Body-referenced + retained-standalone only (MUL-5181): an upload the
+        // Body-referenced + retained-standalone only (ZOPN-5181): an upload the
         // user removed from the body is really unbound. Close-surviving
         // uploads are written back into the body by the settle handler.
         retainedStandaloneIds,
@@ -1201,7 +1201,7 @@ function CommentRow({
   );
 }
 
-/** Names the input a run answers once other rows separate the two (MUL-7628). */
+/** Names the input a run answers once other rows separate the two (ZOPN-7628). */
 function ReplyToQuote({ entry, onJump }: { entry: TimelineEntry; onJump?: (commentId: string) => void }) {
   const { t } = useT("issues");
   const { getActorName } = useActorName();
@@ -1249,7 +1249,7 @@ function shallowEqual<T extends object>(a: T | undefined, b: T | undefined): boo
  * compare would never match. Its fields are the same stable values
  * `CommentCard` already memoizes on; compare them one level down. Without
  * this every agent reply on screen re-rendered on each Virtuoso range or
- * height update — every frame of a sidebar toggle (MUL-9426).
+ * height update — every frame of a sidebar toggle (ZOPN-9426).
  */
 function agentRunCommentPropsEqual(prev: AgentRunCommentProps, next: AgentRunCommentProps): boolean {
   const { commentProps: prevComment, ...prevRest } = prev;
@@ -1269,7 +1269,7 @@ function AgentRunCommentImpl({ run, standalone = false, commentProps, entering =
   // output. A deleted thread ROOT keeps rendering — it heads its own thread.
   const replyHidden = !standalone && !!replyEntry && isDeletedComment(replyEntry);
   // The platform's failure notice only restates how the run ended, so the
-  // run's own block takes its slot and says it once (MUL-7692). A standalone
+  // run's own block takes its slot and says it once (ZOPN-7692). A standalone
   // notice that people replied to still heads its thread as a card.
   const notice = replyEntry && !replyHidden && isRunFailureNotice(replyEntry, run.task)
     && !(standalone && commentProps?.replies.some((entry) => !isDeletedComment(entry)))
@@ -1306,7 +1306,7 @@ function AgentRunCommentImpl({ run, standalone = false, commentProps, entering =
 
 // CommentCard — One Card per thread (parent + all replies flat inside)
 
-// A quick action posts an ordinary comment and is rendered as one (MUL-5465).
+// A quick action posts an ordinary comment and is rendered as one (ZOPN-5465).
 // It briefly had a collapsed one-line header that expanded to reveal the
 // prompt, on the theory that repeated runs would bury the discussion. In
 // practice the prompts are short, the header restated what the body already
@@ -1572,12 +1572,12 @@ function CommentCardImpl({
   const foldedReplies = replyResolutionId
     ? visibleReplies.filter((r) => r.id !== replyResolutionId)
     : visibleReplies;
-  // Replies and run slots in the order they happened (MUL-7628). Folded, the
+  // Replies and run slots in the order they happened (ZOPN-7628). Folded, the
   // resolution stays visible along with any run that has not replied yet.
   const threadRows = orderVisibleThreadRows(entry, allNestedReplies, runs, replyFolded ? replyResolutionId : null);
 
   // Long threads mount replies on demand: many rows, or few rows carrying a
-  // lot of Markdown (MUL-9409). Short threads render inline, but through the
+  // lot of Markdown (ZOPN-9409). Short threads render inline, but through the
   // same wrapper, so crossing the threshold never remounts a row (an open
   // reply editor survives a new long report arriving).
   const virtualizeRows = !!replyScrollParent && shouldVirtualizeThreadRows(

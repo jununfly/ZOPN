@@ -34,7 +34,7 @@ vi.mock("../../common/use-viewing-timezone", () => ({
 const childDone = (patch: Partial<SystemWakeup> = {}): SystemWakeup => ({
   id: "rule", revision: 1, default_instruction: "Advance the next stage.", customized: false, paused_reason: null,
   rule: "child_done", workspace_default: true, enabled: true, instruction: "", staged: false, stage: null, total: 3, remaining: 1,
-  waiting: ["MUL-7704"], target: { type: "agent", id: "a", name: "Emacs" }, blocked: "",
+  waiting: ["ZOPN-7704"], target: { type: "agent", id: "a", name: "Emacs" }, blocked: "",
   ...patch,
 });
 
@@ -55,7 +55,7 @@ describe("SystemWakeupChips", () => {
     fireEvent.click(screen.getByRole("button", { name: "结束后唤醒 Emacs" }));
     expect(await screen.findByText("当第 1 阶段的子任务全部结束时")).toBeVisible();
     expect(screen.getByText("系统")).toBeVisible();
-    expect(screen.getByText(/2\/3 已结束/)).toHaveTextContent("还差 MUL-7704");
+    expect(screen.getByText(/2\/3 已结束/)).toHaveTextContent("还差 ZOPN-7704");
   });
 
   it("turns the rule off for this issue from the popover", async () => {

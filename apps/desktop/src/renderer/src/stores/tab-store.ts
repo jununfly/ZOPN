@@ -132,14 +132,14 @@ export interface WorkspaceTabGroup {
    *
    * This is the group's MRU (most-recently-used) order, and it exists for one
    * question: where do we land when the active tab goes away? Closing a tab
-   * returns to the tab you were last looking at (MUL-5665), not to a
+   * returns to the tab you were last looking at (ZOPN-5665), not to a
    * positional neighbour — opening a detail tab from a list, then closing it,
    * must put you back on that list even when the tab bar appended the new tab
    * far away from it.
    */
   recentTabIds: string[];
   /**
-   * Issue UUID → identifier (`MUL-123`), learned when a tab resolves its issue
+   * Issue UUID → identifier (`ZOPN-123`), learned when a tab resolves its issue
    * or rewrites its UUID URL to the identifier URL. In-app links still carry the
    * UUID, so without this an open of an issue that already has a tab would
    * miss it and add a second one. Bounded, and persisted so that dedupe
@@ -388,7 +388,7 @@ function issueRouteSegment(url: string): string | null {
 
 /**
  * `key` with a learned issue UUID written as the issue's identifier, so
- * `/ws/issues/{uuid}` and `/ws/issues/MUL-123` dedupe to the same tab.
+ * `/ws/issues/{uuid}` and `/ws/issues/ZOPN-123` dedupe to the same tab.
  */
 function canonicalResourceKey(
   key: string,
@@ -479,7 +479,7 @@ function normalizeIssueAliases(value: unknown, tabs: TabSession[]): Record<strin
  *
  * Normalizes: a bare `/{slug}` (no route segment) becomes `/{slug}/issues` —
  * the workspace's default surface. This replaces the old in-router
- * `<Navigate to="issues">` index redirect (MUL-4741 invariant 1: the router
+ * `<Navigate to="issues">` index redirect (ZOPN-4741 invariant 1: the router
  * never self-navigates; URLs are normalized before they become sessions).
  *
  * Returns null for rejects (caller decides how to recover — usually by
@@ -963,7 +963,7 @@ export const useTabStore = create<TabStore>()(
 
         const tab = makeSession(clean, title);
         // Insert immediately right of the opener (the active tab) — browser
-        // convention for cmd/middle/menu opens (MUL-5860) — rather than
+        // convention for cmd/middle/menu opens (ZOPN-5860) — rather than
         // appending. The pinned-first invariant caps the left edge: a pinned
         // opener's "right" is the start of the unpinned zone. The explicit
         // "+" button appends instead (see addTab).
@@ -1453,7 +1453,7 @@ export const useTabStore = create<TabStore>()(
         if (version < 3 && state && typeof state === "object") {
           state = migrateV2ToV3(state as V2Persisted);
         }
-        // v3 → v4: Tab → TabSession (MUL-4741). One-time import of legacy
+        // v3 → v4: Tab → TabSession (ZOPN-4741). One-time import of legacy
         // view-state: `path` becomes `url`, identity/history/memento are
         // derived. Routers are no longer part of the model.
         if (version < 4 && state && typeof state === "object") {
@@ -1769,7 +1769,7 @@ interface V4PersistedGroup {
   tabs: V4PersistedTab[];
   activeTabId: string;
   /**
-   * MRU activation order. Optional: payloads written before MUL-5665 don't
+   * MRU activation order. Optional: payloads written before ZOPN-5665 don't
    * have it, and an absent order simply means the first close of that group
    * falls back to the positional neighbour. Re-validated on rehydration, so
    * a stale id from a hand-edited payload can never become the active tab.

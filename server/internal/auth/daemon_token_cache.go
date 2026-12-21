@@ -11,12 +11,12 @@ import (
 )
 
 // daemonTokenCachePrefix namespaces daemon-token cache keys separately
-// from PAT (mul:auth:pat:*) so the two key spaces can't collide and an
+// from PAT (zopn:auth:pat:*) so the two key spaces can't collide and an
 // invalidation on one kind of token doesn't accidentally hit the other.
 //
-// v2 (MUL-8154) added OwnerID; entries written before it are never read, so a
+// v2 (ZOPN-8154) added OwnerID; entries written before it are never read, so a
 // pre-upgrade entry cannot authorize a token without its owner binding.
-const daemonTokenCachePrefix = "mul:auth:daemon:v2:"
+const daemonTokenCachePrefix = "zopn:auth:daemon:v2:"
 
 // DaemonTokenIdentity is what DaemonAuth needs from the cached lookup —
 // the workspace_id and daemon_id that the middleware injects into the
@@ -26,7 +26,7 @@ type DaemonTokenIdentity struct {
 	WorkspaceID string `json:"w"`
 	DaemonID    string `json:"d"`
 	// OwnerID is the runtime owner the token was issued for ("" for
-	// Qoder-managed tokens). MUL-8154.
+	// Qoder-managed tokens). ZOPN-8154.
 	OwnerID string `json:"o,omitempty"`
 }
 

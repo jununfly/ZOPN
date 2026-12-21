@@ -16,7 +16,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// MUL-8154: /api/daemon/* accepts any workspace member's PAT/JWT. These tests
+// ZOPN-8154: /api/daemon/* accepts any workspace member's PAT/JWT. These tests
 // pin that workspace membership alone no longer lets a member act as another
 // member's daemon, that registration cannot take a runtime over, that legacy
 // merges need ownership of both rows, that daemon tokens are bound to their

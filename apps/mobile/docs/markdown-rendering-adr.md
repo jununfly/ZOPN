@@ -138,7 +138,7 @@ upgrade because newly-added color fields may ship light-mode defaults.
 
 **Inline code chip top-heavy padding** — visible as `~13pt empty space
 above` vs `~3pt below` glyphs in chips inside CJK paragraphs (seen in
-#MUL-2397 and #MUL-2395 dark screenshots, 2026-05-19).
+#ZOPN-2397 and #ZOPN-2395 dark screenshots, 2026-05-19).
 
 - **Root cause**: enriched-markdown applies hardcoded internal padding
   to inline code that cannot be turned off via `markdownStyle.code`. The

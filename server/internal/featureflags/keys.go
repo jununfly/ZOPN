@@ -13,7 +13,7 @@ const (
 	// managed cloud enables its matching billing.subscriptions capability.
 	BillingWorkspaceSubscriptions = "billing_workspace_subscriptions"
 	// ComposioMCPApps gates the Composio app management UI and — together with
-	// the MUL-3963 permission_mode / invocation_targets access model it depends
+	// the ZOPN-3963 permission_mode / invocation_targets access model it depends
 	// on — the aligned Private / Public-to picker in the agent create flow.
 	// The access model exists to gate Composio sharing, so the two ship on the
 	// same switch.
@@ -24,19 +24,19 @@ const (
 	// mutate an immutable execution manifest that is already in flight.
 	PluginsV1 = "plugins_v1"
 	// LocalSearchIndex gates the sync endpoints behind Web/Desktop local search
-	// (MUL-7754). On by default. Turning it off (FF_LOCAL_SEARCH_INDEX=off)
+	// (ZOPN-7754). On by default. Turning it off (FF_LOCAL_SEARCH_INDEX=off)
 	// makes those endpoints answer 404, so clients stop syncing and search
 	// through the server again without a client release.
 	LocalSearchIndex = "local_search_index"
 	// IssueDescriptionLive lets people and agents edit an issue's description
-	// together in real time (MUL-9778), on the collaboration service Docs use.
+	// together in real time (ZOPN-9778), on the collaboration service Docs use.
 	// Off by default; FF_ISSUE_DESCRIPTION_LIVE=true turns it on where that
 	// service is configured. It is a GLOBAL switch. Turning it off sends
 	// editors back to saving through the API; sessions already open still
 	// save what was typed.
 	IssueDescriptionLive = "issue_description_live"
 	// DashboardHistory365d offers the 365-day range on the workspace dashboard
-	// (MUL-9490). On by default; FF_DASHBOARD_HISTORY_365D=off hides the range
+	// (ZOPN-9490). On by default; FF_DASHBOARD_HISTORY_365D=off hides the range
 	// again if the year-long dashboard queries turn out too slow for a
 	// deployment. It only hides the range in the client; the plan's history
 	// limit is enforced on the server either way. Clients treat a missing key

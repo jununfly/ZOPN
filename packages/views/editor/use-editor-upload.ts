@@ -18,12 +18,12 @@ import {
  * submit again". Dropping the placeholder is handled in the upload extension,
  * but without the toast the file just vanishes mid-upload with no explanation
  * — which is what every composer did, since `uploadWithToast` only toasts if
- * the caller supplies `onError` and no caller ever did (MUL-4808).
+ * the caller supplies `onError` and no caller ever did (ZOPN-4808).
  *
  * `useFileUpload` lives in `@zopn/core`, which may not import a UI library,
  * so the toast is supplied here — once, rather than per composer.
  *
- * A file the attachment storage limit refused (MUL-9489) is reported with
+ * A file the attachment storage limit refused (ZOPN-9489) is reported with
  * what to do about it: as `storageRefusal` for a host that renders a
  * StorageLimitNotice under its editor (`inlineStorageNotice`), otherwise as a
  * toast carrying the same notice.

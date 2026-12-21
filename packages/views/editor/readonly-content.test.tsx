@@ -304,42 +304,42 @@ describe("ReadonlyContent highlight Markdown", () => {
 describe("ReadonlyContent issue mention Markdown", () => {
   it("renders an issue mention inside a task list as an issue mention card", () => {
     const { container, getByTestId } = render(
-      <ReadonlyContent content="- [ ] [MUL-123](mention://issue/issue-123)" />,
+      <ReadonlyContent content="- [ ] [ZOPN-123](mention://issue/issue-123)" />,
     );
 
     expect(container.querySelector('input[type="checkbox"]')).not.toBeNull();
-    expect(getByTestId("issue-mention-card").textContent).toBe("MUL-123");
+    expect(getByTestId("issue-mention-card").textContent).toBe("ZOPN-123");
   });
 
   it("autolinks a resolved bare identifier as an issue mention card", () => {
     resolveIssueIdentifierMock.mockImplementation((id: string) =>
-      id === "MUL-7" ? { id: "issue-7", identifier: "MUL-7" } : null,
+      id === "ZOPN-7" ? { id: "issue-7", identifier: "ZOPN-7" } : null,
     );
 
     const { getByTestId } = render(
-      <ReadonlyContent content="See MUL-7 for context" />,
+      <ReadonlyContent content="See ZOPN-7 for context" />,
     );
 
-    expect(getByTestId("issue-mention-card").textContent).toBe("MUL-7");
-    expect(resolveIssueIdentifierMock).toHaveBeenCalledWith("MUL-7");
+    expect(getByTestId("issue-mention-card").textContent).toBe("ZOPN-7");
+    expect(resolveIssueIdentifierMock).toHaveBeenCalledWith("ZOPN-7");
   });
 
   it("leaves an unresolved bare identifier as plain text", () => {
     resolveIssueIdentifierMock.mockReturnValue(null);
 
     const { container, queryByTestId } = render(
-      <ReadonlyContent content="See MUL-999 for context" />,
+      <ReadonlyContent content="See ZOPN-999 for context" />,
     );
 
     expect(queryByTestId("issue-mention-card")).toBeNull();
-    expect(container.textContent).toContain("MUL-999");
+    expect(container.textContent).toContain("ZOPN-999");
   });
 
   it("does not autolink a bare identifier inside inline code", () => {
     resolveIssueIdentifierMock.mockReturnValue(null);
 
     const { queryByTestId } = render(
-      <ReadonlyContent content={"use `MUL-7` here"} />,
+      <ReadonlyContent content={"use `ZOPN-7` here"} />,
     );
 
     expect(resolveIssueIdentifierMock).not.toHaveBeenCalled();
@@ -636,7 +636,7 @@ describe("ReadonlyContent HTML block rendering", () => {
 describe("ReadonlyContent file-card routing", () => {
   // The `div data-type=fileCard` branch renders through the unified
   // <Attachment> renderer, which shows every non-image file — HTML included
-  // (MUL-7649) — as file-card chrome.
+  // (ZOPN-7649) — as file-card chrome.
   function renderWithQuery(ui: ReactElement) {
     const qc = new QueryClient({
       defaultOptions: { queries: { retry: false, gcTime: 0 } },
@@ -644,7 +644,7 @@ describe("ReadonlyContent file-card routing", () => {
     return render(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
   }
 
-  // Reverses the MUL-2330 pin: a file referenced in the body is still a file.
+  // Reverses the ZOPN-2330 pin: a file referenced in the body is still a file.
   // HTML meant to be read in place is written as a ```html block.
   it("renders a !file[](url) HTML attachment as file-card chrome, not an embedded preview", () => {
     const attachment = {
@@ -720,7 +720,7 @@ describe("ReadonlyContent inline data-URI images", () => {
   // Issue comments render through ReadonlyContent, which has its own sanitize
   // schema + urlTransform separate from the base Markdown component. Agents
   // inline auth QR codes as `![](data:image/png;base64,...)`; both gates used
-  // to strip the src and surface a broken image (MUL-3961).
+  // to strip the src and surface a broken image (ZOPN-3961).
   const PNG_1X1 =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
 
@@ -783,7 +783,7 @@ describe("ReadonlyContent slash command rendering", () => {
   });
 });
 
-describe("ReadonlyContent bare URL autolinking (MUL-4242)", () => {
+describe("ReadonlyContent bare URL autolinking (ZOPN-4242)", () => {
   // A bare URL wrapped in bold used to be linkified into [url**](url**), which
   // swallowed the closing `**`: the bold never closed (leading `**` showed as
   // literal asterisks) and the href was corrupted with a trailing `**`. The
@@ -803,18 +803,18 @@ describe("ReadonlyContent bare URL autolinking (MUL-4242)", () => {
   });
 
   it("bolds a bare URL even when a CJK punctuation immediately follows (variant B)", () => {
-    // `**url**（MUL）` — the closing `**` is glued to a fullwidth paren. gfm
+    // `**url**（ZOPN）` — the closing `**` is glued to a fullwidth paren. gfm
     // autolink swallowed the `**` here; the shared string linkify does not.
     const url = "https://github.com/jununfly/zopn/pull/5133";
     const { container } = render(
-      <ReadonlyContent content={`PR：**${url}**（MUL-4277）。`} />,
+      <ReadonlyContent content={`PR：**${url}**（ZOPN-4277）。`} />,
     );
 
     const strong = container.querySelector("strong");
     expect(strong).not.toBeNull();
     expect(strong!.querySelector("a")?.getAttribute("href")).toBe(url);
     expect(container.textContent).not.toContain("**");
-    expect(container.textContent).toContain("（MUL-4277）");
+    expect(container.textContent).toContain("（ZOPN-4277）");
   });
 
   it("still autolinks a plain bare URL", () => {

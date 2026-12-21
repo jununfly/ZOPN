@@ -19,15 +19,15 @@ import (
 const AuthCacheTTL = 10 * time.Minute
 
 // patCachePrefix namespaces auth-cache keys away from the realtime relay
-// (ws:*) and local-skill (mul:local_skill:*) keys.
+// (ws:*) and local-skill (zopn:local_skill:*) keys.
 //
 // v2 entries can hold a revoked marker. The v1 reader returns any present
 // value as the token's user id, so v2 must never write under v1 keys;
 // Invalidate still deletes the v1 key that pre-upgrade servers may have
 // filled.
 const (
-	patCachePrefix       = "mul:auth:pat:v2:"
-	legacyPATCachePrefix = "mul:auth:pat:"
+	patCachePrefix       = "zopn:auth:pat:v2:"
+	legacyPATCachePrefix = "zopn:auth:pat:"
 )
 
 // PATCache caches resolved PAT lookups in Redis. A nil *PATCache is safe

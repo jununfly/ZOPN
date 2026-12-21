@@ -17,13 +17,13 @@ import (
 
 // Hold an enqueue after its application-level binding read but before SQL.
 // The database must resolve and lock the current binding when the write lands.
-type mul9393EnqueueGate struct {
+type zopn9393EnqueueGate struct {
 	db.DBTX
 	entered chan struct{}
 	resume  chan struct{}
 }
 
-func (g *mul9393EnqueueGate) hold(ctx context.Context, query string) {
+func (g *zopn9393EnqueueGate) hold(ctx context.Context, query string) {
 	if strings.HasPrefix(query, "-- name: CreateAgentTask :one") {
 		close(g.entered)
 		select {
@@ -33,27 +33,27 @@ func (g *mul9393EnqueueGate) hold(ctx context.Context, query string) {
 	}
 }
 
-func (g *mul9393EnqueueGate) QueryRow(ctx context.Context, query string, args ...any) pgx.Row {
+func (g *zopn9393EnqueueGate) QueryRow(ctx context.Context, query string, args ...any) pgx.Row {
 	g.hold(ctx, query)
 	return g.DBTX.QueryRow(ctx, query, args...)
 }
 
 // Begin gates inserts that run inside the service's own transaction too, such
 // as an ordinary enqueue that consumes a blocker release with its insert.
-func (g *mul9393EnqueueGate) Begin(ctx context.Context) (pgx.Tx, error) {
+func (g *zopn9393EnqueueGate) Begin(ctx context.Context) (pgx.Tx, error) {
 	tx, err := testPool.Begin(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return &mul9393GatedTx{Tx: tx, gate: g}, nil
+	return &zopn9393GatedTx{Tx: tx, gate: g}, nil
 }
 
-type mul9393GatedTx struct {
+type zopn9393GatedTx struct {
 	pgx.Tx
-	gate *mul9393EnqueueGate
+	gate *zopn9393EnqueueGate
 }
 
-func (t *mul9393GatedTx) QueryRow(ctx context.Context, query string, args ...any) pgx.Row {
+func (t *zopn9393GatedTx) QueryRow(ctx context.Context, query string, args ...any) pgx.Row {
 	t.gate.hold(ctx, query)
 	return t.Tx.QueryRow(ctx, query, args...)
 }
@@ -63,16 +63,16 @@ func TestEnqueueAfterRuntimeSwitchUsesCurrentBinding(t *testing.T) {
 		t.Run("claude_to_"+provider, func(t *testing.T) {
 			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 			defer cancel()
-			oldRuntime := dbfx.Runtime(t, "mul9393-enqueue-A", testutil.Cols{"provider": "claude"})
-			newRuntime := dbfx.Runtime(t, "mul9393-enqueue-B", testutil.Cols{"provider": provider})
-			agentID := dbfx.Agent(t, "mul9393-enqueue-agent", oldRuntime)
+			oldRuntime := dbfx.Runtime(t, "zopn9393-enqueue-A", testutil.Cols{"provider": "claude"})
+			newRuntime := dbfx.Runtime(t, "zopn9393-enqueue-B", testutil.Cols{"provider": provider})
+			agentID := dbfx.Agent(t, "zopn9393-enqueue-agent", oldRuntime)
 			issueID := dbfx.Issue(t, "enqueue concurrent with rebind", testutil.Cols{"assignee_type": "agent", "assignee_id": agentID})
 			issue, err := testHandler.Queries.GetIssue(ctx, parseUUID(issueID))
 			if err != nil {
 				t.Fatal(err)
 			}
 			dbfx.Cleanup(t, `DELETE FROM agent_task_queue WHERE agent_id=$1`, agentID)
-			gate := &mul9393EnqueueGate{DBTX: testPool, entered: make(chan struct{}), resume: make(chan struct{})}
+			gate := &zopn9393EnqueueGate{DBTX: testPool, entered: make(chan struct{}), resume: make(chan struct{})}
 			svc := service.NewTaskService(db.New(gate), gate, nil, events.New())
 			type outcome struct {
 				task db.AgentTaskQueue
@@ -126,9 +126,9 @@ func TestEnqueueAfterRuntimeSwitchUsesCurrentBinding(t *testing.T) {
 
 func TestRequeueClaimAfterRuntimeSwitch(t *testing.T) {
 	ctx := context.Background()
-	oldRuntime := dbfx.Runtime(t, "mul9393-requeue-A")
-	newRuntime := dbfx.Runtime(t, "mul9393-requeue-B")
-	agentID := dbfx.Agent(t, "mul9393-requeue-agent", oldRuntime)
+	oldRuntime := dbfx.Runtime(t, "zopn9393-requeue-A")
+	newRuntime := dbfx.Runtime(t, "zopn9393-requeue-B")
+	agentID := dbfx.Agent(t, "zopn9393-requeue-agent", oldRuntime)
 	taskID := dbfx.Task(t, agentID, testutil.Cols{
 		"runtime_id": oldRuntime, "issue_id": dbfx.Issue(t, "claim failure after rebind"),
 		"priority": 4, "attempt": 2, "max_attempts": 3,
@@ -169,9 +169,9 @@ func TestRequeueClaimAfterRuntimeSwitch(t *testing.T) {
 
 func TestConcurrentClaimsAfterRuntimeSwitch(t *testing.T) {
 	ctx := context.Background()
-	oldRuntime := dbfx.Runtime(t, "mul9393-claim-A")
-	newRuntime := dbfx.Runtime(t, "mul9393-claim-B")
-	agentID := dbfx.Agent(t, "mul9393-claim-agent", oldRuntime)
+	oldRuntime := dbfx.Runtime(t, "zopn9393-claim-A")
+	newRuntime := dbfx.Runtime(t, "zopn9393-claim-B")
+	agentID := dbfx.Agent(t, "zopn9393-claim-agent", oldRuntime)
 	taskID := dbfx.Task(t, agentID, testutil.Cols{"runtime_id": oldRuntime, "issue_id": dbfx.Issue(t, "concurrent claim after rebind")})
 	w := patchAgentRuntime(t, agentID, newRuntime)
 	if w.Code != http.StatusOK {

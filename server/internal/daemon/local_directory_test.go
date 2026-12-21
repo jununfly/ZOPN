@@ -822,7 +822,7 @@ func TestAcquireLocalDirectoryLock_EarlyFailureReportsWithCancelledParent(t *tes
 	}
 }
 
-// MUL-9665: a project's linked folder deleted after it was linked must fail the
+// ZOPN-9665: a project's linked folder deleted after it was linked must fail the
 // run as local_directory_missing — the generic local_directory_error gave the
 // user no hint that the folder itself was gone. Every other validation failure
 // keeps the generic reason.

@@ -16,12 +16,12 @@ import (
 // middleware, which is the only place that knows a session was renewed and is
 // mounted on every group that can renew one. This middleware only skips its
 // own work when that already happened, so a single response does not carry
-// two sets of CDN cookies (MUL-7436).
+// two sets of CDN cookies (ZOPN-7436).
 //
 // Non-browser clients (CLI, daemon) are skipped entirely: they never keep a
 // cookie jar, so the cookie is "missing" on every request and each one paid an
 // RSA signature for Set-Cookie headers that were thrown away — ~18% of API CPU
-// in production (MUL-8190). Trusting the client-controlled X-Client-Platform
+// in production (ZOPN-8190). Trusting the client-controlled X-Client-Platform
 // header is safe here because a spoofed value can only make the server
 // withhold CDN cookies from the spoofer; it never grants anything.
 func RefreshCloudFrontCookies(signer *auth.CloudFrontSigner) func(http.Handler) http.Handler {

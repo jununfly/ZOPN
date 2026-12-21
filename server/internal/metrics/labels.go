@@ -231,7 +231,7 @@ func metricLabels(metric string) []string {
 	return labels
 }
 
-// Agent-runtime lookup sources (MUL-6884). A single-row read of agent_runtime
+// Agent-runtime lookup sources (ZOPN-6884). A single-row read of agent_runtime
 // is issued from a dozen unrelated product paths, and every one of them
 // collapses into the same normalized SQL fingerprint in pg_stat_statements —
 // so the database can say how many reads happened but never which feature

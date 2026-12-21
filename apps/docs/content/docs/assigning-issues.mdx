@@ -89,10 +89,10 @@ Changing or removing an assignee does not normally stop a run already underway. 
 ## Use the CLI
 
 ```bash
-zopn issue assign MUL-42 --to "Agent name"
-zopn issue assign MUL-42 --to-id <agent-uuid> --no-start
-zopn issue status MUL-42 in_progress --no-start
-zopn issue assign MUL-42 --unassign
+zopn issue assign ZOPN-42 --to "Agent name"
+zopn issue assign ZOPN-42 --to-id <agent-uuid> --no-start
+zopn issue status ZOPN-42 in_progress --no-start
+zopn issue assign ZOPN-42 --unassign
 ```
 
 In scripts, use `--to-id <uuid>` to avoid matching the wrong object with the same name. Look up UUIDs with `zopn agent list --output json` or `zopn workspace member list --output json`.

@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { AutopilotTrigger } from "@zopn/core/types";
 import { renderWithI18n } from "../../test/i18n";
 
-// Regression cover for MUL-5649: editing a manual-only autopilot (no triggers)
+// Regression cover for ZOPN-5649: editing a manual-only autopilot (no triggers)
 // showed the schedule panel seeded with the editor's default — 09:00 every day
 // — as if that were the autopilot's schedule. Saving compared that default
 // against itself, found no change, and wrote nothing, while the toast said the
@@ -263,7 +263,7 @@ describe("AutopilotDialog schedule section on an autopilot that has one", () => 
   });
 });
 
-// Regression cover for MUL-7478: the schedule panel counted triggers of every
+// Regression cover for ZOPN-7478: the schedule panel counted triggers of every
 // kind, so a 1 schedule + 1 webhook autopilot — where exactly one row can take
 // a cron and the write below names it — was locked out of schedule editing
 // entirely, with a notice pointing at a detail page that had no editor either.

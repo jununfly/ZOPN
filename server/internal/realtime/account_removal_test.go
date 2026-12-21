@@ -58,9 +58,9 @@ func TestAuthenticateTokenRejectsDeletedAccount(t *testing.T) {
 
 	for name, token := range map[string]string{
 		"jwt": makeTestTokenForUser(t, userID, "deleted@example.com"),
-		"pat": "mul_deleted",
+		"pat": "zopn_deleted",
 	} {
-		uid, errMsg := authenticateToken(token, staticPATResolver{"mul_deleted": userID}, context.Background())
+		uid, errMsg := authenticateToken(token, staticPATResolver{"zopn_deleted": userID}, context.Background())
 		if uid != "" || !strings.Contains(errMsg, auth.AccountDeletedCode) {
 			t.Fatalf("%s: authenticateToken = %q, %q; want the account_deleted error", name, uid, errMsg)
 		}

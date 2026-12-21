@@ -27,7 +27,7 @@ const (
 )
 
 // SearchIndexChangePruneJob drops search_index_change rows older than the
-// retention window (MUL-7754). Rows are one per entity, so the table would
+// retention window (ZOPN-7754). Rows are one per entity, so the table would
 // otherwise grow with every issue, comment, and project ever written.
 func SearchIndexChangePruneJob(queries *db.Queries) JobSpec {
 	return JobSpec{

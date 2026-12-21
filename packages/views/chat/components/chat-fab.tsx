@@ -44,7 +44,7 @@ export function ChatFab() {
   // FAB only needs a boolean "is anything running", and only while it shows
   // and the window is closed (when open, ChatWindow owns the detailed pending
   // query). Gating on `enabled` keeps the minimised button off the
-  // per-message aggregate hot path entirely (MUL-4159).
+  // per-message aggregate hot path entirely (ZOPN-4159).
   const { data: hasPending } = useQuery({
     ...hasPendingChatTasksOptions(wsId),
     enabled: !isOpen && isMobile,
@@ -62,7 +62,7 @@ export function ChatFab() {
   };
 
   // Tooltip text carries the running/unread state on hover; the FAB itself no
-  // longer shows an unread-count badge (it duplicated the chat tab's, MUL-4374).
+  // longer shows an unread-count badge (it duplicated the chat tab's, ZOPN-4374).
   const tooltip = isRunning
     ? t(($) => $.fab.running)
     : unreadSessionCount > 0

@@ -17,7 +17,7 @@ import (
 	"time"
 )
 
-// These tests reproduce the shape behind MUL-5467: invoking a CLI that forks a
+// These tests reproduce the shape behind ZOPN-5467: invoking a CLI that forks a
 // long-lived helper which inherits stdout/stderr.
 //
 // Observed on an OpenClaw host — `openclaw --version` returns promptly but

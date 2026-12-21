@@ -1,5 +1,5 @@
 /**
- * Fixture for the comment-typing performance scenario (MUL-7227).
+ * Fixture for the comment-typing performance scenario (ZOPN-7227).
  *
  * One shape, generated deterministically, so that two product builds under
  * comparison receive byte-identical data. Everything here is synthetic: no
@@ -76,7 +76,7 @@ export function buildTimelineEntries() {
     updated_at: at(index),
     issue_id: ISSUE_ID,
     // Replies nest inside the root's card: one long thread, which the page
-    // mounts on demand (MUL-9409).
+    // mounts on demand (ZOPN-9409).
     parent_id: index === 0 ? null : rootCommentId,
     content: commentBody(index),
     resolved_at: null,

@@ -282,7 +282,7 @@ func TestTextBaselinesIgnoreUnrelatedAggregateRevisionChanges(t *testing.T) {
 		t.Fatalf("true issue title conflict = %d, want 409: %s", staleTitle.Code, staleTitle.Body.String())
 	}
 
-	// Descriptions are last-write-wins (MUL-6971): the baseline is merge
+	// Descriptions are last-write-wins (ZOPN-6971): the baseline is merge
 	// metadata only, so a stale base overwrites instead of returning 409.
 	staleDescription := httptest.NewRecorder()
 	testHandler.UpdateIssue(staleDescription, withURLParam(newRequest(http.MethodPut, "/api/issues/"+issueID, map[string]any{
@@ -327,7 +327,7 @@ func TestTextBaselinesIgnoreUnrelatedAggregateRevisionChanges(t *testing.T) {
 // A description stored with surrounding whitespace — every CLI/integration
 // write that keeps a trailing newline — used to reject EVERY edit from the web
 // editor, which sends its base trimmed. No second writer was involved, and the
-// rejection repeated for the life of the session (MUL-6971).
+// rejection repeated for the life of the session (ZOPN-6971).
 func TestDescriptionEditAcceptsATrimmedBaseOfUntrimmedStoredMarkdown(t *testing.T) {
 	if testHandler == nil || testPool == nil {
 		t.Skip("database not available")

@@ -14,7 +14,7 @@ import (
 )
 
 // Read-only views over what Prepare / InjectRuntimeConfig put on disk, for the
-// per-run context receipt (MUL-9013). None of these create, write or record
+// per-run context receipt (ZOPN-9013). None of these create, write or record
 // anything: they only describe where a source went so the receipt can name it.
 
 // RuntimeConfigRelPath returns the workdir-relative path of the provider's

@@ -404,7 +404,7 @@ describe("IssueActionsDropdown", () => {
     expect(screen.queryByText("Delete issue")).not.toBeInTheDocument();
   });
 
-  it("offers a guest only the entries the server lets it use, without asking for runs or quick actions (MUL-9883)", async () => {
+  it("offers a guest only the entries the server lets it use, without asking for runs or quick actions (ZOPN-9883)", async () => {
     viewer.role = "guest";
     deletionPolicy.allowed = false;
     deletionPolicy.offered = false;
@@ -705,7 +705,7 @@ describe("IssueActionsContextMenu", () => {
   });
 });
 
-describe("Quick actions (MUL-9093)", () => {
+describe("Quick actions (ZOPN-9093)", () => {
   const quickAction = (overrides: Partial<QuickAction>): QuickAction => ({
     id: "qa-1",
     workspace_id: "ws-1",
@@ -845,7 +845,7 @@ describe("Quick actions (MUL-9093)", () => {
   });
 });
 
-describe("Sidebar variant (MUL-8425)", () => {
+describe("Sidebar variant (ZOPN-8425)", () => {
   function openSidebarMenu(issue: Issue = mockIssue) {
     render(
       wrap(
@@ -930,7 +930,7 @@ describe("Sidebar variant (MUL-8425)", () => {
   });
 });
 
-describe("Status in a workflow project (MUL-7420)", () => {
+describe("Status in a workflow project (ZOPN-7420)", () => {
   const workflowIssue = { ...mockIssue, project_id: "proj-1" } as Issue;
 
   beforeEach(() => {

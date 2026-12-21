@@ -1,4 +1,4 @@
--- Latest subscription rate-limit snapshot per runtime (MUL-9427): how much of
+-- Latest subscription rate-limit snapshot per runtime (ZOPN-9427): how much of
 -- the agent CLI account's 5-hour / weekly windows is used and when each
 -- resets, as the CLI itself reported during the runtime's most recent task.
 -- One row per runtime, replaced by newer observations.

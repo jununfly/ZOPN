@@ -1,4 +1,4 @@
--- Drop the `triage` status-key reservation wherever it was applied (MUL-7400).
+-- Drop the `triage` status-key reservation wherever it was applied (ZOPN-7400).
 --
 -- Migrations 475-477 are emptied by this change, which is enough for every
 -- database that has not run them yet — production included, since releases

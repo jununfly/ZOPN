@@ -292,7 +292,7 @@ function BackgroundLayer({
 // Keyed by CATEGORY, not by status key: an issue on a custom status draws in
 // the color of the category it behaves as. Keying this by IssueStatus made the
 // lookup `undefined` for every custom key, so the bar lost its color entirely.
-// (MUL-6243)
+// (ZOPN-6243)
 const STATUS_BAR_BG: Record<IssueStatusCategory, string> = {
   unstarted: "bg-muted-foreground/70",
   started: "bg-warning",
@@ -465,7 +465,7 @@ export function GanttView({ issues }: { issues: Issue[] }) {
   const sortDirection = useViewStore((s) => s.sortDirection);
   const act = useViewStoreApi().getState();
   // Board order for `sort=status`, archived included: an issue can still sit on
-  // an archived status and has to rank with the rest (MUL-7379).
+  // an archived status and has to rank with the rest (ZOPN-7379).
   const statusCatalog = useIssueStatuses(useWorkspaceId());
   const statusOrder = useMemo(() => statusColumnKeys(statusCatalog, true), [statusCatalog]);
 
@@ -476,7 +476,7 @@ export function GanttView({ issues }: { issues: Issue[] }) {
   // filters, drops undated rows, and honours `ganttShowCompleted` before
   // handing it over (see `ganttCanvasRows` in use-issue-surface-data.ts).
   // Those rules used to live here, which meant the header chip could count
-  // rows this canvas would never draw (MUL-4884). Keep this view a renderer:
+  // rows this canvas would never draw (ZOPN-4884). Keep this view a renderer:
   // it orders rows, it does not decide which ones exist.
   const scheduled = useMemo(() => {
     // "position" makes no sense on a gantt — default to start_date asc when
@@ -501,7 +501,7 @@ export function GanttView({ issues }: { issues: Issue[] }) {
   const todayOffsetDays = daysBetween(range.start, today);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  // Pull-based scroll restoration (MUL-4741) for the two-axis scroller. A
+  // Pull-based scroll restoration (ZOPN-4741) for the two-axis scroller. A
   // restored horizontal offset replaces the jump to today on mount.
   const restoreScrollRef = useRestoredScrollRef(GANTT_SCROLL_KEY);
   const restoredLeft = useRestoredScrollEntry(GANTT_SCROLL_KEY)?.left ?? 0;

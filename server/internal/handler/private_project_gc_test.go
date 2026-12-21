@@ -9,7 +9,7 @@ import (
 )
 
 // A member's credential on the daemon GC routes must not read the lifecycle
-// of an issue in a private project they cannot see (MUL-8472). A daemon token
+// of an issue in a private project they cannot see (ZOPN-8472). A daemon token
 // keeps reading it: its runtime may run that project's tasks for others.
 func TestPrivateProjectDaemonIssueGCChecks(t *testing.T) {
 	if testHandler == nil {

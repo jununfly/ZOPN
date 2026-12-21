@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { alternateKey, isDownloadKey, platformOf, resolvePrimary } from "./download-target";
+import { isDownloadKey, platformOf, resolvePrimary } from "./download-target";
 import { detectFromUserAgent } from "./os-detect";
 
 const ASSETS = {
@@ -54,7 +54,5 @@ describe("download keys", () => {
     expect(isDownloadKey("linuxAmd64Deb")).toBe(true);
     expect(isDownloadKey("../etc")).toBe(false);
     expect(platformOf("linuxAmd64Deb")).toBe("linuxX64");
-    expect(alternateKey("macArm64Dmg")).toBe("macX64Dmg");
-    expect(alternateKey("winX64Exe")).toBeNull();
   });
 });

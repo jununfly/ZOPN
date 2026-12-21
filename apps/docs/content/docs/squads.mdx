@@ -89,7 +89,7 @@ After the first dispatch, the leader is woken up automatically by **most subsequ
 | A non-leader agent mentions only members or `@all` | Yes | The worker result still reaches the leader; people receive notifications as usual. With **Members hand off directly**, a squad member that mentions a person does not wake the leader |
 | Anyone explicitly mentions an agent or squad | Only if named | Only the named agents or squad leaders run; there is no additional leader fallback |
 | The leader's own comment | No | Guarded so the leader can't trigger itself |
-| A comment containing only an issue cross-reference (`[MUL-123](mention://issue/...)`) | Yes | Issue references aren't routing |
+| A comment containing only an issue cross-reference (`[ZOPN-123](mention://issue/...)`) | Yes | Issue references aren't routing |
 
 Dedup applies on top of these rules: if the leader already has a `queued` or `dispatched` run on this issue, a new trigger won't enqueue a duplicate.
 

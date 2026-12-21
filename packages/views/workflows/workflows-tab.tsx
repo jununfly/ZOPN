@@ -57,7 +57,7 @@ const TEMPLATE_PARAM = "template";
 const NEW_WORKFLOW = "new";
 
 /**
- * Settings → Workflows (MUL-7420): the workflows, then the status library
+ * Settings → Workflows (ZOPN-7420): the workflows, then the status library
  * they all draw from. `?workflow=<id>` (or `new`) opens the editor in place,
  * so a workflow is a linkable page rather than a dialog.
  */
@@ -72,7 +72,7 @@ export function WorkflowsTab() {
   const role = members.find((m) => m.user_id === currentUser?.id)?.role;
   const isAdmin = role === "owner" || role === "admin";
   // Any member creates workflows; a workflow's owner and admins edit it
-  // (MUL-8120). Mirrors useWorkflowPermissions.
+  // (ZOPN-8120). Mirrors useWorkflowPermissions.
   const canCreate = !!role;
   const canEditWorkflow = (id: string) => {
     const owner = workflows.find((w) => w.id === id)?.owner_id;

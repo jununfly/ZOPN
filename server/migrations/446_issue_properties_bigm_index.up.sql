@@ -1,5 +1,5 @@
 -- Bigram GIN index behind the lossy prefilter that scalar `contains` property
--- filtering puts in front of its per-key ILIKE check (MUL-6928). Without it a
+-- filtering puts in front of its per-key ILIKE check (ZOPN-6928). Without it a
 -- contains filter cannot reach any index and degrades to a workspace-wide
 -- sequential scan: on a 1M-issue workspace throughput drops ~8x against an
 -- equality filter, which does reach idx_issue_properties_gin.

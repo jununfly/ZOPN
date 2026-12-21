@@ -32,7 +32,7 @@ func newRunningSquadLeaderTaskFixture(t *testing.T) runningSquadLeaderTaskFixtur
 	triggerCommentID := dbfx.Comment(t, issueID, "LGTM")
 
 	// is_leader_task + squad_id are what RecordSquadLeaderEvaluation authorizes
-	// against (MUL-6622); a leader task without them is not a leader turn.
+	// against (ZOPN-6622); a leader task without them is not a leader turn.
 	taskID := dbfx.Task(t, fx.LeaderID, testutil.Cols{
 		"runtime_id":         runtimeID,
 		"issue_id":           issueID,

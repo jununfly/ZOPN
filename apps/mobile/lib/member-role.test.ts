@@ -32,7 +32,7 @@ describe("memberRoleOf", () => {
 });
 
 describe("isGuestRole", () => {
-  it("is true only for a guest (MUL-9420)", () => {
+  it("is true only for a guest (ZOPN-9420)", () => {
     expect(isGuestRole("guest")).toBe(true);
     for (const role of ["owner", "admin", "member", null, undefined] as const) {
       expect(isGuestRole(role)).toBe(false);

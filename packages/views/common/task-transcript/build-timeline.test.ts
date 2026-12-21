@@ -155,7 +155,7 @@ describe("reusing work across rebuilds", () => {
   it("reuses the item for a run whose messages have not changed", () => {
     // Redaction is the whole cost of building a timeline and a live run rebuilds
     // on every 100ms flush, so a message that has not changed must not be
-    // scanned again (MUL-7227). Identity of the returned item is the observable
+    // scanned again (ZOPN-7227). Identity of the returned item is the observable
     // form of that: a fresh scan would produce a fresh object.
     const msgs = [message(1, "text", "hello"), message(2, "tool_result", "out")];
 

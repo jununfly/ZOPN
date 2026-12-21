@@ -200,7 +200,7 @@ describe("CreateSkillDialog local import", () => {
 
   // The local panel keeps its footer at Cancel + Import: a footer that also
   // carried both source pickers overflowed the dialog and clipped Cancel
-  // (MUL-6794). The pickers live in the panel body instead.
+  // (ZOPN-6794). The pickers live in the panel body instead.
   it("offers both source pickers in the panel body", () => {
     renderDialog();
 

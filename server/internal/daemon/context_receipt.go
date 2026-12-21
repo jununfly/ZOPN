@@ -15,7 +15,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/daemon/execenv"
 )
 
-// Context receipt (MUL-9013): a per-run record of which context sources this
+// Context receipt (ZOPN-9013): a per-run record of which context sources this
 // daemon handed the agent, how big each was, how it was delivered, and how
 // sure we are the runtime actually loaded it. Metadata only — sizes, short
 // hashes, workdir-relative paths and names. Content never leaves the machine.

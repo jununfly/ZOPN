@@ -13,7 +13,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// MUL-9284: only the member list opens a private project. Its lead is as free
+// ZOPN-9284: only the member list opens a private project. Its lead is as free
 // as any project's (a person, an agent or nobody), so who manages the member
 // list is settled apart from it: see canManageProjectAccess.
 
@@ -500,7 +500,7 @@ func TestSearchIndexCopyFromRoleBasedAccessIsRebuilt(t *testing.T) {
 	}
 }
 
-// MUL-9325: PUT /api/projects/{id} used to read member_ids only when the
+// ZOPN-9325: PUT /api/projects/{id} used to read member_ids only when the
 // visibility changed, so naming members for a project that was already
 // private succeeded and added nobody. Older CLIs still send exactly that.
 func TestProjectUpdateMemberIDsAreNeverDropped(t *testing.T) {

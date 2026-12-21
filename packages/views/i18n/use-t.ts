@@ -63,7 +63,7 @@ function storeFor(i18n: I18n): LanguageStore {
  * react-i18next's hook copies every property descriptor of the i18next
  * instance into a fresh wrapper for each component that mounts it and
  * rebuilds its options on every render; opening a long issue mounts hundreds
- * of components that call it (MUL-9538). Resources are loaded synchronously
+ * of components that call it (ZOPN-9538). Resources are loaded synchronously
  * (`createI18n`), so there is no readiness or namespace loading to track:
  * `t` and the `i18n` identity change with the language, shared by every
  * component.
@@ -104,7 +104,7 @@ function selectorPath(selector: (root: unknown) => unknown): string | null {
 /**
  * A namespace's `t` with its plain lookups remembered. i18next resolves every
  * call from scratch, copying its options several times, and a page mount
- * makes thousands of `t($ => $.x.y)` calls (MUL-9609). A call with nothing
+ * makes thousands of `t($ => $.x.y)` calls (ZOPN-9609). A call with nothing
  * but a selector depends only on the language, namespace and resources, and
  * the store drops this `t` whenever any of them changes (`languageChanged`).
  * Calls with options (counts, values, defaults) always go to i18next.

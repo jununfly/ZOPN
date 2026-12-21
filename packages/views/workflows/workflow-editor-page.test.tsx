@@ -49,7 +49,7 @@ afterEach(() => {
 });
 
 describe("WorkflowEditorPage", () => {
-  it("edits a new status step's handoff before the save (MUL-8118)", async () => {
+  it("edits a new status step's handoff before the save (ZOPN-8118)", async () => {
     createWorkflow.mockResolvedValue({ id: "wf-1" });
     renderEditor();
 
@@ -99,7 +99,7 @@ describe("WorkflowEditorPage", () => {
   });
 
   // The agent's brief never routes finished work into a closed column, so
-  // the editor's default must not either (MUL-9913).
+  // the editor's default must not either (ZOPN-9913).
   it("skips a custom closed column when showing the default next", () => {
     statusEntries.current = [{ key: "wont_fix", name: "Won't Fix", category: "closed", description: "", color: "", icon: "", position: 0 }];
     const step = (status_key: string) => ({ status_key, handler: { type: "none" as const }, instructions: "" });
@@ -122,7 +122,7 @@ describe("WorkflowEditorPage", () => {
   });
 });
 
-// Statuses are shared by every board, so only admins add them (MUL-8120).
+// Statuses are shared by every board, so only admins add them (ZOPN-8120).
 describe("WorkflowEditorPage status creation", () => {
   it("blocks saving a template that needs new statuses for a member", () => {
     renderEditor({ template: "content", canCreateStatus: false });

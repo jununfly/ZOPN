@@ -20,7 +20,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Issue status catalog API (MUL-6243).
+// Issue status catalog API (ZOPN-6243).
 //
 // Reading the catalog is open to any workspace member — every client needs it
 // to render a status. Mutating it is owner/admin only: a status is workflow
@@ -450,7 +450,7 @@ func (h *Handler) ArchiveIssueStatus(w http.ResponseWriter, r *http.Request) {
 	// A status a project workflow lists stays active, or that workflow's
 	// projects would lose a column. Workflow edits take the same exclusive
 	// lock, so none can add the status back between this check and the
-	// archive. (MUL-7420)
+	// archive. (ZOPN-7420)
 	workflowNames, err := qtx.ListIssueWorkflowNamesUsingStatusKey(r.Context(), db.ListIssueWorkflowNamesUsingStatusKeyParams{
 		WorkspaceID: wsUUID,
 		StatusKey:   entry.Key,

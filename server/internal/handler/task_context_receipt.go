@@ -10,7 +10,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Context receipt (MUL-9013). The daemon reports, once per run, which context
+// Context receipt (ZOPN-9013). The daemon reports, once per run, which context
 // sources it handed the agent — sizes, short hashes, delivery and load
 // evidence, never content. Members read it from the run's transcript dialog.
 

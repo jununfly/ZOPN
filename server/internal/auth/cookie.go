@@ -21,11 +21,11 @@ const (
 	AuthCookieName = "zopn_auth"
 	// CSRFCookieName carries the token-bound CSRF value, and keeps carrying
 	// it: every server that has ever run this code understands this cookie,
-	// which is what makes rolling BACK past MUL-7436 safe. See
+	// which is what makes rolling BACK past ZOPN-7436 safe. See
 	// SessionCSRFCookieName.
 	CSRFCookieName = "zopn_csrf"
 	// SessionCSRFCookieName carries the session-bound CSRF value added by
-	// MUL-7436. It is the one the server prefers, because it survives a
+	// ZOPN-7436. It is the one the server prefers, because it survives a
 	// sliding renewal; the token-bound cookie above cannot, since renewal
 	// replaces the very token it is keyed to.
 	SessionCSRFCookieName = "zopn_csrf_session"
@@ -187,7 +187,7 @@ func isSecureCookie() bool {
 //   - Session-bound: HMAC-SHA256 keyed by the server's JWT secret over
 //     (sessionID, nonce). `sid` survives renewal, so re-signing the auth
 //     cookie leaves every CSRF token already issued for that session valid —
-//     which is what keeps sliding renewal from racing other tabs (MUL-7436).
+//     which is what keeps sliding renewal from racing other tabs (ZOPN-7436).
 //     This is the HMAC-based Token Pattern OWASP recommends.
 //   - Token-bound: HMAC-SHA256 keyed by the auth token itself over the nonce.
 //     This is the original scheme, and it is still ISSUED, not merely still
@@ -288,7 +288,7 @@ func SetAuthCookies(w http.ResponseWriter, token string) error {
 	readable(CSRFCookieName, tokenBound)
 
 	// Only a token carrying `sid` can have a session-bound value. A token
-	// minted before MUL-7436 has none until it renews, and until then the
+	// minted before ZOPN-7436 has none until it renews, and until then the
 	// token-bound cookie above is the only one it can use.
 	if sid := SessionIDFromToken(token); sid != "" {
 		sessionBound, err := csrfToken(func(nonce []byte) []byte {

@@ -26,7 +26,7 @@ import (
 // own. Two operations back the two agent commands: ChannelOverview is the
 // channel table-of-contents (`zopn chat history`), Thread reads one thread's
 // messages (`zopn chat thread [id]`). Both are scoped server-side to the
-// session's own channel (MUL-3871).
+// session's own channel (ZOPN-3871).
 type ChatChannelHistoryReader interface {
 	ChannelOverview(ctx context.Context, chatSessionID pgtype.UUID, opts channel.HistoryOptions) (channel.HistoryPage, error)
 	Thread(ctx context.Context, chatSessionID pgtype.UUID, threadID string, opts channel.HistoryOptions) (channel.HistoryPage, error)
@@ -224,8 +224,8 @@ func (h *Handler) GetChatThread(w http.ResponseWriter, r *http.Request) {
 // chatHistorySession authorizes the request and returns the caller's own chat
 // session. It is authorized by the task-scoped token alone: the auth middleware
 // deletes client-supplied X-Actor-Source / X-Agent-ID / X-Task-ID from every
-// request and re-stamps them only on the mat_ branch (MUL-3428), so a normal
-// JWT / mul_ PAT arrives here carrying no task context at all.
+// request and re-stamps them only on the mat_ branch (ZOPN-3428), so a normal
+// JWT / zopn_ PAT arrives here carrying no task context at all.
 //
 // The actor check stays anyway, and stays load-bearing: this endpoint returns
 // another member's chat history if its task binding is ever wrong, so it names

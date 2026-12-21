@@ -16,7 +16,7 @@ export type ActivityT = ReturnType<typeof useT<"issues">>["t"];
  * Labels a status key from the activity feed. `resolveLabel` is the workspace
  * catalog resolver, which names custom statuses; without it — or for a status
  * since deleted — a built-in still gets its i18n name and anything else falls
- * back to the raw key. (MUL-6243)
+ * back to the raw key. (ZOPN-6243)
  */
 export function statusLabel(
   status: string,
@@ -46,7 +46,7 @@ export function formatActivity(
       }
       return t(($) => $.activity.created);
     case "status_changed":
-      // PR auto-complete (MUL-7429) says why the status moved.
+      // PR auto-complete (ZOPN-7429) says why the status moved.
       if (details.source === "pr_automation") {
         return t(($) => $.activity.status_changed_pr, {
           from: statusLabel(details.from ?? "?", t, resolveStatusLabel),

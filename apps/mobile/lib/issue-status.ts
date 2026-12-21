@@ -1,5 +1,5 @@
 /**
- * Issue status resolution for mobile (MUL-6243).
+ * Issue status resolution for mobile (ZOPN-6243).
  *
  * A workspace always has seven built-in status keys and may define custom
  * ones. Every status belongs to one of four lifecycle categories. Concrete
@@ -60,7 +60,7 @@ export const BUILT_IN_STATUS_CATEGORY: Record<BuiltInIssueStatus, IssueStatusCat
  *
  * These are CATEGORIES, not status keys: a workspace's custom statuses live
  * inside their category's section rather than adding one of their own. Grouping
- * by key is what made custom-status issues vanish from these lists (MUL-6457) —
+ * by key is what made custom-status issues vanish from these lists (ZOPN-6457) —
  * the bucket existed but no section ever read it.
  */
 export const BOARD_CATEGORIES: IssueStatusCategory[] = STATUS_CATEGORIES.filter(
@@ -158,7 +158,7 @@ export function issueColumnCategory(
 }
 
 /**
- * Whether an issue belongs to a given lifecycle category (MUL-6243).
+ * Whether an issue belongs to a given lifecycle category (ZOPN-6243).
  *
  * The one question every status-coupled product rule actually asks. Comparing
  * `issue.status` to a built-in key answers it only for a workspace with no
@@ -196,7 +196,7 @@ export const CLOSED_CATEGORIES: readonly IssueStatusCategory[] = ["done", "close
  * let anyone edit, and every surface draws them from their category token so
  * they follow the theme into dark mode. Reading the seed instead paints the
  * same status in two different greens depending on which control you look at
- * (MUL-6440).
+ * (ZOPN-6440).
  */
 export function issueStatusColor(entry: IssueStatusEntry | undefined): string | null {
   if (!entry || entry.is_system === true) return null;
@@ -275,7 +275,7 @@ export function buildIssueStatusCatalog(
 
 /**
  * Whether a status key names a CUSTOM status — i.e. whether a surface that
- * already shows the CATEGORY still has something left to say (MUL-6243).
+ * already shows the CATEGORY still has something left to say (ZOPN-6243).
  *
  * Pure, and takes the catalog the caller already holds, so a row does not open
  * a second observer to answer the same question it just asked for a colour.

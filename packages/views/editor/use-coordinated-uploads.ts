@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * The coordinated-upload engine shared by every composer surface (MUL-5181, L2).
+ * The coordinated-upload engine shared by every composer surface (ZOPN-5181, L2).
  *
  * Ownership inversion: an upload is owned by the module-level upload
  * coordinator (`@zopn/core/drafts`), not by the React component that
@@ -221,7 +221,7 @@ export interface CoordinatedUploads {
   /** Drop a placeholder (dismiss a failure / interrupted). */
   removeUpload: (clientUploadId: string) => void;
   /**
-   * The last file the attachment storage limit refused (MUL-9489), shown by
+   * The last file the attachment storage limit refused (ZOPN-9489), shown by
    * the composer as a StorageLimitNotice under its editor. Cleared by the
    * next upload that succeeds, or by dismissStorageRefusal.
    */
@@ -326,7 +326,7 @@ export function useCoordinatedUploads(
   // the composer looks idle while `gate` quietly blocks the send.
   //
   // ONCE per id per mount, tracked here rather than by scanning the document:
-  // a user who deletes the placeholder mid-upload means it, and MUL-5181's
+  // a user who deletes the placeholder mid-upload means it, and ZOPN-5181's
   // rule that a deleted placeholder stays deleted would be undone by the next
   // store write re-drawing it.
   //
@@ -432,7 +432,7 @@ export function useCoordinatedUploads(
                 // Generation guard: only write if the draft still tracks it.
                 if (target.getUploads().some((u) => u.clientUploadId === clientUploadId)) {
                   target.settleUpload(clientUploadId, outcome.attachment);
-                  // Write-back (MUL-5181): the mount that started this upload
+                  // Write-back (ZOPN-5181): the mount that started this upload
                   // is gone, so no editor swap will put the finished link into
                   // the document — deliver it into the BODY instead (that is
                   // what submit binds, reference-filtered). Skipped while this
@@ -485,7 +485,7 @@ export function useCoordinatedUploads(
                 }
               }
               // A storage-limit refusal gets the notice under the editor
-              // (MUL-9489), which says what to do about it; a composer that
+              // (ZOPN-9489), which says what to do about it; a composer that
               // has gone away still gets the plain toast.
               const refusal = storageLimitRefusal(outcome.error, file.name);
               if (refusal && mountedRef.current) {

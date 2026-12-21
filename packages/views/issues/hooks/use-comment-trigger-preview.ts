@@ -15,7 +15,7 @@ const NOTE_COMMAND_RE = /^\/note(?:$|\s)/i;
 export interface UseCommentTriggerPreviewResult {
   agents: CommentTriggerPreviewAgent[];
   // Explicit @agent / @squad mentions that will NOT trigger if posted as-is
-  // (MUL-4525 §2), so the composer can warn before sending.
+  // (ZOPN-4525 §2), so the composer can warn before sending.
   blocked: CommentTriggerOutcome[];
   // A structured @all mention is a member broadcast, but never starts agents
   // by itself. This is static mention semantics, not a delivery guarantee:
@@ -100,7 +100,7 @@ export function useCommentTriggerPreview({
     [content],
   );
   const debouncedSignature = useDebouncedSignature(signature);
-  // A guest's comment never starts an agent (MUL-9420), so there is nothing
+  // A guest's comment never starts an agent (ZOPN-9420), so there is nothing
   // to preview and the server refuses the request.
   const guest = useIsGuest(useCurrentWorkspace()?.id);
   const contentRef = useRef(content);

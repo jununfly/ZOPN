@@ -22,7 +22,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Connected Apps v2 (MUL-8516). Team accounts belong to the workspace and are
+// Connected Apps v2 (ZOPN-8516). Team accounts belong to the workspace and are
 // managed by admins; personal accounts belong to a member. Agents get apps
 // with an account scope and a level; every call goes through the gateway in
 // internal/connectedapps.

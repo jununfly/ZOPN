@@ -10,7 +10,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// User skills reach the per-task CODEX_HOME as links, not copies (MUL-6000).
+// User skills reach the per-task CODEX_HOME as links, not copies (ZOPN-6000).
 // Copying charged every task directory the full skill tree — ~100 MB for a
 // user with npm-backed skills — re-paid on every task start and never
 // reclaimed while the issue stayed open.
@@ -345,7 +345,7 @@ func TestNormalizeUserCodexSkillContentRejectsDuplicateKeys(t *testing.T) {
 	}
 }
 
-// Review regressions from MUL-8095: every repair must parse, keep other
+// Review regressions from ZOPN-8095: every repair must parse, keep other
 // fields equal, and never touch a skill Codex already accepts.
 func TestNormalizeUserCodexSkillContentRepairsEveryMappingStyle(t *testing.T) {
 	cases := []struct {

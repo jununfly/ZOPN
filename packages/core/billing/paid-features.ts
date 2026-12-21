@@ -3,7 +3,7 @@ import { api, ApiError } from "../api";
 import type { PaidFeature, WorkspaceFeatureState } from "../types";
 
 /**
- * Paid features (MUL-9482).
+ * Paid features (ZOPN-9482).
  *
  * The server says, per workspace, whether each paid feature is `available` or
  * `locked`. Locked never takes anything away: existing configuration keeps

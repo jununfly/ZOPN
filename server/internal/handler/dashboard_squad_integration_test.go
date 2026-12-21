@@ -449,7 +449,7 @@ func TestSquadInheritanceAndDaemonClaimSafety(t *testing.T) {
 	// Case D: On a squad-created sub-issue individually assigned to an agent
 	// (assignee_type='agent'), direct human triggers — whether targeting an
 	// outside agent or a squad member — stay standalone rather than inheriting
-	// the creation squad from origin_id (MUL-10072, MUL-10743).
+	// the creation squad from origin_id (ZOPN-10072, ZOPN-10743).
 	dbfx.Exec(t, `DELETE FROM agent_task_queue WHERE id = $1`, uuidToString(childTask.ID))
 	outsiderRuntimeID := createClaimReclaimRuntime(t, ctx, "inherit-outsider-rt")
 	outsiderID, _ := createClaimReclaimAgentAndIssue(t, ctx, outsiderRuntimeID, "inherit-outsider")
@@ -506,7 +506,7 @@ func TestSquadInheritanceAndDaemonClaimSafety(t *testing.T) {
 
 	// Register memberID as a squad member: on an agent-assigned sub-issue
 	// (assignee_type='agent'), direct human triggers (comment on issue, direct
-	// @mention, manual assign) stay standalone (MUL-10743).
+	// @mention, manual assign) stay standalone (ZOPN-10743).
 	dbfx.Exec(t, `INSERT INTO squad_member (squad_id, member_type, member_id, role) VALUES ($1, 'agent', $2, '')`, squadID, memberID)
 	directCommentID := createMemberComment(childIssueID)
 	directReplyTask, err := testHandler.TaskService.EnqueueTaskForIssue(ctx, childIssue, parseUUID(directCommentID))

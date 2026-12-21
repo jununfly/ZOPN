@@ -24,7 +24,7 @@ import (
 )
 
 // This file is the SHARED, channel-agnostic chat-session service every IM
-// adapter reuses (MUL-3516). It was lifted out of the Feishu-specific
+// adapter reuses (ZOPN-3516). It was lifted out of the Feishu-specific
 // lark.chatSessionService so that adding an IM never re-implements the
 // session/append/`/issue` machinery — the platform adapter contributes only a
 // channel_type, its session titles, and (because enrichment is
@@ -957,7 +957,7 @@ var mediaStoredHook atomic.Pointer[func(context.Context, pgtype.UUID)]
 const mediaStoredHookBudget = time.Second
 
 // SetMediaStoredHook installs fn to run after a channel message's media is
-// stored as attachments in a workspace (MUL-9489: the storage limit records,
+// stored as attachments in a workspace (ZOPN-9489: the storage limit records,
 // but never refuses, these files). nil removes it. fn must not fail the bind.
 func SetMediaStoredHook(fn func(ctx context.Context, workspaceID pgtype.UUID)) {
 	if fn == nil {

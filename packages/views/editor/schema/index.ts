@@ -37,7 +37,7 @@ export const STARTER_KIT_OPTIONS: Partial<StarterKitOptions> = {
   // Every level Markdown can express. The Markdown parser keeps the source
   // depth of `#`…`######`, but Heading.renderHTML falls back to `levels[0]`
   // for any level it was not configured with — so `levels: [1, 2, 3]` made
-  // the editor draw every H4–H6 as an H1 (MUL-6060). The same list drives
+  // the editor draw every H4–H6 as an H1 (ZOPN-6060). The same list drives
   // parseHTML, so it also decides whether a pasted `<h4>` survives as a
   // heading. This is about rendering headings the content already has; the
   // bubble menu still offers only H1–H3 as authoring choices.
@@ -72,7 +72,7 @@ export const MARKDOWN_OPTIONS = { indentation: { style: "space" as const, size: 
  * with `use()` and never removes them: the list grows by one editor's worth
  * per mount, every inline parse runs all of them, and each tokenizer keeps its
  * editor, the React refs its extensions close over and the unmounted DOM alive
- * (MUL-9634: ~1,000 DOM nodes retained per issue opened).
+ * (ZOPN-9634: ~1,000 DOM nodes retained per issue opened).
  */
 export function createMarkedInstance(): typeof marked {
   // A Marked instance has every member MarkdownManager uses (use, Lexer,

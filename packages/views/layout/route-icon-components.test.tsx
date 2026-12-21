@@ -4,7 +4,7 @@ import { paths, DEFAULT_ROUTE_ICON_NAME } from "@zopn/core/paths";
 import { ROUTE_ICON_COMPONENTS, routeIconForPath } from "./route-icon-components";
 
 describe("routeIconForPath", () => {
-  // The invariant this whole contract exists for (MUL-4370): the sidebar and
+  // The invariant this whole contract exists for (ZOPN-4370): the sidebar and
   // the desktop tab bar both resolve from a path, so the same route can never
   // render two different icons.
   it("gives a route the same component wherever it is rendered", () => {

@@ -11,7 +11,7 @@ import (
 )
 
 // TestCredentialRoutesRejectTaskToken exercises the real Auth -> router ->
-// handler chain for MUL-8154: an agent's mat_ task token authenticates as the
+// handler chain for ZOPN-8154: an agent's mat_ task token authenticates as the
 // runtime owner, and must not be able to mint a session JWT or manage the
 // owner's PATs. The client also forges X-Actor-Source to prove Auth's
 // server-set stamp wins.
@@ -39,12 +39,12 @@ func TestCredentialRoutesRejectTaskToken(t *testing.T) {
 	var patID string
 	if err := testPool.QueryRow(ctx, `
 		INSERT INTO personal_access_token (user_id, name, token_hash, token_prefix)
-		VALUES ($1, 'mul-8154-target', $2, $3) RETURNING id::text
+		VALUES ($1, 'zopn-8154-target', $2, $3) RETURNING id::text
 	`, testUserID, auth.HashToken(humanPAT), humanPAT[:12]).Scan(&patID); err != nil {
 		t.Fatalf("insert pat: %v", err)
 	}
 	t.Cleanup(func() {
-		testPool.Exec(context.Background(), `DELETE FROM personal_access_token WHERE user_id = $1 AND name IN ('mul-8154-target', 'mul-8154-escalation', 'mul-8154-human')`, testUserID)
+		testPool.Exec(context.Background(), `DELETE FROM personal_access_token WHERE user_id = $1 AND name IN ('zopn-8154-target', 'zopn-8154-escalation', 'zopn-8154-human')`, testUserID)
 	})
 
 	countPATs := func() int {
@@ -85,7 +85,7 @@ func TestCredentialRoutesRejectTaskToken(t *testing.T) {
 		body   any
 	}{
 		{name: "cli-token", method: http.MethodPost, path: "/api/cli-token"},
-		{name: "create pat", method: http.MethodPost, path: "/api/tokens", body: map[string]any{"name": "mul-8154-escalation"}},
+		{name: "create pat", method: http.MethodPost, path: "/api/tokens", body: map[string]any{"name": "zopn-8154-escalation"}},
 		{name: "list pats", method: http.MethodGet, path: "/api/tokens"},
 		{name: "revoke pat", method: http.MethodDelete, path: "/api/tokens/" + patID},
 		{name: "renew current", method: http.MethodPost, path: "/api/tokens/current/renew"},
@@ -111,20 +111,20 @@ func TestCredentialRoutesRejectTaskToken(t *testing.T) {
 		}
 	})
 	t.Run("jwt create pat", func(t *testing.T) {
-		resp := do(t, http.MethodPost, "/api/tokens", testToken, map[string]any{"name": "mul-8154-human"})
+		resp := do(t, http.MethodPost, "/api/tokens", testToken, map[string]any{"name": "zopn-8154-human"})
 		defer resp.Body.Close()
 		if resp.StatusCode != http.StatusCreated {
 			t.Fatalf("status = %d, want 201", resp.StatusCode)
 		}
 	})
-	t.Run("mul_ list pats", func(t *testing.T) {
+	t.Run("zopn_ list pats", func(t *testing.T) {
 		resp := do(t, http.MethodGet, "/api/tokens", humanPAT, nil)
 		defer resp.Body.Close()
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("status = %d, want 200", resp.StatusCode)
 		}
 	})
-	t.Run("mul_ renew current", func(t *testing.T) {
+	t.Run("zopn_ renew current", func(t *testing.T) {
 		resp := do(t, http.MethodPost, "/api/tokens/current/renew", humanPAT, nil)
 		defer resp.Body.Close()
 		if resp.StatusCode != http.StatusOK {

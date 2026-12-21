@@ -16,17 +16,17 @@ To attach a local file to an existing issue description, use `zopn issue update 
 ## PR linking
 
 A PR is linked to an issue when its **title** or **branch name** contains a
-routable issue key (`PREFIX-NUMBER`, e.g. `MUL-123`), or when its title or body
+routable issue key (`PREFIX-NUMBER`, e.g. `ZOPN-123`), or when its title or body
 puts the key **right after a closing keyword** (`Closes` / `Fixes` /
 `Resolves`, optional `:` then whitespace). A key that appears in the body as a
 bare mention links nothing. People can also link a PR by URL or remove one on
 the issue page; a removed PR is not linked again by later webhooks.
 
 ```text
-MUL-123: add the thing the issue asks for     # key in title  → links
-agent/dana/mul-123-add-the-thing              # key in branch → links
-Closes MUL-123   (body)                       # key after a keyword → links
-Related to MUL-123   (body only)              # no link
+ZOPN-123: add the thing the issue asks for     # key in title  → links
+agent/dana/zopn-123-add-the-thing              # key in branch → links
+Closes ZOPN-123   (body)                       # key after a keyword → links
+Related to ZOPN-123   (body only)              # no link
 ```
 
 While a PR is open, its automatic links follow the live title, branch, and
@@ -56,8 +56,8 @@ To make the PR show on the issue, put a routable issue key in the PR **title**
 body links nothing.
 
 ```text
-MUL-123: fix login redirect        # key in title → links
-Part of MUL-123                    # body mention only → no link at all
+ZOPN-123: fix login redirect        # key in title → links
+Part of ZOPN-123                    # body mention only → no link at all
 ```
 
 In the final issue comment, include the PR URL when a PR exists. If the task did
@@ -432,8 +432,8 @@ PR title (link the issue):
 
 ```text
 Fix login redirect                  # incorrect — no issue key, won't link
-Body-only "Part of MUL-123"         # incorrect — passing mention, won't link
-MUL-123: fix login redirect        # correct — links the PR
+Body-only "Part of ZOPN-123"         # incorrect — passing mention, won't link
+ZOPN-123: fix login redirect        # correct — links the PR
 ```
 
 ## Issue wakeups

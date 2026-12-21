@@ -1191,7 +1191,7 @@ func TestGrokThinkingCatalogIsPerModel(t *testing.T) {
 
 // The static Grok list only shapes the fallback picker. A saved level is never
 // judged against it — not even where it disagrees with the list — because a
-// stand-in cannot say what the installed CLI accepts (MUL-7691).
+// stand-in cannot say what the installed CLI accepts (ZOPN-7691).
 func TestGrokFallbackCatalogPassesThinkingLevelThrough(t *testing.T) {
 	for _, tc := range []struct{ model, level string }{
 		{model: "grok-4.6", level: "high"},

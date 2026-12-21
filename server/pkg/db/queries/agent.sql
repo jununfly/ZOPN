@@ -16,7 +16,7 @@ ORDER BY created_at ASC;
 -- rows, which carry no kind filter of their own: a system carrier runs real
 -- tasks and books real usage, so a per-agent rollup returns it whether or not
 -- any list endpoint will ever name it. Those surfaces need the full population
--- to decide what to hide (MUL-5409). Do NOT use this to build a user-facing
+-- to decide what to hide (ZOPN-5409). Do NOT use this to build a user-facing
 -- agent list — `kind = 'system'` must stay out of every picker and assignee
 -- surface.
 SELECT * FROM agent
@@ -114,7 +114,7 @@ WHERE id = $1 AND kind = 'system' AND system_key LIKE 'agent_builder:%';
 --
 -- Callers MUST hold LockChatSessionForRuntimeBind on the owning chat_session for
 -- the whole transaction, otherwise a concurrent send can stamp a task with the
--- pre-switch runtime after the pending-task check has already passed (MUL-5163).
+-- pre-switch runtime after the pending-task check has already passed (ZOPN-5163).
 --
 -- chat_session.runtime_id is deliberately left untouched: the daemon only resumes
 -- a stored provider session when chat_session.runtime_id matches the claiming
@@ -370,7 +370,7 @@ LIMIT @page_limit;
 -- Fenced against workspace teardown: lock_task_owner_rows (migration 284)
 -- locks the owners' workspace rows in the writer's own transaction and returns
 -- false once they are gone, so this statement writes no row instead of stranding
--- a task in a workspace that has just been deleted (MUL-5999).
+-- a task in a workspace that has just been deleted (ZOPN-5999).
 -- head_sha stamps the commit under review into the task's context JSONB so the
 -- reviewer-loop dedup (HasPendingTaskForIssueAndAgent) can tell a pending run
 -- against an OLD head apart from a fresh request against a NEW head (TEN-356).
@@ -439,7 +439,7 @@ SELECT
     sqlc.narg(rerun_of_task_id),
     sqlc.narg(trigger_evidence_kind),
     sqlc.narg(trigger_evidence_ref_id),
-    -- The issue's status as this task is queued: the workflow step it works on (MUL-7420).
+    -- The issue's status as this task is queued: the workflow step it works on (ZOPN-7420).
     COALESCE(sqlc.narg(workflow_step)::text, (SELECT i.status FROM issue i WHERE i.id = sqlc.narg(issue_id))),
     sqlc.narg(fire_at),
     COALESCE(sqlc.narg('id')::uuid, gen_random_uuid())
@@ -450,7 +450,7 @@ RETURNING *;
 -- Fenced against workspace teardown: lock_task_owner_rows (migration 284)
 -- locks the owners' workspace rows in the writer's own transaction and returns
 -- false once they are gone, so this statement writes no row instead of stranding
--- a task in a workspace that has just been deleted (MUL-5999).
+-- a task in a workspace that has just been deleted (ZOPN-5999).
 -- Channel /issue media resolves after issue creation. Persist the assigned
 -- issue task up front for crash safety, but keep it inert until attachment
 -- binding settles or the fire_at fallback is promoted by the normal sweeper.
@@ -493,7 +493,7 @@ SELECT
     sqlc.narg(trigger_evidence_kind),
     sqlc.narg(trigger_evidence_ref_id),
     @fire_at,
-    -- The issue's status as this task is queued: the workflow step it works on (MUL-7420).
+    -- The issue's status as this task is queued: the workflow step it works on (ZOPN-7420).
     (SELECT i.status FROM issue i WHERE i.id = sqlc.narg(issue_id)),
     COALESCE(sqlc.narg('id')::uuid, gen_random_uuid())
 FROM enqueue_agent
@@ -524,13 +524,13 @@ WHERE id = @id
 -- Fenced against workspace teardown: lock_task_owner_rows (migration 284)
 -- locks the owners' workspace rows in the writer's own transaction and returns
 -- false once they are gone, so this statement writes no row instead of stranding
--- a task in a workspace that has just been deleted (MUL-5999).
+-- a task in a workspace that has just been deleted (ZOPN-5999).
 -- Quick-create tasks have no issue / chat / autopilot link; the entire job
 -- description (prompt, requester, workspace) lives in context JSONB. The
 -- daemon detects this variant via context.type == "quick_create".
 -- The requester who opened the quick-create modal is a direct_human originator
 -- and accountable; attribution provenance is stamped so this path is not a
--- NULL-source enqueue bypass (MUL-4302 §2).
+-- NULL-source enqueue bypass (ZOPN-4302 §2).
 WITH enqueue_agent AS MATERIALIZED (
     SELECT a.id, COALESCE(a.runtime_id, sqlc.narg(runtime_id)::uuid) AS runtime_id
     FROM agent a
@@ -562,7 +562,7 @@ RETURNING *;
 -- Fenced against workspace teardown: lock_task_owner_rows (migration 284)
 -- locks the owners' workspace rows in the writer's own transaction and returns
 -- false once they are gone, so this statement writes no row instead of stranding
--- a task in a workspace that has just been deleted (MUL-5999).
+-- a task in a workspace that has just been deleted (ZOPN-5999).
 -- Attaches the issue a quick-create task produced back to the task row, once
 -- the agent has finished and the issue exists. Guarded by `issue_id IS NULL`
 -- so this never overwrites an issue id that was set at task creation (only
@@ -634,10 +634,10 @@ SELECT
     p.trigger_evidence_kind, p.trigger_evidence_ref_id, p.id,
     p.chat_input_task_id, sqlc.narg(fire_at),
     p.channel_context_revision,
-    -- Carried for a wakeup's prompt and a workflow handoff's brief (MUL-7420);
+    -- Carried for a wakeup's prompt and a workflow handoff's brief (ZOPN-7420);
     -- rows from before workflow_step existed may hold a retired assignment note.
     CASE WHEN p.context->>'wakeup_id' IS NOT NULL OR p.workflow_step IS NOT NULL THEN p.handoff_note END,
-    -- A retry continues its parent's work, so it keeps the parent's step (MUL-7420).
+    -- A retry continues its parent's work, so it keeps the parent's step (ZOPN-7420).
     p.workflow_step,
     -- Named new_task_id, not id: $1 above is the PARENT task's id.
     COALESCE(sqlc.narg('new_task_id')::uuid, gen_random_uuid())
@@ -652,7 +652,7 @@ RETURNING *;
 
 -- name: SetTaskWorkflowStep :exec
 -- Moves a run's workflow step along with a status change the run itself made
--- (MUL-7420). See migration 557.
+-- (ZOPN-7420). See migration 557.
 UPDATE agent_task_queue SET workflow_step = @workflow_step WHERE id = @id;
 
 -- name: CreateManualQuickCreateRetryTask :one
@@ -707,7 +707,7 @@ WHERE id = sqlc.arg(task_id)
 -- caller can reconcile each agent's status and broadcast task:cancelled events
 -- (#1587). Prior :exec form silently dropped that info, leaving agents stuck at
 -- status="working" with no self-correction. Only issue-deletion cleanup calls
--- this now; a status flip to cancelled/done no longer does (MUL-4465).
+-- this now; a status flip to cancelled/done no longer does (ZOPN-4465).
 UPDATE agent_task_queue
 SET status = 'cancelled', completed_at = now(), prepare_lease_expires_at = NULL,
     cancelled_by_type = 'system', cancelled_by_id = NULL, cancelled_by_name = NULL
@@ -727,7 +727,7 @@ RETURNING *;
 
 -- name: ReassignPendingAgentTasksToRuntime :one
 -- Moves an agent's not-yet-dispatched tasks to the runtime it was just rebound
--- to. Claims fence on agent.runtime_id = task.runtime_id (MUL-6697), so a
+-- to. Claims fence on agent.runtime_id = task.runtime_id (ZOPN-6697), so a
 -- queued or deferred row left on the old runtime is claimable by neither
 -- daemon. Deferred rows move too: promotion is per runtime and would otherwise
 -- strand them later. Dispatched, running and waiting rows are already held by
@@ -798,7 +798,7 @@ WHERE id = $1;
 -- (issue, chat session, autopilot run) so it needs no source-entity lookup.
 -- The bound runtime's workspace / daemon / owner ride along (LEFT JOIN: a
 -- terminal task outlives a deleted runtime) so the daemon route can enforce
--- runtime ownership without a second round trip (MUL-8154).
+-- runtime ownership without a second round trip (ZOPN-8154).
 SELECT atq.status, a.workspace_id, atq.runtime_id,
        rt.workspace_id AS runtime_workspace_id,
        rt.daemon_id AS runtime_daemon_id,
@@ -1041,7 +1041,7 @@ WHERE id = (
 RETURNING *;
 
 -- name: ReclaimStaleDispatchedTasksForRuntimes :many
--- Batch variant of ReclaimStaleDispatchedTaskForRuntime (MUL-4257): re-delivers
+-- Batch variant of ReclaimStaleDispatchedTaskForRuntime (ZOPN-4257): re-delivers
 -- up to @max_tasks tasks across the whole runtime set in one round trip, so a
 -- machine-level batch claim recovers lost-response dispatches for every runtime
 -- it hosts without one query per runtime. Same eligibility as the singular
@@ -1225,7 +1225,7 @@ WHERE id = $1 AND status = 'dispatched'
 RETURNING *;
 
 -- name: CompleteAgentTask :one
--- session_rollout_missing (MUL-5305): when true the daemon withheld this task's
+-- session_rollout_missing (ZOPN-5305): when true the daemon withheld this task's
 -- Codex session because its rollout was never written to the store. Forcing
 -- session_id NULL and flagging the row happen in THIS terminal transaction so an
 -- auto-retry created and woken by the same commit can never observe the bad
@@ -1296,7 +1296,7 @@ WITH retired_sessions AS (
 -- status, started_at and issue_snapshot ride along because the row this query
 -- picks IS the run whose context the next turn continues, and both of a claim's
 -- deltas must be measured from THAT run rather than from whichever run started
--- last (MUL-7344). status is what says the run actually delivered its prompt to
+-- last (ZOPN-7344). status is what says the run actually delivered its prompt to
 -- the provider: this query deliberately accepts failed and cancelled rows so
 -- their SESSION stays resumable, but such a row may have died before the agent
 -- ever ran, and its snapshot would then describe an issue the session never
@@ -1333,13 +1333,13 @@ WHERE session_id NOT IN (SELECT session_id FROM retired_sessions)
       AND NOT (COALESCE(error, '') ILIKE '%could not resolve authentication method%')
       AND NOT (COALESCE(error, '') ~* 'must not be empty|must be non-?empty|must have non-?empty|non-?empty content|cannot be empty|should not be empty'
                AND COALESCE(error, '') ~* 'role[^a-z0-9]{0,2}assistant|assistant message|message at position|messages\.[0-9]|messages\[[0-9]')
-      -- MUL-8188: a runtime that names its own transcript invalid (Kiro panics
+      -- ZOPN-8188: a runtime that names its own transcript invalid (Kiro panics
       -- with "invalid conversation history received" on every prompt) replays
       -- the same failure on every resume. Mirrors taskfailure.UnresumableHistory.
       AND NOT (COALESCE(error, '') ILIKE '%invalid conversation history%')
     )
   )
-  -- MUL-5722: a resume that overflowed the reader names no session, so it can
+  -- ZOPN-5722: a resume that overflowed the reader names no session, so it can
   -- only be excluded by time, not by matching the failed row. Drop every
   -- session whose last terminal activity predates the newest such failure: one
   -- of them IS the oversized thread, and the row that would tell us which is
@@ -1355,14 +1355,14 @@ LIMIT 1;
 
 -- name: GetLatestTaskRolloutMissing :one
 -- Reports whether the most recent terminal task for (agent_id, issue_id)
--- withheld its Codex session because the rollout was missing (MUL-5305). When
+-- withheld its Codex session because the rollout was missing (ZOPN-5305). When
 -- true, GetLastTaskSession fell back to an older session, so the next run must
 -- disclose that the most recent turn's context could not be carried over. Any
 -- later task that records a real session resets this to FALSE by being the new
 -- most-recent row, so the disclosure fires once and then clears.
 --
 -- Triage runs are excluded for the same reason GetLastTaskSession excludes them
--- (MUL-7189 §5.6), and the two must agree: this query only reports whether THAT
+-- (ZOPN-7189 §5.6), and the two must agree: this query only reports whether THAT
 -- one fell back. A triage run is invisible to it, so a triage run reported here
 -- would tell the first execution run after accept that the previous turn's
 -- context could not be carried over — about a turn it was never entitled to.
@@ -1375,7 +1375,7 @@ ORDER BY COALESCE(completed_at, started_at, dispatched_at, created_at) DESC
 LIMIT 1;
 
 -- name: GetLatestChatTaskRolloutMissing :one
--- Chat-session counterpart of GetLatestTaskRolloutMissing (MUL-5305): reports
+-- Chat-session counterpart of GetLatestTaskRolloutMissing (ZOPN-5305): reports
 -- whether the most recent terminal task on this chat session withheld its Codex
 -- session because the rollout was missing. When true the next chat claim resumed
 -- an older session (or none), so it must disclose the continuity gap.
@@ -1401,7 +1401,7 @@ LIMIT 1;
 -- failure_reason is a coarse classifier consumed by the auto-retry path;
 -- 'agent_error' is the safe default when the daemon doesn't supply one.
 --
--- session_rollout_missing (MUL-5305): when true the daemon withheld this task's
+-- session_rollout_missing (ZOPN-5305): when true the daemon withheld this task's
 -- Codex session (its rollout was missing). Force session_id NULL — overriding
 -- the COALESCE that would otherwise preserve a stale mid-flight pin — and flag
 -- the row, in the SAME transaction that creates and wakes the auto-retry, so the
@@ -1748,7 +1748,7 @@ WHERE id = sqlc.arg('id') AND status = 'cancelled';
 -- manual-retry claim path resumes from its exact source task instead of
 -- GetLastTaskSession / the chat pointer, so it must consult the retired set
 -- itself; without this a retry of an older, resume-safe failed run revives a
--- session a later run already proved undrivable (MUL-8188). Session ids are
+-- session a later run already proved undrivable (ZOPN-8188). Session ids are
 -- opaque runtime-issued ids, so (agent, session) identifies the transcript
 -- whether the runs were issue or chat tasks.
 SELECT EXISTS (
@@ -1759,7 +1759,7 @@ SELECT EXISTS (
 
 -- name: SetAgentTaskRetiredSessionIDIfCancelled :execrows
 -- Cancel-ack companion to CompleteAgentTask/FailAgentTask's retired_session_id
--- (MUL-8188). A resumed run that produced no output at all before it was
+-- (ZOPN-8188). A resumed run that produced no output at all before it was
 -- cancelled is the signature of a session the runtime cannot drive (Kiro
 -- loaded the transcript, then hung on the first prompt). Without this the
 -- cancelled row kept the session resumable and every later trigger re-entered
@@ -1951,7 +1951,7 @@ WHERE context->>'wakeup_id' IS NULL AND issue_id = @issue_id
   AND comment_thread_id IS NOT DISTINCT FROM comment_thread_root_id(sqlc.narg('thread_comment_id')::uuid);
 
 -- name: MergeCommentIntoPendingTask :one
--- MUL-4195: fold a newly-arrived comment into an existing task for (issue,
+-- ZOPN-4195: fold a newly-arrived comment into an existing task for (issue,
 -- agent) that has NOT yet been claimed, instead of letting the
 -- HasPendingTaskForIssueAndAgent dedup silently DROP it. The task's prior
 -- trigger_comment_id becomes a coalesced ("also cover") comment and
@@ -1959,7 +1959,7 @@ WHERE context->>'wakeup_id' IS NULL AND issue_id = @issue_id
 -- the latest deliberate instruction while the single run is still told to
 -- address every folded comment.
 --
--- Target is restricted to a pre-claim task on purpose (MUL-4195 review rounds
+-- Target is restricted to a pre-claim task on purpose (ZOPN-4195 review rounds
 -- 2–4). This merge is reached when HasPendingTaskForIssueAndAgent matched a
 -- 'queued'/'dispatched' task, or the channel-media deferred task described
 -- below. 'dispatched' is deliberately NOT a
@@ -1975,7 +1975,7 @@ WHERE context->>'wakeup_id' IS NULL AND issue_id = @issue_id
 -- plan; the claim path records the actual embedded subset in
 -- delivered_comment_ids.
 --
--- Recompute-on-merge (MUL-4195 review must-fix #1): originator_user_id,
+-- Recompute-on-merge (ZOPN-4195 review must-fix #1): originator_user_id,
 -- runtime_mcp_overlay and runtime_connected_apps are re-stamped to the NEW
 -- trigger comment's originator (computed by the caller). Earlier this only
 -- repointed the trigger and kept the old originator's overlay/attribution, so a
@@ -2004,7 +2004,7 @@ SET coalesced_comment_ids = (
     squad_id = COALESCE(sqlc.narg('new_leader_squad_id')::uuid, squad_id),
     trigger_comment_id = @new_trigger_comment_id::uuid,
     trigger_summary = COALESCE(sqlc.narg('new_trigger_summary'), trigger_summary),
-    -- Re-attribution is ATOMIC (MUL-4302): folding a newly-arrived comment moves the
+    -- Re-attribution is ATOMIC (ZOPN-4302): folding a newly-arrived comment moves the
     -- WHOLE attribution snapshot to that comment's human — person columns, source
     -- label, delegation lineage, rule version, and evidence — computed by the caller
     -- as one attribution.Result. Re-stamping only the person columns would leave a
@@ -2072,7 +2072,7 @@ RETURNING *;
 -- attribution. A queued target must therefore go through the ATOMIC
 -- MergeCommentIntoPendingTask (which re-stamps trigger/originator/accountable/
 -- overlay), never a bare planned append — otherwise a second member's comment
--- could execute under the first member's identity/connected-apps (MUL-4302).
+-- could execute under the first member's identity/connected-apps (ZOPN-4302).
 -- Only claim-receipt statuses (already-built delivered set) are safe planned-id
 -- targets.
 -- Recheck status on the UPDATE target after a concurrent row-lock wait. The
@@ -2302,7 +2302,7 @@ WHERE recovery.author_type = 'system'
   -- Built-ins resolve without catalog rows; unknown custom states stay pending.
   AND source_issue.status <> 'backlog'
   -- A coordinator waiting in Triage is the entry's proposed owner, not its
-  -- owner, so a worker failure must not wake it (MUL-7189 §2.3). Triage is not
+  -- owner, so a worker failure must not wake it (ZOPN-7189 §2.3). Triage is not
   -- a status, so it is a predicate of its own rather than a CASE arm.
   AND source_issue.triage_state IS NULL
   AND CASE
@@ -2347,7 +2347,7 @@ ORDER BY recovery.created_at ASC, recovery.id ASC
 LIMIT @max_per_tick;
 
 -- name: HasActiveTaskForIssueAndAgent :one
--- MUL-4195: true when the (issue, agent) pair has any non-terminal task in a
+-- ZOPN-4195: true when the (issue, agent) pair has any non-terminal task in a
 -- state whose completion will run completion reconciliation — queued,
 -- dispatched, running, waiting_local_directory, or the explicitly-marked
 -- channel-media deferred state. Used by the comment enqueue
@@ -2509,7 +2509,7 @@ WHERE id IN (SELECT id FROM due WHERE issue_id IS NULL OR rn = 1)
 RETURNING *;
 
 -- name: ListQueuedClaimCandidatesByRuntimes :many
--- Batch variant of ListQueuedClaimCandidatesByRuntime (MUL-4257): returns
+-- Batch variant of ListQueuedClaimCandidatesByRuntime (ZOPN-4257): returns
 -- queued claim candidates across every runtime_id in the input set in ONE round
 -- trip, so a daemon can list candidates for all of its runtimes with a single
 -- query instead of one per runtime. Ordering matches the singular query
@@ -2573,7 +2573,7 @@ WHERE t.runtime_id = ANY(@runtime_ids::uuid[])
   );
 
 -- name: PromoteDueDeferredTasksForRuntimes :many
--- Batch variant of PromoteDueDeferredTasksForRuntime (MUL-4257): promotes all
+-- Batch variant of PromoteDueDeferredTasksForRuntime (ZOPN-4257): promotes all
 -- due deferred tasks across the runtime set in one UPDATE. Carries the same two
 -- fences as the singular query; see its comment for why.
 WITH due AS (
@@ -2729,7 +2729,7 @@ ORDER BY atq.agent_id, bucket;
 --   - Each agent's most recent OUTCOME task (completed / failed) — NOT part of
 --     presence since #1823; it is the "last activity" line the Squad hover card
 --     renders (agent-live-peek-card.tsx). Kept in this response because shipped
---     desktop builds read it from here; see MUL-5436 for the plan to move it to
+--     desktop builds read it from here; see ZOPN-5436 for the plan to move it to
 --     a dedicated lazy endpoint.
 --
 -- Cancelled tasks are excluded from the outcome half on purpose: cancel is a

@@ -89,7 +89,7 @@ func TestIssueRequesterAttributionAndCreatedSurfaces(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			response := issueToResponse(issue, "MUL")
+			response := issueToResponse(issue, "ZOPN")
 			if got := response.RequesterID; !tc.direct && tc.want {
 				if got == nil || *got != testUserID {
 					t.Fatalf("requester=%v", got)

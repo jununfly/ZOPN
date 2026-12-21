@@ -262,8 +262,8 @@ func TestRunIssueCommentAddRewritesInlineAttachmentLinks(t *testing.T) {
 	posts := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/MUL-1":
-			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1"})
+		case r.Method == http.MethodGet && r.URL.Path == "/api/issues/ZOPN-1":
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1"})
 		case r.Method == http.MethodPost && r.URL.Path == "/api/upload-file":
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"id": "att-1", "filename": "a.png", "content_type": "image/png", "markdown_url": markdownURL,
@@ -292,7 +292,7 @@ func TestRunIssueCommentAddRewritesInlineAttachmentLinks(t *testing.T) {
 	_ = cmd.Flags().Set("attachment", "./a.png")
 	_ = cmd.Flags().Set("output", "table")
 	stderr := captureStderr(t)
-	err := runIssueCommentAdd(cmd, []string{"MUL-1"})
+	err := runIssueCommentAdd(cmd, []string{"ZOPN-1"})
 	report := stderr.read()
 	if err != nil {
 		t.Fatalf("runIssueCommentAdd: %v", err)
@@ -328,7 +328,7 @@ func TestRunIssueCreateKeepsInlineAttachmentInPlace(t *testing.T) {
 			if err := json.NewDecoder(r.Body).Decode(&posted); err != nil {
 				t.Fatalf("decode issue: %v", err)
 			}
-			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "MUL-1"})
+			_ = json.NewEncoder(w).Encode(map[string]any{"id": "issue-1", "identifier": "ZOPN-1"})
 		default:
 			t.Errorf("unexpected request: %s %s", r.Method, r.URL.Path)
 			http.NotFound(w, r)

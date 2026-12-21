@@ -19,26 +19,6 @@ const copy = {
     chapters: ["輸入 @提及", "觸發預覽", "智能體回覆"],
     caption: "發送前評論框下方會預覽即將啟動的智能體；任務負責人與狀態維持不變。",
   },
-  ja: {
-    title: "コメントでエージェントを @メンション",
-    chapters: ["@メンション入力", "トリガープレビュー", "エージェントが返信"],
-    caption: "送信前に起動するエージェントがプレビューされ、タスクの担当者は変わらないまま返信が届きます。",
-  },
-  ko: {
-    title: "댓글에서 에이전트 @멘션하기",
-    chapters: ["@멘션 입력", "트리거 미리보기", "에이전트 답변"],
-    caption: "보내기 전 시작될 에이전트가 미리보기로 표시되며, 태스크 담당자는 그대로 유지됩니다.",
-  },
-  fr: {
-    title: "@mentionner un agent dans un commentaire",
-    chapters: ["Saisir @mention", "Aperçu", "Réponse"],
-    caption: "L'aperçu sous la zone de saisie indique quel agent démarre sans modifier le responsable de la tâche.",
-  },
-  "pt-BR": {
-    title: "@mencionar um agente em um comentário",
-    chapters: ["Digitar @menção", "Prévia do disparo", "Agente responde"],
-    caption: "A prévia do disparo abaixo do campo de texto mostra quem começa ao enviar; o responsável da tarefa permanece inalterado.",
-  },
 };
 
 export function MentionDemo() {

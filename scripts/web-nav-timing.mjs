@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Time a hover-then-click navigation in the web app under added network
- * latency: from the click to the target content on screen (MUL-9796).
+ * latency: from the click to the target content on screen (ZOPN-9796).
  *
  *   make env-exec ARGS="-- node scripts/web-nav-timing.mjs --label dev"    # next dev
  *   make web-prod ARGS="-- node scripts/web-nav-timing.mjs --label prod"   # production build

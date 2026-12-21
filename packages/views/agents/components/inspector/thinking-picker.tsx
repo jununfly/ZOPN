@@ -13,7 +13,7 @@ import { useT } from "../../../i18n";
 import { TooltipHint } from "@zopn/ui/components/common/tooltip-hint";
 
 /**
- * Per-agent reasoning/effort picker (MUL-2339). Renders only when the
+ * Per-agent reasoning/effort picker (ZOPN-2339). Renders only when the
  * current model exposes a non-empty `supported_levels` set — Claude, Codex,
  * and OpenCode today; every other provider gets nothing. The catalog is daemon-
  * discovered, so the value/label pairs match each CLI's own UI (`Low`,

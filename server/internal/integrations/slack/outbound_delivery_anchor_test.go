@@ -10,7 +10,7 @@ import (
 )
 
 // anchoredDeliveryQueries returns a delivery snapshot that DISAGREES with the
-// live binding row. That divergence is the whole point of MUL-7234: a task
+// live binding row. That divergence is the whole point of ZOPN-7234: a task
 // pending across a `/clear` boundary is delivered while the binding cursor has
 // already moved on to a newer message, and the reply must follow the snapshot
 // the task was enqueued with, not the cursor.
@@ -27,7 +27,7 @@ func (q *anchoredDeliveryQueries) GetChannelTaskDelivery(context.Context, pgtype
 }
 
 // TestOutbound_SendsToSnapshotThreadNotMovedBindingCursor is the consumer half
-// of the MUL-7234 chain. The producer half —
+// of the ZOPN-7234 chain. The producer half —
 // TestRouterAnchorsPendingGenerationToItsOwnTriggerAcrossClear in the channel
 // engine — proves the pipeline freezes A's trigger onto channel_task_delivery
 // while the binding cursor sits at B. This asserts what Slack then does with

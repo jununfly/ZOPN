@@ -20,11 +20,11 @@
  *
  * The inline preview opens fitted — the whole diagram, within the column's
  * width and MERMAID_PREVIEW_MAX_HEIGHT_PX — with zoom buttons to step in
- * from there (MUL-7766). Browsing a thread reads every diagram in full; the
+ * from there (ZOPN-7766). Browsing a thread reads every diagram in full; the
  * viewer is for when the detail matters.
  *
  * Standalone (the editable code block's preview) it draws its own box,
- * toolbar and error state. Inside a DynamicBlock (`frame`, MUL-7649) the frame
+ * toolbar and error state. Inside a DynamicBlock (`frame`, ZOPN-7649) the frame
  * owns all of that: this renders only the diagram, and hands the viewer's open
  * state and any render error up to the frame.
  */

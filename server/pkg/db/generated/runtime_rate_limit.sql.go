@@ -48,7 +48,7 @@ type UpsertRuntimeRateLimitParams struct {
 	ObservedAt  pgtype.Timestamptz `json:"observed_at"`
 }
 
-// One snapshot per runtime (MUL-9427). Concurrent runs on the same runtime
+// One snapshot per runtime (ZOPN-9427). Concurrent runs on the same runtime
 // each report their own view; the newest observation wins, so a late report
 // from an older run cannot roll the snapshot back.
 func (q *Queries) UpsertRuntimeRateLimit(ctx context.Context, arg UpsertRuntimeRateLimitParams) error {

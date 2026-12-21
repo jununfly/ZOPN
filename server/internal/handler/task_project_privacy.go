@@ -10,7 +10,7 @@ import (
 )
 
 // redactHiddenProjectTasks replaces every run about a private project the
-// caller cannot see (MUL-8472) with restrictedTaskResponse: a run on an issue
+// caller cannot see (ZOPN-8472) with restrictedTaskResponse: a run on an issue
 // there, and an issue-less run (autopilot, quick-create) that reads it. The runs stay
 // in the list so an agent's working state and workload counts read the same
 // for everyone; only what they were about is removed. tasks and resp are

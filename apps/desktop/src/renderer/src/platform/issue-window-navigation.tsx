@@ -16,7 +16,7 @@ import { parseIssueWindowPath } from "../../../shared/issue-window";
  * Hand an app page this single-route window cannot host to the browser.
  *
  * Shared by content links and the adapter's push/replace, so a non-issue
- * destination (e.g. workspace settings from the issue workflow card, MUL-8098)
+ * destination (e.g. workspace settings from the issue workflow card, ZOPN-8098)
  * is never silently dropped.
  */
 function openInBrowser(
@@ -28,7 +28,7 @@ function openInBrowser(
 }
 
 /**
- * Answer the `zopn:navigate` event inside a dedicated issue window (MUL-5208).
+ * Answer the `zopn:navigate` event inside a dedicated issue window (ZOPN-5208).
  *
  * The event is what a link in content (comment, description) fires once it
  * resolves to an in-app destination, including an absolute URL on this
@@ -78,7 +78,7 @@ function useContentLinkHandler(
  * Navigation bridge for a dedicated issue window. Unlike the main Desktop
  * shell, this window owns a tiny MemoryRouter and hosts only issue-detail
  * routes; every other destination is opened in the browser. Keeping the bridge in the platform layer preserves the
- * MUL-4741 boundary around direct router navigation.
+ * ZOPN-4741 boundary around direct router navigation.
  */
 export function IssueWindowNavigationProvider({
   children,

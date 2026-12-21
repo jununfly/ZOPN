@@ -32,7 +32,7 @@ function compareOptionalDate(
  * `statusOrder` is the workspace's status keys in catalog (board) order, from
  * `statusColumnKeys(catalog, true)`. Sorting by status is a DISPLAY question,
  * so it ranks on the concrete key; only behavior decisions aggregate on the
- * four lifecycle categories (MUL-7379).
+ * four lifecycle categories (ZOPN-7379).
  *
  * Ranking on the category instead collapses seven built-ins into four buckets,
  * so Blocked interleaves with In Progress and Backlog with Todo in a list the

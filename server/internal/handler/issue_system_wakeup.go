@@ -57,7 +57,7 @@ type systemWakeupResponse struct {
 }
 
 // childDoneSystemWakeup describes what the parent is waiting for, counting
-// only the sub-issues the request may see (MUL-8472). It returns nil when
+// only the sub-issues the request may see (ZOPN-8472). It returns nil when
 // there is nothing left to wait for: no sub-issues, every sub-issue closed,
 // or the parent itself closed.
 func (h *Handler) childDoneSystemWakeup(r *http.Request, parent db.Issue) (*systemWakeupResponse, error) {

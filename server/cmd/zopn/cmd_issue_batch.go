@@ -30,7 +30,7 @@ var issueBatchUpdateCmd = &cobra.Command{
 	Use:   "update <id>...",
 	Short: "Apply the same change to several issues",
 	Long: "Apply the same change to several issues.\n\n" +
-		"Ids may be issue keys (e.g. MUL-123) or full UUIDs, as arguments or one per line\n" +
+		"Ids may be issue keys (e.g. ZOPN-123) or full UUIDs, as arguments or one per line\n" +
 		"with --ids-stdin. Every issue is written on its own: the command prints one row per\n" +
 		"issue saying whether it was updated, already matched (unchanged) or skipped and why.\n" +
 		"It exits non-zero when any issue was skipped, after printing the rows.\n\n" +

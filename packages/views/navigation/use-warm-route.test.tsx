@@ -32,13 +32,13 @@ afterEach(() => {
 describe("useWarmRoute", () => {
   it("prefetches one page of a kind once the browser is idle, once per session", () => {
     const prefetch = vi.fn();
-    const first = renderHook(() => useWarmRoute("issue-a", "/acme/issues/MUL-1"), { wrapper: wrapper(prefetch) });
+    const first = renderHook(() => useWarmRoute("issue-a", "/acme/issues/ZOPN-1"), { wrapper: wrapper(prefetch) });
     expect(prefetch).not.toHaveBeenCalled();
     vi.advanceTimersByTime(3000);
-    expect(prefetch).toHaveBeenCalledWith("/acme/issues/MUL-1");
+    expect(prefetch).toHaveBeenCalledWith("/acme/issues/ZOPN-1");
     first.unmount();
 
-    renderHook(() => useWarmRoute("issue-a", "/acme/issues/MUL-2"), { wrapper: wrapper(prefetch) });
+    renderHook(() => useWarmRoute("issue-a", "/acme/issues/ZOPN-2"), { wrapper: wrapper(prefetch) });
     vi.advanceTimersByTime(3000);
     expect(prefetch).toHaveBeenCalledTimes(1);
   });
@@ -47,14 +47,14 @@ describe("useWarmRoute", () => {
     const prefetch = vi.fn();
     renderHook(
       () => {
-        useWarmRoute("issue-d", "/acme/issues/MUL-1");
-        useWarmRoute("issue-d", "/acme/issues/MUL-2");
+        useWarmRoute("issue-d", "/acme/issues/ZOPN-1");
+        useWarmRoute("issue-d", "/acme/issues/ZOPN-2");
       },
       { wrapper: wrapper(prefetch) },
     );
     vi.advanceTimersByTime(3000);
     expect(prefetch).toHaveBeenCalledTimes(1);
-    expect(prefetch).toHaveBeenCalledWith("/acme/issues/MUL-1");
+    expect(prefetch).toHaveBeenCalledWith("/acme/issues/ZOPN-1");
   });
 
   it("keeps waiting while there is no page to warm", () => {
@@ -66,13 +66,13 @@ describe("useWarmRoute", () => {
     vi.advanceTimersByTime(3000);
     expect(prefetch).not.toHaveBeenCalled();
 
-    rerender({ href: "/acme/issues/MUL-3" });
+    rerender({ href: "/acme/issues/ZOPN-3" });
     vi.advanceTimersByTime(3000);
-    expect(prefetch).toHaveBeenCalledWith("/acme/issues/MUL-3");
+    expect(prefetch).toHaveBeenCalledWith("/acme/issues/ZOPN-3");
   });
 
   it("does nothing without route prefetch (desktop)", () => {
-    renderHook(() => useWarmRoute("issue-c", "/acme/issues/MUL-1"), { wrapper: wrapper(undefined) });
+    renderHook(() => useWarmRoute("issue-c", "/acme/issues/ZOPN-1"), { wrapper: wrapper(undefined) });
     expect(() => vi.advanceTimersByTime(3000)).not.toThrow();
   });
 });

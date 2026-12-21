@@ -44,7 +44,7 @@ func createAgentTaskWithOriginator(t *testing.T, agentID, runtimeID string, orig
 // createAgentTaskInChain is the same insert with the attribution lineage spelled
 // out: the waterfall level that resolved the human, and the parent run the human
 // was copied from on a delegation hop. Both matter to the delegated rule since
-// MUL-7051 — the originator alone no longer says whether a human asked for the
+// ZOPN-7051 — the originator alone no longer says whether a human asked for the
 // work, only that the run carries one.
 func createAgentTaskInChain(t *testing.T, agentID, runtimeID string, originator pgtype.UUID, source string, delegatedFrom pgtype.UUID) pgtype.UUID {
 	t.Helper()
@@ -67,7 +67,7 @@ func workspaceFixture(t *testing.T) *testutil.Fixture {
 
 // createAgentOriginIssue inserts an issue whose creator is an agent and whose
 // provenance points at originTask — the exact row shape the ordinary agent
-// `issue create` path produces (MUL-4305).
+// `issue create` path produces (ZOPN-4305).
 func createAgentOriginIssue(t *testing.T, agentID, originType string, originTask pgtype.UUID, parent pgtype.UUID) string {
 	t.Helper()
 	ctx := context.Background()
@@ -123,7 +123,7 @@ func subscriberReason(t *testing.T, queries *db.Queries, issueID, userType, user
 	return ""
 }
 
-// TestDelegatedSubscribe_AgentCreatedSubIssue is MUL-5483's headline case. Every
+// TestDelegatedSubscribe_AgentCreatedSubIssue is ZOPN-5483's headline case. Every
 // pre-existing auto-subscribe rule keys on ACTOR identity, so an agent-created,
 // agent-assigned sub-issue ends up with a full subscriber list and zero members
 // to notify. The human the run is attributed to must be subscribed instead.
@@ -187,11 +187,11 @@ func TestDelegatedSubscribe_UnattributedOriginSubscribesNobody(t *testing.T) {
 	}
 }
 
-// TestDelegatedSubscribe_ArmedTriggerRunSubscribesNobody is MUL-7051 as the user
+// TestDelegatedSubscribe_ArmedTriggerRunSubscribesNobody is ZOPN-7051 as the user
 // met it: an autopilot fires on its schedule, its agent files issues all day,
 // and the member who armed the trigger months ago is subscribed to every one.
 //
-// The task row here is the shape MUL-6951 introduced and the reason a unit test
+// The task row here is the shape ZOPN-6951 introduced and the reason a unit test
 // of the rule is not enough — a real trigger_owner run carries a real member as
 // originator, so nothing about the row it hands the listener looks degraded.
 func TestDelegatedSubscribe_ArmedTriggerRunSubscribesNobody(t *testing.T) {
@@ -237,7 +237,7 @@ func TestDelegatedSubscribe_ChainRootDecidesBelowTheFirstHop(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			// The originator is copied, not chained, so it is the SAME member on
-			// both runs either way (MUL-4302 §3.2).
+			// both runs either way (ZOPN-4302 §3.2).
 			root := createAgentTaskInChain(t, agentID, runtimeID, human, tc.root, pgtype.UUID{})
 			hop := createAgentTaskInChain(t, agentID, runtimeID, human, "delegation", root)
 			issueID := createAgentOriginIssue(t, agentID, "agent_create", hop, pgtype.UUID{})
@@ -257,7 +257,7 @@ func TestDelegatedSubscribe_ChainRootDecidesBelowTheFirstHop(t *testing.T) {
 // the root, and that walk stops after 32 hops. A member-rooted chain longer than
 // that loses its subscription.
 //
-// The limit is accepted (MUL-7051), so it is written down as behaviour rather
+// The limit is accepted (ZOPN-7051), so it is written down as behaviour rather
 // than left as an implementation detail of the query: an accepted limit nothing
 // asserts is one that moves by accident. Both sides are pinned, because a test
 // for the truncation alone would still pass if the walk stopped at hop 3.
@@ -300,7 +300,7 @@ func TestDelegatedSubscribe_LineageWalkStopsAt32Hops(t *testing.T) {
 }
 
 // TestDelegatedSubscribe_ForeignLineageResolvesNobody pins the tenant guard
-// (MUL-4252) across the read that now performs it. origin_id and
+// (ZOPN-4252) across the read that now performs it. origin_id and
 // delegated_from_task_id are both bare UUIDs with nothing scoping them, so an id
 // belonging to another workspace's run must resolve no human at all — not the
 // one that run carries.
@@ -318,9 +318,9 @@ func TestDelegatedSubscribe_ForeignLineageResolvesNobody(t *testing.T) {
 
 	// A whole run in a workspace this issue has nothing to do with, attributed
 	// to a member of THIS one — the shape a foreign id would exploit.
-	slug := fmt.Sprintf("mul7051-foreign-%d", time.Now().UnixNano())
+	slug := fmt.Sprintf("zopn7051-foreign-%d", time.Now().UnixNano())
 	unbound := testutil.New(testPool, "", testUserID)
-	foreign := testutil.New(testPool, unbound.Workspace(t, "MUL-7051 foreign", slug), testUserID)
+	foreign := testutil.New(testPool, unbound.Workspace(t, "ZOPN-7051 foreign", slug), testUserID)
 	foreignRuntime := foreign.Runtime(t, slug+"-runtime")
 	foreignAgent := foreign.Agent(t, slug+"-agent", foreignRuntime)
 	foreignRoot := util.MustParseUUID(foreign.Task(t, foreignAgent, testutil.Cols{
@@ -453,7 +453,7 @@ func TestUnsubscribeIsDurableAgainstAutoRules(t *testing.T) {
 // churn and nothing else: a child FINISHING is real signal, one per piece of work
 // a reviewer has to act on. An earlier cut suppressed those in favour of a
 // synthesized "whole batch finished" roll-up; that machinery is gone (see the
-// MUL-5483 thread), and the tree-level signal comes from the parent's own status
+// ZOPN-5483 thread), and the tree-level signal comes from the parent's own status
 // transition, which this same rule delivers.
 //
 // Which statuses ARE handoffs is issueStatusIsHandoff's job and is covered by
@@ -488,10 +488,10 @@ func TestDeliverDelegated(t *testing.T) {
 }
 
 // TestIssueStatusIsHandoff pins the predicate behind BOTH the delegated tier and
-// the stale task_failed dismissal (MUL-7379).
+// the stale task_failed dismissal (ZOPN-7379).
 //
 // The built-in rows reproduce, exactly, the two hand-kept allowlists this
-// replaced. The custom rows are the regression: before MUL-7240 every custom
+// replaced. The custom rows are the regression: before ZOPN-7240 every custom
 // status projected onto a built-in key, so a custom review gate notified
 // because it "was" in_review; collapsing to four categories left those keys raw
 // and silently stopped them.
@@ -525,7 +525,7 @@ func TestIssueStatusIsHandoff(t *testing.T) {
 		status string
 		want   bool
 	}{
-		// The seven built-ins: identical to the pre-MUL-7379 allowlists.
+		// The seven built-ins: identical to the pre-ZOPN-7379 allowlists.
 		{"backlog is parked, nobody waits", issuestatus.Backlog, false},
 		{"todo is queued, nobody waits", issuestatus.Todo, false},
 		{"in_progress is the platform's own 'working' key", issuestatus.InProgress, false},
@@ -641,7 +641,7 @@ func TestDelegatedTier_ChildCompletionDeliversExactlyOnce(t *testing.T) {
 
 // TestDelegatedIssueCreated_NotifiesTheHumanOwner: an issue an agent files on a
 // human's behalf reaches that human's inbox when it is created, unless a parent
-// they already watch leads there (MUL-9314).
+// they already watch leads there (ZOPN-9314).
 func TestDelegatedIssueCreated_NotifiesTheHumanOwner(t *testing.T) {
 	ctx := context.Background()
 	queries := db.New(testPool)

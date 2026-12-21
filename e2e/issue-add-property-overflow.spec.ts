@@ -7,7 +7,7 @@ import type { TestApiClient } from "./fixtures";
 const PROPERTY_COUNT = 20;
 
 /**
- * MUL-8280: the issue sidebar's "+ Add property" list is a Popover, which has
+ * ZOPN-8280: the issue sidebar's "+ Add property" list is a Popover, which has
  * no height bound of its own. With a long workspace property catalog the list
  * ran past the bottom of the window and its tail options could not be reached.
  */

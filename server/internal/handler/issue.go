@@ -65,7 +65,7 @@ type IssueResponse struct {
 	// present is also what lets TestIssueToMap_KeysMatchIssueResponse see the
 	// field at all: with omitempty a built-in fixture hides it from BOTH
 	// renderings, and the drift guard goes green on a payload that has drifted.
-	// (MUL-6749)
+	// (ZOPN-6749)
 	StatusName    string                 `json:"status_name"`
 	Priority      string                 `json:"priority"`
 	AssigneeType  *string                `json:"assignee_type"`
@@ -79,7 +79,7 @@ type IssueResponse struct {
 	// Blocking lists the issues that wait on this one. Only the detail read
 	// fills it; every other rendering omits the key.
 	Blocking *[]IssueBlockerResponse `json:"blocking,omitempty"`
-	// DuplicateOf is the original this issue duplicates (MUL-7349), set only
+	// DuplicateOf is the original this issue duplicates (ZOPN-7349), set only
 	// while the mark counts: the issue is cancelled and the original still
 	// exists. newStatusCategoryFiller resolves it from duplicateOfIssueID;
 	// an endpoint that skips the filler emits null rather than a bare pointer.
@@ -149,7 +149,7 @@ var validIssueStatusCategories = issuestatus.Categories()
 
 // Status sort ranks by the CONCRETE status key, in the catalog's own display
 // order. Sorting is a display question, so it resolves on status; only behavior
-// decisions aggregate on the four lifecycle categories (MUL-7379).
+// decisions aggregate on the four lifecycle categories (ZOPN-7379).
 //
 // Ranking by category instead collapses the seven built-ins into four buckets —
 // Backlog ties with Todo, and In Progress / In Review / Blocked all tie — which
@@ -206,7 +206,7 @@ func (h *Handler) resolveIssueStatusKeyKind(w http.ResponseWriter, r *http.Reque
 		if errors.Is(err, issuestatus.ErrUnknownStatus) {
 			// Labels, not bare keys: a derived key says nothing about what the
 			// status means, so listing `in_review_2` alone leaves the caller no
-			// way to find the one they were told to use. (MUL-6749)
+			// way to find the one they were told to use. (ZOPN-6749)
 			allowed, listErr := issuestatus.ActiveKeyLabels(r.Context(), h.Queries, workspaceID)
 			if listErr != nil || len(allowed) == 0 {
 				allowed = issuestatus.Canonical()
@@ -246,7 +246,7 @@ var errIssueStatusArchivedRace = errors.New("issue status was archived while the
 //
 // A built-in status is a no-op: it can never be archived (enforced by
 // issue_status_system_not_archivable), so the common path takes no lock and
-// pays nothing. (MUL-6243)
+// pays nothing. (ZOPN-6243)
 func assertIssueStatusStillActive(ctx context.Context, qtx *db.Queries, workspaceID pgtype.UUID, statusKey string) error {
 	if statusKey == "" || issuestatus.IsBuiltIn(statusKey) {
 		return nil
@@ -379,7 +379,7 @@ func validateIssueEnum(w http.ResponseWriter, field, value string, allowed []str
 // Uses one Resolver for the whole slice: built-in statuses cost no query, and a
 // page full of custom ones costs one catalog read rather than one per row. The
 // Resolver includes ARCHIVED statuses, because an issue left on an archived
-// status still belongs in its category's column. (MUL-6243)
+// status still belongs in its category's column. (ZOPN-6243)
 func (h *Handler) fillStatusCategories(ctx context.Context, wsID pgtype.UUID, hidden projectaccess.Hidden, resps []IssueResponse) {
 	var originals []pgtype.UUID
 	var blockerPageIDs []pgtype.UUID
@@ -397,15 +397,15 @@ func (h *Handler) fillStatusCategories(ctx context.Context, wsID pgtype.UUID, hi
 // Resolver. Reuse it across every response a request builds: the Resolver reads
 // the catalog at most once, so a page of custom-status rows costs one query
 // rather than one per row. Creating a filler per row would reintroduce the N+1
-// this exists to avoid. (MUL-6243)
+// this exists to avoid. (ZOPN-6243)
 //
 // originals are the duplicate originals the caller's rows point at, collected
 // with appendDuplicateOriginal. A page passes them so they resolve in one read
 // up front, the way labelsByIssue loads a page's labels; an original that was
-// not passed still resolves, one read per distinct original. (MUL-7349)
+// not passed still resolves, one read per distinct original. (ZOPN-7349)
 //
 // hidden is the reader's hidden projects: an original in one of them is left
-// off like a missing one (MUL-8472). Broadcasts, which reach every member,
+// off like a missing one (ZOPN-8472). Broadcasts, which reach every member,
 // pass the zero value; per-reader filtering of those is the fanout's job.
 func (h *Handler) newStatusCategoryFiller(ctx context.Context, wsID pgtype.UUID, hidden projectaccess.Hidden, originals []pgtype.UUID, issueIDs ...pgtype.UUID) func(*IssueResponse) {
 	resolver := issuestatus.NewResolver(wsID)
@@ -425,7 +425,7 @@ func (h *Handler) newStatusCategoryFiller(ctx context.Context, wsID pgtype.UUID,
 		}
 		resp.StatusCategory = issuestatus.WireCategory(resp.Status, resolver.Category(ctx, h.Queries, resp.Status))
 		// Same Resolver, same single catalog read, so the name rides along for
-		// free. Built-ins return "" and stay omitted. (MUL-6749)
+		// free. Built-ins return "" and stay omitted. (ZOPN-6749)
 		resp.StatusName = resolver.Name(ctx, h.Queries, resp.Status)
 	}
 }
@@ -486,7 +486,7 @@ func (h *Handler) loadDuplicateOriginals(ctx context.Context, wsID pgtype.UUID, 
 	}
 }
 
-// fillDuplicateOf resolves a duplicate mark to its original (MUL-7349),
+// fillDuplicateOf resolves a duplicate mark to its original (ZOPN-7349),
 // through refs so a page's originals cost one read (see
 // newStatusCategoryFiller). A missing original leaves DuplicateOf unset.
 func (h *Handler) fillDuplicateOf(ctx context.Context, wsID pgtype.UUID, resp *IssueResponse, refs duplicateOriginals, hidden projectaccess.Hidden) {
@@ -553,7 +553,7 @@ func issueToResponse(i db.Issue, issuePrefix string) IssueResponse {
 
 // issueListRowToResponse converts a list-query row (no description) to an IssueResponse.
 func issueListRowToResponse(i db.ListIssuesRow, issuePrefix string) IssueResponse {
-	// Same pure built-in resolution as issueToResponse. (MUL-6243)
+	// Same pure built-in resolution as issueToResponse. (ZOPN-6243)
 	statusCategory := ""
 	if issuestatus.IsBuiltIn(i.Status) {
 		statusCategory = i.Status
@@ -625,7 +625,7 @@ func (h *Handler) labelsByIssue(ctx context.Context, wsUUID pgtype.UUID, issueID
 }
 
 func openIssueRowToResponse(i db.ListOpenIssuesRow, issuePrefix string) IssueResponse {
-	// Same pure built-in resolution as issueToResponse. (MUL-6243)
+	// Same pure built-in resolution as issueToResponse. (ZOPN-6243)
 	statusCategory := ""
 	if issuestatus.IsBuiltIn(i.Status) {
 		statusCategory = i.Status
@@ -817,15 +817,15 @@ func splitSearchTerms(q string) []string {
 	return terms
 }
 
-// identifierNumberRe matches letter-leading prefixes like "MUL-123" or "V2-12".
+// identifierNumberRe matches letter-leading prefixes like "ZOPN-123" or "V2-12".
 var identifierNumberRe = regexp.MustCompile(`(?i)^[a-z][a-z0-9]*-(\d+)$`)
 
 // parseQueryNumber extracts an issue number from the query if it looks like
-// an identifier (e.g. "MUL-123" or "V2-12") or a bare number (e.g. "123").
+// an identifier (e.g. "ZOPN-123" or "V2-12") or a bare number (e.g. "123").
 // Numbers outside PostgreSQL int4 range remain ordinary text search terms.
 func parseQueryNumber(q string) (int, bool) {
 	q = strings.TrimSpace(q)
-	// Check for identifier pattern like "MUL-123"
+	// Check for identifier pattern like "ZOPN-123"
 	if m := identifierNumberRe.FindStringSubmatch(q); m != nil {
 		if n, err := strconv.ParseInt(m[1], 10, 32); err == nil && n > 0 {
 			return int(n), true
@@ -839,7 +839,7 @@ func parseQueryNumber(q string) (int, bool) {
 }
 
 // parseWorkspaceIdentifier returns the issue number when q is exactly a full
-// identifier in this workspace's prefix ("MUL-123", " mul-123 "). Only these
+// identifier in this workspace's prefix ("ZOPN-123", " zopn-123 "). Only these
 // queries take the point-lookup path; a bare number or a foreign prefix stays
 // a text search because it may be aimed at titles, not one issue.
 func parseWorkspaceIdentifier(q, prefix string) (int32, bool) {
@@ -857,7 +857,7 @@ func parseWorkspaceIdentifier(q, prefix string) (int32, bool) {
 
 // isDigitsOnly reports whether the trimmed query is a non-empty run of ASCII
 // digits. Such queries skip comment matching: `LIKE '%123%'` over comments
-// mostly hits identifiers like MUL-1234, and comments are the costliest scan.
+// mostly hits identifiers like ZOPN-1234, and comments are the costliest scan.
 func isDigitsOnly(q string) bool {
 	q = strings.TrimSpace(q)
 	if q == "" {
@@ -1013,7 +1013,7 @@ func buildSearchQuery(phrase string, terms []string, queryNum int, hasNum bool, 
 
 	// Comments are also scanned once, workspace-first. This intentionally avoids
 	// the legacy planner choice between global content GIN postings and repeated
-	// correlated/hashed subplans (MUL-4059); idx_comment_workspace bounds the
+	// correlated/hashed subplans (ZOPN-4059); idx_comment_workspace bounds the
 	// candidate scan instead. Aggregation retains only per-issue flags plus the
 	// latest matching comment ID, and content is fetched by primary key after the
 	// final page is known. Per-term BOOL_OR flags keep the legacy eligibility rule
@@ -1659,7 +1659,7 @@ func (h *Handler) ListIssues(w http.ResponseWriter, r *http.Request) {
 	// status_category filters by lifecycle phase rather than by exact key, so
 	// one board column can hold all concrete and custom statuses in that phase.
 	// Without this the board would need one column — and one request — per
-	// status. (MUL-6243, MUL-7240)
+	// status. (ZOPN-6243, ZOPN-7240)
 	statusCategoriesFilter := splitCommaParam(r.URL.Query().Get("status_categories"))
 	if len(statusCategoriesFilter) == 0 {
 		statusCategoriesFilter = splitCommaParam(r.URL.Query().Get("status_category"))
@@ -1774,7 +1774,7 @@ func (h *Handler) ListIssues(w http.ResponseWriter, r *http.Request) {
 		// Expanded to concrete status keys rather than filtered through
 		// issue_effective_status(): wrapping the column in a function makes the
 		// (workspace_id, status) index unusable and turns a two-page index read
-		// into a full workspace scan. (MUL-6243)
+		// into a full workspace scan. (ZOPN-6243)
 		keys, err := issuestatus.ExpandCategories(r.Context(), h.Queries, wsUUID, statusCategoriesFilter)
 		if err != nil {
 			slog.Warn("expand status categories failed", append(logger.RequestAttrs(r), "error", err)...)
@@ -2272,14 +2272,14 @@ func (h *Handler) ListGroupedIssues(w http.ResponseWriter, r *http.Request) {
 		where = append(where, fmt.Sprintf("i.status = ANY(%s::text[])", addArg(statuses)))
 	}
 	// See ListIssues: category filtering is what lets the board keep a fixed
-	// column count as a workspace adds custom statuses. (MUL-6243)
+	// column count as a workspace adds custom statuses. (ZOPN-6243)
 	statusCategories := splitCommaParam(r.URL.Query().Get("status_categories"))
 	if len(statusCategories) == 0 {
 		statusCategories = splitCommaParam(r.URL.Query().Get("status_category"))
 	}
 	if len(statusCategories) > 0 {
 		// See ListIssues: expanded to keys so the (workspace_id, status) index
-		// still drives the scan. (MUL-6243)
+		// still drives the scan. (ZOPN-6243)
 		keys, err := issuestatus.ExpandCategories(r.Context(), h.Queries, wsUUID, statusCategories)
 		if err != nil {
 			slog.Warn("expand status categories failed", append(logger.RequestAttrs(r), "error", err)...)
@@ -2638,7 +2638,7 @@ ORDER BY
 	labelsMap := h.labelsByIssue(ctx, wsUUID, ids)
 	prefix := h.getIssuePrefix(ctx, wsUUID)
 	// One Resolver for the whole page — a per-row filler would query the
-	// catalog once per custom-status row. (MUL-6243)
+	// catalog once per custom-status row. (ZOPN-6243)
 	fillGrouped := h.newStatusCategoryFiller(ctx, wsUUID, hidden, originals, blockerPageIDs...)
 
 	groups := []IssueAssigneeGroupResponse{}
@@ -3088,7 +3088,7 @@ func (h *Handler) QuickCreateIssue(w http.ResponseWriter, r *http.Request) {
 	// Quick-create needs the agent to run NOW, so any non-ready verdict refuses
 	// — but with the verdict's own code, so "CLI cannot run" no longer arrives
 	// as "runtime is offline" and sends the user to reconnect a machine that is
-	// already connected (MUL-6164).
+	// already connected (ZOPN-6164).
 	if verdict, err := service.AgentReadiness(r.Context(), h.runtimeLookup(obsmetrics.RuntimeLookupSourceIssue), agent); err != nil {
 		writeError(w, http.StatusInternalServerError, "failed to check agent runtime")
 		return
@@ -3541,7 +3541,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 		// BEFORE the assignee gate runs, so the caller gets 400 "parent issue not
 		// found" rather than a 403 that leaks nothing about which input was wrong.
 		// The row itself is no longer needed: the assignee gate keys on the actor's
-		// originator, not on a scope bound to the parent (MUL-6951).
+		// originator, not on a scope bound to the parent (ZOPN-6951).
 		if assigneeType.Valid && (assigneeType.String == "agent" || assigneeType.String == "squad") {
 			parent, err := h.Queries.GetIssueInWorkspace(r.Context(), db.GetIssueInWorkspaceParams{
 				ID:          parentIssueID,
@@ -3569,7 +3569,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 		}
 		projectID = id
 	}
-	// MUL-8472: an issue can only be filed into, or under a parent in, a
+	// ZOPN-8472: an issue can only be filed into, or under a parent in, a
 	// project the caller can see.
 	if !h.requireProjectVisible(w, r, workspaceID, projectID, http.StatusBadRequest, "project not found in this workspace") {
 		return
@@ -3578,7 +3578,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Project workflow (MUL-7420). A new issue in a project on a named
+	// Project workflow (ZOPN-7420). A new issue in a project on a named
 	// workflow must start on a status the workflow lists, and a column the
 	// project hands off gives the new issue to its handler unless the caller
 	// chose an assignee. A sub-issue without its own project inherits the
@@ -3600,7 +3600,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "failed to resolve project workflow")
 		return
 	}
-	// Outside any project the issue takes the Default's statuses. (MUL-8250)
+	// Outside any project the issue takes the Default's statuses. (ZOPN-8250)
 	if !workflowProjectID.Valid {
 		outside, err := issueworkflow.OutsideProject(r.Context(), h.Queries, wsUUID)
 		if err != nil {
@@ -3703,18 +3703,18 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 		originType = pgtype.Text{String: *req.OriginType, Valid: true}
 		originID = oid
 	} else if creatorType == "agent" {
-		// MUL-4305: an agent creating an issue via the ordinary create path
+		// ZOPN-4305: an agent creating an issue via the ordinary create path
 		// carries no explicit origin, which historically left the new issue
 		// unattributed. Any run later derived from it (agent assignment,
 		// squad-leader trigger) then lost the top-of-chain human originator,
 		// so A2A @-mentions from those runs failed the canInvokeAgent gate
 		// against private agents. Stamp the acting task as the issue's origin
 		// so resolveOriginatorForIssueTask can inherit its originator — the
-		// same trick CreateComment uses with comment.source_task_id (MUL-4015).
+		// same trick CreateComment uses with comment.source_task_id (ZOPN-4015).
 		//
 		// The task id is taken from the SERVER-trusted X-Task-ID: the auth
 		// middleware deletes whatever the client sent and re-stamps
-		// X-Agent-ID / X-Task-ID only from a validated mat_ token (MUL-3428), so
+		// X-Agent-ID / X-Task-ID only from a validated mat_ token (ZOPN-3428), so
 		// a member-forged pair never reaches here — it is gone before
 		// resolveActor runs, and the request resolves to creatorType=="member".
 		// We still re-check the task belongs to the acting agent before trusting
@@ -3735,7 +3735,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 
 	// One filler for this create, shared by the broadcast payload and the HTTP
 	// response below, so a custom-status create reads the catalog once per
-	// request rather than once per payload. (MUL-6243)
+	// request rather than once per payload. (ZOPN-6243)
 	fillCreated := h.newStatusCategoryFiller(r.Context(), wsUUID, projectaccess.Hidden{}, nil)
 
 	// Analytics agent ID: assignee agent when the issue is being assigned
@@ -3801,7 +3801,7 @@ func (h *Handler) CreateIssue(w http.ResponseWriter, r *http.Request) {
 			// only the HTTP response below is too late for them, and a create
 			// they cannot bucket forces a full refetch. Shares one filler with
 			// the HTTP response so a custom-status create reads the catalog once
-			// per request, not once per payload. (MUL-6243)
+			// per request, not once per payload. (ZOPN-6243)
 			fillCreated(&payload)
 			payload.Attachments = buildAttachmentResponses(atts)
 			// Carry the authoritative label snapshot so every online client
@@ -3918,7 +3918,7 @@ type UpdateIssueRequest struct {
 	AttachmentIDs []string `json:"attachment_ids"`
 	// SuppressRun, when true, applies the assignee/status change as usual but
 	// skips starting the agent run this write would otherwise trigger
-	// ("暂时不启动" — MUL-3375). It is not an undo: the change takes effect and
+	// ("暂时不启动" — ZOPN-3375). It is not an undo: the change takes effect and
 	// the issue can be run later via manual run/rerun. Optional; omitted or
 	// false keeps today's behavior. Mirrors comment suppress_agent_ids.
 	SuppressRun bool `json:"suppress_run,omitempty"`
@@ -3929,15 +3929,15 @@ type UpdateIssueRequest struct {
 	// StopPreviousAssigneeRuns, when a status change hands the issue off to a
 	// project workflow step's handler, cancels the active runs of the agent or
 	// squad it was taken from. Ignored when the write does not hand off.
-	// (MUL-7420)
+	// (ZOPN-7420)
 	StopPreviousAssigneeRuns bool `json:"stop_previous_assignee_runs,omitempty"`
 	// EnterWorkflowStep makes a project move enter the destination workflow's
 	// step the issue lands on, handing it off like a status change would. A
 	// project move without it is administrative. Batch updates ignore it.
-	// (MUL-7420)
+	// (ZOPN-7420)
 	EnterWorkflowStep bool `json:"enter_workflow_step,omitempty"`
 	// DuplicateOfIssueID marks this issue as a duplicate of another issue in
-	// the same workspace (MUL-7349). A duplicate is an ordinary cancelled issue
+	// the same workspace (ZOPN-7349). A duplicate is an ordinary cancelled issue
 	// that remembers its original, so this also sets status to cancelled.
 	// Any later status change away from cancelled removes the mark; there is
 	// no explicit null. Write-only: read the relation back from
@@ -4043,7 +4043,7 @@ func (h *Handler) updateIssueAtomically(ctx context.Context, workspaceID pgtype.
 	qtx := h.Queries.WithTx(tx)
 	// This path opens its own transaction, so it carries the archive-race guard
 	// itself rather than going through runWithIssueStatusGuard. The catalog lock
-	// must precede both attachment and issue row locks everywhere. (MUL-6243)
+	// must precede both attachment and issue row locks everywhere. (ZOPN-6243)
 	if err := assertIssueStatusStillActive(ctx, qtx, workspaceID, statusKey); err != nil {
 		return db.Issue{}, db.Issue{}, false, err
 	}
@@ -4095,7 +4095,7 @@ func (h *Handler) updateIssueAtomically(ctx context.Context, workspaceID pgtype.
 		// while the editor was dirty, or any stored description that was not
 		// byte-identical to its own trimmed form, reported a conflict with no
 		// second writer present and then wedged the editor for the session
-		// (MUL-6971). The guard also never covered the writers most likely to
+		// (ZOPN-6971). The guard also never covered the writers most likely to
 		// race a human here — mobile and the CLI/agent path send no base at
 		// all — so it mostly rejected the user's own autosave.
 		//
@@ -4232,7 +4232,7 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	// MUL-8472: a target the caller cannot see answers like a missing one,
+	// ZOPN-8472: a target the caller cannot see answers like a missing one,
 	// before any other field is validated and before the mark writes anything
 	// (including the activity on the target).
 	if !h.requireDuplicateTarget(w, r, prevIssue.WorkspaceID, duplicateOfID) {
@@ -4344,7 +4344,7 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 			}
 			// Cannot set self as parent. Compare against prevIssue.ID (the
 			// resolved entity), not the raw URL string — `id` may be an
-			// identifier like "MUL-7".
+			// identifier like "ZOPN-7".
 			if newParentID == prevIssue.ID {
 				writeError(w, http.StatusBadRequest, "an issue cannot be its own parent")
 				return
@@ -4430,13 +4430,13 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	//
 	// The scope is THIS issue: an unattributed autopilot run that verifiably owns
 	// the work on it may point it at a private agent, exactly as it may when
-	// creating a child under it. Before MUL-6691 this passed nil, so the reported
+	// creating a child under it. Before ZOPN-6691 this passed nil, so the reported
 	// flow — create DRA-109 unassigned, then assign it — was refused even though
 	// the identical lineage was accepted on the create path.
 	_, touchedType := rawFields["assignee_type"]
 	_, touchedID := rawFields["assignee_id"]
 
-	// Project workflow (MUL-7420): keep the status inside the project's
+	// Project workflow (ZOPN-7420): keep the status inside the project's
 	// workflow, and hand the issue off when it enters a step with a handler.
 	// A handoff assignee passes the same gate as a hand-picked one.
 	// An agent's run may only move the issue from the step it works on.
@@ -4573,7 +4573,7 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	// project_changed gates the client's per-project issue-list refetch the way
 	// status/assignee flags gate theirs. Without it the client must diff
 	// project_id against its own cache, which breaks once an optimistic local
-	// move has overwritten the cached value (MUL-3669 / #4548).
+	// move has overwritten the cached value (ZOPN-3669 / #4548).
 	projectChanged := req.ProjectID != nil && uuidToString(prevIssue.ProjectID) != uuidToString(issue.ProjectID)
 	descriptionChanged := req.Description != nil && textToPtr(prevIssue.Description) != resp.Description
 	titleChanged := req.Title != nil && prevIssue.Title != issue.Title
@@ -4584,7 +4584,7 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	dueDateChanged := prevDueDate != resp.DueDate && (prevDueDate == nil) != (resp.DueDate == nil) ||
 		(prevDueDate != nil && resp.DueDate != nil && *prevDueDate != *resp.DueDate)
 
-	// A workflow handoff (MUL-7420) is decided before the event goes out so
+	// A workflow handoff (ZOPN-7420) is decided before the event goes out so
 	// the timeline can record it as one entry: the status change, who the
 	// issue went to, whether their run started, and the brief it reads. The
 	// run gets that brief from its claim; its handoff note stays the
@@ -4652,10 +4652,10 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	// Reconcile the task queue. Whether this write starts an agent run — and
 	// for whom (agent assignee or squad leader) — is decided by the single
 	// WillEnqueueRun predicate, shared verbatim with the preview endpoint so
-	// the two never drift (MUL-3375).
+	// the two never drift (ZOPN-3375).
 	//
 	// A reassignment intentionally does NOT cancel existing tasks on the issue
-	// (#4963 / MUL-4113). The previous "cancel every active task on the issue"
+	// (#4963 / ZOPN-4113). The previous "cancel every active task on the issue"
 	// was too coarse: it silently dropped unrelated in-flight work (a
 	// mention-triggered run for another agent, a squad task) with no requeue,
 	// and it self-cancelled a run that reassigned the issue from inside itself.
@@ -4664,12 +4664,12 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 	// was already in flight. No status change — not even → cancelled — cancels
 	// active tasks: a user clicking "cancel" on an issue has no expectation that
 	// it stops in-flight agent runs, so that implicit coupling is gone
-	// (MUL-4465). Deleting an issue still cancels its tasks (see DeleteIssue),
+	// (ZOPN-4465). Deleting an issue still cancels its tasks (see DeleteIssue),
 	// because the tasks' owning issue ceases to exist.
 	//
 	// A workflow handoff counts as a fresh assignment even when the step's
 	// handler already owns the issue: entering the step is the handler's cue
-	// to work on it, with the step's brief as the handoff note. (MUL-7420)
+	// to work on it, with the step's brief as the handoff note. (ZOPN-7420)
 	if handoff != nil && req.StopPreviousAssigneeRuns {
 		h.stopPreviousAssigneeRuns(r.Context(), prevIssue, issue, actorType, actorID)
 	}
@@ -4700,11 +4700,11 @@ func (h *Handler) UpdateIssue(w http.ResponseWriter, r *http.Request) {
 // to an existing entity in the workspace. For agent and squad assignees it
 // also rejects archived targets and runs the INVOKE gate — canInvokeAgent, not
 // the softer canAccessPrivateAgent view gate: assigning an issue produces a
-// run, so it must clear the same predicate as chat / @-mention (MUL-3963).
+// run, so it must clear the same predicate as chat / @-mention (ZOPN-3963).
 // That means owner-only for a private agent, with NO workspace-admin bypass
 // and NO unconditional agent-to-agent bypass — an agent caller (X-Agent-ID) is
 // judged by the top-of-chain human originator like everywhere else.
-// An autopilot run needs no special case here: since MUL-6951 a scheduled run
+// An autopilot run needs no special case here: since ZOPN-6951 a scheduled run
 // carries its trigger owner's originator, so it is judged by exactly the same
 // predicate as that human acting directly.
 //
@@ -4754,7 +4754,7 @@ func (h *Handler) validateAssigneePair(ctx context.Context, r *http.Request, wor
 			// not-in-workspace branch above still answers 400 where this
 			// answers 403, so existence remains observable; the guarantee here
 			// is only that the reason no longer names the target's permission
-			// mode (MUL-6380 / GH #7180).
+			// mode (ZOPN-6380 / GH #7180).
 			return http.StatusForbidden, "you do not have permission to assign work to this agent"
 		}
 		return 0, ""
@@ -4894,7 +4894,7 @@ func (h *Handler) DeleteIssue(w http.ResponseWriter, r *http.Request) {
 	userID := requestUserID(r)
 	actorType, actorID := h.resolveActor(r, userID, uuidToString(issue.WorkspaceID))
 	// Always emit the resolved UUID — frontend caches key by UUID, so an
-	// identifier-style payload ("MUL-123") would leave stale entries on
+	// identifier-style payload ("ZOPN-123") would leave stale entries on
 	// other clients after an identifier-path delete.
 	resolvedID := uuidToString(issue.ID)
 	// project_id lets the realtime audience narrow the event: the row is gone
@@ -5034,7 +5034,7 @@ func (h *Handler) publishIssueSnapshots(ctx context.Context, issues []db.Issue, 
 // publishClearedDuplicates broadcasts issue:updated for duplicates whose
 // original a delete removed. The pointer went with the original, so the
 // payload names both ends the way UpdateIssue does, plus the identifier the
-// activity log can no longer look up (MUL-7349).
+// activity log can no longer look up (ZOPN-7349).
 func (h *Handler) publishClearedDuplicates(ctx context.Context, cleared []clearedDuplicate, actorType, actorID string) {
 	for _, c := range cleared {
 		prefix := h.getIssuePrefix(ctx, c.Issue.WorkspaceID)
@@ -5165,7 +5165,7 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 	// Status is validated against this workspace's catalog, so it has to wait
 	// for wsUUID above. One check for the whole batch — every issue in it
 	// shares the workspace — and a rejection rather than a silent skip, so a
-	// bad status cannot report `{"updated": N}`. (MUL-6243)
+	// bad status cannot report `{"updated": N}`. (ZOPN-6243)
 	batchStatusKey := ""
 	if req.Updates.Status != nil {
 		batchStatusKey, _, ok = h.resolveIssueStatusKeyKind(w, r, wsUUID, *req.Updates.Status)
@@ -5219,7 +5219,7 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 
 	updated := 0
 	// Every issue gets one entry, so a caller can tell which issues a short
-	// `updated` count left out and why. (MUL-8882)
+	// `updated` count left out and why. (ZOPN-8882)
 	results := make([]batchIssueResult, 0, len(req.IssueIDs))
 	prefix := h.getIssuePrefix(r.Context(), wsUUID)
 	identifierOf := func(issue db.Issue) string { return prefix + "-" + strconv.Itoa(int(issue.Number)) }
@@ -5227,10 +5227,10 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 		results = append(results, batchIssueResult{IssueID: issueID, Identifier: identifier, Outcome: batchOutcomeSkipped, Code: code, Message: message})
 	}
 	// One Resolver for the whole batch — a per-issue filler would query the
-	// catalog once per custom-status row. (MUL-6243)
+	// catalog once per custom-status row. (ZOPN-6243)
 	fillBatch := h.newStatusCategoryFiller(r.Context(), wsUUID, projectaccess.Hidden{}, nil)
 	// Parents whose sub-issues changed this batch. Their rules are evaluated
-	// once after the loop against the final state (MUL-4155), not per child
+	// once after the loop against the final state (ZOPN-4155), not per child
 	// against a mid-batch snapshot.
 	var changedParents []pgtype.UUID
 	hidden, ok := h.requestHiddenProjects(w, r, uuidToString(wsUUID))
@@ -5402,10 +5402,10 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 			// unbound entry simply fails the check and is skipped. This IS a real
 			// agent-reachable authorization point — a task token authenticates as its
 			// bound workspace member, so requireUserID above is satisfied and
-			// resolveActor still classifies the caller as an agent (MUL-6691).
+			// resolveActor still classifies the caller as an agent (ZOPN-6691).
 			_, batchTouchedType := rawUpdates["assignee_type"]
 			_, batchTouchedID := rawUpdates["assignee_id"]
-			// Project workflow (MUL-7420), per issue: an issue whose workflow does
+			// Project workflow (ZOPN-7420), per issue: an issue whose workflow does
 			// not list the batch status is skipped like the other per-item guards;
 			// entering a handoff step reassigns this issue to the step's handler.
 			callerType, _ := h.resolveActor(r, userID, workspaceID)
@@ -5541,12 +5541,12 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 			}
 			h.publish(protocol.EventIssueUpdated, workspaceID, actorType, actorID, batchPayload)
 
-			// Reassignment does not cancel existing tasks (#4963 / MUL-4113) —
+			// Reassignment does not cancel existing tasks (#4963 / ZOPN-4113) —
 			// mirrors UpdateIssue. See that handler for the rationale.
 			//
 			// Same single predicate as UpdateIssue — batch must not grow its own
 			// copy of the enqueue rule (the historical source of four-entry-point
-			// drift, MUL-3375). suppress_run applies batch-wide.
+			// drift, ZOPN-3375). suppress_run applies batch-wide.
 			if handoff != nil && req.Updates.StopPreviousAssigneeRuns {
 				h.stopPreviousAssigneeRuns(r.Context(), prevIssue, issue, actorType, actorID)
 			}
@@ -5556,7 +5556,7 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 			}
 
 			// No status change — not even → cancelled — cancels active tasks here,
-			// mirroring UpdateIssue (MUL-4465). See that handler for the rationale.
+			// mirroring UpdateIssue (ZOPN-4465). See that handler for the rationale.
 
 			if statusChanged || prevIssue.ParentIssueID != issue.ParentIssueID || prevIssue.Stage != issue.Stage {
 				changedParents = append(changedParents, issue.ParentIssueID, prevIssue.ParentIssueID)
@@ -5589,7 +5589,7 @@ func (h *Handler) BatchUpdateIssues(w http.ResponseWriter, r *http.Request) {
 
 	// Each write recorded its sub-issue change; processing claims them per
 	// parent, so each parent is evaluated once against the batch's final
-	// state, independent of issue_ids order (MUL-4155). A failure is retried
+	// state, independent of issue_ids order (ZOPN-4155). A failure is retried
 	// by the sweep.
 	h.processChildEvents(r.Context(), changedParents...)
 

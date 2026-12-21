@@ -44,17 +44,17 @@ describe("paths.workspace(slug)", () => {
   });
 
   it("builds a deliverable link with the filename as one encoded segment", () => {
-    expect(ws.issueDeliverable("MUL-1" as IssueRouteRef, "report.html")).toBe(
-      "/acme/issues/MUL-1/deliverables/report.html",
+    expect(ws.issueDeliverable("ZOPN-1" as IssueRouteRef, "report.html")).toBe(
+      "/acme/issues/ZOPN-1/deliverables/report.html",
     );
-    expect(ws.issueDeliverable("MUL-1" as IssueRouteRef, "Q3 调研/报告 #2?.html")).toBe(
-      "/acme/issues/MUL-1/deliverables/Q3%20%E8%B0%83%E7%A0%94%2F%E6%8A%A5%E5%91%8A%20%232%3F.html",
+    expect(ws.issueDeliverable("ZOPN-1" as IssueRouteRef, "Q3 调研/报告 #2?.html")).toBe(
+      "/acme/issues/ZOPN-1/deliverables/Q3%20%E8%B0%83%E7%A0%94%2F%E6%8A%A5%E5%91%8A%20%232%3F.html",
     );
   });
 
   it("links an issue by its identifier, and by its UUID only without one", () => {
-    const issue = { id: "2f0c9b1e-6a4d-4c1b-9e7a-1d2c3b4a5f60", identifier: "MUL-7" };
-    expect(ws.issueDetail(issueRouteRef(issue))).toBe("/acme/issues/MUL-7");
+    const issue = { id: "2f0c9b1e-6a4d-4c1b-9e7a-1d2c3b4a5f60", identifier: "ZOPN-7" };
+    expect(ws.issueDetail(issueRouteRef(issue))).toBe("/acme/issues/ZOPN-7");
     expect(ws.issueDetail(issueRouteRef({ id: issue.id, identifier: null }))).toBe(`/acme/issues/${issue.id}`);
     // A bare string reaches the issue page as a second navigation when it is a
     // UUID, so the builders only take a ref.

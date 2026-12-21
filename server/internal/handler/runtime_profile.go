@@ -19,7 +19,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Custom Runtime Profiles (MUL-3284)
+// Custom Runtime Profiles (ZOPN-3284)
 //
 // A runtime_profile defines a custom runtime on one machine in a workspace.
 // Its daemon pulls the enabled profiles bound to that machine, resolves
@@ -82,7 +82,7 @@ func runtimeProfileToResponse(p db.RuntimeProfile) RuntimeProfileResponse {
 // would silently leak a "private" profile's name/command to other members and
 // let other machines' daemons register it (lateral data leak). Re-expose a
 // visibility control only once those read paths enforce creator visibility.
-// Follow-up: MUL-3308.
+// Follow-up: ZOPN-3308.
 const runtimeProfileDefaultVisibility = "workspace"
 
 // marshalFixedArgs validates and JSON-encodes the fixed_args list. Each entry

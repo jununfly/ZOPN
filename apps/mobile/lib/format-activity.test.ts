@@ -19,7 +19,7 @@ function entry(action: string, details: Record<string, unknown>): TimelineEntry 
   };
 }
 
-describe("formatActivity duplicate marks (MUL-7349)", () => {
+describe("formatActivity duplicate marks (ZOPN-7349)", () => {
   afterEach(async () => {
     await i18n.changeLanguage("en");
   });
@@ -29,26 +29,26 @@ describe("formatActivity duplicate marks (MUL-7349)", () => {
     const f = (action: string, details: Record<string, unknown>) =>
       formatActivity(entry(action, details), noActor);
 
-    expect(f("duplicate_marked", { original_identifier: "MUL-1" })).toBe(
-      "marked this issue as a duplicate of MUL-1",
+    expect(f("duplicate_marked", { original_identifier: "ZOPN-1" })).toBe(
+      "marked this issue as a duplicate of ZOPN-1",
     );
     expect(
       f("duplicate_unmarked", {
-        original_identifier: "MUL-1",
+        original_identifier: "ZOPN-1",
         reason: "original_deleted",
       }),
-    ).toBe("removed the duplicate mark, MUL-1 was deleted");
+    ).toBe("removed the duplicate mark, ZOPN-1 was deleted");
     expect(
-      f("duplicate_unmarked", { original_identifier: "MUL-1", to: "todo" }),
-    ).toBe("unmarked this issue as a duplicate of MUL-1 and moved it to Todo");
-    expect(f("duplicate_unmarked", { original_identifier: "MUL-1" })).toBe(
-      "unmarked this issue as a duplicate of MUL-1",
+      f("duplicate_unmarked", { original_identifier: "ZOPN-1", to: "todo" }),
+    ).toBe("unmarked this issue as a duplicate of ZOPN-1 and moved it to Todo");
+    expect(f("duplicate_unmarked", { original_identifier: "ZOPN-1" })).toBe(
+      "unmarked this issue as a duplicate of ZOPN-1",
     );
-    expect(f("duplicate_added", { duplicate_identifier: "MUL-2" })).toBe(
-      "marked MUL-2 as a duplicate of this issue",
+    expect(f("duplicate_added", { duplicate_identifier: "ZOPN-2" })).toBe(
+      "marked ZOPN-2 as a duplicate of this issue",
     );
-    expect(f("duplicate_removed", { duplicate_identifier: "MUL-2" })).toBe(
-      "unmarked MUL-2 as a duplicate of this issue",
+    expect(f("duplicate_removed", { duplicate_identifier: "ZOPN-2" })).toBe(
+      "unmarked ZOPN-2 as a duplicate of this issue",
     );
   });
 
@@ -56,12 +56,12 @@ describe("formatActivity duplicate marks (MUL-7349)", () => {
     await i18n.changeLanguage("zh-Hans");
     expect(
       formatActivity(
-        entry("duplicate_unmarked", { original_identifier: "MUL-1", to: "todo" }),
+        entry("duplicate_unmarked", { original_identifier: "ZOPN-1", to: "todo" }),
         noActor,
       ),
-    ).toBe("取消了这个任务对 MUL-1 的重复标记，并移至 待办");
+    ).toBe("取消了这个任务对 ZOPN-1 的重复标记，并移至 待办");
     expect(
-      formatActivity(entry("duplicate_added", { duplicate_identifier: "MUL-2" }), noActor),
-    ).toBe("把 MUL-2 标记为这个任务的重复");
+      formatActivity(entry("duplicate_added", { duplicate_identifier: "ZOPN-2" }), noActor),
+    ).toBe("把 ZOPN-2 标记为这个任务的重复");
   });
 });

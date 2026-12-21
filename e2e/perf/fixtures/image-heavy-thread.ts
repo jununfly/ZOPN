@@ -1,5 +1,5 @@
 /**
- * Fixture for the image-heavy thread scenario (MUL-8182).
+ * Fixture for the image-heavy thread scenario (ZOPN-8182).
  *
  * One long thread with identical text across known-size, missing-size, and
  * no-image modes. PERF_SCREENSHOT_PATH supplies a real 2880x1800 PNG locally;

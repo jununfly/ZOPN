@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// reviewedWithWontFix is the MUL-9913 board: a custom closed status sits
+// reviewedWithWontFix is the ZOPN-9913 board: a custom closed status sits
 // after the review step, before blocked / done / cancelled.
 func reviewedWithWontFix() BriefInput {
 	def := Definition{Name: "Delivery", Steps: stepsFor(ArrangeKeys([]string{"in_progress", "in_review", "wont_fix", "blocked"}))}
@@ -14,7 +14,7 @@ func reviewedWithWontFix() BriefInput {
 		Instructions: "\n Review the PR:\ttests and scope.\nThen approve.", BackStatusKey: "in_progress",
 	}})
 	return BriefInput{
-		Workflow: def, ProjectName: "Payments", IssueIdentifier: "MUL-7",
+		Workflow: def, ProjectName: "Payments", IssueIdentifier: "ZOPN-7",
 		StatusName: func(key string) string {
 			if key == "wont_fix" {
 				return "Won't Fix"
@@ -55,7 +55,7 @@ func TestStatusMapDescribesEveryStatus(t *testing.T) {
 	for _, want := range []string{
 		// A status without a handler gets no introduction: the runtime
 		// rules say its work stays with the assignee.
-		"This project's workflow — Delivery (Payments)\n\nStatus map for MUL-7:\n",
+		"This project's workflow — Delivery (Payments)\n\nStatus map for ZOPN-7:\n",
 		"- `todo`\n",
 		"- `in_progress`   ← current\n",
 		"- `in_review` — Delivered; awaiting review.\n" +
@@ -85,7 +85,7 @@ func TestStatusMapForTheStepYouHandle(t *testing.T) {
 	in.StatusKey = "in_review"
 	brief := Brief(in)
 	for _, want := range []string{
-		`You are handling the "in_review" step of MUL-7.` + "\n",
+		`You are handling the "in_review" step of ZOPN-7.` + "\n",
 		"\nStep instructions:\n> Review the PR:\ttests and scope.\n> Then approve.\n",
 		"awaiting review.   ← current\n    Hands off to Sentinel.\n",
 	} {
@@ -121,8 +121,8 @@ func TestStatusMapRoutesOnlyWhatItsAuthorOrABoardStageDecides(t *testing.T) {
 // a status without a handler reads as current with nothing more to say.
 func TestStatusMapRepeatsNoRuntimeRule(t *testing.T) {
 	def := Definition{Name: "Plain", Steps: stepsFor(ArrangeKeys([]string{"in_progress"}))}
-	brief := Brief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "MUL-7"})
-	want := "This project's workflow — Plain\n\nStatus map for MUL-7:\n" +
+	brief := Brief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "ZOPN-7"})
+	want := "This project's workflow — Plain\n\nStatus map for ZOPN-7:\n" +
 		"- `todo`   ← current\n- `in_progress`\n- `done` (done) — Finished and accepted.\n- `cancelled` (closed)\n"
 	if brief != want {
 		t.Fatalf("brief = %q, want %q", brief, want)
@@ -136,8 +136,8 @@ func TestStatusMapForObserversAndTerminalStatuses(t *testing.T) {
 	in.AssigneeName = "Sentinel"
 	observer := Brief(in)
 	for _, want := range []string{
-		`MUL-7 is at the "in_review" step and is assigned to Sentinel. You are not its assignee`,
-		"\nStatus map for MUL-7:\n",
+		`ZOPN-7 is at the "in_review" step and is assigned to Sentinel. You are not its assignee`,
+		"\nStatus map for ZOPN-7:\n",
 		"\nMoving the issue into a status that hands off reassigns it to that handler and starts their run.\n",
 	} {
 		if !strings.Contains(observer, want) {
@@ -151,7 +151,7 @@ func TestStatusMapForObserversAndTerminalStatuses(t *testing.T) {
 	in = reviewedWithWontFix()
 	in.StatusKey = "wont_fix"
 	terminal := Brief(in)
-	if !strings.Contains(terminal, `MUL-7 has reached the terminal status "Won't Fix" (wont_fix). Leave the issue at this status`) ||
+	if !strings.Contains(terminal, `ZOPN-7 has reached the terminal status "Won't Fix" (wont_fix). Leave the issue at this status`) ||
 		!strings.Contains(terminal, "(closed) — Decided not to do: duplicate or out of scope.   ← current\n") {
 		t.Errorf("terminal brief must keep the issue where it is:\n%s", terminal)
 	}
@@ -173,7 +173,7 @@ func TestStatusMapCutsLongInstructionHints(t *testing.T) {
 
 // A terminal status's handler routes only where its author said: nothing on
 // the board follows it, and the fallback would file "won't do" as done
-// (MUL-9746).
+// (ZOPN-9746).
 func TestStatusMapRoutesATerminalStatusOnlyAsConfigured(t *testing.T) {
 	in := reviewedWithWontFix()
 	in.StatusKey = "wont_fix"

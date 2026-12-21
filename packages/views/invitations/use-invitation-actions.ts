@@ -44,7 +44,7 @@ export function useInvitationActions() {
       return queryClient.fetchQuery({ ...workspaceListOptions(), staleTime: 0 });
     },
     // Land inside the joined workspace; staying put and just dropping the
-    // invitation reads as nothing happened (MUL-820).
+    // invitation reads as nothing happened (ZOPN-820).
     onSuccess: (workspaces, invitation) => {
       const joined = workspaces.find((w) => w.id === invitation.workspace_id);
       if (joined) push(paths.workspace(joined.slug).issues());

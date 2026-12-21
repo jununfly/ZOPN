@@ -1,4 +1,4 @@
--- Self-service account deletion (MUL-10578). The deletion request commits the
+-- Self-service account deletion (ZOPN-10578). The deletion request commits the
 -- account tombstone and one account_deletion row; the cleanup job then claims
 -- running rows and works through their remaining steps.
 
@@ -171,7 +171,7 @@ RETURNING url;
 -- Rows that only ever belonged to the account, in every workspace it ever
 -- joined: leaving a workspace keeps pins, unread markers and preferences, so
 -- the current memberships do not find them all, so every table is matched by
--- user alone, each through an index that leads with the user (MUL-10631).
+-- user alone, each through an index that leads with the user (ZOPN-10631).
 -- cancelled_by_name is matched through idx_agent_task_queue_cancelled_by.
 WITH pins AS (
     DELETE FROM pinned_item AS p WHERE p.user_id = $1

@@ -1573,7 +1573,7 @@ func buildClaudeArgs(opts ExecOptions, logger *slog.Logger) []string {
 	// SystemPrompt is intentionally not forwarded as --append-system-prompt:
 	// Claude Code loads the per-task CLAUDE.md the daemon writes into the
 	// workdir, so inlining the same runtime brief would duplicate it on every
-	// turn. Verified against Claude Code 2.1.220 (MUL-5392).
+	// turn. Verified against Claude Code 2.1.220 (ZOPN-5392).
 	if opts.ResumeSessionID != "" {
 		args = append(args, "--resume", opts.ResumeSessionID)
 	}
@@ -1923,7 +1923,7 @@ func cleanupMcpConfigTemp(path string) {
 // detectVersionTimeout bounds a single `<cli> --version` probe. Version
 // detection runs inside the daemon's blocking preflight (registerRuntimesForWorkspace),
 // so a CLI that never returns from `--version` — e.g. a brew-installed claude
-// wedged by a bun regression (MUL-3812) — would otherwise stall the whole
+// wedged by a bun regression (ZOPN-3812) — would otherwise stall the whole
 // registration loop, the daemon would never flip /health from "starting" to
 // "running", and *every* runtime on the host would appear disconnected. A real
 // `--version` returns well under this bound even on a cold cache or with
@@ -1992,7 +1992,7 @@ func detectCLIVersion(ctx context.Context, runtimeCmd Command) (string, error) {
 	// present. See salvageProbeAnswer.
 	//
 	// Built through runtimeCmd.exec so a custom runtime's fixed_args prefix is
-	// still applied (MUL-6260). Desktop ZCode ships as a Node .cjs/.mjs bundle;
+	// still applied (ZOPN-6260). Desktop ZCode ships as a Node .cjs/.mjs bundle;
 	// those and Linux Electron entries use the same headless invocation as
 	// Execute, with a clear error when the required runtime or script is missing.
 	_, zcodeDesktop := zcodeDesktopScript(runtimeCmd.Path)
@@ -2026,7 +2026,7 @@ func detectCLIVersion(ctx context.Context, runtimeCmd Command) (string, error) {
 		// One provider-agnostic boundary for probes: DetectVersion routes every
 		// provider through here, so an ENOEXEC diagnosis added at this point
 		// reaches the reason the daemon reports for a skipped runtime
-		// (MUL-6164).
+		// (ZOPN-6164).
 		return "", fmt.Errorf("detect version for %s: %w", runtimeCmd, ExplainExecError(err))
 	}
 	return version, nil
@@ -2102,7 +2102,7 @@ func runVersionProbe(ctx context.Context, runtimeCmd Command, args, env []string
 // is already in the buffer. OpenClaw does this on every invocation: it forks an
 // `openclaw-config` helper that inherits stdout. #6084 measured that shape,
 // tried a WaitDelay backstop, and reverted it on review precisely because the
-// call then fails; MUL-5467 is the follow-up.
+// call then fails; ZOPN-5467 is the follow-up.
 //
 // Deliberately narrow, because "we have output" must never be confused with "we
 // have the answer":

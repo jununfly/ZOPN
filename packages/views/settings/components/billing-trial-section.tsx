@@ -27,7 +27,7 @@ function formatDate(value: number, locale: string): string {
 }
 
 /**
- * The Billing page's view of the no-card trial (MUL-9485): where the trial
+ * The Billing page's view of the no-card trial (ZOPN-9485): where the trial
  * stands and what happens to each Business feature when it ends, or, once
  * Cloud confirms it ended, a pointer to the plans below (or to an admin, for
  * someone who cannot subscribe). A workspace that predates automatic trials

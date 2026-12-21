@@ -94,7 +94,7 @@ function useRailBadges(guest: boolean): Partial<Record<RailSpaceId, RailBadge>> 
   // flash a count with no matching row. "Reading" = a session is active, a
   // chat surface shows it (the chat route or the floating window), and the
   // app is in the foreground. Backgrounded, auto mark-read is suppressed
-  // (MUL-4485), so the reply stays unread and must count.
+  // (ZOPN-4485), so the reply stays unread and must count.
   const activeChatSessionId = useChatStore((s) => s.activeSessionId);
   const floatingChatOpen = useChatStore((s) => s.isOpen);
   const appForeground = useAppForeground();
@@ -395,7 +395,7 @@ export function AppRail({
   const p = useWorkspacePaths();
   const shell = useAppShell();
   const wsId = useCurrentWorkspace()?.id;
-  // A guest (MUL-9420) has only the Work space and cannot create issues.
+  // A guest (ZOPN-9420) has only the Work space and cannot create issues.
   const guest = useIsGuest(wsId);
   const badges = useRailBadges(guest);
   const space = shell?.space ?? null;

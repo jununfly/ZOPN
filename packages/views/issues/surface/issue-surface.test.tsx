@@ -117,7 +117,7 @@ function makeIssue(id: string, title: string, projectId: string): Issue {
     id,
     workspace_id: "ws-1",
     number: 1,
-    identifier: `MUL-${id}`,
+    identifier: `ZOPN-${id}`,
     title,
     description: null,
     status: "todo",
@@ -173,7 +173,7 @@ describe("IssueSurface — scope switch loading semantics", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       ...statusTableMethodsFromLegacy(listIssues),
@@ -281,7 +281,7 @@ describe("IssueSurface — scope switch loading semantics", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       ...statusTableMethodsFromLegacy(listIssues),
@@ -371,7 +371,7 @@ describe("IssueSurface — table pagination ownership", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -467,7 +467,7 @@ describe("IssueSurface — table pagination ownership", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -538,7 +538,7 @@ describe("IssueSurface — table pagination ownership", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows: vi.fn(() =>
@@ -609,7 +609,7 @@ describe("IssueSurface — table pagination ownership", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableRows,
@@ -680,7 +680,7 @@ describe("IssueSurface — table pagination ownership", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       listIssueTableGroups: vi.fn(() =>
@@ -743,7 +743,7 @@ describe("IssueSurface — table pagination ownership", () => {
   });
 });
 
-// MUL-5525. A surface whose filters match nothing is not an empty surface.
+// ZOPN-5525. A surface whose filters match nothing is not an empty surface.
 // Every caller's own empty copy ("No issues linked — create one") describes the
 // UNFILTERED case, so the shared filtered state has to win before `renderEmpty`
 // runs. The agents-working chip is the most common way into this state.
@@ -772,7 +772,7 @@ describe("IssueSurface — filtered empty state", () => {
     setApiInstance({
       // The board pages by category, so every surface stub answers the catalog
       // read. Empty is the real shape for a workspace with no custom statuses:
-      // a built-in key IS its own category. (MUL-6243)
+      // a built-in key IS its own category. (ZOPN-6243)
       listIssueStatuses: async () => ({ statuses: [], categories: [], total: 0 }),
       listIssues,
       ...statusTableMethodsFromLegacy(listIssues),
@@ -1140,7 +1140,7 @@ describe("IssueSurface — status catalog failure", () => {
   });
 });
 
-describe("IssueSurface — guest create affordances (MUL-9420)", () => {
+describe("IssueSurface — guest create affordances (ZOPN-9420)", () => {
   let qc: QueryClient;
 
   function seedRole(role: "member" | "guest") {

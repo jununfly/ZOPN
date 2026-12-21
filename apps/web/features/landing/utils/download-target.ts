@@ -65,13 +65,6 @@ export function primaryKey(detected: DetectResult): PrimaryDownloadKey | null {
   }
 }
 
-/** A Mac's other-architecture build, offered when detection had to guess. */
-export function alternateKey(key: DownloadKey): "macArm64Dmg" | "macX64Dmg" | null {
-  if (key === "macArm64Dmg") return "macX64Dmg";
-  if (key === "macX64Dmg") return "macArm64Dmg";
-  return null;
-}
-
 /** The primary download for a platform, when the release has it. */
 export function resolvePrimary(detected: DetectResult, assets: DownloadAssets) {
   const key = primaryKey(detected);

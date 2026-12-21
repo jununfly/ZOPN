@@ -43,7 +43,7 @@ func memberMention(id string) string { return fmt.Sprintf("[@M](mention://member
 // TestNotification_SquadHandoffs drives the comment:created listener with one
 // comment per case, each on its own issue, and checks who gets the
 // new_comment row: a member who muted squad_handoffs and one on the default
-// (MUL-10008).
+// (ZOPN-10008).
 func TestNotification_SquadHandoffs(t *testing.T) {
 	queries := db.New(testPool)
 	bus := newNotificationBus(t, queries)

@@ -10,7 +10,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-// Sliding session renewal (MUL-7436).
+// Sliding session renewal (ZOPN-7436).
 //
 // A UI session token used to have its lifetime fixed at login: `exp` was
 // stamped once and never moved, so every continuously active user was logged
@@ -69,7 +69,7 @@ const (
 )
 
 // ErrNotSessionToken is returned by RenewSessionToken when handed something
-// that is not one of our own UI session JWTs. PATs (mul_) and agent task
+// that is not one of our own UI session JWTs. PATs (zopn_) and agent task
 // tokens (mat_) authenticate fine at the middleware but
 // must never be exchanged for an interactive session.
 var ErrNotSessionToken = errors.New("not an interactive session token")
@@ -174,7 +174,7 @@ func ParseSessionToken(tokenString string) (jwt.MapClaims, error) {
 }
 
 // SessionIDFromToken returns the `sid` claim of a token we signed, or "" for
-// anything else — an opaque PAT, a forged string, or one of the pre-MUL-7436
+// anything else — an opaque PAT, a forged string, or one of the pre-ZOPN-7436
 // JWTs minted before the claim existed. "" is the signal to fall back to the
 // legacy CSRF binding; see ValidateCSRF.
 //
@@ -205,7 +205,7 @@ func SessionIDFromToken(tokenString string) string {
 // the claims were signed by this server, so they are already authoritative
 // for exactly the fields the auth middleware reads back out.
 //
-// A pre-MUL-7436 token carries no `sid`. Renewal mints one, which is the
+// A pre-ZOPN-7436 token carries no `sid`. Renewal mints one, which is the
 // migration path for sessions that predate this code — and the one moment
 // where a CSRF token already read by another tab stops matching. It happens
 // once per legacy session, on a safe-method request; clients retry a CSRF

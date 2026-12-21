@@ -78,11 +78,10 @@ export const zhSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       dashboard: "进入工作台",
     },
     footer: {
-      tagline: "研发团队的 Agent 工作台。",
+      tagline: "个人即协同网络，互联即连接世界。",
       navigation: "页脚导航",
       language: "语言",
       copyright: "© {year} Zopn. 保留所有权利。",
-      starTurns: "大家已经把这颗星吹转了 {count} 圈",
     },
     localeSuggestion: {
       message: "Zopn 提供中文版。",

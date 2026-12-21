@@ -46,7 +46,7 @@ FOR EACH ROW EXECUTE FUNCTION %s();
 // TestCreateAutopilotPersistsMemberSubscribers covers the happy path:
 // supplying a non-empty `subscribers` array on POST /api/autopilots stores
 // the rows and the response echoes them back. This is the create half of the
-// MUL-2533 RFC ("autopilot default subscriber template").
+// ZOPN-2533 RFC ("autopilot default subscriber template").
 func TestCreateAutopilotPersistsMemberSubscribers(t *testing.T) {
 	ctx := context.Background()
 	var autopilotID string
@@ -528,7 +528,7 @@ func TestUpdateAutopilotPreservesSubscribersWhenOmitted(t *testing.T) {
 	}
 }
 
-// TestAutopilotDepartedSubscriberReadRepair covers the MUL-6640 regression:
+// TestAutopilotDepartedSubscriberReadRepair covers the ZOPN-6640 regression:
 // older member-removal code could leave an autopilot_subscriber row behind.
 // The member picker hid that user, but GET still returned the stale id and the
 // edit dialog round-tripped it into PATCH, which then rejected every save.

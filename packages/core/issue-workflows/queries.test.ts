@@ -43,7 +43,7 @@ const content: IssueWorkflow = {
 
 const lead: IssueWorkflowStep = { status_key: "in_review", handler: { type: "project_lead" }, instructions: "Review it." };
 
-describe("project workflow resolution (MUL-7420)", () => {
+describe("project workflow resolution (ZOPN-7420)", () => {
   it("uses the project's workflow, else Default", () => {
     expect(resolveProjectWorkflow([defaultWorkflow, content], { workflow_id: "wf-content" })?.id).toBe("wf-content");
     expect(resolveProjectWorkflow([defaultWorkflow, content], { workflow_id: null })?.id).toBe("wf-default");
@@ -66,7 +66,7 @@ describe("project workflow resolution (MUL-7420)", () => {
   });
 });
 
-describe("issue status workflow (MUL-8250)", () => {
+describe("issue status workflow (ZOPN-8250)", () => {
   const projects = [
     { id: "p-content", workflow_id: "wf-content" },
     { id: "p-default", workflow_id: null },
@@ -91,7 +91,7 @@ describe("issue status workflow (MUL-8250)", () => {
   });
 });
 
-describe("workflow helpers (MUL-7420)", () => {
+describe("workflow helpers (ZOPN-7420)", () => {
   it("allows only the statuses a workflow lists, Default included", () => {
     expect(workflowAllowsStatus(null, "drafting")).toBe(true);
     expect(workflowAllowsStatus(defaultWorkflow, "drafting")).toBe(false);

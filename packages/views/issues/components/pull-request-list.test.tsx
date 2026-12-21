@@ -91,7 +91,7 @@ function renderList() {
   return render(
     <QueryClientProvider client={qc}>
       <I18nProvider resources={TEST_RESOURCES} locale="en">
-        <PullRequestList issueId="issue-1" identifier="MUL-1" />
+        <PullRequestList issueId="issue-1" identifier="ZOPN-1" />
       </I18nProvider>
     </QueryClientProvider>,
   );
@@ -314,13 +314,13 @@ describe("PullRequestList sidebar rows", () => {
 
   it("drops this issue's key from the PR title and keeps other keys", async () => {
     mockPRs = [
-      makePR({ id: "a", number: 1, title: "MUL-1: regroup settings" }),
-      makePR({ id: "b", number: 2, title: "MUL-2: unrelated work" }),
+      makePR({ id: "a", number: 1, title: "ZOPN-1: regroup settings" }),
+      makePR({ id: "b", number: 2, title: "ZOPN-2: unrelated work" }),
     ];
     renderList();
     await waitForRender();
     expect(screen.getByText("regroup settings")).toBeInTheDocument();
-    expect(screen.getByText("MUL-2: unrelated work")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-2: unrelated work")).toBeInTheDocument();
   });
 
   it("shows only the number when every PR is in one repo", async () => {
@@ -445,7 +445,7 @@ describe("PullRequestList sidebar rows", () => {
   });
 });
 
-// MUL-7429 / MUL-7726: the line under the list says what merging will do to the
+// ZOPN-7429 / ZOPN-7726: the line under the list says what merging will do to the
 // issue's status, straight from the server's decision, and each row can be
 // removed.
 describe("PullRequestList auto-complete", () => {
@@ -539,7 +539,7 @@ describe("PullRequestList auto-complete", () => {
     mockAutoComplete = decision("waiting", ["a"]);
     renderList();
     fireEvent.click(await screen.findByRole("button", { name: "Pull request actions" }));
-    expect(await screen.findByText("Linked by MUL-1 in the title")).toBeInTheDocument();
+    expect(await screen.findByText("Linked by ZOPN-1 in the title")).toBeInTheDocument();
     expect(screen.getByRole("menuitem", { name: "Remove from issue" })).toBeInTheDocument();
   });
 });

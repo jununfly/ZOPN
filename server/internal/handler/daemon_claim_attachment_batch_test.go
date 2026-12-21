@@ -15,7 +15,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// The MUL-6788 batch rewrite replaced the per-message ListAttachmentsByChatMessage
+// The ZOPN-6788 batch rewrite replaced the per-message ListAttachmentsByChatMessage
 // loop in buildClaimedTaskResponse with one ListAttachmentsByChatMessageIDs read.
 // These tests pin the two behaviours the review called out: the grouped output
 // must reproduce the previous append order (messages in their own order, each

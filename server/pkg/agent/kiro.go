@@ -175,7 +175,7 @@ func (b *kiroBackend) Execute(ctx context.Context, prompt string, opts ExecOptio
 	}
 
 	// Live panic watch: Kiro can panic inside its agent loop while the ACP
-	// process stays up, so session/prompt would never answer (MUL-8188).
+	// process stays up, so session/prompt would never answer (ZOPN-8188).
 	runtimePanic := newACPRuntimePanicDetector()
 	stderrSink := io.MultiWriter(newLogWriter(b.cfg.Logger, "[kiro:stderr] "), providerErr, runtimePanic)
 	stderrDone := make(chan struct{})
@@ -196,7 +196,7 @@ func (b *kiroBackend) Execute(ctx context.Context, prompt string, opts ExecOptio
 	var streamingCurrentTurn atomic.Bool
 	// turnProducedMessage records whether the current prompt emitted any agent
 	// message before a runtime panic; a resumed session that panics before its
-	// first message is one the runtime cannot drive (MUL-8188).
+	// first message is one the runtime cannot drive (ZOPN-8188).
 	var turnProducedMessage atomic.Bool
 	// Completion-preservation state for the -32603 close-handshake guard.
 	//
@@ -207,7 +207,7 @@ func (b *kiroBackend) Execute(ctx context.Context, prompt string, opts ExecOptio
 	// absence of a result. A mid-command crash or internal session failure
 	// produces the very same "tool use, no result, -32603" shape, and
 	// treating that as success would mark a genuinely-unfinished task
-	// completed (see the review on #5511 / MUL-4860).
+	// completed (see the review on #5511 / ZOPN-4860).
 	//
 	// The only positive proof available at this layer is a terminal
 	// ToolResult with status=="completed" for a finishing tool
@@ -475,7 +475,7 @@ func (b *kiroBackend) Execute(ctx context.Context, prompt string, opts ExecOptio
 		// promptCtx lets a live runtime panic abort the in-flight prompt.
 		// Without it a Kiro that panicked in its agent loop but kept the ACP
 		// process alive leaves session/prompt waiting until the task timeout
-		// or the idle watchdog (MUL-8188).
+		// or the idle watchdog (ZOPN-8188).
 		promptCtx, promptCancel := context.WithCancel(runCtx)
 		go func() {
 			select {

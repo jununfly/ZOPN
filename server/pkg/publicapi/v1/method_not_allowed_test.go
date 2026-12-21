@@ -50,15 +50,15 @@ func TestMethodNotAllowedResources(t *testing.T) {
 		allowed      []string
 	}{
 		{"/v1/context", "POST", []string{"GET"}},
-		{"/v1/issues/MUL-1", "POST", []string{"GET", "PATCH"}},
-		{"/v1/issues/MUL-1/comments", "PATCH", []string{"GET", "POST"}},
+		{"/v1/issues/ZOPN-1", "POST", []string{"GET", "PATCH"}},
+		{"/v1/issues/ZOPN-1/comments", "PATCH", []string{"GET", "POST"}},
 		{"/v1/tasks/task-1/messages", "POST", []string{"GET"}},
 		{"/v1/storage/user", "DELETE", []string{"GET"}},
 		{"/v1/storage/user/key", "POST", []string{"DELETE", "GET", "PUT"}},
 		{"/v1/storage/user/a%2Fb?include=value", "PATCH", []string{"DELETE", "GET", "PUT"}},
-		{"/v1/issues/MUL-1", "HEAD", []string{"GET", "PATCH"}},
-		{"/v1/issues/MUL-1", "OPTIONS", []string{"GET", "PATCH"}},
-		{"/v1/issues/MUL-1", "QUERY", []string{"GET", "PATCH"}},
+		{"/v1/issues/ZOPN-1", "HEAD", []string{"GET", "PATCH"}},
+		{"/v1/issues/ZOPN-1", "OPTIONS", []string{"GET", "PATCH"}},
+		{"/v1/issues/ZOPN-1", "QUERY", []string{"GET", "PATCH"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.method+" "+tc.path, func(t *testing.T) {
@@ -212,7 +212,7 @@ func TestMethodNotAllowedRoutingBoundaries(t *testing.T) {
 		r.NotFound(api.NotFound)
 		r.MethodNotAllowed(api.MethodNotAllowed)
 	})
-	for _, path := range []string{"/v1", "/v1/", "/v1/missing", "/v1/issues/MUL-1/extra", "/v1/numeric/not-numeric"} {
+	for _, path := range []string{"/v1", "/v1/", "/v1/missing", "/v1/issues/ZOPN-1/extra", "/v1/numeric/not-numeric"} {
 		response := httptest.NewRecorder()
 		router.ServeHTTP(response, httptest.NewRequest("POST", path, nil))
 		if response.Code != 404 || len(allowTokens(response.Header())) != 0 {
@@ -221,7 +221,7 @@ func TestMethodNotAllowedRoutingBoundaries(t *testing.T) {
 	}
 	// Chi rejects unregistered methods before entering the /v1 subrouter, even
 	// for nonexistent paths. Keep that separate from known-method 404 routing.
-	for _, path := range []string{"/v1/issues/MUL-1", "/v1/missing"} {
+	for _, path := range []string{"/v1/issues/ZOPN-1", "/v1/missing"} {
 		response := httptest.NewRecorder()
 		router.ServeHTTP(response, httptest.NewRequest("UNREGISTERED", path, nil))
 		if response.Code != 405 || response.Header().Get("Allow") != "" || response.Body.Len() != 0 {

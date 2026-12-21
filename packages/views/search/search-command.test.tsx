@@ -303,7 +303,7 @@ function makeIssue(over: Partial<Issue> & { id: string }): Issue {
   return {
     workspace_id: "ws-test",
     number: 1,
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "Untitled",
     description: null,
     status: "todo",
@@ -436,7 +436,7 @@ describe("SearchCommand", () => {
     expect(renderedValues()).toEqual(["command:new-issue", "command:chat-with-agent"]);
   });
 
-  describe("guest (MUL-9420)", () => {
+  describe("guest (ZOPN-9420)", () => {
     beforeEach(() => {
       seed(memberListOptions("ws-test"), [{ ...makeMember(ME, "Me Myself", "me@example.com"), role: "guest" }]);
     });
@@ -458,7 +458,7 @@ describe("SearchCommand", () => {
       expect(renderedValues()).not.toContain("hand-to-agent");
     });
 
-    it("keeps only the global commands the server allows it (MUL-9883)", async () => {
+    it("keeps only the global commands the server allows it (ZOPN-9883)", async () => {
       const user = userEvent.setup();
       renderSearch();
       await user.type(input(), ">");
@@ -471,7 +471,7 @@ describe("SearchCommand", () => {
       ]);
     });
 
-    it("does not ask for the autopilot, skill or doc lists the server refuses it (MUL-9883)", async () => {
+    it("does not ask for the autopilot, skill or doc lists the server refuses it (ZOPN-9883)", async () => {
       const user = userEvent.setup();
       renderSearch();
       await user.type(input(), "a");
@@ -513,7 +513,7 @@ describe("SearchCommand", () => {
       const user = userEvent.setup();
       renderSearch();
       // The Pages group is generated from WORKSPACE_PAGES — the registry the
-      // sidebar and the desktop tab bar read (MUL-6272).
+      // sidebar and the desktop tab bar read (ZOPN-6272).
       for (const [key, page] of Object.entries(WORKSPACE_PAGES)) {
         await user.clear(input());
         await user.type(input(), enLayout.nav[page.navKey]);
@@ -757,7 +757,7 @@ describe("SearchCommand", () => {
     it("'#' searches issues only", async () => {
       const user = userEvent.setup();
       api("searchIssues").mockResolvedValue({
-        issues: [makeIssue({ id: "issue-settings", identifier: "MUL-5", title: "settings crash" })],
+        issues: [makeIssue({ id: "issue-settings", identifier: "ZOPN-5", title: "settings crash" })],
         total: 1,
       });
       renderSearch();
@@ -858,10 +858,10 @@ describe("SearchCommand", () => {
         { id: "deleted-issue", visitedAt: 950 },
         { id: "issue-2", visitedAt: 900 },
       ];
-      seed(issueDetailOptions("ws-test", "issue-1"), makeIssue({ id: "issue-1", identifier: "MUL-1", title: "First issue" }));
+      seed(issueDetailOptions("ws-test", "issue-1"), makeIssue({ id: "issue-1", identifier: "ZOPN-1", title: "First issue" }));
       seed(
         issueDetailOptions("ws-test", "issue-2"),
-        makeIssue({ id: "issue-2", identifier: "MUL-2", title: "Second issue", status: "done" }),
+        makeIssue({ id: "issue-2", identifier: "ZOPN-2", title: "Second issue", status: "done" }),
       );
       renderSearch();
 
@@ -877,7 +877,7 @@ describe("SearchCommand", () => {
       api("searchIssues").mockResolvedValue({
         issues: [
           {
-            ...makeIssue({ id: "issue-snippet", identifier: "MUL-99", title: "HTML rendering pipeline" }),
+            ...makeIssue({ id: "issue-snippet", identifier: "ZOPN-99", title: "HTML rendering pipeline" }),
             match_source: "title",
             matched_description_snippet: "...uses HTML templates from [Render guide](mention://doc/doc-1) for rendering...",
             matched_comment_snippet: "...we should migrate away from HTML...",
@@ -1046,7 +1046,7 @@ describe("SearchCommand", () => {
   });
 
   describe("current issue", () => {
-    const issue = makeIssue({ id: "issue-1", identifier: "MUL-42", title: "Safari login loop" });
+    const issue = makeIssue({ id: "issue-1", identifier: "ZOPN-42", title: "Safari login loop" });
 
     beforeEach(() => {
       seed(issueDetailOptions("ws-test", "issue-1"), issue);
@@ -1057,7 +1057,7 @@ describe("SearchCommand", () => {
       renderSearch();
 
       expect(renderedHeadings()[0]).toContain("Current issue");
-      expect(renderedHeadings()[0]).toContain("MUL-42");
+      expect(renderedHeadings()[0]).toContain("ZOPN-42");
       expect(renderedValues().slice(0, 4)).toEqual([
         "command:context-issue:issue-status",
         "command:context-issue:issue-assignee",
@@ -1069,10 +1069,10 @@ describe("SearchCommand", () => {
     });
 
     it("keeps the page's issue ahead of a list cursor registered after it", () => {
-      registerContext({ kind: "issue", issue: makeIssue({ id: "issue-2", identifier: "MUL-7" }), cursor: true });
+      registerContext({ kind: "issue", issue: makeIssue({ id: "issue-2", identifier: "ZOPN-7" }), cursor: true });
       renderSearch();
 
-      expect(renderedHeadings()[0]).toContain("MUL-42");
+      expect(renderedHeadings()[0]).toContain("ZOPN-42");
     });
 
     it("opens a submenu from its row, with the issue in the breadcrumb", async () => {
@@ -1080,7 +1080,7 @@ describe("SearchCommand", () => {
       renderSearch();
       await user.click(await rowText("Change status..."));
 
-      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("MUL-42Change status");
+      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("ZOPN-42Change status");
       expect(renderedValues().length).toBeGreaterThan(0);
       expect(renderedValues().every((v) => v.startsWith("status:"))).toBe(true);
     });
@@ -1091,7 +1091,7 @@ describe("SearchCommand", () => {
       await rowText("Change status...");
       await user.keyboard("{Enter}");
 
-      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("MUL-42Change status");
+      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("ZOPN-42Change status");
       expect(selectedValue()).toBe(renderedValues()[0]);
 
       await user.keyboard("{ArrowDown}{Backspace}");
@@ -1106,7 +1106,7 @@ describe("SearchCommand", () => {
 
       await waitFor(() => expect(renderedValues()[0]).toBe("command:context-issue:issue-status"));
       fireEvent.keyDown(input(), { key: "Enter" });
-      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("MUL-42Change status");
+      expect(screen.getByRole("navigation", { name: "Current menu" })).toHaveTextContent("ZOPN-42Change status");
     });
 
     it.each(["s", "a", "p"])("types '%s' into the search instead of opening a submenu", async (key) => {
@@ -1152,13 +1152,13 @@ describe("SearchCommand", () => {
       await user.type(input(), "copy");
       await user.click(await rowText("Copy issue link"));
 
-      await waitFor(() => expect(writeSpy).toHaveBeenCalledWith("https://app.zopn//ws-test/issues/MUL-42"));
+      await waitFor(() => expect(writeSpy).toHaveBeenCalledWith("https://app.zopn//ws-test/issues/ZOPN-42"));
 
       act(() => useSearchStore.setState({ open: true }));
       await user.type(input(), "copy");
-      await user.click(await rowText("Copy identifier (MUL-42)"));
-      await waitFor(() => expect(writeSpy).toHaveBeenCalledWith("MUL-42"));
-      expect(mockToast.success).toHaveBeenCalledWith("Copied MUL-42");
+      await user.click(await rowText("Copy identifier (ZOPN-42)"));
+      await waitFor(() => expect(writeSpy).toHaveBeenCalledWith("ZOPN-42"));
+      expect(mockToast.success).toHaveBeenCalledWith("Copied ZOPN-42");
       writeSpy.mockRestore();
     });
 
@@ -1202,7 +1202,7 @@ describe("SearchCommand", () => {
       renderSearch();
       await user.type(input(), "lambda");
 
-      await user.click(await rowText("Assign MUL-42 to Lambda"));
+      await user.click(await rowText("Assign ZOPN-42 to Lambda"));
       // Handing a live issue to an agent goes through the run-confirm gate.
       expect(mockOpenModal).toHaveBeenCalledWith(
         "issue-run-confirm",
@@ -1229,7 +1229,7 @@ describe("SearchCommand", () => {
       expect(renderedValues()).not.toContain("command:context-issue:issue-delete");
     });
 
-    it("drops Delete issue for a guest, even on an issue it created (MUL-9877)", async () => {
+    it("drops Delete issue for a guest, even on an issue it created (ZOPN-9877)", async () => {
       seed(memberListOptions("ws-test"), [{ ...makeMember(ME, "Me Myself", "me@example.com"), role: "guest" }]);
       const user = userEvent.setup();
       renderSearch();
@@ -1238,7 +1238,7 @@ describe("SearchCommand", () => {
       expect(renderedValues()).not.toContain("command:context-issue:issue-delete");
     });
 
-    it("leaves a guest only the commands the server allows, without loading runs or quick actions (MUL-9883)", async () => {
+    it("leaves a guest only the commands the server allows, without loading runs or quick actions (ZOPN-9883)", async () => {
       seed(memberListOptions("ws-test"), [{ ...makeMember(ME, "Me Myself", "me@example.com"), role: "guest" }]);
       const user = userEvent.setup();
       renderSearch();
@@ -1256,7 +1256,7 @@ describe("SearchCommand", () => {
       expect(requestedKeys).not.toContain(JSON.stringify(issueTasksOptions("issue-1").queryKey));
     });
 
-    it("offers a guest no Assign action on a person's best match (MUL-9883)", async () => {
+    it("offers a guest no Assign action on a person's best match (ZOPN-9883)", async () => {
       seed(memberListOptions("ws-test"), [
         { ...makeMember(ME, "Me Myself", "me@example.com"), role: "guest" },
         makeMember("user-1", "Alice Zhang", "alice@example.com"),
@@ -1281,9 +1281,9 @@ describe("SearchCommand", () => {
 
   describe("selected issues", () => {
     const issues = [
-      makeIssue({ id: "issue-a", identifier: "MUL-1", status: "todo" }),
-      makeIssue({ id: "issue-b", identifier: "MUL-2", status: "in_progress" }),
-      makeIssue({ id: "issue-c", identifier: "MUL-3", status: "todo" }),
+      makeIssue({ id: "issue-a", identifier: "ZOPN-1", status: "todo" }),
+      makeIssue({ id: "issue-b", identifier: "ZOPN-2", status: "in_progress" }),
+      makeIssue({ id: "issue-c", identifier: "ZOPN-3", status: "todo" }),
     ];
 
     beforeEach(() => {
@@ -1324,7 +1324,7 @@ describe("SearchCommand", () => {
       expect(api("batchUpdateIssues")).not.toHaveBeenCalled();
     });
 
-    it("offers a guest no batch commands (MUL-9883)", async () => {
+    it("offers a guest no batch commands (ZOPN-9883)", async () => {
       seed(memberListOptions("ws-test"), [{ ...makeMember(ME, "Me Myself", "me@example.com"), role: "guest" }]);
       const user = userEvent.setup();
       renderSearch();
@@ -1336,7 +1336,7 @@ describe("SearchCommand", () => {
   });
 
   describe("issue shortcuts", () => {
-    const issue = makeIssue({ id: "issue-1", identifier: "MUL-42", title: "Safari login loop", status: "todo" });
+    const issue = makeIssue({ id: "issue-1", identifier: "ZOPN-42", title: "Safari login loop", status: "todo" });
     const press = (key: string, init: KeyboardEventInit = {}, target: EventTarget = document.body) => {
       const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
       act(() => void target.dispatchEvent(event));
@@ -1360,7 +1360,7 @@ describe("SearchCommand", () => {
 
       expect(press(key, { shiftKey }).defaultPrevented).toBe(true);
       expect(useSearchStore.getState().open).toBe(true);
-      expect(await screen.findByRole("navigation", { name: "Current menu" })).toHaveTextContent(`MUL-42${page}`);
+      expect(await screen.findByRole("navigation", { name: "Current menu" })).toHaveTextContent(`ZOPN-42${page}`);
     });
 
     it("goes back to the palette root on Backspace", async () => {
@@ -1377,7 +1377,7 @@ describe("SearchCommand", () => {
 
     it("acts on a list selection over the issue behind it", async () => {
       registerContext({ kind: "issue", issue });
-      const selection = [makeIssue({ id: "issue-a", identifier: "MUL-1" }), makeIssue({ id: "issue-b", identifier: "MUL-2" })];
+      const selection = [makeIssue({ id: "issue-a", identifier: "ZOPN-1" }), makeIssue({ id: "issue-b", identifier: "ZOPN-2" })];
       registerContext({ kind: "issues", issues: selection, clearSelection: vi.fn() });
       renderSearch();
       press("p");
@@ -1452,7 +1452,7 @@ describe("SearchCommand", () => {
       registerContext({ kind: "issue", issue });
       renderSearch();
       expect(press("q").defaultPrevented).toBe(true);
-      expect(await screen.findByRole("navigation", { name: "Current menu" })).toHaveTextContent("MUL-42Run quick action");
+      expect(await screen.findByRole("navigation", { name: "Current menu" })).toHaveTextContent("ZOPN-42Run quick action");
     });
 
     it("focuses the open issue's composer on 'r', the newest one first", () => {
@@ -1514,9 +1514,9 @@ describe("SearchCommand", () => {
 
   describe("previewed issue inside a selection", () => {
     const issues = [
-      makeIssue({ id: "issue-a", identifier: "MUL-1" }),
-      makeIssue({ id: "issue-b", identifier: "MUL-2" }),
-      makeIssue({ id: "issue-c", identifier: "MUL-3" }),
+      makeIssue({ id: "issue-a", identifier: "ZOPN-1" }),
+      makeIssue({ id: "issue-b", identifier: "ZOPN-2" }),
+      makeIssue({ id: "issue-c", identifier: "ZOPN-3" }),
     ];
 
     beforeEach(() => {
@@ -1562,7 +1562,7 @@ describe("SearchCommand", () => {
     it("ends the results with a fixed row and leaves Enter on the top result", async () => {
       const user = userEvent.setup();
       api("searchIssues").mockResolvedValue({
-        issues: [{ ...makeIssue({ id: "issue-812", identifier: "MUL-812", title: prompt }), match_source: "title" }],
+        issues: [{ ...makeIssue({ id: "issue-812", identifier: "ZOPN-812", title: prompt }), match_source: "title" }],
         total: 1,
       });
       renderSearch();
@@ -1573,14 +1573,14 @@ describe("SearchCommand", () => {
       expect(handRow()).toHaveTextContent(`Hand to agent: “${prompt}”`);
       fireEvent.keyDown(input(), { key: "Enter" });
 
-      expect(mockPush).toHaveBeenCalledWith("/ws-test/issues/MUL-812");
+      expect(mockPush).toHaveBeenCalledWith("/ws-test/issues/ZOPN-812");
       expect(mockOpenModal).not.toHaveBeenCalled();
       expect(api("quickCreateIssue")).not.toHaveBeenCalled();
     });
 
     it("opens quick create prefilled with the input, project and open issue", async () => {
       const user = userEvent.setup();
-      const parent = makeIssue({ id: "issue-9", identifier: "MUL-9", project_id: "proj-1" });
+      const parent = makeIssue({ id: "issue-9", identifier: "ZOPN-9", project_id: "proj-1" });
       registerContext({ kind: "issue", issue: parent });
       renderSearch();
       await user.type(input(), "让 Lambda 写一下发布说明");
@@ -1592,7 +1592,7 @@ describe("SearchCommand", () => {
         prompt: "让 Lambda 写一下发布说明",
         project_id: "proj-1",
         parent_issue_id: "issue-9",
-        parent_issue_identifier: "MUL-9",
+        parent_issue_identifier: "ZOPN-9",
       });
       expect(useSearchStore.getState().open).toBe(false);
       expect(api("quickCreateIssue")).not.toHaveBeenCalled();
@@ -1621,7 +1621,7 @@ describe("SearchCommand", () => {
     });
   });
 
-  // MUL-5824: the two searches are ranked independently server-side, so the
+  // ZOPN-5824: the two searches are ranked independently server-side, so the
   // cancelled partition has to be cross-type and applied where results meet.
   describe("mixed issue/project cancelled demotion", () => {
     const fixtureProject = (over: Partial<Record<string, unknown>> & { id: string }) => ({
@@ -1665,9 +1665,9 @@ describe("SearchCommand", () => {
       const user = userEvent.setup();
       api("searchIssues").mockResolvedValue({
         issues: [
-          fixtureIssue({ id: "issue-dead", number: 11, identifier: "MUL-11", title: "search a", status: "cancelled" }),
-          fixtureIssue({ id: "issue-live", number: 12, identifier: "MUL-12", title: "search b", status: "todo" }),
-          fixtureIssue({ id: "issue-done", number: 13, identifier: "MUL-13", title: "search c", status: "done" }),
+          fixtureIssue({ id: "issue-dead", number: 11, identifier: "ZOPN-11", title: "search a", status: "cancelled" }),
+          fixtureIssue({ id: "issue-live", number: 12, identifier: "ZOPN-12", title: "search b", status: "todo" }),
+          fixtureIssue({ id: "issue-done", number: 13, identifier: "ZOPN-13", title: "search c", status: "done" }),
         ],
         total: 3,
       });
@@ -1698,11 +1698,11 @@ describe("SearchCommand", () => {
     it("exempts a cancelled issue the query targets by identifier", async () => {
       const user = userEvent.setup();
       api("searchIssues").mockResolvedValue({
-        issues: [fixtureIssue({ id: "issue-hit", number: 7, identifier: "MUL-7", title: "Direct hit", status: "cancelled" })],
+        issues: [fixtureIssue({ id: "issue-hit", number: 7, identifier: "ZOPN-7", title: "Direct hit", status: "cancelled" })],
         total: 1,
       });
       renderSearch();
-      await user.type(input(), "MUL-7");
+      await user.type(input(), "ZOPN-7");
 
       await waitFor(() => expect(resultValues()).toEqual(["issue-hit"]), { timeout: 2000 });
       expect(renderedHeadings()).not.toContain("Cancelled");
@@ -1720,7 +1720,7 @@ describe("SearchCommand", () => {
       api("searchIssues").mockImplementation(({ q }: { q: string }) =>
         q === "alpha"
           ? Promise.resolve({
-              issues: [{ ...makeIssue({ id: "issue-alpha", identifier: "MUL-100", title: "Alpha result" }), match_source: "title" }],
+              issues: [{ ...makeIssue({ id: "issue-alpha", identifier: "ZOPN-100", title: "Alpha result" }), match_source: "title" }],
               total: 1,
             })
           : new Promise(() => {}),
@@ -1754,11 +1754,11 @@ describe("SearchCommand", () => {
     });
   });
 
-  // MUL-10220: cmdk picks the first enabled row when the input changes, which
+  // ZOPN-10220: cmdk picks the first enabled row when the input changes, which
   // is often a local doc title hit while issue rows are still loading.
   describe("selection while results land", () => {
     const runbookIssue = {
-      ...makeIssue({ id: "issue-runbook", identifier: "MUL-300", title: "Runbook checklist" }),
+      ...makeIssue({ id: "issue-runbook", identifier: "ZOPN-300", title: "Runbook checklist" }),
       match_source: "title",
     };
     let resolveIssues: (() => void) | null = null;

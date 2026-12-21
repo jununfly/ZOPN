@@ -65,7 +65,7 @@ const RELEASES: WhatsNewRelease[] = [
       {
         id: "language",
         icon: Globe,
-        copy: { en: { title: "Language title", body: "Language body" }, fr: { title: "Titre langue", body: "Corps" } },
+        copy: { en: { title: "Language title", body: "Language body" }, "zh-Hant": { title: "語言標題", body: "內文" } },
       },
     ],
   },
@@ -274,13 +274,13 @@ describe("What's new from the Help menu", () => {
   });
 
   it("falls back to English copy for a locale without a translation", () => {
-    i18nState.language = "fr";
+    i18nState.language = "zh-Hant";
     signIn({ whats_new_seen_version: "0.1.0" });
     render(<HelpLauncher />);
 
     openFromHelpMenu();
     expect(screen.getByRole("heading", { name: "Palette title" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Titre langue" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "語言標題" })).toBeInTheDocument();
   });
 
   it("retries recording the dismissal on the next open when it fails", async () => {

@@ -22,7 +22,7 @@ export function createQueryClient(): QueryClient {
   // Keep the policy on the app client so custom clients and explicit query
   // overrides retain their retry settings. A busy server (503 + Retry-After)
   // is tried again a few times with backoff instead of leaving the Inbox
-  // looking empty (MUL-9635); see ./inbox/retry.
+  // looking empty (ZOPN-9635); see ./inbox/retry.
   client.setQueryDefaults(["inbox"], {
     retry: inboxQueryRetry,
     retryDelay: (failureCount, error) => inboxQueryRetryDelay(failureCount, error),

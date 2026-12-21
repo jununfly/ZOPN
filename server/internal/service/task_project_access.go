@@ -15,7 +15,7 @@ import (
 )
 
 // ErrProjectAccessDenied refuses a run that would read a private project
-// (MUL-8472) its human (originator, else accountable user) or its agent's
+// (ZOPN-8472) its human (originator, else accountable user) or its agent's
 // owner cannot see. An agent has no project access of its own: a run reads a
 // private project only when both of those people can.
 var ErrProjectAccessDenied = errors.New("the run's member or the agent's owner cannot access this private project")

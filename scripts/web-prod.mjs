@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Serve this environment's web app from a production build, on the
- * environment's own web port, then put the dev server back (MUL-9796).
+ * environment's own web port, then put the dev server back (ZOPN-9796).
  *
  *   make web-prod                                             # serve until Ctrl-C
  *   make web-prod ARGS="-- node scripts/web-nav-timing.mjs"   # serve, run, restore
@@ -9,7 +9,7 @@
  *
  * Navigation timings taken on `next dev` describe neither the number users
  * see nor its bottleneck: dev does not prefetch routes, and it serves every
- * module unbundled. MUL-9781 measured "open a doc" at 0.66s there; the
+ * module unbundled. ZOPN-9781 measured "open a doc" at 0.66s there; the
  * production build showed the doc page's JS chunk waiting on the route's
  * RSC payload, which dev never exposed.
  *

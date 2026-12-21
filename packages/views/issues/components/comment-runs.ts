@@ -23,7 +23,7 @@ export function commentRunOutput(task: AgentTask): string | null {
 /**
  * A finished top-level run that left nothing to read: no reply, no output.
  * Repeated ones, like a babysitter's scheduled checks, fold together in the
- * timeline (MUL-10549). Failed and cancelled runs stay out: they need someone.
+ * timeline (ZOPN-10549). Failed and cancelled runs stay out: they need someone.
  */
 export function isQuietRun(run: CommentRun): boolean {
   return run.task.status === "completed" && !run.hasReply && !run.anchorCommentId && !commentRunOutput(run.task);
@@ -37,7 +37,7 @@ export function isActiveCommentRun(task: AgentTask): boolean {
  * The comment the platform posts for a run that ended in failure: the raw
  * error, authored as the agent. It restates how the run ended, so the run
  * block renders in its place instead of a second, differently worded copy
- * (MUL-7692).
+ * (ZOPN-7692).
  */
 export function isRunFailureNotice(entry: TimelineEntry, task: AgentTask): boolean {
   return entry.actor_type === "agent" && entry.comment_type === "system"
@@ -139,7 +139,7 @@ export function buildCommentRunView(
         ? source.trigger_comment_id
         : latestCandidateId() ?? ids.find((id) => !!id);
       // A same-thread batch answers its latest covered input: the comment its
-      // reply hangs under and quotes when the two are apart (MUL-7628). Before
+      // reply hangs under and quotes when the two are apart (ZOPN-7628). Before
       // claim, a newly coalesced trigger moves the anchor down. After claim,
       // `ids` comes from delivered_comment_ids and freezes the anchor at the
       // actual delivery boundary. Wait for missing comments instead of guessing
@@ -161,7 +161,7 @@ export function buildCommentRunView(
       source = source.parent_task_id ? byTask.get(source.parent_task_id) : undefined;
     }
     // Covered input anchors project the run's top-level output into its thread
-    // (MUL-7548). An assignment without input keeps each output's own parent;
+    // (ZOPN-7548). An assignment without input keeps each output's own parent;
     // its published reply also owns the log's position in that thread.
     if (anchorId && reply && reply.id !== anchorId) {
       for (const output of topLevelOutputs.get(task.id) ?? []) parents.set(output.id, anchorId);
@@ -221,13 +221,13 @@ export function buildCommentRunView(
  * Where a run block sits among comments — in the top-level timeline, or among
  * one thread's replies.
  *
- * Once a run publishes a reply, the reply's own time owns the slot (MUL-7211).
+ * Once a run publishes a reply, the reply's own time owns the slot (ZOPN-7211).
  * This keeps the card's timestamp in chronological order even after a long
  * queue wait or execution, and in a thread it lets two agents asked in a row
- * read in the order they replied (MUL-7628). A run that ended without a reply
+ * read in the order they replied (ZOPN-7628). A run that ended without a reply
  * sorts when it ended.
  *
- * Until then, an active run keeps its enqueue-time slot (MUL-7632). Parking it
+ * Until then, an active run keeps its enqueue-time slot (ZOPN-7632). Parking it
  * at the live end would insert every later comment above an already visible
  * assignment block, including a mention that starts another agent's run.
  */
@@ -301,12 +301,12 @@ export interface ThreadRunSlot {
 
 /**
  * A thread's replies and runs in reading order. Every posted comment sits at
- * its own time, a run's included (MUL-7211): two agents asked in a row read
+ * its own time, a run's included (ZOPN-7211): two agents asked in a row read
  * in the order they answered, and a run's progress reads before a comment
- * written after it (MUL-7628). A run's slot is its latest comment. A run
+ * written after it (ZOPN-7628). A run's slot is its latest comment. A run
  * still working with nothing posted stays right after the input it answers
  * — the latest one it covers — the way an active standalone run keeps its
- * enqueue slot (MUL-7632). A run whose reply is the root heads the thread
+ * enqueue slot (ZOPN-7632). A run whose reply is the root heads the thread
  * instead.
  */
 export function orderThreadWithRuns(
@@ -322,7 +322,7 @@ export function orderThreadWithRuns(
   // shows its input (none for the root), after earlier runs on that input,
   // and after anything that happened before it was enqueued. A retry answers
   // the same input as the attempt it retries but starts after that attempt
-  // ended, so it reads below it (MUL-7692).
+  // ended, so it reads below it (ZOPN-7692).
   for (const run of working) {
     const enqueuedAt = Date.parse(run.task.created_at);
     let index = rows.findIndex((item) => ("task" in item ? publishedReply(item, entryById)?.id : item.id) === run.anchorCommentId) + 1;

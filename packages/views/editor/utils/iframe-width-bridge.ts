@@ -1,5 +1,5 @@
 /**
- * Width bridge for the HTML attachment viewer's Fit viewport (MUL-8700).
+ * Width bridge for the HTML attachment viewer's Fit viewport (ZOPN-8700).
  *
  * Fit lays the document out at the stage's width. A document built for a
  * wider screen — a fixed-width table, a grid of min-width cards — overflows

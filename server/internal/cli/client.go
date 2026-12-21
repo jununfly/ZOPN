@@ -54,7 +54,7 @@ type APIClient struct {
 	// They are NOT what makes the server treat a request as the agent's: the
 	// server strips both headers on entry and re-stamps them from the bound
 	// mat_ task token, so attribution follows the token, not these fields
-	// (MUL-3428). The CLI only sets them inside a daemon-managed task, where
+	// (ZOPN-3428). The CLI only sets them inside a daemon-managed task, where
 	// ZOPN_TOKEN is that mat_ token.
 	AgentID    string
 	TaskID     string
@@ -212,7 +212,7 @@ func NewAPIClient(baseURL, workspaceID, token string) *APIClient {
 //
 // stable_attachment_urls asks bulk responses to return the stable
 // /api/attachments/{id}/download path instead of a ~800-char CloudFront
-// signature that is re-minted on every request (MUL-5372 / GitHub #5999). The
+// signature that is re-minted on every request (ZOPN-5372 / GitHub #5999). The
 // CLI never hands an attachment URL to a native loader — `zopn attachment
 // download <id>` fetches a fresh signature from the single-attachment endpoint,
 // which keeps signing regardless of this capability — so the signature in list

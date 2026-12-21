@@ -26,10 +26,10 @@ func TestWorktreeBranchBlock(t *testing.T) {
 		t.Fatal("a non-worktree turn got the task-branch block")
 	}
 
-	out := BuildPrompt(task, "claude", WithWorktreeBranch("agent/j/mul-9404", "abc123def"))
+	out := BuildPrompt(task, "claude", WithWorktreeBranch("agent/j/zopn-9404", "abc123def"))
 	for _, want := range []string{
 		"## Your task branch",
-		"`agent/j/mul-9404`",
+		"`agent/j/zopn-9404`",
 		"`abc123def`",
 		"Do not squash, amend, rebase or reset past `abc123def`",
 		"git push origin HEAD:<name>",
@@ -48,7 +48,7 @@ func TestWorktreeBranchBlock(t *testing.T) {
 	// #9870 review: a turn that started mid-merge commits everything it leaves
 	// even after the agent's own commits, so it must not be promised the
 	// usual rule.
-	pending := BuildPrompt(task, "claude", WithWorktreeBranch("agent/j/mul-9404", "abc123def"), WithWorktreeCommitsAllLeftovers())
+	pending := BuildPrompt(task, "claude", WithWorktreeBranch("agent/j/zopn-9404", "abc123def"), WithWorktreeCommitsAllLeftovers())
 	for _, want := range []string{
 		"## Your task branch",
 		"everything you leave that is not gitignored is committed onto the branch for you — even if you have made commits of your own",
@@ -79,7 +79,7 @@ func TestBuildWorktreeDeliveryRepairPrompt(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			problem := &execenv.DeliveryProblem{
-				Branch:        "agent/j/mul-9404",
+				Branch:        "agent/j/zopn-9404",
 				BaseCommit:    "abc123def",
 				Tip:           "fff000",
 				Reason:        "the delivered commit fff000 no longer contains abc123de, the commit this turn started from",
@@ -96,7 +96,7 @@ func TestBuildWorktreeDeliveryRepairPrompt(t *testing.T) {
 func checkWorktreeDeliveryRepairPrompt(t *testing.T, problem *execenv.DeliveryProblem, extra []string) {
 	t.Helper()
 	out := BuildWorktreeDeliveryRepairPrompt(problem)
-	for _, want := range append([]string{problem.Reason, "`agent/j/mul-9404`", "git diff --cached abc123def", "no new comments or status updates"}, extra...) {
+	for _, want := range append([]string{problem.Reason, "`agent/j/zopn-9404`", "git diff --cached abc123def", "no new comments or status updates"}, extra...) {
 		if !strings.Contains(out, want) {
 			t.Errorf("repair prompt missing %q:\n%s", want, out)
 		}
@@ -240,7 +240,7 @@ func squashedWorktree(t *testing.T) (string, *execenv.LocalWorktree) {
 		EnvRoot:         t.TempDir(),
 		AgentName:       "j",
 		TaskID:          "11112222-3333-4444-5555-aaaaaaaaaaaa",
-		ConversationKey: "MUL-9404",
+		ConversationKey: "ZOPN-9404",
 		WorkspaceID:     "ws",
 		AgentID:         "agent",
 		ConversationID:  "issue",

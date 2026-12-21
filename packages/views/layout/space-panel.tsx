@@ -18,7 +18,7 @@ import { LIST_COLUMN_WIDTH_CLASS, NAV_COLUMN_MOTION_CLASS, NAV_PEEK_CLASS } from
 import { TeamPanel } from "./panels/team-panel";
 import { KeptRowsRelease, WorkPanel } from "./panels/work-panel";
 
-/** A guest (MUL-9420) sees its own Work panel: only what is shared with it. */
+/** A guest (ZOPN-9420) sees its own Work panel: only what is shared with it. */
 function WorkSpacePanel() {
   const guest = useIsGuest(useCurrentWorkspace()?.id);
   return guest ? <GuestWorkPanel /> : <WorkPanel />;

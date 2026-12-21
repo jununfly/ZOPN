@@ -20,7 +20,7 @@ func BuildNewCommentsHint(issueID, triggerCommentID, triggerThreadID, newComment
 	threadID := activeThreadID(triggerThreadID, triggerCommentID)
 	// One command, not two: the server already computed this delta, so the
 	// agent reads it instead of rediscovering it with a scan plus expansions
-	// (MUL-7344). The optional second command is a THREAD read, offered only
+	// (ZOPN-7344). The optional second command is a THREAD read, offered only
 	// for the reply itself — it is never the wide read.
 	delta := fmt.Sprintf(
 		"%d new comment(s) on this issue since your last run, across all threads — "+
@@ -55,7 +55,7 @@ func BuildNewCommentsHint(issueID, triggerCommentID, triggerThreadID, newComment
 // per-turn message may satisfy the scan without a call. Re-reading the
 // triggering thread in full stays the agent's own call: step 2 leaves "which
 // threads to expand" to judgment, and this is that judgment, not a decision
-// about whether the wide read happens (MUL-6984).
+// about whether the wide read happens (ZOPN-6984).
 //
 // The caller must reach this ONLY on Task.NewCommentsDeltaKnown. A zero count
 // on its own does not mean the delta is empty — a failed anchor read, a failed
@@ -68,7 +68,7 @@ func BuildResumedCommentsHint(issueID, triggerCommentID, triggerThreadID string)
 	if issueID == "" || threadID == "" {
 		return ""
 	}
-	// No standalone anchor-restating sentence here (MUL-5721 OPT-1): the read
+	// No standalone anchor-restating sentence here (ZOPN-5721 OPT-1): the read
 	// command below already carries the thread anchor, and the trigger comment
 	// id reaches the agent as the reply cookbook's `--parent` value.
 	return fmt.Sprintf(
@@ -89,7 +89,7 @@ func BuildResumedCommentsHint(issueID, triggerCommentID, triggerThreadID string)
 // and offers the thread read. What it must not do is imply anything about the
 // rest of the issue: nothing here looked. Workflow step 2's scan is mandatory
 // by default and only an affirmative server report may waive it, so this hint
-// hands the scan over as a command instead of waiving it (MUL-6984).
+// hands the scan over as a command instead of waiving it (ZOPN-6984).
 func BuildResumedUnknownDeltaCommentsHint(issueID, triggerCommentID, triggerThreadID string) string {
 	threadID := activeThreadID(triggerThreadID, triggerCommentID)
 	if issueID == "" {
@@ -116,24 +116,24 @@ func BuildResumedUnknownDeltaCommentsHint(issueID, triggerCommentID, triggerThre
 
 // BuildColdCommentsHint returns the comment-reading pointer for a run whose
 // latest turn on this issue did not come back — its first run, a resume the
-// daemon had to drop, an explicitly fresh rerun, or a MUL-5305 older-fallback
+// daemon had to drop, an explicitly fresh rerun, or a ZOPN-5305 older-fallback
 // session, where the server hands back an OLDER session with the continuity
 // gap flagged and the daemon does resume it. The hint therefore states nothing
 // about the provider session: "fresh" is false for the fallback case, and no
 // decision depends on it — every one of these runs reconstructs from the issue
-// record with the same two reads (MUL-6984 review). Instead of dumping the
+// record with the same two reads (ZOPN-6984 review). Instead of dumping the
 // whole flat timeline (oldest-first, server cap 2000), point the agent at the
 // triggering CONVERSATION: `--thread <trigger> --tail 30` returns that thread's
 // root plus its 30 newest replies (root is always included, even at --tail 0)
 // — the context the triggering comment actually needs. The scan workflow step 2
 // requires is handed over as the wide read; the hint deliberately does NOT
 // name `--recent`, whose saturation trap and pagination live once in the
-// brief's `## Available Commands` (MUL-5372). Per-turn hints name only the
+// brief's `## Available Commands` (ZOPN-5372). Per-turn hints name only the
 // reads they actually want the agent to run, and state no modality: the
 // earlier "Need cross-thread background?" framing invited the agent to judge
-// a need it had no data to judge (MUL-6984).
+// a need it had no data to judge (ZOPN-6984).
 //
-// Since MUL-5377 the per-turn prompt is the only caller (same as
+// Since ZOPN-5377 the per-turn prompt is the only caller (same as
 // BuildNewCommentsHint). Returns "" when there is no triggering comment to
 // thread from, so the caller can keep a final plain fallback.
 func BuildColdCommentsHint(issueID, triggerCommentID, triggerThreadID string) string {
@@ -143,7 +143,7 @@ func BuildColdCommentsHint(issueID, triggerCommentID, triggerThreadID string) st
 	}
 	// The roots scan is phrased as a flag swap on the thread command above, not
 	// a second full command: the duplicate restated the issue UUID for no
-	// routing value (MUL-5721 OPT-1).
+	// routing value (ZOPN-5721 OPT-1).
 	return fmt.Sprintf(
 		"Triggering thread: "+
 			"`zopn issue comment list %s --thread %s --tail 30 --compact --output json` "+
@@ -175,8 +175,8 @@ func BuildCommentReplyInstructions(provider, issueID, triggerCommentID string, s
 
 // buildCommentReplyInstructionsSlim is the compressed reply-instructions
 // block used by BuildCommentReplyInstructions. It was introduced in
-// MUL-3560 as the slim alternative to a legacy verbose form; the
-// `runtime_brief_slim` flag has since been retired (MUL-4297) and this is
+// ZOPN-3560 as the slim alternative to a legacy verbose form; the
+// `runtime_brief_slim` flag has since been retired (ZOPN-4297) and this is
 // now the only form.
 //
 // The slim block carries only the trigger-specific cookbook (the exact
@@ -190,7 +190,7 @@ func buildCommentReplyInstructionsSlim(provider, issueID, triggerCommentID strin
 	// The squad leader's `no_action` exit (recorded via `squad activity`) is
 	// the one path where posting no comment is correct — the imperative must
 	// carry its own carve-out so a later line never contradicts the
-	// no_action rule injected above it (MUL-5442 #6493 review).
+	// no_action rule injected above it (ZOPN-5442 #6493 review).
 	lead := "Post your reply as a comment — always use the trigger comment ID below, "
 	if squadLeader {
 		lead = "Unless your outcome is `no_action`, post your reply as a comment — always use the trigger comment ID below, "
@@ -206,7 +206,7 @@ func buildCommentReplyInstructionsSlim(provider, issueID, triggerCommentID strin
 	}
 	return lead +
 		"do NOT reuse --parent values from previous turns in this session.\n\n" +
-		"Write the body file first (rules: ## Comment Formatting above — MUL-2904 / #4182):\n\n" +
+		"Write the body file first (rules: ## Comment Formatting above — ZOPN-2904 / #4182):\n\n" +
 		gatedReplyPost(post) +
 		"Keep the `&&`: as two separate statements a failed post is masked by the cleanup's success, and the body file is deleted.\n\n" +
 		"Do NOT write literal `\\n` escapes to simulate line breaks; the file preserves real newlines.\n"
@@ -215,7 +215,7 @@ func buildCommentReplyInstructionsSlim(provider, issueID, triggerCommentID strin
 // BuildWakeupReplyInstructions is the delivery step of an issue wakeup run
 // whose rule was created from a comment (#8467 / #8807): the result goes back
 // to that original thread. It used to be a hand-written bash one-liner in
-// prompt.go, which PowerShell 5.1 cannot parse (MUL-10271).
+// prompt.go, which PowerShell 5.1 cannot parse (ZOPN-10271).
 func BuildWakeupReplyInstructions(issueID, deliveryCommentID string) string {
 	post := fmt.Sprintf("zopn issue comment add %s --parent %s --content-file ./reply.md --output table", issueID, deliveryCommentID)
 	if runtimeGOOS == "windows" {
@@ -265,7 +265,7 @@ func gatedReplyPost(post string) string {
 }
 
 // BuildDocCommentReplyInstructions is the reply step of a doc discussion
-// run's per-turn prompt (MUL-9933): how to post this turn's reply under
+// run's per-turn prompt (ZOPN-9933): how to post this turn's reply under
 // threadID. A doc run gets no `## Comment Formatting` section, so the Windows
 // variant carries the file-first encoding rule itself.
 func BuildDocCommentReplyInstructions(docID, threadID string) string {
@@ -287,7 +287,7 @@ type ThreadReplyTarget struct {
 }
 
 // BuildMultiThreadCommentReplyInstructions is the reply fan-out block for a run
-// whose coalesced comments span MORE THAN ONE root thread (MUL-4348). It
+// whose coalesced comments span MORE THAN ONE root thread (ZOPN-4348). It
 // deliberately overrides the general "post exactly one comment per run"
 // guidance for this specific run: three unrelated questions raised in three
 // separate threads must land as three in-thread answers, not one merged blob
@@ -307,7 +307,7 @@ type ThreadReplyTarget struct {
 // inline/`--content-stdin` bans, the `\n`-escape rule, and the OS-specific
 // cleanup command — lives once in the brief's `## Comment Formatting`; this
 // block used to restate all of it plus two example command pairs, triple-
-// writing the same cookbook for ~1KB extra per multi-thread turn (MUL-5825).
+// writing the same cookbook for ~1KB extra per multi-thread turn (ZOPN-5825).
 // Dropping the embedded commands also removes the only OS-dependent text, so
 // the block no longer branches on runtimeGOOS: `## Comment Formatting` keeps
 // the OS split.
@@ -323,7 +323,7 @@ func BuildMultiThreadCommentReplyInstructions(issueID string, targets []ThreadRe
 		targetLines += fmt.Sprintf("%d. thread %s → reply with `--parent %s`\n", i+1, tgt.ThreadID, tgt.ParentID)
 	}
 
-	// Same carve-out as the single-thread cookbook (MUL-5442 #6493 review):
+	// Same carve-out as the single-thread cookbook (ZOPN-5442 #6493 review):
 	// the leader's no_action exit must not be contradicted by this later
 	// imperative, and the scope sentence must govern the ENTIRE fan-out
 	// block — every obligation below ("multiple replies are required", the

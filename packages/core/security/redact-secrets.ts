@@ -19,7 +19,7 @@ const patterns: { re: RegExp; replacement: string }[] = [
   // GitLab personal access tokens
   { re: /\bglpat-[A-Za-z0-9_-]{20,}\b/g, replacement: "[REDACTED GITLAB TOKEN]" },
   // Match the server's Zopn token rule and preserve short JSON control escapes.
-  { re: /(?:\b|(\\[bfnrt]))(?:mat|mul|mdt|mcn)_[0-9a-fA-F]{40}\b/g, replacement: "$1[REDACTED_ZOPN_TOKEN]" },
+  { re: /(?:\b|(\\[bfnrt]))(?:mat|zopn|mdt|mcn)_[0-9a-fA-F]{40}\b/g, replacement: "$1[REDACTED_ZOPN_TOKEN]" },
   // OpenAI / Anthropic API keys
   { re: /\bsk-[A-Za-z0-9_-]{20,}\b/g, replacement: "[REDACTED API KEY]" },
   // Slack tokens (bot/user plus config/refresh xoxe-)

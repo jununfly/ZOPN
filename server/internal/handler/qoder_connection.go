@@ -596,7 +596,7 @@ func (h *Handler) qoderReady(ctx context.Context, ws string, revision int64, run
 func (h *Handler) qoderCredentialAllowed(r *http.Request, ws, daemonID string) (bool, error) {
 	// Prefer the hash DaemonAuth recorded for the authenticating token: a WS
 	// RPC replays the request in-process without an Authorization header
-	// (MUL-8154). Fall back to the header for callers outside DaemonAuth.
+	// (ZOPN-8154). Fall back to the header for callers outside DaemonAuth.
 	tokenHash := middleware.DaemonTokenHashFromContext(r.Context())
 	if tokenHash == "" {
 		raw := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")

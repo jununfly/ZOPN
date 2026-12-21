@@ -691,7 +691,7 @@ func (s *IssueWakeupService) TickWorkspaces(ctx context.Context, workspaceIDs ..
 
 // Scheduler pass limits. A pass used to visit a single batch of 100 rules, so
 // with more ready rules than that a status change waited several passes
-// (minutes) behind condition checks that had nothing new (MUL-7933, #9139).
+// (minutes) behind condition checks that had nothing new (ZOPN-7933, #9139).
 // A pass now keeps taking batches until both lanes are drained or a limit is
 // hit. The scheduler runs its jobs one after another, so the pass stops well
 // inside the job's 45s run timeout and leaves the rest of the 30s scheduler

@@ -6,7 +6,7 @@
  * Behavioral parity:
  *   - mark-read: flip `read` to true locally on the item AND on every other
  *     non-archived row that shares its `issue_id` — the server reads the whole
- *     issue (MUL-8618), so an assignment under a later comment is read with
+ *     issue (ZOPN-8618), so an assignment under a later comment is read with
  *     it; rollback on error; settle invalidate.
  *     `onMutate` writes setQueryData BEFORE awaiting cancelQueries — this is
  *     load-bearing for iOS Stack push transitions: when the user taps an

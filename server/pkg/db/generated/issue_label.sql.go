@@ -209,7 +209,7 @@ WHERE agent_id IN (SELECT id FROM agent WHERE runtime_id = $1 AND kind = 'system
 // Workspace-wide cleanup lives in DeleteWorkspace so it is atomic with that
 // workspace's existing multi-table teardown.
 // Runtime teardown hard-deletes the system agents bound to the runtime (user
-// agents are unbound and kept since MUL-5559). Clear only those agents' label
+// agents are unbound and kept since ZOPN-5559). Clear only those agents' label
 // links so none survive the agent hard-delete — a surviving unbound agent must
 // keep its labels.
 func (q *Queries) DeleteAgentLabelAssignmentsBySystemRuntimeAgents(ctx context.Context, runtimeID pgtype.UUID) error {
@@ -399,7 +399,7 @@ func (q *Queries) GetLabel(ctx context.Context, arg GetLabelParams) (IssueLabel,
 const listLabels = `-- name: ListLabels :many
 SELECT l.id, l.workspace_id, l.name, l.color, l.created_at, l.updated_at, l.resource_type, l.description,
     CASE l.resource_type
-        -- MUL-8472: issues in private projects the caller cannot see are not counted.
+        -- ZOPN-8472: issues in private projects the caller cannot see are not counted.
         WHEN 'issue' THEN (SELECT COUNT(*) FROM issue_to_label x WHERE x.label_id = l.id
             AND ($1::uuid[] IS NULL OR NOT EXISTS (
                 SELECT 1 FROM issue hidden_issue

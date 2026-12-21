@@ -85,7 +85,7 @@ describe("sortIssues property sorts", () => {
     expect(sorted.map((i) => i.id)).toEqual(["newer", "older"]);
   });
 
-  // MUL-7379: ranking on the four lifecycle categories made every status in one
+  // ZOPN-7379: ranking on the four lifecycle categories made every status in one
   // category tie, so a list the user sorted by status came back ordered by the
   // created_at tiebreak instead.
   it("keeps the built-ins distinct inside one lifecycle category", () => {

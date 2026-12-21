@@ -78,7 +78,7 @@ type AddUserToProjectsParams struct {
 	ProjectIds  []pgtype.UUID `json:"project_ids"`
 }
 
-// A guest's (MUL-9420) projects. Unlike AddProjectMembers this does not
+// A guest's (ZOPN-9420) projects. Unlike AddProjectMembers this does not
 // require a member row, so an invitation's projects can be written in the
 // same transaction that creates the member.
 func (q *Queries) AddUserToProjects(ctx context.Context, arg AddUserToProjectsParams) ([]ProjectMember, error) {
@@ -130,7 +130,7 @@ type CountGuestsNotInProjectParams struct {
 	ProjectID   pgtype.UUID   `json:"project_id"`
 }
 
-// How many of user_ids are guests (MUL-9420) of the workspace who are not
+// How many of user_ids are guests (ZOPN-9420) of the workspace who are not
 // members of project_id yet: adding them shares another project with a
 // guest. A project that does not exist yet (the nil uuid) has no members.
 func (q *Queries) CountGuestsNotInProject(ctx context.Context, arg CountGuestsNotInProjectParams) (int64, error) {
@@ -157,7 +157,7 @@ type CountProjectsUserIsNotMemberOfParams struct {
 }
 
 // How many of project_ids the user is not a member of yet: setting a guest's
-// projects to these adds that many (MUL-9420).
+// projects to these adds that many (ZOPN-9420).
 func (q *Queries) CountProjectsUserIsNotMemberOf(ctx context.Context, arg CountProjectsUserIsNotMemberOfParams) (int64, error) {
 	row := q.db.QueryRow(ctx, countProjectsUserIsNotMemberOf, arg.ProjectIds, arg.WorkspaceID, arg.UserID)
 	var column_1 int64
@@ -261,7 +261,7 @@ type GetProjectAccessManagerParams struct {
 }
 
 // The one project member who manages a private project's access besides the
-// workspace owners and admins on its list (MUL-9284): its lead when that is a
+// workspace owners and admins on its list (ZOPN-9284): its lead when that is a
 // person on the list, otherwise its creator when on the list, otherwise its
 // longest-standing member. The lead itself is free to be an agent or nobody,
 // so this is what keeps a project with members from having no person in
@@ -317,7 +317,7 @@ type ListAgentIDsSeenByGuestParams struct {
 	UserID      pgtype.UUID `json:"user_id"`
 }
 
-// The agents a guest (MUL-9420) meets in its projects: as an issue's
+// The agents a guest (ZOPN-9420) meets in its projects: as an issue's
 // assignee or creator, a comment's author, a reaction, an activity entry, a
 // subscriber or a project lead. A guest is shown only these, to render their
 // names and avatars, not the workspace's agent directory.
@@ -421,7 +421,7 @@ type ListHiddenProjectIDsForGuestParams struct {
 	UserID      pgtype.UUID `json:"user_id"`
 }
 
-// Every project a guest (MUL-9420) cannot see: all but the ones it is a
+// Every project a guest (ZOPN-9420) cannot see: all but the ones it is a
 // member of, whatever their visibility.
 func (q *Queries) ListHiddenProjectIDsForGuest(ctx context.Context, arg ListHiddenProjectIDsForGuestParams) ([]pgtype.UUID, error) {
 	rows, err := q.db.Query(ctx, listHiddenProjectIDsForGuest, arg.WorkspaceID, arg.UserID)
@@ -459,7 +459,7 @@ type ListHiddenProjectIDsForUserParams struct {
 }
 
 // Private projects a workspace member cannot see: the ones they are not a
-// member of. A workspace role grants no access (MUL-9284).
+// member of. A workspace role grants no access (ZOPN-9284).
 func (q *Queries) ListHiddenProjectIDsForUser(ctx context.Context, arg ListHiddenProjectIDsForUserParams) ([]pgtype.UUID, error) {
 	rows, err := q.db.Query(ctx, listHiddenProjectIDsForUser, arg.WorkspaceID, arg.UserID)
 	if err != nil {

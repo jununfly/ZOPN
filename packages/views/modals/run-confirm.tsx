@@ -60,7 +60,7 @@ interface RunConfirmData {
   // confirm. `assign` gives the issue an agent/squad owner; `promote` moves an
   // already-owned issue out of the backlog category, which starts the run on
   // its own (RunSourceStatus). Batch status changes still apply directly
-  // (MUL-4155) — `promote` is the single-issue picker path only (MUL-6463).
+  // (ZOPN-4155) — `promote` is the single-issue picker path only (ZOPN-6463).
   mode?: "assign" | "promote";
   /** promote only: the status KEY the issue is moving to. */
   status?: IssueStatus;
@@ -76,7 +76,7 @@ interface RunConfirmData {
  * Handoff confirmation for the issue writes that start agent runs.
  *
  * The rule is "dialog = you are handing this to an agent", NOT "you are
- * confirming N runs" (MUL-5010). It therefore does no pre-flight prediction:
+ * confirming N runs" (ZOPN-5010). It therefore does no pre-flight prediction:
  * opening it fires no request, so the buttons are usable on the first frame.
  * Previously it called POST /api/issues/preview-trigger on open and blocked the
  * whole dialog behind a "检查中…" spinner; because that query is keyed per issue
@@ -184,7 +184,7 @@ export function RunConfirmModal({
 
   /**
    * The configured `send` chord confirms the assignment, the same chord that
-   * creates from the issue composer (MUL-5694).
+   * creates from the issue composer (ZOPN-5694).
    *
    * Bound on the dialog, not on a single control, because the chord means "run
    * the primary action" no matter which control has focus — and with only the

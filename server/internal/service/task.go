@@ -77,7 +77,7 @@ type TaskService struct {
 	// idle claim polls while missing/error states preserve the DB fallback.
 	ReclaimCheck *ReclaimCheckCache
 	// Composio computes the per-task MCP overlay (Stage 3 of the Composio
-	// epic, MUL-3721) — the integration's "current user's connected apps
+	// epic, ZOPN-3721) — the integration's "current user's connected apps
 	// → MCP session URL" hook called from each Enqueue* path. Optional: a
 	// nil ComposioOverlayBuilder turns the overlay step into a no-op so
 	// every Zopn deployment that hasn't enabled Composio behaves
@@ -269,7 +269,7 @@ func (s *TaskService) forgetTaskReclaim(task db.AgentTaskQueue) {
 // workspaceID scopes the fetch to the task's own workspace: the summary is
 // later returned in claim / task-history responses, so a foreign comment UUID
 // reaching an enqueue/merge path must NOT leak another workspace's text even in
-// truncated form (MUL-4252).
+// truncated form (ZOPN-4252).
 func (s *TaskService) buildCommentTriggerSummary(ctx context.Context, workspaceID, commentID pgtype.UUID) pgtype.Text {
 	if !commentID.Valid {
 		return pgtype.Text{}
@@ -289,16 +289,16 @@ func (s *TaskService) buildCommentTriggerSummary(ctx context.Context, workspaceI
 }
 
 // ResolveOriginatorFromTriggerComment is the exported wrapper used by the
-// comment-merge path (MUL-4195) to compute the top-of-chain human originator
+// comment-merge path (ZOPN-4195) to compute the top-of-chain human originator
 // for a newly-arrived comment, so a merge can be gated on the originator being
 // unchanged. workspaceID scopes the comment lookup to the task's workspace
-// (MUL-4252). See resolveOriginatorFromTriggerComment for the chain rules.
+// (ZOPN-4252). See resolveOriginatorFromTriggerComment for the chain rules.
 func (s *TaskService) ResolveOriginatorFromTriggerComment(ctx context.Context, workspaceID, commentID pgtype.UUID) pgtype.UUID {
 	return s.resolveOriginatorFromTriggerComment(ctx, workspaceID, commentID)
 }
 
 // AttributionForMergedComment resolves the FULL attribution snapshot for a comment
-// being coalesced into an already-queued task (MUL-4302). A merge re-attributes the
+// being coalesced into an already-queued task (ZOPN-4302). A merge re-attributes the
 // run to the newly-arrived comment's human, so the whole snapshot — source, evidence,
 // delegation lineage, and both person columns — must move together as one
 // attribution.Result; re-stamping only the person columns would leave a run showing
@@ -324,15 +324,15 @@ func (s *TaskService) AttributionForMergedComment(ctx context.Context, workspace
 }
 
 // BuildCommentTriggerSummary is the exported wrapper used by the comment-merge
-// path (MUL-4195) to refresh a coalesced task's trigger_summary to the newest
-// trigger comment's snapshot. workspaceID scopes the lookup (MUL-4252).
+// path (ZOPN-4195) to refresh a coalesced task's trigger_summary to the newest
+// trigger comment's snapshot. workspaceID scopes the lookup (ZOPN-4252).
 func (s *TaskService) BuildCommentTriggerSummary(ctx context.Context, workspaceID, commentID pgtype.UUID) pgtype.Text {
 	return s.buildCommentTriggerSummary(ctx, workspaceID, commentID)
 }
 
 // BuildRuntimeMCPOverlayForMerge recomputes the Composio MCP overlay +
 // connected-app metadata for (originatorUserID, agent), used when a merge
-// re-stamps a coalesced task's originator (MUL-4195 review must-fix #1). The
+// re-stamps a coalesced task's originator (ZOPN-4195 review must-fix #1). The
 // overlay is a pure function of (originator, agent); re-stamping it alongside
 // originator_user_id keeps the coalescing run's connected-app capabilities and
 // audit attribution consistent with the latest trigger comment's originator
@@ -444,7 +444,7 @@ func (s *TaskService) buildRuntimeMCPOverlay(ctx context.Context, originatorUser
 
 // resolveOriginatorFromTriggerComment returns the top-of-chain HUMAN user
 // id for a comment that triggered an Enqueue* path. The chain rules
-// (MUL-3869):
+// (ZOPN-3869):
 //
 //   - trigger comment authored by a member → originator = author_id (that
 //     member IS the top-of-chain human).
@@ -460,7 +460,7 @@ func (s *TaskService) buildRuntimeMCPOverlay(ctx context.Context, originatorUser
 // A nil receiver / nil Queries falls through to invalid so unit-test
 // setups that don't wire a DB stay safe. workspaceID scopes the comment lookup
 // to the task's workspace so a foreign comment UUID cannot resolve an
-// originator from another tenant (MUL-4252).
+// originator from another tenant (ZOPN-4252).
 func (s *TaskService) resolveOriginatorFromTriggerComment(ctx context.Context, workspaceID, commentID pgtype.UUID) pgtype.UUID {
 	// The originator VALUE is independent of the agent-authored source label, so
 	// any label works here; comment_source is passed only as a placeholder.
@@ -472,9 +472,9 @@ func (s *TaskService) resolveOriginatorFromTriggerComment(ctx context.Context, w
 // comment-triggered run. It performs the DB reads and hands the gathered facts
 // to the pure attribution.ClassifyComment rules so the classification stays
 // side-effect-free and unit-tested. The returned UserID is byte-identical to
-// the pre-MUL-4302 originator resolution, so authorization behavior (Composio
+// the pre-ZOPN-4302 originator resolution, so authorization behavior (Composio
 // overlay, canInvokeAgent A2A gate) is unchanged. workspaceID scopes the comment
-// lookup to the task's workspace (MUL-4252).
+// lookup to the task's workspace (ZOPN-4252).
 //
 // agentAuthoredSource selects the label for an agent-authored trigger comment:
 // attribution.SourceCommentSource for the issue-assignee-reacting path,
@@ -524,7 +524,7 @@ func (s *TaskService) attributionFromComment(ctx context.Context, comment db.Com
 // direct issue assignment/creation falls back to the issue's member creator.
 // Agent-created issues that carry an explicit task-origin link — quick_create
 // (daemon quick-create flow) or agent_create (an agent's ordinary `issue
-// create`, MUL-4305) — inherit that origin task's originator, since origin_id
+// create`, ZOPN-4305) — inherit that origin task's originator, since origin_id
 // points at the agent_task_queue row that created the issue. Other
 // agent/system origins, including autopilot, deliberately remain unattributed.
 func (s *TaskService) resolveOriginatorForIssueTask(ctx context.Context, issue db.Issue, triggerCommentID pgtype.UUID) pgtype.UUID {
@@ -541,7 +541,7 @@ func (s *TaskService) resolveOriginatorForIssueTask(ctx context.Context, issue d
 // trigger comment case (see attributionFromTriggerComment).
 func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issue, triggerCommentID pgtype.UUID, agentAuthoredSource attribution.Source, actorUserID pgtype.UUID) attribution.Result {
 	// A direct member action is the accountable human AND originator, ahead of any
-	// trigger comment, origin, or rule (MUL-4302 §4/§5). This covers assign/promote,
+	// trigger comment, origin, or rule (ZOPN-4302 §4/§5). This covers assign/promote,
 	// a manual autopilot trigger, and a manual rerun — the last of which may INHERIT
 	// a triggerCommentID for the daemon's prompt context, but must still attribute to
 	// the member who clicked rerun, not the original comment's human. So the actor is
@@ -554,7 +554,7 @@ func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issu
 			return attribution.Result{Source: attribution.SourceUnattributed}
 		}
 		// workspace-scoped so a foreign comment UUID cannot resolve a human from
-		// another tenant (MUL-4252).
+		// another tenant (ZOPN-4252).
 		comment, err := s.Queries.GetCommentInWorkspace(ctx, db.GetCommentInWorkspaceParams{
 			ID:          triggerCommentID,
 			WorkspaceID: issue.WorkspaceID,
@@ -572,7 +572,7 @@ func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issu
 		// comment we skip the comment branch and fall through to the parent issue's
 		// own provenance below — the same creator / agent_create-origin /
 		// autopilot-origin chain a direct enqueue resolves — reaching owner_fallback
-		// only if that provenance itself has no human (MUL-4302; raised by Bohan on
+		// only if that provenance itself has no human (ZOPN-4302; raised by Bohan on
 		// the stage-cascade fallback).
 		if comment.AuthorType != "system" {
 			return s.attributionFromComment(ctx, comment, agentAuthoredSource)
@@ -580,7 +580,7 @@ func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issu
 	}
 	// Autopilot-origin issues (origin_id is the autopilot id) from a schedule /
 	// webhook trigger attribute to the firing trigger's persisted created_by
-	// principal — trigger_owner (MUL-4302; MUL-6951; legacy semantics in
+	// principal — trigger_owner (ZOPN-4302; ZOPN-6951; legacy semantics in
 	// ResolveAutopilotTriggerPrincipal) — degrading to the audit-only rule publisher
 	// when the trigger has none. That human is the originator as well as the
 	// accountable, so a create_issue-mode run carries the same authorization a
@@ -612,7 +612,7 @@ func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issu
 	// task to inherit its human, and only when the DB is wired (nil Queries keeps
 	// unit-test setups safe and yields unattributed). Both origin types stamp
 	// origin_id with the agent_task_queue row that created the issue, so the
-	// top-of-chain human is that task's originator_user_id (MUL-4305).
+	// top-of-chain human is that task's originator_user_id (ZOPN-4305).
 	if !(issue.CreatorType == "member" && issue.CreatorID.Valid) &&
 		s != nil && s.Queries != nil && issue.OriginType.Valid && issue.OriginID.Valid &&
 		(issue.OriginType.String == "quick_create" || issue.OriginType.String == "agent_create") {
@@ -627,10 +627,10 @@ func (s *TaskService) attributionForIssueTask(ctx context.Context, issue db.Issu
 }
 
 // ruleOwnerAttribution resolves the rule_owner attribution for an autopilot run
-// from its active (latest) rule version snapshot (MUL-4302 §3.4). Shared by both
+// from its active (latest) rule version snapshot (ZOPN-4302 §3.4). Shared by both
 // autopilot execution modes — run_only dispatch and the create_issue enqueue path —
 // so they attribute identically. originator stays NULL: an autopilot DOES carry a
-// human's authority since MUL-6951, but it comes from the trigger's created_by
+// human's authority since ZOPN-6951, but it comes from the trigger's created_by
 // principal (see ResolveAutopilotTriggerPrincipal), and this is the fallback for a
 // trigger that has none. Only the
 // audit-accountable side is set, to the version's member publisher. A missing version (autopilot published before this feature, or
@@ -656,12 +656,12 @@ func ruleOwnerAttribution(ctx context.Context, q *db.Queries, workspaceID, autop
 }
 
 // triggerOwnerAttribution resolves an autopilot schedule/webhook run to the firing
-// trigger's dispatch principal, created_by (MUL-4302; MUL-6951) — see
+// trigger's dispatch principal, created_by (ZOPN-4302; ZOPN-6951) — see
 // ResolveAutopilotTriggerPrincipal for what that column does and does not prove.
 // triggerID is the autopilot_run's trigger_id.
 //
 // No edit rewrites created_by — a substantive edit re-stamps published_by — so it
-// cannot re-authorize the automation as the editor (MUL-6951, Bohan's ruling).
+// cannot re-authorize the automation as the editor (ZOPN-6951, Bohan's ruling).
 // Because the DB invariant forces accountable == originator once the originator is
 // set, BOTH columns on the task name that principal; the editor's responsibility
 // for the config lives on autopilot_trigger.published_by.
@@ -677,7 +677,7 @@ func triggerOwnerAttribution(ctx context.Context, q *db.Queries, triggerID, work
 	// rule_owner must never become an authorization identity — it is a guess at
 	// "who probably owns this rule", and promoting it would hand a legacy trigger
 	// somebody's invoke rights without that person ever arming anything. The run
-	// then carries no originator and the invoke gate fails closed (MUL-6951).
+	// then carries no originator and the invoke gate fails closed (ZOPN-6951).
 	return ruleOwnerAttribution(ctx, q, workspaceID, autopilotID, evidenceKind, evidenceRefID)
 }
 
@@ -686,7 +686,7 @@ func triggerOwnerAttribution(ctx context.Context, q *db.Queries, triggerID, work
 // which case every caller must fail closed rather than substitute a different
 // human.
 //
-// This is the single source of that answer (MUL-6951). Admission
+// This is the single source of that answer (ZOPN-6951). Admission
 // (autopilotAdmitInvoke), the originator stamped on the task, and every run
 // delegated from it all resolve through here, so one dispatch can never admit as
 // person A and then run with person B's rights — a combination neither of them
@@ -695,11 +695,11 @@ func triggerOwnerAttribution(ctx context.Context, q *db.Queries, triggerID, work
 // The principal is the trigger's created_by, not published_by: published_by
 // transfers to whoever last substantively edits the trigger, so using it would let
 // a collaborator adjusting a cron expression silently hand the automation their
-// own rights (MUL-6951, Bohan's ruling: the run always acts as the trigger's
+// own rights (ZOPN-6951, Bohan's ruling: the run always acts as the trigger's
 // creator).
 //
 // What created_by records depends on the trigger's age. For a trigger created
-// since MUL-6951 it is the member who created it, written at creation. For a legacy
+// since ZOPN-6951 it is the member who created it, written at creation. For a legacy
 // trigger it is a principal inferred once by backfill and frozen — the last
 // publisher (migration 449), else the autopilot's creator (migration 467) — so it
 // is NOT proof of who created that trigger; treat it only as the dispatch
@@ -743,7 +743,7 @@ func ResolveAutopilotTriggerPrincipal(ctx context.Context, q *db.Queries, trigge
 
 // ErrAttributionFailClosed signals that a run resolved to no precise accountable
 // human and the enqueue is REFUSED rather than started. It covers three cases, all
-// of which mean "we cannot guarantee an accountable human for this run" (MUL-4302
+// of which mean "we cannot guarantee an accountable human for this run" (ZOPN-4302
 // §1/§3.5): the workspace opted into fail-closed; the workspace policy could not be
 // read (so we cannot confirm fallback is allowed — fail closed, don't run); or
 // owner_fallback has no agent owner to fall back to. Enqueue paths surface it so the
@@ -868,12 +868,12 @@ func effectiveTaskSquadID(task db.AgentTaskQueue) pgtype.UUID {
 // agents: a run reaching it without a squad from its trigger is the squad's
 // only when its agent leads or belongs to the squad. Without that, every later
 // run on the issue, and every issue those runs create, would count as the
-// squad's (MUL-10072).
+// squad's (ZOPN-10072).
 //
 // Once a squad-created sub-issue is individually assigned to an agent
 // (assignee_type='agent'), direct non-squad triggers (human comments, direct
 // @mentions, manual assigns) run as that standalone agent rather than
-// inheriting the creation squad from origin_id (MUL-10743). Likewise, a
+// inheriting the creation squad from origin_id (ZOPN-10743). Likewise, a
 // delegation whose source task is itself standalone never falls back to the
 // issue's creation squad. Initial agent-created auto-starts still carry
 // delegatedFromTaskID=origin_id (from ClassifyDirect) and inherit from the
@@ -955,7 +955,7 @@ func (s *TaskService) RecordHumanDelegation(ctx context.Context, attr attributio
 // resolution the enqueue path persists on the task row. Without a shared entry
 // point the gate saw an empty originator for agent-triggered assigns and denied
 // private leaders that the write path would have attributed correctly
-// (MUL-4305).
+// (ZOPN-4305).
 func (s *TaskService) OriginatorForIssueTask(ctx context.Context, issue db.Issue, triggerCommentID pgtype.UUID) pgtype.UUID {
 	return s.resolveOriginatorForIssueTask(ctx, issue, triggerCommentID)
 }
@@ -1004,7 +1004,7 @@ func (s *TaskService) captureTaskCancelled(ctx context.Context, task db.AgentTas
 	// needs to call back; eagerly deleting the token closes the
 	// window where a compromised process could keep authenticating
 	// against the API until the 24h expiry. Failure is non-fatal — the
-	// expiry / FK cascade are the durable guards. MUL-2600.
+	// expiry / FK cascade are the durable guards. ZOPN-2600.
 	if err := s.Queries.DeleteTaskTokensByTask(ctx, task.ID); err != nil {
 		slog.Warn("cancel task: failed to revoke task tokens",
 			"task_id", util.UUIDToString(task.ID), "error", err)
@@ -1333,7 +1333,7 @@ func (s *TaskService) hydrateDeferredChannelIssueTaskOverlay(ctx context.Context
 
 // EnqueueTaskForIssueByActor is the assign/promote variant of
 // EnqueueTaskForIssue. actorUserID is the member who performed the
-// assign/promote and becomes the accountable human for the run (MUL-4302 §4);
+// assign/promote and becomes the accountable human for the run (ZOPN-4302 §4);
 // invalid when the caller has no member actor.
 func (s *TaskService) EnqueueTaskForIssueByActor(ctx context.Context, issue db.Issue, actorUserID pgtype.UUID) (db.AgentTaskQueue, error) {
 	return s.enqueueIssueTask(ctx, issue, pgtype.UUID{}, false, "", actorUserID, pgtype.UUID{}, pgtype.Timestamptz{}, OriginDerived)
@@ -1422,11 +1422,11 @@ func (s *TaskService) enqueueIssueTaskWithCommentPlan(ctx context.Context, issue
 	// The issue assignee reacting to an agent-authored comment is a
 	// comment_source attribution (a special case of delegation); a member
 	// comment or direct member assignment is direct_human. attr.UserID is the
-	// same value the pre-MUL-4302 resolver produced, so overlay/authorization
+	// same value the pre-ZOPN-4302 resolver produced, so overlay/authorization
 	// are unchanged; the extra fields are audit provenance.
 	attr := s.attributionForIssueTask(ctx, issue, triggerCommentID, attribution.SourceCommentSource, actorUserID)
 	// No precise human resolved → owner_fallback (accountable = agent owner), or
-	// refuse the enqueue if the workspace is fail-closed (MUL-4302 §3.5).
+	// refuse the enqueue if the workspace is fail-closed (ZOPN-4302 §3.5).
 	attr, err = s.applyAttributionFallback(ctx, attr, agent)
 	if err != nil {
 		slog.Warn("task enqueue refused: attribution fail-closed", "issue_id", util.UUIDToString(issue.ID), "agent_id", util.UUIDToString(issue.AssigneeID))
@@ -1567,7 +1567,7 @@ func (s *TaskService) EnqueueTaskForSquadLeader(ctx context.Context, issue db.Is
 
 // EnqueueTaskForSquadLeaderByActor is the assign/promote variant of
 // EnqueueTaskForSquadLeader. actorUserID is the member who performed the
-// assign/promote and becomes the accountable human (MUL-4302 §4); invalid when
+// assign/promote and becomes the accountable human (ZOPN-4302 §4); invalid when
 // the caller has no member actor.
 func (s *TaskService) EnqueueTaskForSquadLeaderByActor(ctx context.Context, issue db.Issue, leaderID pgtype.UUID, squadID pgtype.UUID, actorUserID pgtype.UUID) (db.AgentTaskQueue, error) {
 	return s.enqueueMentionTask(ctx, issue, leaderID, pgtype.UUID{}, true, squadID, false, "", actorUserID, pgtype.UUID{}, OriginDerived)
@@ -1604,10 +1604,10 @@ func (s *TaskService) enqueueMentionTaskWithCommentPlan(ctx context.Context, iss
 	// An explicit mention / thread-parent / squad-leader hop from an
 	// agent-authored comment is a delegation (the parent task's human is
 	// copied); a member mention is direct_human. attr.UserID matches the
-	// pre-MUL-4302 value, so authorization is unchanged.
+	// pre-ZOPN-4302 value, so authorization is unchanged.
 	attr := s.attributionForIssueTask(ctx, issue, triggerCommentID, attribution.SourceDelegation, actorUserID)
 	// No precise human resolved → owner_fallback (accountable = agent owner), or
-	// refuse the enqueue if the workspace is fail-closed (MUL-4302 §3.5).
+	// refuse the enqueue if the workspace is fail-closed (ZOPN-4302 §3.5).
 	attr, err = s.applyAttributionFallback(ctx, attr, agent)
 	if err != nil {
 		slog.Warn("mention task enqueue refused: attribution fail-closed", "issue_id", util.UUIDToString(issue.ID), "agent_id", util.UUIDToString(agentID))
@@ -1814,10 +1814,10 @@ func (s *TaskService) enqueueQuickCreateTask(ctx context.Context, workspaceID, r
 	// / run to reference (the issue is linked back later via LinkTaskToIssue).
 	// Evidence is therefore intentionally NULL; the accountable human is captured on
 	// originator/accountable_user_id, so this is not a NULL-source bypass — source
-	// is still stamped direct_human (MUL-4302 §2).
+	// is still stamped direct_human (ZOPN-4302 §2).
 	attr := attribution.DirectHumanRun(requesterID, "", pgtype.UUID{})
 	// An unresolved requester degrades to owner_fallback (accountable = agent
-	// owner), or is refused if the workspace is fail-closed (MUL-4302 §3.5).
+	// owner), or is refused if the workspace is fail-closed (ZOPN-4302 §3.5).
 	attr, err = s.applyAttributionFallback(ctx, attr, agent)
 	if err != nil {
 		return db.AgentTaskQueue{}, err
@@ -2019,13 +2019,13 @@ var ErrChatQuickActionsUnavailable = errors.New("chat quick actions: llm layer n
 // longer the session's latest assistant turn (a newer reply landed since the
 // refresh button was rendered). The regeneration is refused so the client's
 // optimistic pending marker never points at a turn the resulting
-// chat:quick_actions event will not match (MUL-5149).
+// chat:quick_actions event will not match (ZOPN-5149).
 var ErrChatQuickActionsStale = errors.New("chat quick actions: refresh target is stale")
 
 // ErrChatQuickActionsBusy signals the session already has work in flight — a
 // running turn about to change the latest reply, or another regenerate pass —
 // so a new refresh is refused to avoid a stale-target supplement or a duplicate
-// quota-spending pass (MUL-5149).
+// quota-spending pass (ZOPN-5149).
 var ErrChatQuickActionsBusy = errors.New("chat quick actions: session busy")
 
 // ErrChatSessionArchived signals that a send or a debounced channel flush lost
@@ -2387,7 +2387,7 @@ func (s *TaskService) FinalizeChatTaskEnqueue(ctx context.Context, task db.Agent
 
 // RegenerateChatQuickActions runs a fresh suggestion pass for the session's
 // latest assistant turn, letting the user refresh the quick-action pills
-// without sending a new message (MUL-5149). Generation happens server-side
+// without sending a new message (ZOPN-5149). Generation happens server-side
 // through the same LLM path as the automatic pass, so this enqueues no agent
 // task and resumes no provider session — it just validates the target. It
 // returns the target assistant message id (so the client can anchor its pending
@@ -2419,7 +2419,7 @@ func (s *TaskService) RegenerateChatQuickActions(ctx context.Context, chatSessio
 	// and this request; regenerating then would build suggestions from the
 	// newer context yet attach them to the stale turn, and the client's pending
 	// marker would wait on a chat:quick_actions that never matches. Refuse so
-	// the client rolls back and re-offers refresh on the new turn (MUL-5149).
+	// the client rolls back and re-offers refresh on the new turn (ZOPN-5149).
 	if target.ID != expectedMessageID {
 		return pgtype.UUID{}, db.AgentTaskQueue{}, ErrChatQuickActionsStale
 	}
@@ -2519,7 +2519,7 @@ var ErrChatSessionAlreadyStarted = errors.New("chat session already has a user m
 // SendDirectChatMessage atomically persists one web/mobile direct-chat turn:
 // the owning task (which claims its own input batch via chat_input_task_id), the
 // user message bound to that task, any attachment bindings, and the session
-// touch all commit together (MUL-4351). The daemon is only notified after the
+// touch all commit together (ZOPN-4351). The daemon is only notified after the
 // commit, so it can never observe a message without a task or a task without its
 // input owner — and a later claim reads exactly this task's user messages
 // instead of scanning trailing history.
@@ -2564,7 +2564,7 @@ func (s *TaskService) sendDirectChatMessage(
 	// + fallback must not run with a transaction open) — the same direct_human stamp
 	// EnqueueChatTask writes. Without this the direct-chat path was a bypass: it set
 	// originator_user_id but left accountable_user_id / source / evidence NULL,
-	// violating the one-way invariant and dropping the audit source (MUL-4302 §2).
+	// violating the one-way invariant and dropping the audit source (ZOPN-4302 §2).
 	attr := attribution.DirectHumanRun(initiatorUserID, attribution.EvidenceChat, session.ID)
 	attr, err = s.applyAttributionFallback(ctx, attr, agent)
 	if err != nil {
@@ -2575,7 +2575,7 @@ func (s *TaskService) sendDirectChatMessage(
 	var out DirectChatSendResult
 	if err := s.runInTx(ctx, func(qtx *db.Queries) error {
 		// Serialise this send against a concurrent runtime rebind of the same
-		// session (MUL-5163). The lock must be taken first and the agent re-read
+		// session (ZOPN-5163). The lock must be taken first and the agent re-read
 		// under it: the runtime_id the caller loaded can already be stale by the
 		// time we get here, and a send blocked behind a rebind would otherwise
 		// resume and stamp its task with the runtime the switch just moved away
@@ -2815,7 +2815,7 @@ type MikaOnboardingOpenResult struct {
 
 // OpenMikaOnboardingChat writes a Mika conversation's first two rows in one
 // transaction: the hidden kickoff and the product-authored opening the member
-// sees (MUL-5827). Nothing is enqueued — this used to be a full chat task, and
+// sees (ZOPN-5827). Nothing is enqueued — this used to be a full chat task, and
 // the member waited out a runtime cold start to read a reply the product had
 // already decided word for word.
 //
@@ -2895,7 +2895,7 @@ func (s *TaskService) OpenMikaOnboardingChat(ctx context.Context, session db.Cha
 // Callers are explicit issue-lifecycle cleanup paths only — DeleteIssue and
 // BatchDeleteIssues, where the owning issue row is going away so its tasks
 // must not be left orphaned. A plain status flip, `cancelled` included, no
-// longer routes here (MUL-4465): cancelling an issue is not an implicit "stop
+// longer routes here (ZOPN-4465): cancelling an issue is not an implicit "stop
 // all runs" switch. Do not re-add a status-driven caller.
 //
 // Before #1587 this path was "cancel rows and return", which left each affected
@@ -3518,7 +3518,7 @@ func (s *TaskService) settleQueuedChatInput(
 
 // deleteUserChatInput removes a cancelled/edited turn's member-typed input and
 // releases any onboarding kickoff the turn had adopted — onto the session's
-// next queued turn when there is one, otherwise back to unowned (MUL-5827).
+// next queued turn when there is one, otherwise back to unowned (ZOPN-5827).
 // The two must happen together: deleting the input while leaving the kickoff
 // bound to the dead task would strand the onboarding context on a run that
 // will never happen.
@@ -3609,7 +3609,7 @@ func (s *TaskService) finalizeCancelledChatMessage(ctx context.Context, task db.
 				return fmt.Errorf("delete empty cancelled chat user message: %w", err)
 			}
 			// Always restorable now: the delete cannot return a kickoff row, so
-			// what comes back is always what the member typed (MUL-5827).
+			// what comes back is always what the member typed (ZOPN-5827).
 			cancelled = &CancelledChatMessageResult{
 				ChatSessionID:  util.UUIDToString(deleted.ChatSessionID),
 				MessageID:      util.UUIDToString(deleted.ID),
@@ -3671,7 +3671,7 @@ func (s *TaskService) RebroadcastCancelledTask(ctx context.Context, taskID pgtyp
 
 // RetireCancelledTaskSession records, on a CANCELLED task, a session the daemon
 // judged undrivable: the run resumed it and produced no output at all before
-// it was cancelled (MUL-8188). It is the cancel-ack's counterpart of the
+// it was cancelled (ZOPN-8188). It is the cancel-ack's counterpart of the
 // retired_session_id the complete/fail callbacks carry, and it has the same
 // two effects: the (agent, issue) resume lookups stop selecting the session,
 // and a chat pointer still naming it is cleared so the next turn starts fresh.
@@ -3726,7 +3726,7 @@ func (s *TaskService) FinalizeDeferredCancelledChat(ctx context.Context, taskID 
 	)
 	if err := s.runInTx(ctx, func(qtx *db.Queries) error {
 		// Lock the task's chat_session first. chat_draft_restore has no FK
-		// (MUL-3515), so the insert below takes no lock of its own on the
+		// (ZOPN-3515), so the insert below takes no lock of its own on the
 		// session — without this, a workspace/agent/session delete that swept
 		// the table just before we commit would leave our restore row (holding
 		// the user's prompt) orphaned forever. The deleters take the same lock
@@ -4256,7 +4256,7 @@ func (e *ClaimDeliveryAuthzError) Error() string {
 // issueSnapshot is empty for tasks with no issue (chat, quick-create,
 // autopilot) and for an issue claim whose snapshot could not be encoded; the
 // write is then skipped and the NEXT run on that issue reports "not compared"
-// rather than a wrong "unchanged" (MUL-7344). Unlike the comment receipt it is
+// rather than a wrong "unchanged" (ZOPN-7344). Unlike the comment receipt it is
 // NOT gated on the task being comment-backed: an assignment run that recorded
 // no snapshot leaves the following comment-triggered run with no baseline.
 //
@@ -4346,7 +4346,7 @@ func (s *TaskService) FinalizeTaskClaim(
 			// Bind the credential to the same owner the task token was just
 			// minted for (the locked runtime owner, set by authorize), so it
 			// can never reach a runtime another member later registers under
-			// this daemon_id (MUL-8154).
+			// this daemon_id (ZOPN-8154).
 			daemonToken := daemonTokens[0]
 			daemonToken.OwnerID = token.UserID
 			if !daemonToken.OwnerID.Valid {
@@ -4417,7 +4417,7 @@ func (s *TaskService) RequeueTaskAfterClaimFailure(ctx context.Context, task db.
 	return &requeued, nil
 }
 
-// ClaimTasksForRuntimes is the machine-level (MUL-4257) batch counterpart of
+// ClaimTasksForRuntimes is the machine-level (ZOPN-4257) batch counterpart of
 // ClaimTaskForRuntime: it claims up to maxTasks tasks across every runtime in
 // runtimeIDs in a single call, so a daemon can poll for all of its runtimes
 // with one HTTP request and a constant number of DB queries instead of one
@@ -4695,7 +4695,7 @@ func (s *TaskService) ClaimTasksForRuntimesWithRecovery(ctx context.Context, run
 		// them with a 500 makes the daemon HTTP-fall-back and claim a SECOND
 		// batch into the same free slots (the first batch then waits for stale
 		// reclaim) — the same double-claim this PR set out to remove
-		// (MUL-4257). Prefer partial success: hand back what committed so the
+		// (ZOPN-4257). Prefer partial success: hand back what committed so the
 		// handler finalizes and returns it; the errored candidates stay queued
 		// for the next poll.
 		if len(claimed) > 0 {
@@ -4771,7 +4771,7 @@ func (s *TaskService) ClaimTasksForRuntimesWithRecovery(ctx context.Context, run
 			// Each scoped claim commits in its own transaction, so earlier
 			// iterations (and step-2 reclaims) are already dispatched
 			// server-side. Returning nil here would drop them and force the
-			// daemon to double-claim via HTTP fallback (MUL-4257). Return the
+			// daemon to double-claim via HTTP fallback (ZOPN-4257). Return the
 			// partial batch instead; the failed agent's task stays queued.
 			if len(claimed) > 0 {
 				slog.Error("batch claim: claim task failed after partial success; returning claimed tasks to avoid loss",
@@ -5193,7 +5193,7 @@ func (s *TaskService) CompleteTaskWithTransition(ctx context.Context, taskID pgt
 			}
 
 			// Write the assistant outcome in the SAME transaction as the status
-			// flip and resume-pointer update (MUL-4351). For a task-owned direct
+			// flip and resume-pointer update (ZOPN-4351). For a task-owned direct
 			// task this is exactly one row (message or no_response); for a
 			// legacy/channel task an empty output writes no row (see
 			// writeChatCompletionOutcome). Failing here rolls the whole completion
@@ -5342,7 +5342,7 @@ func (s *TaskService) CompleteTaskWithTransition(ctx context.Context, taskID pgt
 // chatNoResponseFallback is the non-empty English body stored on a no_response
 // assistant row. New clients render a localized "no text reply this turn"
 // message keyed on message_kind='no_response'; older clients that ignore
-// message_kind still show this text instead of an empty bubble (MUL-4351).
+// message_kind still show this text instead of an empty bubble (ZOPN-4351).
 const chatNoResponseFallback = "The agent finished this turn without a text reply."
 
 // writeChatCompletionOutcome writes the assistant chat_message outcome for a
@@ -5359,7 +5359,7 @@ const chatNoResponseFallback = "The agent finished this turn without a text repl
 // Channel (Slack/Lark) and legacy tasks keep the prior behavior: a non-empty
 // output writes an ordinary assistant message, but an EMPTY output writes NO
 // row, so chat:done carries empty content and the channel outbound silently
-// drops it (MUL-4351 review): the no_response fallback body must never be
+// drops it (ZOPN-4351 review): the no_response fallback body must never be
 // pushed to an external channel. Channel tasks now own a sealed input batch
 // (chat_input_task_id set) just like direct tasks, so the discriminator is the
 // immutable channel_ingested stamp on the owned batch — keyed by the batch
@@ -5386,7 +5386,7 @@ func (s *TaskService) writeChatCompletionOutcome(ctx context.Context, qtx *db.Qu
 	body, _ = splitChatQuickActions(body)
 	isEmpty := strings.TrimSpace(body) == ""
 
-	// MUL-4899 completion-boundary observation. Measures whether the delivery
+	// ZOPN-4899 completion-boundary observation. Measures whether the delivery
 	// contract in the runtime brief is actually landing on the chat surface.
 	// Strictly non-blocking: the reply is written either way.
 	s.observeChatOutputLocalPath(task, body)
@@ -5453,7 +5453,7 @@ func (s *TaskService) writeChatCompletionOutcome(ctx context.Context, qtx *db.Qu
 		// message_kind left NULL → COALESCE defaults to 'message'.
 		//
 		// The one exception is now a deploy-window case. The server writes the
-		// opening directly (MUL-5827), so no new task ever produces one — but a
+		// opening directly (ZOPN-5827), so no new task ever produces one — but a
 		// kickoff task enqueued by the previous server can still be claimed by
 		// this one, and its reply IS that member's opening. Leaving it a plain
 		// 'message' would permanently cost that session its starter cards.
@@ -5464,7 +5464,7 @@ func (s *TaskService) writeChatCompletionOutcome(ctx context.Context, qtx *db.Qu
 		// under a reply that is not an opening.
 		//
 		// Keyed on chatInputOwnerID, not task.ID: an auto-retry clone gets a
-		// fresh id while inheriting the root's chat_input_task_id (MUL-4351),
+		// fresh id while inheriting the root's chat_input_task_id (ZOPN-4351),
 		// and the kickoff user row stays bound to the root.
 		openingOnly, err := qtx.TaskInputIsOnboardingKickoffOnly(ctx, chatInputOwnerID(task))
 		if err != nil {
@@ -5510,7 +5510,7 @@ func (s *TaskService) writeChatCompletionOutcome(ctx context.Context, qtx *db.Qu
 }
 
 // observeChatOutputLocalPath records a metric when a chat reply references a
-// runtime-local path (MUL-4899). Observation only — it never mutates the reply,
+// runtime-local path (ZOPN-4899). Observation only — it never mutates the reply,
 // never fails the completion, and makes no claim to have fixed anything.
 //
 // Two hard constraints shape it:
@@ -5595,7 +5595,7 @@ func (s *TaskService) failTaskWithTransition(ctx context.Context, taskID pgtype.
 	errMsg := util.SanitizeTextForPostgres(report.Error)
 	failureReason := report.FailureReason
 
-	// MUL-2946: synthesise a refined reason from the error text whenever the
+	// ZOPN-2946: synthesise a refined reason from the error text whenever the
 	// caller didn't supply one. This is the last write-path guard against
 	// "agent_error" coarse rows ending up in agent_task_queue.failure_reason
 	// — every other path either provides a classified reason directly
@@ -5605,7 +5605,7 @@ func (s *TaskService) failTaskWithTransition(ctx context.Context, taskID pgtype.
 	if failureReason == "" {
 		failureReason = taskfailure.Classify(errMsg).String()
 	}
-	// MUL-5370: daemons upgrade on their own cadence, so a fix that depends on
+	// ZOPN-5370: daemons upgrade on their own cadence, so a fix that depends on
 	// a new daemon-side label only reaches hosts that happened to update. An
 	// older daemon reports a *non-empty* catchall for a failed skill-bundle
 	// download, which the branch above deliberately leaves alone — without this
@@ -5616,7 +5616,7 @@ func (s *TaskService) failTaskWithTransition(ctx context.Context, taskID pgtype.
 	failureReason = taskfailure.NormalizeDaemonReason(failureReason, errMsg).String()
 
 	// Pre-compute the auto-retry so the retry child can be created inside the
-	// SAME transaction as the fail (MUL-4351). Doing it atomically closes the
+	// SAME transaction as the fail (ZOPN-4351). Doing it atomically closes the
 	// window between the fail committing and the retry appearing during which a
 	// newer chat task could claim the now-idle session and jump ahead of the
 	// retry. The overlay build can do network I/O (Composio), so we resolve it
@@ -5881,7 +5881,7 @@ func (s *TaskService) failTaskWithTransition(ctx context.Context, taskID pgtype.
 			// onboarding kickoff would otherwise stay bound to a task that will
 			// never run again: the next turn would reach Mika with no onboarding
 			// context and no record that she had already greeted the member, and
-			// she would introduce herself a second time (MUL-5827). The query
+			// she would introduce herself a second time (ZOPN-5827). The query
 			// hands it to the session's next queued turn — including one the
 			// member queued while THIS turn was still running, which adoption at
 			// send time could not have caught.
@@ -6030,13 +6030,13 @@ func (s *TaskService) failTaskWithTransition(ctx context.Context, taskID pgtype.
 // is transient infrastructure flakiness, not an agent decision. Unattended
 // issue runs otherwise terminate on it, while interactive chat only survives
 // because the CLI's own in-process retry happens to recover first — so we make
-// the platform retry it directly (MUL-4910). It is resume-safe (not in
+// the platform retry it directly (ZOPN-4910). It is resume-safe (not in
 // resumeUnsafeFailureReason), so the retry child inherits the session and
 // continues the truncated conversation rather than restarting from scratch.
 // skill_bundle_unavailable is retryable for the same reason: the agent process
 // never started, so there is nothing to be idempotent about, and every bundle
 // that did download is already cached on disk — a retry resumes from there
-// instead of re-fetching the whole set (MUL-5370).
+// instead of re-fetching the whole set (ZOPN-5370).
 var retryableReasons = map[string]bool{
 	string(taskfailure.ReasonRuntimeOffline):         true,
 	string(taskfailure.ReasonRuntimeRecovery):        true,
@@ -6054,7 +6054,7 @@ var retryableReasons = map[string]bool{
 // authoritative.
 //
 // Transient provider stream cuts (provider_network) get a bespoke three-tier
-// schedule (MUL-4910): first run + immediate retry + one retry deferred ~5s.
+// schedule (ZOPN-4910): first run + immediate retry + one retry deferred ~5s.
 // A blip that survives the immediate retry gets a short cooldown before the
 // final attempt instead of firing back-to-back. Every other retryable reason
 // keeps the task's generic max_attempts ceiling and retries immediately.
@@ -6074,7 +6074,7 @@ const (
 // not be revived by a raised ceiling. Callers persist this value into the retry
 // child (CreateRetryTask's max_attempts) so the row stays self-consistent:
 // provider_network's chain records attempt=3, max_attempts=3, not a
-// contradictory attempt=3, max_attempts=2 (MUL-4910).
+// contradictory attempt=3, max_attempts=2 (ZOPN-4910).
 func retryAttemptCeiling(reason string, taskMaxAttempts int32) int32 {
 	if taskMaxAttempts <= 1 {
 		return taskMaxAttempts
@@ -6126,7 +6126,7 @@ func resumeUnsafeFailureReason(reason string) bool {
 // that the GetLastTaskSession / GetLastChatTaskSession resume queries apply: an
 // Anthropic 400 invalid_request_error means the conversation history itself is
 // unprocessable even when failure_reason was mis- or un-classified (legacy
-// 'agent_error' rows written before MUL-1921, or deploy-window rows). Callers
+// 'agent_error' rows written before ZOPN-1921, or deploy-window rows). Callers
 // that only have a failure_reason (e.g. at fail time) may pass an empty
 // errorText.
 //
@@ -6157,7 +6157,7 @@ func ResumeUnsafeFailure(failureReason, errorText string) bool {
 // session or doc discussion. Shared by FailTask's in-transaction retry and the orphan sweeper's
 // MaybeRetryFailedTask so both agree on which failures re-run.
 //
-// A Triage run is excluded for the reason autopilot runs are (MUL-7189 §5.6):
+// A Triage run is excluded for the reason autopilot runs are (ZOPN-7189 §5.6):
 // it has its own recovery. Re-triaging reads the entry as it stands now, which
 // a human may have edited in the meantime, so replaying the failed attempt is
 // never what the workspace wants.
@@ -6414,7 +6414,7 @@ func transferPendingSourceContextToRetry(ctx context.Context, q *db.Queries, par
 //     that have an issue ID but no specific task to target.
 //
 // Unless fresh is requested, a retry reuses the source workdir when it exists on
-// disk (MUL-4869): a transient failure — network, provider 5xx/rate-limit,
+// disk (ZOPN-4869): a transient failure — network, provider 5xx/rate-limit,
 // runtime_offline, timeout, or an auth/quota/config error the user has since
 // fixed — should not throw away the work already done. Only the agent SESSION
 // is conditionally resumed, and that decision is made later by the daemon claim
@@ -6427,7 +6427,7 @@ func transferPendingSourceContextToRetry(ctx context.Context, q *db.Queries, par
 // dir is objectively unreusable (GC'd, absent on the claiming runtime, or never
 // recorded) the daemon falls back to a fresh workdir. Auto-retry of an orphaned
 // mid-flight failure (HandleFailedTasks → MaybeRetryFailedTask →
-// CreateRetryTask) takes its own path, so MUL-1128's mid-flight resume contract
+// CreateRetryTask) takes its own path, so ZOPN-1128's mid-flight resume contract
 // is preserved.
 //
 // ErrRerunInvokeNotAllowed signals that RerunIssue refused to rerun because the
@@ -6451,7 +6451,7 @@ func IsFreshRerun(task db.AgentTaskQueue) bool {
 //
 // canInvoke re-validates that the current operator may invoke the RESOLVED
 // target agent, keyed on the historical agent for a task_id rerun and on the
-// current assignee/leader otherwise (MUL-4525). It runs AFTER the target is
+// current assignee/leader otherwise (ZOPN-4525). It runs AFTER the target is
 // resolved but BEFORE any prior task is cancelled or a new one is created, so a
 // caller who can see the issue but cannot invoke its private agent cannot use
 // rerun as a back door — and a blocked rerun mutates nothing. Pass nil only
@@ -6492,7 +6492,7 @@ func (s *TaskService) RerunIssue(ctx context.Context, issueID pgtype.UUID, sourc
 		if !sourceTask.IssueID.Valid || util.UUIDToString(sourceTask.IssueID) != util.UUIDToString(issueID) {
 			return nil, fmt.Errorf("source task does not belong to this issue")
 		}
-		// A triage run is not an execution run to repeat (MUL-7189 §5.6). This
+		// A triage run is not an execution run to repeat (ZOPN-7189 §5.6). This
 		// is the only path that names a source task directly, and it would
 		// otherwise outlive Triage: after accept the issue is runnable again, so
 		// nothing above stops a rerun pointed at the triage task — which resumes
@@ -6555,7 +6555,7 @@ func (s *TaskService) RerunIssue(ctx context.Context, issueID pgtype.UUID, sourc
 	}
 
 	// Re-validate invoke permission on the RESOLVED target before mutating
-	// anything (MUL-4525). For a task_id rerun this gates the historical agent,
+	// anything (ZOPN-4525). For a task_id rerun this gates the historical agent,
 	// so a since-reassigned issue can't be used to re-fire a private agent the
 	// operator may only view. A block fails closed: no prior task is cancelled,
 	// no new task is created.
@@ -6572,7 +6572,7 @@ func (s *TaskService) RerunIssue(ctx context.Context, issueID pgtype.UUID, sourc
 	// Clear only the tasks that have not begun executing. Those are the rows the
 	// fresh enqueue would collide with under
 	// idx_one_pending_task_per_issue_agent_v2, and replacing them costs no work
-	// while keeping the new run attributed to the rerunning member (MUL-4302 §5)
+	// while keeping the new run attributed to the rerunning member (ZOPN-4302 §5)
 	// rather than inheriting whoever created the pending row.
 	//
 	// A running / waiting_local_directory task is deliberately left alone: an
@@ -6617,7 +6617,7 @@ func (s *TaskService) RerunIssue(ctx context.Context, issueID pgtype.UUID, sourc
 	cancelledCount := clearPendingSlot()
 
 	// A manual rerun is a NEW direct_human trigger attributed to the rerunning
-	// member, not the original run's human (MUL-4302 §5); actorUserID carries them.
+	// member, not the original run's human (ZOPN-4302 §5); actorUserID carries them.
 	// sourceTaskID is the rerun lineage: it rides the CreateAgentTask insert
 	// (rerun_of_task_id) so the queued event / daemon claim never sees a NULL
 	// lineage, and it stays distinct from system-retry's retry_of_task_id (§5).
@@ -6720,7 +6720,7 @@ func (s *TaskService) promoteNewestSurvivingComment(ctx context.Context, ids []p
 // pick a different execution than the one the user clicked. The NEW claim
 // handler ignores this flag for reruns and instead reads the exact source task
 // (rerun_of_task_id) to reuse its workdir and, when the failure did not poison
-// the conversation, resume its session (MUL-4869). An explicit fresh rerun stamps
+// the conversation, resume its session (ZOPN-4869). An explicit fresh rerun stamps
 // context.fresh_rerun in the same insert so claim cannot race ahead of that choice.
 func (s *TaskService) enqueueRerunTask(ctx context.Context, issue db.Issue, agentID pgtype.UUID, triggerCommentID pgtype.UUID, coalescedCommentIDs []pgtype.UUID, isLeader bool, squadID pgtype.UUID, actorUserID pgtype.UUID, rerunOfTaskID pgtype.UUID, origin RunOrigin, fresh bool) (db.AgentTaskQueue, error) {
 	if issue.AssigneeType.String == "agent" && issue.AssigneeID.Valid &&
@@ -6927,13 +6927,13 @@ func (s *TaskService) HandleFailedTasks(ctx context.Context, tasks []db.AgentTas
 				// task exists for the issue and no retry was just enqueued.
 				issueKey := util.UUIDToString(t.IssueID)
 				// Only "an agent is actively working" resets, and since
-				// MUL-7240 that is the fixed in_progress key alone. in_review
+				// ZOPN-7240 that is the fixed in_progress key alone. in_review
 				// and blocked are excluded because a human or an external
 				// dependency owns the issue then; a CUSTOM started status is
 				// excluded because custom statuses inherit lifecycle only, not
 				// the active-status recovery rule. Effective() no longer
 				// projects a nonterminal custom key onto a built-in, so this is
-				// a key comparison on purpose. (MUL-6243, MUL-7240)
+				// a key comparison on purpose. (ZOPN-6243, ZOPN-7240)
 				effectiveStatus := issuestatus.Effective(ctx, s.Queries, issue.WorkspaceID, issue.Status)
 				if effectiveStatus == "in_progress" && !processedIssues[issueKey] && !retriedIssues[issueKey] {
 					processedIssues[issueKey] = true
@@ -6960,7 +6960,7 @@ func (s *TaskService) HandleFailedTasks(ctx context.Context, tasks []db.AgentTas
 							// handler that normally emits issue:updated, so emit
 							// it here too. Without it the board / status-filter
 							// caches keep showing the issue as in_progress until
-							// the next write touches it (#4648 / MUL-3782).
+							// the next write touches it (#4648 / ZOPN-3782).
 							s.broadcastIssueUpdated(ctx, updatedIssue, issue.Status)
 						}
 					}
@@ -7191,7 +7191,7 @@ func loadDelegatedFailureRecoveryTarget(ctx context.Context, q *db.Queries, fail
 // catalog failures are retryable only after the outbox comment is committed.
 func canDispatchDelegatedFailureRecovery(ctx context.Context, q *db.Queries, issue db.Issue) (bool, error) {
 	// A coordinator waiting in Triage is the entry's proposed owner, not its
-	// owner, so a worker failure must not wake it (MUL-7189 §2.3).
+	// owner, so a worker failure must not wake it (ZOPN-7189 §2.3).
 	if issue.TriageState.Valid {
 		return false, nil
 	}
@@ -7448,7 +7448,7 @@ func (s *TaskService) dispatchDelegatedFailureRecovery(ctx context.Context, targ
 	// Refresh the issue because its status may have changed since creation or
 	// sweep selection; a paused/unreadable lifecycle never settles the signal.
 	//
-	// This is also the queue door for Triage on this path (MUL-7189 §2.3), and
+	// This is also the queue door for Triage on this path (ZOPN-7189 §2.3), and
 	// it needs no separate check: Triage is its own category, so it is neither
 	// unstarted nor started and canDispatchDelegatedFailureRecovery already
 	// refuses it. "Covered" is the honest outcome — no further dispatch is owed,
@@ -8249,7 +8249,7 @@ func (s *TaskService) broadcastTaskFailedEvent(ctx context.Context, task db.Agen
 // result into an HTTP status MUST use ResolveTaskWorkspaceIDChecked instead:
 // collapsing both cases to "" is what let a transient DB error be reported to
 // the daemon as `404 task not found`, which it acts on by killing a healthy
-// run (MUL-7259 / GH #8272).
+// run (ZOPN-7259 / GH #8272).
 func (s *TaskService) ResolveTaskWorkspaceID(ctx context.Context, task db.AgentTaskQueue) string {
 	workspaceID, _ := s.ResolveTaskWorkspaceIDChecked(ctx, task)
 	return workspaceID
@@ -8413,7 +8413,7 @@ func (s *TaskService) broadcastChatDone(ctx context.Context, task db.AgentTaskQu
 // side effects: the activity-log and inbox listeners type-assert `issue` to a
 // handler.IssueResponse and skip a map, so a background status reset does not
 // emit status-change activity / notifications. That is intentional for the
-// realtime-staleness fix (#4648 / MUL-3782); folding those side effects in
+// realtime-staleness fix (#4648 / ZOPN-3782); folding those side effects in
 // would mean unifying the payload type and is left as a follow-up.
 func (s *TaskService) broadcastIssueUpdated(ctx context.Context, issue db.Issue, prevStatus string) {
 	prefix := s.getIssuePrefix(issue.WorkspaceID)
@@ -8617,15 +8617,15 @@ type IssueMapQuerier interface {
 // IssueToMapResolved is IssueToMap with an AUTHORITATIVE status_category and
 // status_name, both resolved through the catalog so a custom status is not
 // emitted with blanks. Background events go through here; clients treat this
-// payload as a complete issue and bucket it by category. (MUL-6243)
+// payload as a complete issue and bucket it by category. (ZOPN-6243)
 //
 // Both fields come from ONE catalog read. Resolving them separately would
 // double the query on every event carrying a custom status, and the HTTP
-// rendering already shares a single read through its Resolver. (MUL-6749)
+// rendering already shares a single read through its Resolver. (ZOPN-6749)
 //
 // duplicate_of is resolved too: a client patches its cache with this
 // snapshot, so a null here would erase a mark the issue still carries
-// (MUL-7349). Only a cancelled issue with a pointer costs a read.
+// (ZOPN-7349). Only a cancelled issue with a pointer costs a read.
 func IssueToMapResolved(ctx context.Context, q IssueMapQuerier, issue db.Issue, issuePrefix string) map[string]any {
 	m := IssueToMap(issue, issuePrefix)
 	category, name := issuestatus.CategoryAndName(ctx, q, issue.WorkspaceID, issue.Status)
@@ -8689,12 +8689,12 @@ func IssueToMap(issue db.Issue, issuePrefix string) map[string]any {
 		"status":       issue.Status,
 		// Mirrors handler.IssueResponse.StatusCategory. Built-ins map to a
 		// public lifecycle category without a catalog lookup; custom statuses
-		// are filled by IssueToMapResolved. (MUL-6243)
+		// are filled by IssueToMapResolved. (ZOPN-6243)
 		"status_category": builtInStatusCategory(issue.Status),
 		// Mirrors handler.IssueResponse.StatusName. A built-in carries no name
 		// — clients localize those from the key — and a CUSTOM one is filled in
 		// by IssueToMapResolved, which has the catalog. Emitted unconditionally
-		// so this rendering cannot lose a key the HTTP one carries. (MUL-6749)
+		// so this rendering cannot lose a key the HTTP one carries. (ZOPN-6749)
 		"status_name":     "",
 		"priority":        issue.Priority,
 		"assignee_type":   util.TextToPtr(issue.AssigneeType),
@@ -8723,7 +8723,7 @@ func IssueToMap(issue db.Issue, issuePrefix string) map[string]any {
 	}
 }
 
-// IssueIdentifier renders the human-facing issue key ("MUL-42"). Callers that
+// IssueIdentifier renders the human-facing issue key ("ZOPN-42"). Callers that
 // resolve the workspace prefix defensively may pass "": a failed workspace
 // lookup should not surface as a stray "-42", so the number stands alone as
 // "#42". The HTTP layer never passes "" — handler.getIssuePrefix derives a
@@ -8897,7 +8897,7 @@ func (s *TaskService) notifyQuickCreateCompleted(ctx context.Context, task db.Ag
 	//
 	// This was one of three separate hand-rolled fixes for "an agent created
 	// this issue and no human is subscribed" (quick-create here, the autopilot
-	// subscriber template, and — missing entirely until MUL-5483 — ordinary
+	// subscriber template, and — missing entirely until ZOPN-5483 — ordinary
 	// agent-created sub-issues). Keeping a second write here would leave the
 	// same decision encoded in two places that can drift.
 	prefix := s.getIssuePrefix(workspaceID)

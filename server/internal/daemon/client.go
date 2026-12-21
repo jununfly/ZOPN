@@ -188,7 +188,7 @@ func (c *Client) setIdentityHeaders(req *http.Request) {
 // daemonClientCapabilities is the X-Client-Capabilities value the daemon
 // advertises on the WS handshake. A claim built over WS gets the common
 // capability gating plus WS-only scheduling metadata. rpc-v1 advertises WS
-// request/response support (MUL-4257).
+// request/response support (ZOPN-4257).
 func daemonClientCapabilities() string {
 	return strings.Join(append(daemonCommonCapabilities(),
 		protocol.DaemonCapabilityClaimPollHintsV1,
@@ -266,12 +266,12 @@ func (c *Client) ResolveRemoteMCPCredential(ctx context.Context, daemonToken, ta
 }
 
 // batchClaimRequestTimeout is the short, request-scoped deadline for the
-// machine-level batch claim (MUL-4257). Unlike the per-runtime claim — which
+// machine-level batch claim (ZOPN-4257). Unlike the per-runtime claim — which
 // gets the full 30s control-plane timeout because a stall there only blocks
 // that one runtime's goroutine — the batch call covers every runtime the
 // daemon hosts in a single request, so a slow claim would delay ALL of them
 // (the head-of-line coupling the per-runtime pollers were split to avoid,
-// MUL-1744). Bounding the batch to a few seconds caps that worst-case
+// ZOPN-1744). Bounding the batch to a few seconds caps that worst-case
 // starvation; a claim that commits server-side after the client gives up is
 // recovered by ReclaimStaleDispatchedTasksForRuntimes on the next poll. Kept
 // comfortably above p99 claim latency so recovery stays the exception.
@@ -301,7 +301,7 @@ type claimTasksResult struct {
 	ClaimedOverWS               bool      `json:"-"`
 }
 
-// ClaimTasks is the machine-level (MUL-4257) batch counterpart of ClaimTask:
+// ClaimTasks is the machine-level (ZOPN-4257) batch counterpart of ClaimTask:
 // it asks the server, in a single request, to claim up to maxTasks tasks across
 // every runtime the daemon hosts. daemonID scopes the request to this machine —
 // the server rejects any runtime_id whose runtime.daemon_id doesn't match, so a
@@ -356,7 +356,7 @@ func claimTasksBody(daemonID string, runtimeIDs []string, maxTasks int, forceRec
 
 // isBatchClaimUnsupported reports whether err is a 404 from the batch claim
 // endpoint — i.e. the server predates the /api/daemon/tasks/claim route and the
-// daemon must fall back to the legacy per-runtime claim (MUL-4257). The batch
+// daemon must fall back to the legacy per-runtime claim (ZOPN-4257). The batch
 // handler itself never returns 404, so a 404 here means the route is
 // unregistered on an un-upgraded server.
 func isBatchClaimUnsupported(err error) bool {
@@ -367,7 +367,7 @@ func isBatchClaimUnsupported(err error) bool {
 	return reqErr.StatusCode == http.StatusNotFound
 }
 
-// claimTasksLegacy is the pre-batch compatibility fallback (MUL-4257): claim per
+// claimTasksLegacy is the pre-batch compatibility fallback (ZOPN-4257): claim per
 // runtime via the legacy POST /api/daemon/runtimes/{id}/tasks/claim so a new
 // daemon still works against a server that has no batch route. Returns up to
 // maxTasks tasks. A per-runtime error is only propagated when nothing has been
@@ -607,7 +607,7 @@ type TaskCancelAck struct {
 	FailureReason string
 	// RetiredSessionID: a resumed session this run produced no output on
 	// before the cancel landed, or one a fresh-session retry abandoned. The
-	// server retires it so later triggers start fresh (MUL-8188).
+	// server retires it so later triggers start fresh (ZOPN-8188).
 	RetiredSessionID string
 }
 
@@ -761,7 +761,7 @@ func (c *Client) ReportTaskEnvironmentConfigs(ctx context.Context, taskID string
 }
 
 // ReportTaskContextReceipt records which context sources this run was handed
-// (MUL-9013). The server keeps one receipt per task; a second report for the
+// (ZOPN-9013). The server keeps one receipt per task; a second report for the
 // same task (the fresh-session retry) replaces the first.
 func (c *Client) ReportTaskContextReceipt(ctx context.Context, taskID string, receipt ContextReceipt) error {
 	return c.postJSON(ctx, fmt.Sprintf("/api/daemon/tasks/%s/context-receipt", taskID), map[string]any{
@@ -1035,7 +1035,7 @@ func (c *Client) usesLegacyWorkspaceEndpoint() bool {
 // Category is the issue's lifecycle (unstarted/started/done/closed) and is what
 // GC decides on. Status is the legacy seven-value enum, still populated by the
 // server for installed daemons and used here only when Category is absent —
-// a server predating MUL-7364 — or unrecognized. See issueGCLifecycle in gc.go.
+// a server predating ZOPN-7364 — or unrecognized. See issueGCLifecycle in gc.go.
 type IssueGCStatus struct {
 	Status    string    `json:"status"`
 	Category  string    `json:"category,omitempty"`
@@ -1193,7 +1193,7 @@ func (c *Client) GetTaskGCCheck(ctx context.Context, taskID string) (*TaskGCStat
 // refuses to execute its agent CLI. It is the one deregistration cause that no
 // amount of waiting fixes, which is what the server needs to know: work for an
 // offline machine may queue until the machine returns, but work for this one
-// must be refused with an explanation (MUL-6164).
+// must be refused with an explanation (ZOPN-6164).
 const RuntimeOfflineCodeNotExecutable = "not_executable"
 
 // RuntimeOfflineCodeDshProfile marks a runtime taken offline because the DSH
@@ -1271,7 +1271,7 @@ func (c *Client) GetWorkspaceRepos(ctx context.Context, workspaceID string) (*Wo
 }
 
 // RuntimeProfile mirrors the server's workspace custom runtime profile
-// (MUL-3284). runtime_type selects the compatibility target, while
+// (ZOPN-3284). runtime_type selects the compatibility target, while
 // protocol_family identifies its execution backend. command_name is the executable
 // the daemon resolves on PATH and launches. fixed_args are launch arguments
 // every agent on this runtime inherits.
@@ -1313,7 +1313,7 @@ func (c *Client) GetRuntimeProfiles(ctx context.Context, workspaceID, daemonID s
 // terminal task callbacks (CompleteTask / FailTask). N entries → N+1 attempts
 // in the worst case (one immediate + N retries). Five backoffs totalling
 // 124s is wide enough to ride out the short upstream blips we've seen
-// (MUL-2780) without leaving the task stuck if the outage outlives the
+// (ZOPN-2780) without leaving the task stuck if the outage outlives the
 // window.
 var defaultTerminalRetrySchedule = []time.Duration{
 	4 * time.Second,

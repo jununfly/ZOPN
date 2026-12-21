@@ -40,7 +40,7 @@ vi.mock("sonner", () => ({ toast: mockToast }));
 const issue = {
   id: "issue-1",
   workspace_id: "ws-test",
-  identifier: "MUL-1",
+  identifier: "ZOPN-1",
   title: "Demo",
   status: "todo",
   priority: "none",
@@ -61,7 +61,7 @@ function renderWriter(target: IssueTarget) {
 }
 
 describe("issueTargetFromContexts", () => {
-  const other = { ...issue, id: "issue-2", identifier: "MUL-2" } as Issue;
+  const other = { ...issue, id: "issue-2", identifier: "ZOPN-2" } as Issue;
   const clearSelection = () => {};
 
   it("takes the newest issue or selection", () => {

@@ -24,13 +24,13 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Project workflow API (MUL-7420).
+// Project workflow API (ZOPN-7420).
 //
 // Reading and creating workflows is open to any member: every client needs
 // them to render a project's board, and a new workflow affects no project
 // until someone switches one to it. Editing and deleting a workflow, handoffs
 // included, is open to its owner (the member who created it) and to workspace
-// owners/admins (MUL-8120). The Default workflow has no owner, so only
+// owners/admins (ZOPN-8120). The Default workflow has no owner, so only
 // owners/admins change it. Which workflow a project uses is open to
 // owners/admins and to the project's lead.
 
@@ -350,7 +350,7 @@ var newStatusDefaultColor = map[string]string{
 // is a caller error.
 // errStatusCreateForbidden reports a workflow write that would add a status
 // to the workspace catalog for a caller who may not: statuses are shared by
-// every board, so only owners/admins create them (MUL-8120). Reusing an
+// every board, so only owners/admins create them (ZOPN-8120). Reusing an
 // existing status, by key or by name, stays open.
 var errStatusCreateForbidden = errors.New("only workspace admins can create statuses")
 

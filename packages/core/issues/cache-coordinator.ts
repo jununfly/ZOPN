@@ -105,7 +105,7 @@ function listContractFromKey(key: QueryKey): {
  * `data.rows` / `data.pages` / `data.byStatus` off those siblings throws
  * ("Cannot read properties of undefined"), and inside a mutation's onSuccess
  * that throw surfaces as a failed write the server already accepted
- * (MUL-6394). Every scan goes through these helpers so the shape check can't
+ * (ZOPN-6394). Every scan goes through these helpers so the shape check can't
  * be forgotten at a new call site.
  */
 export function bucketedListEntries(
@@ -327,7 +327,7 @@ export function applyIssueChange(
   const { changed, baseIssue, acceptCurrent = () => true } = opts;
   // Normalize ONCE, at the door. Every write below is a `{...entity, ...patch}`
   // spread, and an optimistic `{status}` patch would otherwise leave the stale
-  // status_category on the entity while the card moves buckets. (MUL-6243)
+  // status_category on the entity while the card moves buckets. (ZOPN-6243)
   const patch = normalizeStatusPatch(rawPatch);
   const prevLists: [QueryKey, ListIssuesCache][] = [];
   const prevFlatLists: [QueryKey, IssueFlatCache][] = [];
@@ -366,7 +366,7 @@ export function applyIssueChange(
       // A status this client cannot resolve to a category makes
       // patchIssueInBuckets a no-op. The row DID move on the server, so
       // treating that as "nothing to do" would leave the card in its old
-      // column forever — force a refetch instead. (MUL-6243)
+      // column forever — force a refetch instead. (ZOPN-6243)
       if (patchNeedsInvalidation(patch)) staleKeys.push(key);
       let next: ListIssuesCache;
       if (filterTouched) {
@@ -417,7 +417,7 @@ export function applyIssueChange(
         // buckets; anything else (e.g. member→member reassignment) leaves
         // this list's pages and counts untouched.
         if (!changed.status || patch.status === undefined) continue;
-        // Bucket totals are per category (MUL-6243).
+        // Bucket totals are per category (ZOPN-6243).
         // patch.status_category is authoritative when the server sent it; the
         // key-only fallback covers built-ins.
         const fromCategory = issueStatusCategory(baseIssue);
@@ -692,7 +692,7 @@ function queryKeyHasSort(key: QueryKey, field: string): boolean {
  * Refetch every loaded issue list/board ordered by "Updated date" so a card
  * whose `updated_at` just advanced re-sorts to its true slot. Used by events
  * that bump `updated_at` without carrying the new timestamp or a field patch:
- * `comment:created` (MUL-5009) and the property/metadata WS events, all of
+ * `comment:created` (ZOPN-5009) and the property/metadata WS events, all of
  * which advance the issue's `updated_at` server-side but bypass the
  * coordinator's field-diff path. Covers status boards, flat tables, AND
  * server Table queries; only `updated_at`-sorted keys are touched. The refetch is authoritative (server order + tie-breaks),

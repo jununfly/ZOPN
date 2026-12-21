@@ -7,7 +7,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// A triage run is not retried (MUL-7189 §5.6). Re-triaging reads the entry as
+// A triage run is not retried (ZOPN-7189 §5.6). Re-triaging reads the entry as
 // it stands now, so replaying a failed attempt is never the recovery wanted.
 func TestRetryEligibleExcludesTriageRuns(t *testing.T) {
 	issueLinked := func(context string) db.AgentTaskQueue {

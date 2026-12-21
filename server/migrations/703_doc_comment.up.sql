@@ -1,4 +1,4 @@
--- Discussions on a doc's text (MUL-8370). A root comment carries the anchor
+-- Discussions on a doc's text (ZOPN-8370). A root comment carries the anchor
 -- (the quoted text and its surrounding context, re-located by text after each
 -- save); replies point at their root through parent_id. No foreign keys: the
 -- doc and workspace delete paths remove comments in application code.

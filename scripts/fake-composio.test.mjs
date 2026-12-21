@@ -148,7 +148,7 @@ test("every operation the Go client calls was checked", () => {
   assert.deepEqual(missing, [], "add a call for each operation to this test");
 });
 
-// The two shapes that hid MUL-9920's bugs, so the check itself cannot quietly
+// The two shapes that hid ZOPN-9920's bugs, so the check itself cannot quietly
 // stop catching them.
 test("the check rejects the fields Composio does not return", async () => {
   const listSchema = responseSchema(spec, "GET /toolkits", 200);

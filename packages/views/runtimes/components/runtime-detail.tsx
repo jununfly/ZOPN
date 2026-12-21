@@ -287,7 +287,7 @@ function RuntimeActionsMenu({ onDelete }: { onDelete: () => void }) {
   const { t } = useT("runtimes");
   const { t: tCommon } = useT("common");
   // Delete stays available even when the runtime is a live local daemon
-  // (self-healing, MUL-3352); the dialog explains the trade-off.
+  // (self-healing, ZOPN-3352); the dialog explains the trade-off.
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -328,7 +328,7 @@ function RuntimeProperties({
   device: { hostname: string; runtime?: string } | null;
   cliVersion: string | null;
   /**
-   * Runtime owner only (MUL-6126). Sharing a machine with the workspace is
+   * Runtime owner only (ZOPN-6126). Sharing a machine with the workspace is
    * the owner's call, so a workspace admin sees the read-only chip even
    * though they may still rename or delete the runtime.
    */

@@ -15,7 +15,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/cli"
 )
 
-// Doc commands — the workspace knowledge base (MUL-8370).
+// Doc commands — the workspace knowledge base (ZOPN-8370).
 //
 // Writes are optimistic: `doc update` must name the revision it edited
 // (`--base-revision`, from `doc get`). When someone else saved in between,

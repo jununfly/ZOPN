@@ -80,7 +80,7 @@ Web 和 Desktop 都有的邏輯，**必須**抽到共享包。"小段重複"也�
 
 ### Runtime 顯示名
 
-`AgentRuntime.name` 是 daemon 的原始技術名（例如 `Codex (host)`），使用者別名在 `custom_name`。使用者可見文案不得直接渲染 `runtime.name`，要用共享 helper，保證別名和 provider 一致（MUL-5248、#5260）：
+`AgentRuntime.name` 是 daemon 的原始技術名（例如 `Codex (host)`），使用者別名在 `custom_name`。使用者可見文案不得直接渲染 `runtime.name`，要用共享 helper，保證別名和 provider 一致（ZOPN-5248、#5260）：
 
 - 獨立展示 runtime（列表、標籤、確認彈窗、視窗標題）：`runtimeDisplayLabel(runtime)` → 別名 + provider，無別名時回退 daemon 名。
 - 旁邊已經單獨顯示 provider 圖標/文字時：`runtimeDisplayName(runtime)` → 只顯示別名，避免重複 provider。
@@ -91,7 +91,7 @@ Web 和 Desktop 都有的邏輯，**必須**抽到共享包。"小段重複"也�
 
 ### Issue 編號
 
-每個 issue 有人類可讀的編號，比如 `MUL-123`：工作區 `issue_prefix`（大寫字母和數字，通常 3 個字元，最長 10 個）+ 流水號。工作區管理員可以在**設定 → 常規**中修改前綴；修改會讓所有現有 issue 重新編號，外部引用——PR 標題、分支名、文件與聊天裡的連結——裡的舊前綴會失效。
+每個 issue 有人類可讀的編號，比如 `ZOPN-123`：工作區 `issue_prefix`（大寫字母和數字，通常 3 個字元，最長 10 個）+ 流水號。工作區管理員可以在**設定 → 常規**中修改前綴；修改會讓所有現有 issue 重新編號，外部引用——PR 標題、分支名、文件與聊天裡的連結——裡的舊前綴會失效。
 
 ### 程式碼註釋
 

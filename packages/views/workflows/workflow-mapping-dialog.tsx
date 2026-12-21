@@ -30,7 +30,7 @@ export type WorkflowMappingVariant =
   | { kind: "edit"; workflowName: string };
 
 /**
- * Confirms a workflow change that can move issues (MUL-7420): switching a
+ * Confirms a workflow change that can move issues (ZOPN-7420): switching a
  * project's workflow, or saving a workflow edit that removed statuses in use.
  * Only statuses the target lacks get a destination; the rest are listed as
  * unchanged, and the move never hands anything off.

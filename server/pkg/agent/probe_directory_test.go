@@ -16,7 +16,7 @@ func TestRuntimeProbesUseEmptyDirectory(t *testing.T) {
 	dir := t.TempDir()
 	t.Chdir(dir)
 	t.Setenv("HOME", dir)
-	t.Setenv("MUL_TEST_PROBE_LOG", filepath.Join(dir, "probes"))
+	t.Setenv("ZOPN_TEST_PROBE_LOG", filepath.Join(dir, "probes"))
 	if err := os.WriteFile(filepath.Join(dir, "config"), []byte("global-config"), 0600); err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ if [ "$PWD" = "$HOME" ]; then
 fi
 test -z "$(ls -A)" || exit 2
 test "$(cat "$HOME/config")" = global-config || exit 3
-printf '%s\n' "$PWD" >> "$MUL_TEST_PROBE_LOG"
+printf '%s\n' "$PWD" >> "$ZOPN_TEST_PROBE_LOG"
 echo 'Some random log lines printed at the starting of the sandbox' >&2
 `
 	version := filepath.Join(dir, "version")

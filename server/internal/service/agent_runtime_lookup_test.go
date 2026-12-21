@@ -66,7 +66,7 @@ func TestRuntimeLookupNilMetricsIsSafe(t *testing.T) {
 	}
 }
 
-// TestRuntimeLookupGetManyFailsClosed pins the contract MUL-6788's review added:
+// TestRuntimeLookupGetManyFailsClosed pins the contract ZOPN-6788's review added:
 // a failed batch read is returned as an error, not swallowed into an empty map
 // that a caller could mistake for "none of these runtimes exist". The metric
 // also stays honest — one "error" per requested id, matching what N individual

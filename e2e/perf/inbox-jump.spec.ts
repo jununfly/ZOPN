@@ -374,7 +374,7 @@ test("inbox jump to a deep comment, cold and warm", async ({ browser }) => {
       dataset: manifest.counts, digest: manifest.digest, summary, samples,
     }, null, 2));
   }
-  // Regression budget on the medians, enforced only when set (MUL-9538 targets:
+  // Regression budget on the medians, enforced only when set (ZOPN-9538 targets:
   // warm ≤100ms with no task over 50ms, cold ≤300ms).
   const budget = (name: string) => (process.env[name] ? Number(process.env[name]) : null);
   for (const row of summary) {

@@ -24,7 +24,7 @@ func (h hookedTxStarter) Begin(ctx context.Context) (pgx.Tx, error) {
 }
 
 // A PR linked between the auto-complete decision and the status write must
-// keep the issue open: the write re-checks the linked PRs (MUL-7429 review).
+// keep the issue open: the write re-checks the linked PRs (ZOPN-7429 review).
 func TestPRAutoComplete_PRLinkedDuringCompletionKeepsIssueOpen(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("handler test fixture not initialized (no DB?)")
@@ -69,7 +69,7 @@ func fireTimedPRWebhook(t *testing.T, inst int64, identifier, state, timestamp s
 
 // GitHub can deliver an old event late. It must not roll a merged PR back to
 // open, which would make a redelivered merge look new and complete an issue a
-// person reopened (MUL-7429 review).
+// person reopened (ZOPN-7429 review).
 func TestPRAutoComplete_StaleGitHubEventDoesNotRecompleteReopenedIssue(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("handler test fixture not initialized (no DB?)")

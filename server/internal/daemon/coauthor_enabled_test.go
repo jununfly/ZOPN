@@ -18,7 +18,7 @@ import (
 )
 
 // workspaceCoAuthoredByEnabled gates the prepare-commit-msg hook installed in
-// agent worktrees. RFC MUL-2414 adds the `github_enabled` master switch:
+// agent worktrees. RFC ZOPN-2414 adds the `github_enabled` master switch:
 // when it is explicitly false the hook must NOT be installed even if
 // `co_authored_by_enabled` is true. The function also defaults to true
 // whenever settings are absent or malformed so existing workspaces keep
@@ -238,7 +238,7 @@ func newCoAuthoredByStateDaemon(t *testing.T, workspaceID string, settings *stri
 // A settings refresh must publish the current verdict to the repo cache, not
 // just to the daemon's in-memory copy: prepare-commit-msg hooks installed by
 // earlier checkouts read that file on every commit, and it is the only way a
-// toggle-off reaches a checkout that already exists (MUL-6921).
+// toggle-off reaches a checkout that already exists (ZOPN-6921).
 func TestRefreshWorkspaceReposPublishesCoAuthoredByState(t *testing.T) {
 	t.Parallel()
 

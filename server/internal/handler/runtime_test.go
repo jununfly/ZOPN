@@ -300,7 +300,7 @@ func TestListRuntimeUsageByAgent_MergesMixedCaseProvider(t *testing.T) {
 // "Cost by agent" to the same N calendar days as the KPIs above it. The
 // by-agent rows carry no date, so the client cannot trim the extra day
 // parseSinceParamInTZ hands date-bucketed series; the handler has to close
-// the window itself, as the dashboard's per-agent rollups do (MUL-5551).
+// the window itself, as the dashboard's per-agent rollups do (ZOPN-5551).
 func TestGetRuntimeUsageByAgentUsesExactWindow(t *testing.T) {
 	if testHandler == nil {
 		t.Skip("database not available")

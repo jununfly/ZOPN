@@ -18,18 +18,18 @@ describe("resolveDialogLocale", () => {
     setAppDialogLocale(null);
     expect(getEffectiveDialogLocale(() => "zh-CN")).toBe("zh-CN");
   });
-  it("parses exact BCP-47 language subtags without prefix collisions", () => {
-    expect(resolveDialogLocale("ko")).toBe("ko");
-    expect(resolveDialogLocale("ko-KR")).toBe("ko");
+  it("falls retired and unrelated language subtags back to English", () => {
+    expect(resolveDialogLocale("ko")).toBe("en");
+    expect(resolveDialogLocale("ko-KR")).toBe("en");
     expect(resolveDialogLocale("kok")).toBe("en");
     expect(resolveDialogLocale("kok-IN")).toBe("en");
-    expect(resolveDialogLocale("ja-JP")).toBe("ja");
-    expect(resolveDialogLocale("fr-CA")).toBe("fr");
-    expect(resolveDialogLocale("es-MX")).toBe("es");
-    expect(resolveDialogLocale("ru-RU")).toBe("ru");
-    expect(resolveDialogLocale("pt")).toBe("pt-BR");
-    expect(resolveDialogLocale("pt-BR")).toBe("pt-BR");
-    expect(resolveDialogLocale("pt_BR")).toBe("pt-BR");
+    expect(resolveDialogLocale("ja-JP")).toBe("en");
+    expect(resolveDialogLocale("fr-CA")).toBe("en");
+    expect(resolveDialogLocale("es-MX")).toBe("en");
+    expect(resolveDialogLocale("ru-RU")).toBe("en");
+    expect(resolveDialogLocale("pt")).toBe("en");
+    expect(resolveDialogLocale("pt-BR")).toBe("en");
+    expect(resolveDialogLocale("pt_BR")).toBe("en");
   });
 
   it("distinguishes Simplified and Traditional Chinese across hyphen and underscore separators", () => {

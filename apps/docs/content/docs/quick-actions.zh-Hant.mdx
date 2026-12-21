@@ -80,8 +80,8 @@ AI 代理本來就能看到任務上下文，不需要把任務描述再複製�
 ```bash
 zopn quick-action list
 zopn quick-action create --name "程式碼審查" --agent Reviewer --prompt-file ./review.md
-zopn quick-action run "程式碼審查" MUL-123 --dry-run
-zopn quick-action run "程式碼審查" MUL-123
+zopn quick-action run "程式碼審查" ZOPN-123 --dry-run
+zopn quick-action run "程式碼審查" ZOPN-123
 ```
 
 快捷操作支援透過 UUID、唯一 UUID 前綴或精確名稱（不區分大小寫）指定。`--dry-run` 只預覽渲染後的評論內容，不會實際發布。建立、更新、歸檔、恢復和刪除操作僅限真人成員執行（`--visibility` 預設為 `private`，設為 `public` 需要工作區 `owner` 或 `admin` 權限）。完整子命令與參數見[使用 CLI](/cli)。

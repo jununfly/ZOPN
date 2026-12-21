@@ -10,7 +10,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// Aggregates over many issues (MUL-8472) must count a private project only for
+// Aggregates over many issues (ZOPN-8472) must count a private project only for
 // viewers who can see it, and must answer a hidden project_id exactly like a
 // project that does not exist. Dashboard totals are the exception: they are
 // the workspace's spend and failure volume, so they stay complete for every

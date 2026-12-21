@@ -11,7 +11,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/service"
 )
 
-// Paid features (MUL-9482).
+// Paid features (ZOPN-9482).
 //
 // A paid feature is restricted for a workspace whose plan does not include
 // it. The rule is the same for every feature:

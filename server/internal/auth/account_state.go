@@ -14,7 +14,7 @@ import (
 
 const (
 	// AccountDeletedError is the client-facing message for a credential whose
-	// account has been deleted (MUL-10578).
+	// account has been deleted (ZOPN-10578).
 	AccountDeletedError = "account deleted"
 	// AccountDeletedCode is the machine-readable `code` sent with it. The
 	// response is a 401, so clients end the session.
@@ -31,7 +31,7 @@ var ErrAccountDeleted = errors.New(AccountDeletedError)
 type AccountDeletedLoader func(ctx context.Context, userID string) (bool, error)
 
 const (
-	accountStateKeyPrefix = "mul:auth:account_deleted:v1:"
+	accountStateKeyPrefix = "zopn:auth:account_deleted:v1:"
 	accountStateLive      = "live"
 	accountStateDeleted   = "deleted"
 

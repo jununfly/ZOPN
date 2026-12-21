@@ -59,7 +59,7 @@ export const FAILURE_REASON_I18N_KEYS = {
   local_directory_missing: "local_directory_missing",
   cancelled: "cancelled",
 
-  // Pre-MUL-1949 coarse values, still present on historical rows.
+  // Pre-ZOPN-1949 coarse values, still present on historical rows.
   agent_error: "agent_error",
   manual: "manual",
   user_cancelled: "user_cancelled",

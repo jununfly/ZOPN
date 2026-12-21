@@ -21,16 +21,16 @@ vi.mock("@zopn/core/issue-statuses/hooks", () => ({
 import { IssuePickerModal } from "./issue-picker-modal";
 
 function issue(overrides: Partial<Issue>): Issue {
-  return { id: "issue", identifier: "MUL-1", title: "An issue", status: "todo", ...overrides } as Issue;
+  return { id: "issue", identifier: "ZOPN-1", title: "An issue", status: "todo", ...overrides } as Issue;
 }
 
-const ORIGINAL = issue({ id: "original", identifier: "MUL-1", title: "Tap targets too small" });
+const ORIGINAL = issue({ id: "original", identifier: "ZOPN-1", title: "Tap targets too small" });
 const DUPLICATE = issue({
   id: "duplicate",
-  identifier: "MUL-2",
+  identifier: "ZOPN-2",
   title: "Tap targets too small on iPhone",
   status: "cancelled",
-  duplicate_of: { id: "original", identifier: "MUL-1", title: "Tap targets too small", status: "todo" },
+  duplicate_of: { id: "original", identifier: "ZOPN-1", title: "Tap targets too small", status: "todo" },
 });
 
 afterEach(() => {
@@ -82,7 +82,7 @@ describe("IssuePickerModal isSelectable", () => {
 });
 
 // A picker that stays open on select (adding a blocker) must show the click
-// landed while the write is out, instead of looking frozen (MUL-10169).
+// landed while the write is out, instead of looking frozen (ZOPN-10169).
 describe("IssuePickerModal pending select", () => {
   it("marks the clicked row busy while the caller's write is in flight", () => {
     const onSelect = vi.fn();

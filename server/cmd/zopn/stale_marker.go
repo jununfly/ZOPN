@@ -21,15 +21,15 @@ import (
 //
 // All three refusals have the same cause and the same remedy, so they say the
 // same thing. Keeping the wording in one place is what stops them from drifting
-// again — before MUL-6132 only the API path named the file, so whether a user
+// again — before ZOPN-6132 only the API path named the file, so whether a user
 // could act on the error depended on which command they happened to run first
-// (MUL-6132 review).
+// (ZOPN-6132 review).
 //
 // A marker alone looks the same whether a crashed local_directory run left it
 // in the user's repository or a live task's own process had its identity
 // stripped on purpose. Only the first may be removed: an agent that removes its
 // own task's marker turns off, for the rest of its run, the guard that keeps it
-// off the human's profiles and daemon (MUL-8857). So the hint offers removal
+// off the human's profiles and daemon (ZOPN-8857). So the hint offers removal
 // only when nothing says the task is still there.
 func taskMarkerHint() string {
 	markerPath := identitylessTaskMarkerPath()
@@ -84,7 +84,7 @@ func identitylessTaskMarkerPath() string {
 // so a process it launched is running for the task that called it.
 //
 // A marker under a daemon workspaces root is in a directory only tasks run in,
-// and one a user could act on is in their own repository: the MUL-6132 leftover
+// and one a user could act on is in their own repository: the ZOPN-6132 leftover
 // is a local_directory run's. Removing a marker under the root would not lift
 // the refusal anyway, since the root marker above it refuses the same command,
 // and the daemon's GC owns everything there.

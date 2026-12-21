@@ -51,7 +51,7 @@ func cloneWakeup(t *testing.T, f principalFixture, id pgtype.UUID, n int, off bo
 		FROM issue_wakeup w, generate_series(1, $2::int) WHERE w.id=$1`, id, n, off)
 }
 
-// MUL-7933 / #9139: a status change behind more due condition checks than one
+// ZOPN-7933 / #9139: a status change behind more due condition checks than one
 // batch used to wait several scheduler passes (minutes). The hinted rule must
 // fire in the first pass, exactly once, after the coder's run has already
 // ended, and the due checks must all still be visited in that pass.

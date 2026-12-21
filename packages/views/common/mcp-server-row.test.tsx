@@ -56,7 +56,7 @@ describe("McpServerRow", () => {
 
   // Regression: the configure action opens the server's configuration dialog,
   // so it must not wear the circular-arrows icon this repo uses everywhere for
-  // "refresh" (MUL-7057). That reading survived because the workspace library
+  // "refresh" (ZOPN-7057). That reading survived because the workspace library
   // calls the same action "Replace configuration".
   it("marks the configure action with the configure icon, not a refresh icon", () => {
     render(

@@ -26,7 +26,7 @@ const (
 	// provider in a period. Like autopilot_runs it is a budget with a
 	// Cloud-defined period that resets.
 	GateAppToolCalls GateName = "app_tool_calls"
-	// GateGuestCount caps a workspace's guests (MUL-10513). Like members it
+	// GateGuestCount caps a workspace's guests (ZOPN-10513). Like members it
 	// has no period. It is named apart from FeatureGuests, which decides
 	// whether the plan offers guests at all; this gate decides how many.
 	GateGuestCount GateName = "guest_count"
@@ -150,7 +150,7 @@ type FeatureName string
 
 const (
 	FeaturePrivateProjects FeatureName = "private_projects"
-	// FeatureGuests covers adding guests (MUL-9420): inviting one, making a
+	// FeatureGuests covers adding guests (ZOPN-9420): inviting one, making a
 	// member a guest, and sharing more projects with a guest.
 	FeatureGuests FeatureName = "guests"
 	// FeatureAgentInvocationMembers covers letting specific members invoke an

@@ -15,7 +15,7 @@ import (
 // session/prompt never gets a response or an error. Every existing stderr
 // check (promoteACPResultOnProviderError) only runs after the process exits,
 // so it never sees this panic, and the task sits in "waiting for reply" until
-// the 2h idle watchdog or a manual cancel (MUL-8188). Observed verbatim:
+// the 2h idle watchdog or a manual cancel (ZOPN-8188). Observed verbatim:
 //
 //	The application panicked (crashed).
 //	Message:  first agent loop request should never fail: AgentLoopResponse(Custom("invalid conversation history received"))

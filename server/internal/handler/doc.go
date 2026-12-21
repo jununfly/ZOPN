@@ -727,7 +727,7 @@ func (h *Handler) GetDocVersion(w http.ResponseWriter, r *http.Request) {
 }
 
 // hideDocVersionIssues clears issue_id on the versions whose issue sits in a
-// private project the caller cannot see (MUL-8472). The edit and its task_id
+// private project the caller cannot see (ZOPN-8472). The edit and its task_id
 // stay, as a restricted run does in an agent's history. versions and issueIDs
 // are parallel slices. It writes a 500 and returns false when access cannot
 // be resolved.

@@ -66,7 +66,7 @@ SELECT EXISTS (
 `
 
 // =====================
-// PR auto-complete (MUL-7429)
+// PR auto-complete (ZOPN-7429)
 // =====================
 func (q *Queries) GetIssuePRAutoCompleteDisabled(ctx context.Context, issueID pgtype.UUID) (bool, error) {
 	row := q.db.QueryRow(ctx, getIssuePRAutoCompleteDisabled, issueID)

@@ -189,7 +189,7 @@ func setupHandlerTestFixture(ctx context.Context, pool *pgxpool.Pool) (string, s
 	`, workspaceID, "Handler Test Agent", runtimeID, userID).Scan(&seededAgentID); err != nil {
 		return "", "", err
 	}
-	// MUL-3963: the seeded workspace-visible agent is invocable by workspace
+	// ZOPN-3963: the seeded workspace-visible agent is invocable by workspace
 	// members and A2A triggers, so seed its workspace invocation target.
 	if _, err := pool.Exec(ctx, `
 		INSERT INTO agent_invocation_target (agent_id, target_type, target_id)
@@ -273,7 +273,7 @@ func createHandlerTestAgent(t *testing.T, name string, mcpConfig []byte) string 
 		"custom_args":     testutil.Raw("'[]'::jsonb"),
 		"mcp_config":      mcpConfig,
 	})
-	// Generic test agents are workspace-invocable (MUL-3963): seed the
+	// Generic test agents are workspace-invocable (ZOPN-3963): seed the
 	// matching workspace invocation target so canInvokeAgent admits workspace
 	// members and A2A triggers, mirroring the pre-permission-model behavior
 	// where a workspace-visible agent could be triggered by anyone in the
@@ -465,7 +465,7 @@ func TestIssueCRUD(t *testing.T) {
 
 // TestDeleteIssueByIdentifier guards against #1661 — DELETE /api/issues/{id}
 // must actually delete the row when the path segment is a human-readable
-// identifier ("HAN-42") rather than a UUID. Before the PR #1680 + MUL-1410
+// identifier ("HAN-42") rather than a UUID. Before the PR #1680 + ZOPN-1410
 // refactor, parseUUID(rawString) silently produced a zero UUID, the SQL
 // DELETE matched nothing, and the handler still returned 204.
 //
@@ -1077,7 +1077,7 @@ func TestScheduledAutopilotAllowsActiveDuplicateIssue(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GetAutopilot: %v", err)
 	}
-	// A scheduled dispatch always fires through a trigger, and since MUL-6951 that
+	// A scheduled dispatch always fires through a trigger, and since ZOPN-6951 that
 	// trigger is what names the human the run acts as. Seed one rather than passing
 	// a zero id, which is a shape the scheduler cannot produce.
 	scheduleTriggerID := dbfx.Insert(t, "autopilot_trigger", testutil.Cols{
@@ -1685,7 +1685,7 @@ func TestCommentWritePathsPreserveIssueIdentifiers(t *testing.T) {
 		t.Skip("requires DB")
 	}
 
-	setWorkspaceIssuePrefixForTest(t, "MUL")
+	setWorkspaceIssuePrefixForTest(t, "ZOPN")
 
 	issueID := dbfx.Insert(t, "issue", testutil.Cols{
 		"workspace_id": testWorkspaceID,
@@ -1695,11 +1695,11 @@ func TestCommentWritePathsPreserveIssueIdentifiers(t *testing.T) {
 		"number":       3310,
 	})
 
-	explicitMention := fmt.Sprintf("[MUL-3310](mention://issue/%s)", issueID)
+	explicitMention := fmt.Sprintf("[ZOPN-3310](mention://issue/%s)", issueID)
 	createCases := []string{
-		"MUL-3310",
-		"issue/MUL-3310",
-		"feature/MUL-3310",
+		"ZOPN-3310",
+		"issue/ZOPN-3310",
+		"feature/ZOPN-3310",
 		explicitMention,
 	}
 
@@ -1724,7 +1724,7 @@ func TestCommentWritePathsPreserveIssueIdentifiers(t *testing.T) {
 		}
 	}
 
-	updatedContent := "updated MUL-3310 issue/MUL-3310 feature/MUL-3310 " + explicitMention
+	updatedContent := "updated ZOPN-3310 issue/ZOPN-3310 feature/ZOPN-3310 " + explicitMention
 	req := newRequest("PUT", "/api/comments/"+firstCommentID, map[string]any{
 		"content": updatedContent,
 	})
@@ -3413,7 +3413,7 @@ func TestRootMentionOwnerRoutesMemberReplyButNotAgentReply(t *testing.T) {
 }
 
 // TestMemberReplyToAgentRootDoesNotInheritParentMentions is the regression
-// for MUL-1535. When an agent posts a comment that @mentions another agent
+// for ZOPN-1535. When an agent posts a comment that @mentions another agent
 // (e.g. J posting a PR completion that @mentions a reviewer agent), a later
 // member reply in the same thread with no explicit mentions must NOT inherit
 // the @reviewer mention. The reviewer was a one-shot delegation; subsequent

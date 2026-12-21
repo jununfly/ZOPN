@@ -83,7 +83,7 @@ export function useIssueCommandGroup(
   const single: Issue | null = target?.kind === "single" ? target.issue : null;
   const singleId = single?.id ?? "";
   const actions = useIssueActions(single);
-  // A guest (MUL-9420) changes nothing about an issue and cannot read its
+  // A guest (ZOPN-9420) changes nothing about an issue and cannot read its
   // runs or the workspace's quick actions.
   const guest = useIsGuest(wsId);
 

@@ -192,7 +192,7 @@ describe("groupCommentRuns", () => {
   });
 
   it("moves a run's earlier top-level comments into the thread with its reply", () => {
-    // MUL-7548: only the latest comment used to move under the trigger, so it
+    // ZOPN-7548: only the latest comment used to move under the trigger, so it
     // rendered above the run's earlier top-level comments.
     const run = task("run", { trigger_comment_id: "confirm", delivered_comment_ids: ["confirm"] });
     const timeline = [comment("confirm"),
@@ -398,7 +398,7 @@ describe("orderTimelineWithRuns", () => {
     orderTimelineWithRuns(topLevel, runs, new Map(topLevel.map((entry) => [entry.id, entry])))
       .map((item) => ("task" in item ? item.task.id : item.id));
 
-  // MUL-7211: the reply, not the enqueue, owns the slot. A run enqueued at
+  // ZOPN-7211: the reply, not the enqueue, owns the slot. A run enqueued at
   // 10:00 that replies at 10:40 must not sit above a comment written at 10:20.
   it("places a published reply at its own time, not the run's", () => {
     const run = task("run", { status: "completed", created_at: "2026-09-07T10:00:00Z", completed_at: "2026-09-07T10:40:00Z" });
@@ -487,7 +487,7 @@ describe("orderThreadWithRuns", () => {
     task(id, { status: "completed", created_at: trigger.created_at, trigger_comment_id: trigger.id,
       delivered_comment_ids: [trigger.id], ...overrides });
 
-  // The MUL-7349 thread: Elon was asked first but replied last, and his
+  // The ZOPN-7349 thread: Elon was asked first but replied last, and his
   // review used to render right under the request, above everything after it.
   it("orders agent replies by when they were sent and quotes an input that is not directly above", () => {
     const root = comment("design", { created_at: at("08:00:00") });
@@ -540,7 +540,7 @@ describe("orderThreadWithRuns", () => {
       .toEqual(["ask", "run:first", "run:second ↩ ask", "later"]);
   });
 
-  // MUL-7548 kept one run's comments together at its latest one; each now
+  // ZOPN-7548 kept one run's comments together at its latest one; each now
   // reads at its own time, so a comment written in between stays between.
   it("places each comment a run posts at its own time", () => {
     const root = comment("root", { created_at: at("10:00:00") });
@@ -553,7 +553,7 @@ describe("orderThreadWithRuns", () => {
   });
 
   // A retry answers the same input as the attempt it retries, but it starts
-  // after that attempt ended; it reads below it, not above (MUL-7692).
+  // after that attempt ended; it reads below it, not above (ZOPN-7692).
   it("keeps a retry below the attempt it retries", () => {
     const root = comment("root", { created_at: at("10:00:00") });
     const ask = comment("ask", { parent_id: root.id, created_at: at("10:01:00") });

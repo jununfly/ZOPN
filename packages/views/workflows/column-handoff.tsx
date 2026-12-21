@@ -15,7 +15,7 @@ import { useWorkflowPermissions } from "./permissions";
 import { stepHandlerActor, useStepHandlerLabel } from "./step-handler";
 
 /**
- * A project board column's handoff (MUL-7420): the handler badge, or a
+ * A project board column's handoff (ZOPN-7420): the handler badge, or a
  * "Hand to…" affordance for admins. Either opens the column's handoff form;
  * it edits the workflow, so it says how many projects the change reaches.
  */

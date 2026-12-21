@@ -124,7 +124,7 @@ function makeIssue(assigneeType: IssueAssigneeType): Issue {
     id: `issue-${assigneeType}`,
     workspace_id: "ws-1",
     number: 6082,
-    identifier: "MUL-6082",
+    identifier: "ZOPN-6082",
     title: "Fix Board assignee interaction",
     description: null,
     status: "todo",
@@ -226,7 +226,7 @@ describe("BoardCardContent assignee picker", () => {
 
 // The card picker is a single-issue write like the right-click menu on the
 // same card, so handing the issue to an agent routes on the run-confirm gate
-// (MUL-6463). The gate's matrix lives in ../actions/run-confirm-gate.test.ts.
+// (ZOPN-6463). The gate's matrix lives in ../actions/run-confirm-gate.test.ts.
 describe("BoardCardContent assignee picker run confirmation", () => {
   afterEach(() => {
     queryData.clear();

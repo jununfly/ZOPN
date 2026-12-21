@@ -4,7 +4,7 @@ import { memberListOptions } from "@/data/queries/members";
 import { useWorkspaceStore } from "@/data/workspace-store";
 import { isGuestRole, memberRoleOf } from "@/lib/member-role";
 
-/** Whether the current user is a guest of the current workspace (MUL-9420). */
+/** Whether the current user is a guest of the current workspace (ZOPN-9420). */
 export function useIsGuest(): boolean {
   const wsId = useWorkspaceStore((s) => s.currentWorkspaceId);
   const userId = useAuthStore((s) => s.user?.id ?? null);

@@ -155,7 +155,7 @@ type timelinePaginatedResponse struct {
 // When the hard cap fires each list is independently reduced to its newest
 // entries and X-Timeline-Truncated names which kinds were affected. Comment
 // threads cut by the window are completed afterwards within a bounded context
-// budget; a thread that cannot be completed is omitted as one unit (MUL-5492).
+// budget; a thread that cannot be completed is omitted as one unit (ZOPN-5492).
 func (h *Handler) ListTimeline(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "id")
 	issue, ok := h.loadIssueForUser(w, r, id)
@@ -429,7 +429,7 @@ type AssigneeFrequencyEntry struct {
 	Frequency    int64  `json:"frequency"`
 }
 
-// GetAssigneeFrequency always returns an empty list (MUL-9724).
+// GetAssigneeFrequency always returns an empty list (ZOPN-9724).
 //
 // Current clients rank the assignee picker from a local FIFO history and no
 // longer call this endpoint. Only clients from before that change still do;

@@ -119,7 +119,7 @@ func TestWSRPCClient_ServerError(t *testing.T) {
 
 // TestWSRPCClient_DetachFailsPending: detaching (disconnect) unblocks an
 // in-flight Call whose frame was already sent with errWSRPCUncertain — the
-// caller must not blindly re-claim over HTTP (MUL-4257).
+// caller must not blindly re-claim over HTTP (ZOPN-4257).
 func TestWSRPCClient_DetachFailsPending(t *testing.T) {
 	t.Parallel()
 
@@ -183,7 +183,7 @@ func TestWSRPCClient_DeliverDetachRaceNoPanic(t *testing.T) {
 // TestWSOutbound_CancelBeforeWriteDropsFrame: a caller that gives up before the
 // writer sends the frame cancels it, and the writer then skips it (never
 // delivered) — the core guarantee that a delayed frame cannot double-claim
-// after an HTTP fallback (MUL-4257).
+// after an HTTP fallback (ZOPN-4257).
 func TestWSOutbound_CancelBeforeWriteDropsFrame(t *testing.T) {
 	t.Parallel()
 

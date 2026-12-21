@@ -1,4 +1,4 @@
--- MUL-8861: archiving hides a project from the default lists, pickers and
+-- ZOPN-8861: archiving hides a project from the default lists, pickers and
 -- agent project resolution without touching its status or its issues.
 -- NULL means not archived, so existing rows need no backfill and older
 -- servers keep writing valid rows. Nullable with no default, so the ALTER is

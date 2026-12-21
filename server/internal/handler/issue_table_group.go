@@ -76,7 +76,7 @@ type resolvedIssueTableGroup struct {
 	// categoryKeys maps each of the 4 categories to the concrete status keys
 	// that belong to it, resolved ONCE per request. Category predicates expand
 	// through this into `i.status = ANY(...)` so the (workspace_id, status)
-	// index stays usable — see issuestatus.ExpandCategories. (MUL-6243)
+	// index stays usable — see issuestatus.ExpandCategories. (ZOPN-6243)
 	categoryKeys map[string][]string
 	// statusCustomKeys is the CUSTOM key -> category map behind
 	// statusCategoryExpr. Empty for a workspace with no custom statuses.
@@ -86,7 +86,7 @@ type resolvedIssueTableGroup struct {
 
 // statusCategoryExpr builds the scalar `status key -> category` rewrite used as
 // a GROUP BY expression. Built-ins and custom keys are both translated to one
-// of the four lifecycle categories. (MUL-6243)
+// of the four lifecycle categories. (ZOPN-6243)
 func statusCategoryExpr(customKeys map[string]string, addArg func(any) string) string {
 	return statusValueCategoryExpr("i.status", customKeys, addArg)
 }
@@ -618,7 +618,7 @@ func (group resolvedIssueTableGroup) descriptor(raw string, count int64, context
 	descriptor := issueTableGroupDescriptorResponse{Count: count}
 	switch group.kind {
 	case "status":
-		// Any non-empty status KEY, not just the 7 built-ins. Since MUL-6243 a
+		// Any non-empty status KEY, not just the 7 built-ins. Since ZOPN-6243 a
 		// workspace can hold custom statuses, and rejecting one here failed the
 		// WHOLE grouped response with a 500 — one custom status made "group by
 		// status" unusable for the entire workspace.
@@ -1000,7 +1000,7 @@ func (h *Handler) ListIssueTableGroups(w http.ResponseWriter, r *http.Request) {
 	if group.kind == "compound" {
 		// The secondary axis is either the status key itself or the CATEGORY it
 		// behaves as. In the category case a custom status counts into the cell
-		// of the column it renders in, never a cell of its own. (MUL-6243)
+		// of the column it renders in, never a cell of its own. (ZOPN-6243)
 		secondaryExpr := "i.status"
 		if group.secondaryCategory {
 			secondaryExpr = group.categoryExpression(addArg)

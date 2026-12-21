@@ -13,8 +13,8 @@ import (
 // a member, so v2 must never write under v1 keys; Invalidate still deletes
 // the v1 key that pre-upgrade servers may have filled.
 const (
-	membershipCachePrefix       = "mul:auth:member:v2:"
-	legacyMembershipCachePrefix = "mul:auth:member:"
+	membershipCachePrefix       = "zopn:auth:member:v2:"
+	legacyMembershipCachePrefix = "zopn:auth:member:"
 )
 
 // MembershipCacheTTL bounds how long a workspace membership lookup stays

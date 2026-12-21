@@ -353,7 +353,7 @@ function ListViewImpl({
   // handler `isDraggingRef` stayed true for the rest of the session, which
   // froze the column mirror against cache updates and — because the accordion's
   // onValueChange is guarded by the same ref — made tapping a status header a
-  // no-op, so groups could no longer be collapsed at all (MUL-6240).
+  // no-op, so groups could no longer be collapsed at all (ZOPN-6240).
   const handleDragCancel = useCallback(() => {
     skipDropAnimationRef.current = true;
     isDraggingRef.current = false;
@@ -368,7 +368,7 @@ function ListViewImpl({
   // inside each expanded panel virtualize.
   const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
   const [rowHeight, setRowHeight] = useState<number>();
-  // Pull-based scroll restoration (MUL-4741): assign the saved offset when
+  // Pull-based scroll restoration (ZOPN-4741): assign the saved offset when
   // the shared scroller attaches — the per-status seeds plus their estimate
   // spacers give it a truthful height on the first commit.
   const restoreScrollRef = useRestoredScrollRef("list");
@@ -523,7 +523,7 @@ function StatusAccordionItem({
   const listComponents = useMemo(
     () => ({
       // Always a non-undefined object: react-virtuoso throws if `components`
-      // is ever undefined (MUL-4474). The footer itself renders null for a
+      // is ever undefined (ZOPN-4474). The footer itself renders null for a
       // short, non-paginated section.
       Footer: () => (
         <ListLoadMoreFooter
@@ -572,7 +572,7 @@ function StatusAccordionItem({
   // is still null (callback ref not settled after a route-return remount),
   // seed a bounded slice of real rows so the first painted frame isn't blank;
   // once it's set, mount the Virtuoso with a matching `initialItemCount` so the
-  // measurement frame keeps those rows instead of flashing empty (MUL-4750).
+  // measurement frame keeps those rows instead of flashing empty (ZOPN-4750).
   // The droppable, SortableContext, sticky header, and collapse are unchanged;
   // virtualization only decides whether an off-screen row is in the DOM.
   const rows =

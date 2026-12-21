@@ -20,7 +20,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// The cleanup that follows a committed account deletion (MUL-10578). Each
+// The cleanup that follows a committed account deletion (ZOPN-10578). Each
 // account_deletion row moves through these steps in order; a step that fails
 // is retried from the start of that step, so every step is safe to repeat.
 const (

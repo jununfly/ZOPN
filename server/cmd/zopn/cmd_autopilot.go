@@ -240,7 +240,7 @@ func runAutopilotList(cmd *cobra.Command, _ []string) error {
 	actors := loadActorDisplayLookup(ctx, client)
 	// NEXT_RUN is what distinguishes a scheduled autopilot from one with no
 	// trigger at all. The list payload has carried next_run_at all along, but
-	// the table dropped it, leaving the two indistinguishable here (MUL-6680).
+	// the table dropped it, leaving the two indistinguishable here (ZOPN-6680).
 	headers := []string{"ID", "TITLE", "STATUS", "LAST_STATUS", "MODE", "ASSIGNEE", "NEXT_RUN", "LAST_RUN"}
 	rows := make([][]string, 0, len(resp.Autopilots))
 	for _, a := range resp.Autopilots {
@@ -357,7 +357,7 @@ func redactAutopilotWebhookCredentials(resp map[string]any) {
 // relative string ("in 2h", "3d ago", "—" when absent or unparseable). Table
 // columns use this instead of the raw timestamp so NEXT_RUN fits alongside the
 // existing columns on a narrow terminal, and so "never scheduled" reads as a
-// visibly different value rather than an empty cell (MUL-6680).
+// visibly different value rather than an empty cell (ZOPN-6680).
 func relativeTimestamp(ts string) string {
 	return relativeTimestampAt(ts, time.Now())
 }
@@ -661,7 +661,7 @@ func autopilotTriggerRequestError(err error) error {
 // should read, for the same reason autopilotTriggerRequestError exists: an
 // autopilot write is authorized as the human who asked for it, so when YOU are
 // the one running this, "no access" is about them and not about you — and
-// FormatError's generic 403 copy cannot say which (MUL-7108). The branch is on
+// FormatError's generic 403 copy cannot say which (ZOPN-7108). The branch is on
 // the server's stable code, never on the English sentence.
 func autopilotWriteRequestError(action string, err error) error {
 	switch cli.ServerErrorCode(err) {
@@ -816,7 +816,7 @@ func runAutopilotTriggerList(cmd *cobra.Command, args []string) error {
 	// The detail endpoint already returns triggers as a top-level sibling of
 	// "autopilot"; this command exists so the ids that trigger-update /
 	// trigger-delete / trigger-rotate-url require are discoverable without
-	// knowing that envelope shape (MUL-6680).
+	// knowing that envelope shape (ZOPN-6680).
 	var resp map[string]any
 	if err := client.GetJSON(ctx, "/api/autopilots/"+autopilotRef.ID, &resp); err != nil {
 		return fmt.Errorf("get autopilot: %w", err)

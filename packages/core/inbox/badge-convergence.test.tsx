@@ -23,7 +23,7 @@ import {
 
 /**
  * The badge and the list it counts are two independent server reads, rendered
- * side by side. This pins the property that makes that safe (MUL-6967): once
+ * side by side. This pins the property that makes that safe (ZOPN-6967): once
  * everything settles, the badge equals the unread rows the list shows, and
  * both equal the server — whatever order responses and events arrive in.
  *

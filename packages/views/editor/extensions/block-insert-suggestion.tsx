@@ -204,7 +204,7 @@ export function createBlockInsertSuggestion(
     char: "/",
     pluginKey,
     // Only open over a `/` the user typed (or asked for through the block
-    // handle), never over a pasted path (MUL-5429).
+    // handle), never over a pasted path (ZOPN-5429).
     shouldShow: ({ editor, range }) => isTriggerArmedAt(editor, range.from),
     items: () =>
       BLOCK_MENU_ITEMS.filter((item) => !item.needsUpload || !!uploadRef?.current),

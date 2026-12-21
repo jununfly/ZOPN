@@ -23,7 +23,7 @@ describe("commentMentionCandidates", () => {
     expect(result.squads.map((s) => s.id)).toEqual(["s-1"]);
   });
 
-  it("offers a guest people only: no @all, agents or squads (MUL-9420)", () => {
+  it("offers a guest people only: no @all, agents or squads (ZOPN-9420)", () => {
     const result = commentMentionCandidates({ query: "", members, agents, squads, guest: true });
 
     expect(result).toEqual({ all: false, members: [members[1], members[0]], agents: [], squads: [] });

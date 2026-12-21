@@ -9,7 +9,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/util"
 )
 
-// Monthly app call limit (MUL-10047). The limit itself lives in
+// Monthly app call limit (ZOPN-10047). The limit itself lives in
 // service.AppToolCallQuota and is checked by the Connected Apps gateway right
 // before a call reaches Composio; this file serves the Billing read.
 

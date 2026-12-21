@@ -100,8 +100,8 @@ const REVEAL_DEADLINE_MS = 1000;
  * left — fonts are loaded, images are in the memory cache, code highlighting is
  * synchronous and rich blocks reserve their session-cached height — so waiting
  * again buys nothing. It does cost: the floating chat unmounts its list on
- * close (MUL-8030), so without this every Cmd+J paid the full window again as
- * an empty panel (MUL-8417). A warm list still waits to land; it only skips the
+ * close (ZOPN-8030), so without this every Cmd+J paid the full window again as
+ * an empty panel (ZOPN-8417). A warm list still waits to land; it only skips the
  * settle.
  *
  * Module-level for the same reason as `rich-content/mounted-block-registry.ts`:
@@ -137,7 +137,7 @@ export interface StickToBottom {
    * viewport. Keep the list hidden until then: Virtuoso opens it by scrolling
    * to where it PREDICTS that message is, paints there, and only then
    * measures and corrects — so the first painted frame shows the wrong part
-   * of the conversation and the next one jumps (MUL-6879).
+   * of the conversation and the next one jumps (ZOPN-6879).
    */
   hasReachedLiveEnd: boolean;
 }
@@ -157,7 +157,7 @@ export interface StickToBottom {
  * again — a correction that never converges. Worse, each of those jumps
  * reaches the latch as displacement no input can account for, so the reader's
  * own wheel scrolls are refused attribution and pinned away: the follow never
- * releases and the list cannot be scrolled at all (MUL-6879). An index-based
+ * releases and the list cannot be scrolled at all (ZOPN-6879). An index-based
  * scroll to the last row is what Virtuoso's own `followOutput` does, and it
  * converges because Virtuoso measures that row before deciding where to stop.
  *

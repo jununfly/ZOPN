@@ -101,7 +101,7 @@ func (a *auditBot) wantOne(t *testing.T) {
 // exercise a takeover shorten the lease and really wait it out. The lease also
 // sizes every provider call's budget (a third of it, see callContext), and that
 // budget covers real Postgres writes: the 33ms a 100ms lease left timed out a
-// send claim on a slow -race CI runner and failed the case (MUL-7547).
+// send claim on a slow -race CI runner and failed the case (ZOPN-7547).
 const (
 	testLeaseTTL = 600 * time.Millisecond
 	// testLeaseLapse outlasts testLeaseTTL, so any lease taken before it has expired.

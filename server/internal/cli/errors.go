@@ -491,7 +491,7 @@ var kindMessages = map[ErrorKind][2]string{
 // deterministic refusal that names its own fix ("a skill with this name
 // already exists", "set parent_id (--parent) to <id>"). Agents took the retry
 // hint literally and burned hours re-sending an unchanged request (GH #6264,
-// GH #5948), and the server-side wording added in MUL-4417 never reached them.
+// GH #5948), and the server-side wording added in ZOPN-4417 never reached them.
 //
 // 413 belongs here because the server names the limit that was hit and the
 // size that hit it. Before 413 had a kind, a skill import over the file-count

@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { TestApiClient } from "./fixtures";
 import { waitForPageText } from "./helpers";
 
-// Agent Apps section and Advanced Settings Apps management (MUL-8990):
+// Agent Apps section and Advanced Settings Apps management (ZOPN-8990):
 //
 // Auth + workspace bootstrap go through the real backend (same as every other
 // spec), while the agent list and connected-apps endpoints are mocked at the

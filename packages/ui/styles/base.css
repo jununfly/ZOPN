@@ -139,7 +139,7 @@
   animation: onboarding-enter 0.4s ease both;
 }
 
-/* Inbox auto-advance / undo detail transition (MUL-9865).
+/* Inbox auto-advance / undo detail transition (ZOPN-9865).
  * `backwards` fill-mode commits the initial offset pre-paint and releases
  * `transform` once finished so sticky/fixed descendants inside the reading
  * column keep their normal containing block. */
@@ -194,7 +194,7 @@
   }
 }
 
-/* Chat session switch / archive-advance message transition (MUL-9881).
+/* Chat session switch / archive-advance message transition (ZOPN-9881).
  * Plays once the virtualized list has landed on its live end (`hasReachedLiveEnd`),
  * so the reader never sees Virtuoso's unmeasured scroll jump. `backwards`
  * releases `transform` on finish so sticky/fixed descendants keep their normal

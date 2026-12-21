@@ -82,7 +82,7 @@ ORDER BY (cs.pinned_at IS NOT NULL) DESC, cs.pinned_at DESC, COALESCE(lm.created
 -- unread state), but an archived session is read-only and hidden from history,
 -- so any residual unread is uncleanable and must not light up any badge. Gating
 -- on status here is the single source of truth for all unread surfaces (FAB,
--- sidebar Chat tab, chat-window header) — see MUL-4360.
+-- sidebar Chat tab, chat-window header) — see ZOPN-4360.
 SELECT cs.*,
        CASE WHEN cs.status = 'archived' THEN 0
             ELSE (SELECT count(*) FROM chat_message m
@@ -127,7 +127,7 @@ ORDER BY (cs.pinned_at IS NOT NULL) DESC, cs.pinned_at DESC, COALESCE(lm.created
 -- cs.runtime_id: that is the daemon's resume pointer, left stale on purpose
 -- after a runtime switch (see RebindAgentBuilderRuntime), so resuming from it
 -- would put the picker on a runtime that no longer executes anything — the
--- exact split MUL-5163 removed.
+-- exact split ZOPN-5163 removed.
 --
 -- A conversation qualifies once it holds something the user would miss: a
 -- message, or a saved configuration. Requiring a message alone was wrong — the
@@ -245,7 +245,7 @@ RETURNING *;
 -- name: UpdateChatSessionTitleIfCurrent :one
 -- Compare-and-swap the title: only overwrite it when it still equals the
 -- value the caller observed (@expected_title). This is the idempotency /
--- no-clobber guard behind LLM auto-titling (MUL-4295): the async generator
+-- no-clobber guard behind LLM auto-titling (ZOPN-4295): the async generator
 -- captures the session's current (default/original) title before calling the
 -- model, and this write lands only if a manual rename or a competing writer
 -- has not changed the title in the meantime. A mismatch returns pgx.ErrNoRows
@@ -391,7 +391,7 @@ FOR KEY SHARE;
 -- send reads the carrier agent's runtime_id, the switch then passes its
 -- pending-task check and rebinds the carrier, and the send finally inserts a task
 -- still stamped with the pre-switch runtime — so the user is told the switch
--- succeeded while their message runs on the old runtime (MUL-5163).
+-- succeeded while their message runs on the old runtime (ZOPN-5163).
 --
 -- The lock alone is not sufficient: the send path must also re-read the agent
 -- INSIDE the locked transaction, because a send blocked at INSERT would otherwise
@@ -487,7 +487,7 @@ WHERE id = $1;
 -- name: CreateChatMessage :one
 -- message_kind and quick_actions default via COALESCE so every existing caller
 -- (which omits it) keeps writing ordinary messages; the empty-reply path passes
--- 'no_response' to mark a visible turn with no text output (MUL-4351).
+-- 'no_response' to mark a visible turn with no text output (ZOPN-4351).
 INSERT INTO chat_message (
     chat_session_id, role, content, task_id, failure_reason, elapsed_ms,
     message_kind, quick_actions, channel_media_pending_until, channel_ingested,
@@ -550,7 +550,7 @@ SELECT EXISTS (
 --   * Otherwise the verdict is the batch OWNER'S, not the task's. An auto-retry
 --     clone inherits its parent's chat_input_task_id while the user's message
 --     stays tagged with the parent, so reading the owner is what lets the clone
---     reach the verdict its parent already has (MUL-4351).
+--     reach the verdict its parent already has (ZOPN-4351).
 --
 -- NO ROW means the task is gone — cancelled and reaped while its ending was in
 -- flight. Callers receive pgx.ErrNoRows and must not fold that into "asked in
@@ -768,7 +768,7 @@ RETURNING task.*;
 -- name: DeleteUserChatMessageByTask :one
 -- Deletes the MEMBER-TYPED input of a cancelled/edited turn.
 --
--- The kickoff exclusion is load-bearing since MUL-5827: an onboarding session's
+-- The kickoff exclusion is load-bearing since ZOPN-5827: an onboarding session's
 -- first real turn owns two user rows — the member's message and the adopted
 -- kickoff — so an unqualified delete would take the kickoff with it. That row
 -- is the only copy of the onboarding context and of "you have already greeted
@@ -1033,7 +1033,7 @@ WITH latest_visible AS (
       -- member's message so the runtime reads "context, then their words";
       -- moving it to dispatch time reverses that, and because the batch's two
       -- rows would then share one timestamp, their order falls to random UUIDs
-      -- (MUL-5827).
+      -- (ZOPN-5827).
       AND claimed_input.message_kind <> 'onboarding_kickoff'
 )
 UPDATE chat_message AS claimed_input
@@ -1047,7 +1047,7 @@ WHERE claimed_input.id = latest_visible.claimed_input_id
 
 -- name: ReanchorNextQueuedDirectChatInput :exec
 -- An assistant outcome can make the next queued direct task the positional
--- head before a daemon claims it (MUL-5750). Its user row was persisted before
+-- head before a daemon claims it (ZOPN-5750). Its user row was persisted before
 -- this reply, so move that still-hidden single-row input just after the reply.
 -- Callers run this immediately after CreateChatMessage in the same transaction:
 -- readers see either the old active head without the reply, or the settled
@@ -1138,10 +1138,10 @@ WHERE id = $1;
 -- Fenced against workspace teardown: lock_task_owner_rows (migration 284)
 -- locks the owners' workspace rows in the writer's own transaction and returns
 -- false once they are gone, so this statement writes no row instead of stranding
--- a task in a workspace that has just been deleted (MUL-5999).
+-- a task in a workspace that has just been deleted (ZOPN-5999).
 -- The chat sender (initiator) is a direct_human originator and accountable;
 -- attribution provenance is stamped so this path is not a NULL-source enqueue
--- bypass (MUL-4302 §2).
+-- bypass (ZOPN-4302 §2).
 WITH enqueue_agent AS MATERIALIZED (
     SELECT a.id, COALESCE(a.runtime_id, sqlc.narg(runtime_id)::uuid) AS runtime_id
     FROM agent a
@@ -1320,13 +1320,13 @@ WHERE session_id NOT IN (SELECT session_id FROM retired_sessions)
       AND NOT (COALESCE(error, '') ILIKE '%could not resolve authentication method%')
       AND NOT (COALESCE(error, '') ~* 'must not be empty|must be non-?empty|must have non-?empty|non-?empty content|cannot be empty|should not be empty'
                AND COALESCE(error, '') ~* 'role[^a-z0-9]{0,2}assistant|assistant message|message at position|messages\.[0-9]|messages\[[0-9]')
-      -- MUL-8188: a runtime that names its own transcript invalid (Kiro panics
+      -- ZOPN-8188: a runtime that names its own transcript invalid (Kiro panics
       -- with "invalid conversation history received" on every prompt) replays
       -- the same failure on every resume. Mirrors taskfailure.UnresumableHistory.
       AND NOT (COALESCE(error, '') ILIKE '%invalid conversation history%')
     )
   )
-  -- MUL-5722, mirroring GetLastTaskSession: an overflowed resume records no
+  -- ZOPN-5722, mirroring GetLastTaskSession: an overflowed resume records no
   -- session, so exclude by time instead of by matching the failed row. Note
   -- this only guards the FALLBACK for legacy tasks — the claim handler reads
   -- chat_session.session_id first for them, so a pointer still naming the
@@ -1347,14 +1347,14 @@ LIMIT 1;
 -- target we'd resume is already stale even before its assistant row lands; and a
 -- second concurrent regenerate would double-spend quota on the same turn. Read
 -- inside the same session lock as the enqueue so it cannot race a sibling insert
--- (MUL-5149 review §1/§2).
+-- (ZOPN-5149 review §1/§2).
 --
 -- 'deferred' is included: an auto-retry armed with a backoff fire_at is inserted
 -- deferred (CreateRetryTask), and provider_network's final chat attempt waits
 -- ~5s that way. During that window the failed turn has written no assistant row,
 -- so the latest-persisted check still points at the OLD turn — omitting deferred
 -- would let a refresh resume a session the retry is about to advance and attach
--- the new turn's suggestions to the old one (MUL-5149 re-review §1).
+-- the new turn's suggestions to the old one (ZOPN-5149 re-review §1).
 SELECT EXISTS (
   SELECT 1 FROM agent_task_queue
   WHERE chat_session_id = $1
@@ -1384,7 +1384,7 @@ SELECT id, status, created_at FROM agent_task_queue
 WHERE chat_session_id = $1 AND status IN ('queued', 'dispatched', 'running', 'waiting_local_directory')
   -- Background quick-actions regeneration passes are invisible to the chat UI:
   -- they own no assistant turn and must not raise the StatusPill or disable the
-  -- composer (MUL-5149 refresh follow-up).
+  -- composer (ZOPN-5149 refresh follow-up).
   AND regenerate_quick_actions_for IS NULL
 ORDER BY created_at DESC
 LIMIT 1;
@@ -1497,7 +1497,7 @@ JOIN chat_session cs ON cs.id = atq.chat_session_id
 WHERE atq.chat_session_id IS NOT NULL
   AND atq.status IN ('queued', 'dispatched', 'running', 'waiting_local_directory', 'deferred')
   -- Exclude background quick-actions regeneration passes: they own no assistant
-  -- turn and must not surface as "running" chat work (MUL-5149 refresh follow-up).
+  -- turn and must not surface as "running" chat work (ZOPN-5149 refresh follow-up).
   AND atq.regenerate_quick_actions_for IS NULL
   AND cs.workspace_id = $1
   AND cs.creator_id = $2
@@ -1520,7 +1520,7 @@ SELECT EXISTS (
   WHERE atq.chat_session_id IS NOT NULL
     AND atq.status IN ('queued', 'dispatched', 'running', 'waiting_local_directory', 'deferred')
     -- Background quick-actions regeneration passes own no visible turn and must
-    -- never light the FAB "running" indicator (MUL-5149 refresh follow-up).
+    -- never light the FAB "running" indicator (ZOPN-5149 refresh follow-up).
     AND atq.regenerate_quick_actions_for IS NULL
     AND cs.workspace_id = sqlc.arg(workspace_id)
     AND cs.creator_id = sqlc.arg(creator_id)
@@ -1538,7 +1538,7 @@ WHERE id = $1;
 -- server-driven turn: an intro session starts with zero user messages, so the
 -- opening run gets the "introduce yourself" prompt. Once the creator replies,
 -- later turns in the same session must fall back to the normal reply prompt
--- instead of repeating the introduction every turn (MUL-4259).
+-- instead of repeating the introduction every turn (ZOPN-4259).
 SELECT EXISTS (
     SELECT 1 FROM chat_message
     WHERE chat_session_id = $1 AND role = 'user'
@@ -1572,7 +1572,7 @@ DELETE FROM chat_draft_restore
 WHERE id = $1 AND chat_session_id = $2;
 
 -- name: DeleteChatDraftRestoresBySession :exec
--- chat_draft_restore carries no chat_session FK (MUL-3515), so DeleteChatSession
+-- chat_draft_restore carries no chat_session FK (ZOPN-3515), so DeleteChatSession
 -- prunes its pending restores in the same tx that deletes the session.
 DELETE FROM chat_draft_restore
 WHERE chat_session_id = $1;
@@ -1631,7 +1631,7 @@ FOR UPDATE OF cs;
 -- same tx, BEFORE the agent rows go: the join below needs them. Mirrors
 -- DeleteChannelInstallationsBySystemRuntimeAgents.
 --
--- Only system agents are hard-deleted on runtime teardown since MUL-5559; user
+-- Only system agents are hard-deleted on runtime teardown since ZOPN-5559; user
 -- agents (archived or not) are unbound and keep their sessions and restores.
 DELETE FROM chat_draft_restore
 WHERE chat_session_id IN (
@@ -1650,7 +1650,7 @@ LIMIT 1;
 
 -- name: TaskInputIsOnboardingKickoffOnly :one
 -- Whether this input batch is a kickoff and NOTHING else — the shape only a
--- pre-MUL-5827 opening task has, where the kickoff was a turn of its own.
+-- pre-ZOPN-5827 opening task has, where the kickoff was a turn of its own.
 --
 -- Reachable exclusively during a rolling deploy: a kickoff task enqueued by the
 -- old server and claimed by the new one. The reply to it is still that member's
@@ -1667,7 +1667,7 @@ LIMIT 1;
 --
 -- $1 is the INPUT-OWNING task id — COALESCE(task.chat_input_task_id, task.id),
 -- i.e. chatInputOwnerID — never a retry clone's own id, since the whole retry
--- chain consumes the root's input batch (MUL-4351).
+-- chain consumes the root's input batch (ZOPN-4351).
 SELECT
     EXISTS (
         SELECT 1 FROM chat_message AS kickoff
@@ -1684,7 +1684,7 @@ SELECT
 
 -- name: CreateMikaOnboardingOpening :one
 -- Mika's opening reply, written by the server rather than produced by an agent
--- run (MUL-5827). Paired with the hidden kickoff row in one transaction, which
+-- run (ZOPN-5827). Paired with the hidden kickoff row in one transaction, which
 -- is why created_at is derived instead of defaulted: now() is the TRANSACTION
 -- timestamp, so both rows would land on the identical microsecond, and the
 -- session-list LATERAL picks the last message with `ORDER BY created_at DESC
@@ -1727,7 +1727,7 @@ WHERE chat_session_id = $1
 
 -- name: GetLatestAssistantChatMessageForSession :one
 -- The session's most recent assistant turn, used as the regeneration target
--- when the user clicks "refresh" on the quick-actions row (MUL-5149). Only rows
+-- when the user clicks "refresh" on the quick-actions row (ZOPN-5149). Only rows
 -- with a task_id qualify — the daemon suggest supplement keys off task_id and
 -- a resume needs a real completed turn to resume from.
 SELECT * FROM chat_message

@@ -47,7 +47,7 @@ const WORKSPACE_ROUTE_SEGMENTS = new Set([
  * An agent or a user pasting `https://<app-host>/acme/issues/123` means the same
  * destination as `/acme/issues/123`. Without this, the URL reads as external and
  * the desktop app hands it to the system browser instead of opening a tab
- * (MUL-5208).
+ * (ZOPN-5208).
  *
  * `appOrigin` is the deployment's public app URL, which only the platform layer
  * knows (web: the current origin; desktop: the connected environment's app URL).
@@ -79,7 +79,7 @@ export interface WorkspaceEntityRef {
   kind: "issue" | "project" | "doc";
   /**
    * Entity id, decoded from the path. A UUID for either kind, or — for an
-   * issue only — a bare identifier (`MUL-123`). Callers dispatch on the shape
+   * issue only — a bare identifier (`ZOPN-123`). Callers dispatch on the shape
    * with `isIssueIdentifier`: an identifier still has to be resolved to a real
    * issue before it can be rendered as a chip.
    */
@@ -109,7 +109,7 @@ const UUID_RE =
  * A project is only ever addressed by UUID — it has no shorthand. An issue has
  * both, and the identifier form is the one that matters most: `copyLink` and
  * `openInNewTab` both build `paths.issueDetail(identifier || id)`, and the
- * issue route rewrites a UUID URL back to the identifier, so `MUL-123` is what
+ * issue route rewrites a UUID URL back to the identifier, so `ZOPN-123` is what
  * a user actually copies out of the app or the address bar. Accepting only the
  * UUID here would leave the shape people really paste as a raw URL.
  *
@@ -256,7 +256,7 @@ export function openLink(
       ) {
         // Path looks like /issues/abc (no slug) — prepend current slug. A
         // member workspace whose slug happens to be a route name
-        // (/issues/issues/MUL-1) is already scoped and is left as is.
+        // (/issues/issues/ZOPN-1) is already scoped and is left as is.
         path = `/${currentSlug}${path}`;
       }
       // Otherwise the first segment is either already a slug (e.g. "acme" in

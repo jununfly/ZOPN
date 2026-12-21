@@ -6,7 +6,7 @@ import type { Logger } from "../logger";
  * Sliding session renewal for clients that hold the session as a string
  * (Desktop; web only while a legacy localStorage token is still in play).
  * Cookie-mode browsers are renewed by the server inline on any authenticated
- * request and never come through here — see middleware.Auth (MUL-7436).
+ * request and never come through here — see middleware.Auth (ZOPN-7436).
  *
  * Two properties shape everything below.
  *
@@ -62,7 +62,7 @@ const MIN_CHECK_INTERVAL_MS = 5 * 1000;
  *
  * The server renews only its own UI session JWTs and answers 400 for anything
  * else (RefreshSession in server/internal/handler/session.go). A personal
- * * access token (`mul_`) or agent task token (`mat_`)
+ * * access token (`zopn_`) or agent task token (`mat_`)
  * still authenticates every other request, so it can legitimately sit in
  * `zopn_token` — the local dev environment signs the browser in with its
  * profile's PAT. Those are opaque strings, never three-part JWTs, so the shape

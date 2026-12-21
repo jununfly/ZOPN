@@ -1,7 +1,7 @@
 /**
  * Header utility buttons shared across primary tabs (Inbox / My Issues).
  * Provides two global actions on the right: search and create-issue. A
- * guest (MUL-9420) cannot create issues, so it gets search only.
+ * guest (ZOPN-9420) cannot create issues, so it gets search only.
  *
  * The workspace menu (global nav, workspace switcher, settings) is reached
  * via the "More" tab in the bottom bar.

@@ -1,5 +1,5 @@
 -- =====================
--- Connected Apps v2 (MUL-8516)
+-- Connected Apps v2 (ZOPN-8516)
 -- =====================
 
 -- name: UpsertWorkspaceComposioConnection :one

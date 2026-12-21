@@ -76,7 +76,7 @@ const BOARD_VIRTUALIZE_THRESHOLD = 30;
 // Passed to <Virtuoso components> when the column has no footer. Must be a
 // STABLE object, never `undefined`: an explicit `undefined` prop overwrites
 // react-virtuoso's internal `{}` default and its startup destructure of
-// `EmptyPlaceholder`/`Footer` throws (MUL-4474).
+// `EmptyPlaceholder`/`Footer` throws (ZOPN-4474).
 const EMPTY_VIRTUOSO_COMPONENTS = {};
 
 export interface BoardColumnGroup {
@@ -131,7 +131,7 @@ export const BoardColumn = memo(function BoardColumn({
   const archived = !!status && !!entryOf(status)?.archived_at;
   const { setNodeRef, isOver: droppableIsOver } = useDroppable({ id: group.id });
   // A dragged card whose project workflow does not list this status cannot
-  // land here; the column dims and says why. (MUL-7420)
+  // land here; the column dims and says why. (ZOPN-7420)
   const { dropBlockedReason, dropHint } = useBoardWorkflow();
   const blockedReason = status ? dropBlockedReason(status) : null;
   const isOver = droppableIsOver && !archived && !blockedReason;
@@ -162,7 +162,7 @@ export const BoardColumn = memo(function BoardColumn({
   // lets cross-column drops survive virtualization — only the cards inside
   // window in/out of the DOM.
   const [scrollEl, setScrollEl] = useState<HTMLDivElement | null>(null);
-  // Pull-based scroll restoration (MUL-4741): assign the saved offset at
+  // Pull-based scroll restoration (ZOPN-4741): assign the saved offset at
   // ref-attach (the seed + estimate spacer give the column a truthful height
   // on its first commit, so the assignment sticks pre-paint). The Virtuoso
   // reads its first range from that scroll position. It must not also get
@@ -215,7 +215,7 @@ export const BoardColumn = memo(function BoardColumn({
       }`}
     >
       {/* A dragged card whose workflow lacks this status cannot land here: the
-          column is hatched over and says why. (MUL-7420) */}
+          column is hatched over and says why. (ZOPN-7420) */}
       <AnimatePresence initial={false}>
         {blockedReason && (
           <motion.div
@@ -390,7 +390,7 @@ export const BoardColumn = memo(function BoardColumn({
         <div
           ref={mergedRef}
           // Per-column scroll registration for the tab session memento
-          // (MUL-4741): the group id is the stable memento key, so every
+          // (ZOPN-4741): the group id is the stable memento key, so every
           // column's offset survives tab switches/reloads independently.
           data-tab-scroll-root={scrollMementoKey}
           className={`absolute inset-0 overflow-y-auto rounded-lg p-1 transition-colors ${
@@ -436,7 +436,7 @@ export const BoardColumn = memo(function BoardColumn({
                    remount: seed a bounded slice of real cards so the column
                    never paints blank; once the ref lands, mount the Virtuoso
                    with a matching `initialItemCount` to survive the
-                   measurement frame (MUL-4750). */
+                   measurement frame (ZOPN-4750). */
                 <VirtuosoSeed
                   data={resolvedIssues}
                   itemContent={itemContent}
@@ -462,7 +462,7 @@ export const BoardColumn = memo(function BoardColumn({
   );
 });
 
-/** On a project board, the column's handoff for that project. (MUL-7420) */
+/** On a project board, the column's handoff for that project. (ZOPN-7420) */
 function WorkflowStepHandlerBadge({ status }: { status: string }) {
   const { scopeWorkflow, scopeProject } = useBoardWorkflow();
   if (!scopeWorkflow || !scopeProject) return null;

@@ -8,9 +8,9 @@ import { IssuePickerModal } from "./issue-picker-modal";
 import { useT } from "../i18n";
 
 /**
- * Adds a manual blocker edge (MUL-8860). `blocked_by` picks an issue this one
+ * Adds a manual blocker edge (ZOPN-8860). `blocked_by` picks an issue this one
  * waits for; `blocking` picks an issue that waits for this one, written on
- * that issue (MUL-10050). Shared by the sidebar's Relations section, its add
+ * that issue (ZOPN-10050). Shared by the sidebar's Relations section, its add
  * row and the Relations submenu of the issue actions menu, so every entry
  * point writes through the same path. The picker stays open while the write
  * is in flight and shows the server's error in place (a cycle, an issue the

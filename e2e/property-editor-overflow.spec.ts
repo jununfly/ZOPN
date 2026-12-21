@@ -4,7 +4,7 @@ import { loginAsDefault, waitForPageText } from "./helpers";
 const OPTION_COUNT = 30;
 
 /**
- * MUL-7188: the property editor is centred by transform and had no height
+ * ZOPN-7188: the property editor is centred by transform and had no height
  * bound, so a long option list pushed "Save property" below the viewport
  * where it could not be reached at all — the property became unsaveable.
  */

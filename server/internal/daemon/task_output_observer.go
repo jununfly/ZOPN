@@ -13,7 +13,7 @@ import (
 //
 // A healthy resumed turn produces its first thinking/text/tool event within
 // seconds; minutes of total silence after a resume means the runtime loaded
-// the transcript and then could not drive it — the MUL-8188 shape, where Kiro
+// the transcript and then could not drive it — the ZOPN-8188 shape, where Kiro
 // panicked in its agent loop and left session/prompt unanswered. Users cancel
 // such runs by hand, and before this the cancelled row kept the session
 // resumable, so every later trigger re-entered the same hang.
@@ -34,7 +34,7 @@ const silentResumeRetireThreshold = 5 * time.Minute
 // right after a resume and is woken and cancelled later must not have its slept
 // time counted as the session failing to answer — on Windows Go's monotonic
 // clock keeps counting through sleep, which would permanently retire a healthy
-// conversation. Same reasoning as the idle watchdog (MUL-7851 / #9201).
+// conversation. Same reasoning as the idle watchdog (ZOPN-7851 / #9201).
 type taskOutputObserver struct {
 	// clock returns awake-time readings; nil means awakeclock.Now. Tests
 	// inject a fake to simulate host suspend.

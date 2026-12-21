@@ -17,7 +17,7 @@ import (
 	db "github.com/jununfly/zopn/server/pkg/db/generated"
 )
 
-// Project workflow tests (MUL-7420).
+// Project workflow tests (ZOPN-7420).
 
 // workflowTestSuffix keeps names unique across tests sharing the workspace.
 func workflowTestSuffix() string {
@@ -482,7 +482,7 @@ func TestUpdateIssueRejectsStatusOutsideNamedWorkflow(t *testing.T) {
 }
 
 // A stored Default limits statuses on its projects and on issues outside any
-// project; an issue already on another status keeps it. (MUL-8250)
+// project; an issue already on another status keeps it. (ZOPN-8250)
 func TestDefaultLimitsStatusesInAndOutsideProjects(t *testing.T) {
 	seedTestCatalog(t)
 	resetDefaultWorkflow(t)
@@ -647,7 +647,7 @@ func addWorkflowTestMember(t *testing.T, label string) (string, func(*http.Reque
 }
 
 // Any member may create a workflow and becomes its owner. Only the owner and
-// workspace admins edit or delete it, handoffs included (MUL-8120); a
+// workspace admins edit or delete it, handoffs included (ZOPN-8120); a
 // project's lead may still switch its workflow.
 func TestWorkflowOwnerPermissions(t *testing.T) {
 	seedTestCatalog(t)

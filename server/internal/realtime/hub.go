@@ -705,7 +705,7 @@ func (h *Hub) Snapshot() map[string]any {
 
 // authenticateToken validates a JWT or PAT string and returns the user ID.
 func authenticateToken(tokenStr string, pr PATResolver, ctx context.Context) (string, string) {
-	if strings.HasPrefix(tokenStr, "mul_") {
+	if strings.HasPrefix(tokenStr, "zopn_") {
 		if pr == nil {
 			return "", `{"error":"invalid token"}`
 		}
@@ -763,7 +763,7 @@ const (
 )
 
 // accountDeletedMessage refuses a WebSocket caller whose account has been
-// deleted (MUL-10578).
+// deleted (ZOPN-10578).
 func accountDeletedMessage(ctx context.Context, userID string) string {
 	err := auth.CheckAccountNotDeleted(ctx, userID)
 	switch {

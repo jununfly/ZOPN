@@ -22,7 +22,7 @@ import (
 // a dangling reference to a project in another workspace, and a project_resource
 // row whose own workspace_id disagrees with its project's.
 //
-// Both were reachable before MUL-6547: the issue and quick-create branches read
+// Both were reachable before ZOPN-6547: the issue and quick-create branches read
 // the project with GetProject (no workspace predicate) and every branch listed
 // resources by project_id alone.
 
@@ -96,7 +96,7 @@ type claimProjectFields struct {
 }
 
 // An issue whose project_id points at another workspace's project must degrade
-// to workspace context. Before MUL-6547 the issue branch used GetProject, which
+// to workspace context. Before ZOPN-6547 the issue branch used GetProject, which
 // has no workspace predicate, so the foreign project's title, description,
 // repository URL and local path were all serialized into the claim.
 func TestClaimTask_IssueProjectInForeignWorkspace_DegradesToWorkspaceRepos(t *testing.T) {
@@ -204,7 +204,7 @@ func TestClaimTask_QuickCreateProjectInForeignWorkspace_DegradesToWorkspaceRepos
 
 // A project_resource row carries its own workspace_id, so a resource can
 // disagree with the project it hangs off. Listing by project_id alone — which
-// every claim branch did before MUL-6547 — serialized that row anyway. The
+// every claim branch did before ZOPN-6547 — serialized that row anyway. The
 // in-workspace resource on the same project must still come through, proving the
 // new predicate filters rather than just emptying the list.
 func TestClaimTask_ProjectResourceFromForeignWorkspace_IsFilteredOut(t *testing.T) {

@@ -31,7 +31,7 @@ const (
 	// DefaultAgentTimeout is the optional absolute wall-clock cap on a single
 	// agent run. 0 = no cap: a run is bounded only by the inactivity watchdog
 	// (DefaultAgentIdleWatchdog), so a session that keeps emitting events is
-	// never killed merely for running long (MUL-3064). Operators who want a
+	// never killed merely for running long (ZOPN-3064). Operators who want a
 	// hard ceiling for cost/resource control can set ZOPN_AGENT_TIMEOUT.
 	DefaultAgentTimeout                   = 0
 	DefaultCodexSemanticInactivityTimeout = 10 * time.Minute
@@ -57,7 +57,7 @@ const (
 	// two costs are wildly asymmetric — force-stopping a healthy run throws
 	// away the work and flips the issue to blocked, while noticing a hang
 	// late only holds a concurrency slot. So the value tracks the legitimate
-	// end: a single RFC-length assistant message (MUL-2300, which moved this
+	// end: a single RFC-length assistant message (ZOPN-2300, which moved this
 	// from 5 min to 30 min), a subagent, a full test suite. 30 min still cut
 	// real work short, so this is 2h.
 	//
@@ -160,7 +160,7 @@ type Config struct {
 	QwenpawArgs                 []string
 
 	// ProfileCommandOverrides maps a custom runtime profile_id -> the absolute
-	// executable path to use for that profile on THIS machine (MUL-3284).
+	// executable path to use for that profile on THIS machine (ZOPN-3284).
 	// Sourced from the local CLI config (cli.CLIConfig.ProfileCommandOverrides),
 	// written by `zopn runtime profile set-path`. appendProfileRuntimes
 	// prefers a matching, executable override over resolving the profile's
@@ -250,7 +250,7 @@ func LoadConfig(overrides Overrides) (Config, error) {
 		if oc := openclawOverrideFrom(cliCfg); oc != nil {
 			applyOpenclawOverride(oc)
 		}
-		// Per-machine custom-runtime command path overrides (MUL-3284).
+		// Per-machine custom-runtime command path overrides (ZOPN-3284).
 		// Copy into our own map so later mutation of the loaded config can't
 		// alias daemon state, and so an empty map normalizes to nil.
 		if len(cliCfg.ProfileCommandOverrides) > 0 {
@@ -265,7 +265,7 @@ func LoadConfig(overrides Overrides) (Config, error) {
 	}
 
 	// Discover installed agent CLIs. Extracted so the periodic workspace sync
-	// can re-run the same discovery on a live daemon (MUL-5439).
+	// can re-run the same discovery on a live daemon (ZOPN-5439).
 	agents := probeAgentCLIs()
 	if len(agents) == 0 && !overrides.AllowNoAgents {
 		return Config{}, fmt.Errorf("no agent CLI found: install claude, codebuddy, codearts, codex, copilot, opencode, deveco, openclaw, hermes, pi, omp, cursor-agent, kimi, reasonix, dsh, kiro-cli, agy, qodercli, qoderclicn, traecli, grok, qwen, qwenpaw, droid, amp, mcode, muse, devin, dim, zeroclaw, or zcode and ensure it is on PATH")
@@ -619,7 +619,7 @@ func LoadConfig(overrides Overrides) (Config, error) {
 	// their own patches, and silently upgrading their daemon to an upstream
 	// GitHub release would clobber that work; they also commonly stay on an
 	// older server build, which a fresh CLI may no longer talk to. Keeping
-	// auto-update off by default for self-host avoids both footguns (MUL-2381).
+	// auto-update off by default for self-host avoids both footguns (ZOPN-2381).
 	// Operators on either side can flip the default with ZOPN_DAEMON_AUTO_UPDATE.
 	autoUpdateEnabled := boolFromEnv("ZOPN_DAEMON_AUTO_UPDATE", isOfficialCloudServer(serverBaseURL))
 	if overrides.DisableAutoUpdate {
@@ -851,7 +851,7 @@ func resolveAgentExecutablePath(cmd string) (string, error) {
 // executable, using the exact check the agent backends apply at launch
 // (exec.LookPath). A pinned AgentEntry.Path that fails this has vanished from
 // disk — typically because a version manager did an in-place upgrade and
-// deleted the old versioned directory the path pointed into (MUL-4486).
+// deleted the old versioned directory the path pointed into (ZOPN-4486).
 func agentExecutablePresent(path string) bool {
 	if path == "" {
 		return false

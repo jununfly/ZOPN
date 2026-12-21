@@ -78,7 +78,7 @@ export function MentionPickerBody({ query, mode = "comment" }: Props) {
   const { t } = useT("issues");
   // Rows are icon-only here too — colour is what names a custom status.
   const catalog = useIssueStatuses();
-  // A guest (MUL-9420) mentions people only, so it skips the agent and squad
+  // A guest (ZOPN-9420) mentions people only, so it skips the agent and squad
   // lists the server would refuse it anyway.
   const guest = useIsGuest();
   const { data: members = [] } = useQuery(memberListOptions(wsId));

@@ -15,7 +15,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/taskfailure"
 )
 
-// Agents in doc discussions (MUL-9933). The routing follows issue comments:
+// Agents in doc discussions (ZOPN-9933). The routing follows issue comments:
 //
 //   - a comment that @mentions agents starts a run for each of them;
 //   - a member's reply with no mention goes to the agent whose comment it

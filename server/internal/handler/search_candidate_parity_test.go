@@ -335,7 +335,7 @@ func runSearchForParity(t *testing.T, label, query string, args []any) []searchP
 
 // buildLegacySearchQueryForParity is the parent commit's buildSearchQuery copied
 // verbatim except for its name and the duplicate_of_issue_id column, which both
-// queries project so one scanner reads them (MUL-7349). Keeping the original implementation here avoids
+// queries project so one scanner reads them (ZOPN-7349). Keeping the original implementation here avoids
 // proving parity against a re-derived oracle that could share the new query's
 // assumptions. This remains test-only; production has no legacy fallback path.
 func buildLegacySearchQueryForParity(phrase string, terms []string, queryNum int, hasNum bool, includeClosed bool, terminalStatusKeys []string) (string, []any) {
@@ -390,7 +390,7 @@ func buildLegacySearchQueryForParity(phrase string, terms []string, queryNum int
 	// a lossy bitmap and taking 30+ seconds. With the workspace_id
 	// constant duplicated into the subquery, the hashed set collapses to
 	// this workspace's comments and the plan uses the supporting
-	// idx_comment_workspace (migration 135). See MUL-4059 EXPLAIN reports.
+	// idx_comment_workspace (migration 135). See ZOPN-4059 EXPLAIN reports.
 	phraseMatch := fmt.Sprintf(
 		"(LOWER(i.title) LIKE %s OR LOWER(COALESCE(i.description, '')) LIKE %s OR EXISTS (SELECT 1 FROM comment c WHERE c.issue_id = i.id AND c.workspace_id = %s AND LOWER(c.content) LIKE %s))",
 		phraseContainsParam, phraseContainsParam, wsParam, phraseContainsParam,

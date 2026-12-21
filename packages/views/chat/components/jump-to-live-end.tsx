@@ -11,7 +11,7 @@ import { cn } from "@zopn/ui/lib/utils";
 import { distanceFromBottom, isAtLiveEnd } from "./stick-to-bottom";
 import { useT } from "../../i18n";
 
-// "Jump to latest" for the chat list (MUL-8951).
+// "Jump to latest" for the chat list (ZOPN-8951).
 //
 // The button shows once the reader is more than a screen above the live end,
 // and stays until they are back within half a screen of it, so it does not

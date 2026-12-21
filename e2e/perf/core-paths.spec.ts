@@ -1,5 +1,5 @@
 /**
- * Core-path benchmark (MUL-9539): the two paths people report as slow, on the
+ * Core-path benchmark (ZOPN-9539): the two paths people report as slow, on the
  * production UI against a real local API and a "large workspace" dataset.
  *
  * 1. `issue`  — open a big issue directly, scroll its history top to bottom

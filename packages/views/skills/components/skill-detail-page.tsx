@@ -480,7 +480,7 @@ export function SkillDetailPage({ skillId }: { skillId: string }) {
    * `files` array into state with it. `dirtySummary` is a `useMemo` keyed on
    * that state, so every baseline write is paired with the state change that
    * recomputes it. Assigning this ref anywhere else breaks that
-   * pairing and silently re-opens MUL-5645.
+   * pairing and silently re-opens ZOPN-5645.
    */
   const baselineRef = useRef<SkillDraft | null>(null);
 

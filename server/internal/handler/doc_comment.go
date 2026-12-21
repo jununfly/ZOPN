@@ -17,10 +17,10 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Doc comments are discussions on a doc's text (MUL-8370). A root comment
+// Doc comments are discussions on a doc's text (ZOPN-8370). A root comment
 // carries the anchor — the quoted text and a little context on each side,
 // which clients re-locate by text after every save — and replies hang off the
-// root, one level deep. Agents take part by replying (MUL-9933): an agent can
+// root, one level deep. Agents take part by replying (ZOPN-9933): an agent can
 // answer in an existing discussion but cannot start one, and resolving,
 // reopening and deleting stay with people.
 

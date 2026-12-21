@@ -111,7 +111,7 @@ export function useUpdateIssueStatus() {
     // catalog at render time (`useStatusLabel`, `colorOf`), so no cached issue
     // field can go stale here — refreshing the catalog is what repaints the
     // boards. The old invalidate refetched every board, list and table in the
-    // workspace to change one word. (MUL-6458)
+    // workspace to change one word. (ZOPN-6458)
     onError: (_err, _vars, ctx) => {
       if (ctx?.previous) qc.setQueryData(listKey, ctx.previous);
       invalidate();

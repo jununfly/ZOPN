@@ -7,7 +7,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/service"
 )
 
-// Attachment storage limit (MUL-9489). The limit itself lives in
+// Attachment storage limit (ZOPN-9489). The limit itself lives in
 // service.StorageQuota; this file holds the HTTP side. Two paths add bytes on
 // a person's request and are checked before writing anything: UploadFile and
 // creating a sub-issue from a comment, which copies the source attachments.

@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * MUL-5108 regression coverage: an open cell editor popup must survive the
+ * ZOPN-5108 regression coverage: an open cell editor popup must survive the
  * data refreshes that constantly hit an active workspace (realtime refetches
  * rebuilding childProgressMap / issue arrays, window pages arriving, the
  * end-of-load hierarchy assembly). Before the fix, refreshed lookups rebuilt
@@ -165,7 +165,7 @@ function makeIssue(id: string, title: string, status: Issue["status"]): Issue {
     id,
     workspace_id: "ws-1",
     number: 1,
-    identifier: `MUL-${id}`,
+    identifier: `ZOPN-${id}`,
     title,
     description: null,
     status,
@@ -241,7 +241,7 @@ function Harness({
 describe("TableView cell editors under data refresh", () => {
   // The table's inline pickers are single-issue writes like the issue detail's,
   // so they route on the same run-confirm gate: promoting an agent-owned issue
-  // out of backlog starts a run and must confirm first (MUL-6463). The gate's
+  // out of backlog starts a run and must confirm first (ZOPN-6463). The gate's
   // own matrix lives in ../actions/run-confirm-gate.test.ts; this only proves
   // the table asks it instead of writing straight through.
   it("confirms a status change that would start an agent run instead of applying it", async () => {
@@ -264,8 +264,8 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    await screen.findByText("MUL-c");
-    const row = screen.getByText("MUL-c").closest("tr")!;
+    await screen.findByText("ZOPN-c");
+    const row = screen.getByText("ZOPN-c").closest("tr")!;
     await user.click(within(row).getByRole("button", { name: /Backlog/ }));
     await user.click(screen.getByRole("button", { name: /^Todo$/ }));
 
@@ -325,12 +325,12 @@ describe("TableView cell editors under data refresh", () => {
   // Explicit timeout: this mounts the full TableView with every picker + a
   // QueryClient and drives three realistic userEvent click gestures, each
   // re-rendering the whole table — far heavier than a unit test. `delay: null`
-  // strips the default real-timer gaps between events (MUL-5108 review R1#1).
+  // strips the default real-timer gaps between events (ZOPN-5108 review R1#1).
   // Even so, the frontend CI job runs the entire `turbo build typecheck lint
   // test` pipeline on a 2-core runner, so builds/lints/typechecks and 258
   // vitest files all oversubscribe both cores at once; at the worst-case
   // scheduling peak this test's wall clock blew past the earlier 20s cap
-  // (MUL-5326). It runs in ~1s in isolation, so the generous 60s ceiling
+  // (ZOPN-5326). It runs in ~1s in isolation, so the generous 60s ceiling
   // (matching the repo's heaviest FE tests) only absorbs CI CPU starvation —
   // it never masks a real hang.
   it("keeps the status picker open and the row order frozen across a refresh, then catches up on close", async () => {
@@ -351,12 +351,12 @@ describe("TableView cell editors under data refresh", () => {
     );
 
     const identifiers = () =>
-      screen.getAllByText(/^MUL-/).map((node) => node.textContent);
-    await screen.findByText("MUL-a");
-    expect(identifiers()).toEqual(["MUL-a", "MUL-b"]);
+      screen.getAllByText(/^ZOPN-/).map((node) => node.textContent);
+    await screen.findByText("ZOPN-a");
+    expect(identifiers()).toEqual(["ZOPN-a", "ZOPN-b"]);
 
     // Open the status picker on row A: its cell trigger shows "Todo".
-    const rowA = screen.getByText("MUL-a").closest("tr")!;
+    const rowA = screen.getByText("ZOPN-a").closest("tr")!;
     await user.click(within(rowA).getByRole("button", { name: /Todo/ }));
     // Base UI portals the popup; "Backlog" only exists while it is open.
     expect(screen.getByRole("button", { name: /Backlog/ })).toBeTruthy();
@@ -394,7 +394,7 @@ describe("TableView cell editors under data refresh", () => {
 
     await waitFor(() => {
       expect(screen.getByRole("button", { name: /Backlog/ })).toBeTruthy();
-      expect(identifiers()).toEqual(["MUL-a", "MUL-b"]);
+      expect(identifiers()).toEqual(["ZOPN-a", "ZOPN-b"]);
       // …while the VALUES inside the frozen rows keep tracking live data.
       expect(screen.getByText("Alpha task (updated)")).toBeTruthy();
     });
@@ -402,7 +402,7 @@ describe("TableView cell editors under data refresh", () => {
     // Selecting a value closes the editor; the deferred live order applies.
     await user.click(screen.getByRole("button", { name: /Backlog/ }));
     expect(screen.queryByRole("button", { name: /Backlog/ })).toBeNull();
-    expect(identifiers()).toEqual(["MUL-b", "MUL-a"]);
+    expect(identifiers()).toEqual(["ZOPN-b", "ZOPN-a"]);
   }, 60_000);
 
   it("opens creation with the row as parent and inherits its project", async () => {
@@ -424,19 +424,19 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     await user.click(
       within(row).getByRole("button", { name: "Create sub-issue" }),
     );
 
     expect(onCreateIssue).toHaveBeenCalledWith({
       parent_issue_id: "a",
-      parent_issue_identifier: "MUL-a",
+      parent_issue_identifier: "ZOPN-a",
       project_id: "project-1",
     });
   });
 
-  it("offers no sub-issue creation when the viewer cannot create issues (guest, MUL-9420)", async () => {
+  it("offers no sub-issue creation when the viewer cannot create issues (guest, ZOPN-9420)", async () => {
     serverIssues = [makeIssue("a", "Alpha task", "todo")];
 
     renderWithI18n(
@@ -449,7 +449,7 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     expect(within(row).queryByRole("button", { name: "Create sub-issue" })).toBeNull();
     // The row's other title action stays.
     expect(within(row).getByRole("button", { name: "Rename issue" })).toBeInTheDocument();
@@ -466,7 +466,7 @@ describe("TableView cell editors under data refresh", () => {
         </IssuePeekActionsContext.Provider>
       </QueryClientProvider>,
     );
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     const title = within(row).getByRole("button", { name: "Alpha task" });
     fireEvent.click(title);
     fireEvent.click(row);
@@ -475,10 +475,10 @@ describe("TableView cell editors under data refresh", () => {
     expect(navigationMocks.push).not.toHaveBeenCalled();
     // In preview mode Shift+Click opens the other target: the full page, in place.
     fireEvent.click(title, { shiftKey: true });
-    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/MUL-a");
+    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/ZOPN-a");
     expect(peek.toggle).not.toHaveBeenCalled();
     fireEvent.click(row, { metaKey: true });
-    expect(navigationMocks.openInNewTab).toHaveBeenCalledWith("/test/issues/MUL-a", "MUL-a");
+    expect(navigationMocks.openInNewTab).toHaveBeenCalledWith("/test/issues/ZOPN-a", "ZOPN-a");
     expect(peek.open).toHaveBeenCalledTimes(2);
   });
 
@@ -495,30 +495,30 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     const title = within(row).getByRole("button", { name: "Alpha task" });
 
     await user.click(title);
-    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/MUL-a");
+    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/ZOPN-a");
     expect(navigationMocks.openInNewTab).not.toHaveBeenCalled();
 
     navigationMocks.push.mockClear();
     await user.click(row);
-    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/MUL-a");
+    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/ZOPN-a");
     expect(navigationMocks.openInNewTab).not.toHaveBeenCalled();
 
     navigationMocks.push.mockClear();
     fireEvent.click(title, { metaKey: true });
     expect(navigationMocks.openInNewTab).toHaveBeenCalledWith(
-      "/test/issues/MUL-a",
-      "MUL-a",
+      "/test/issues/ZOPN-a",
+      "ZOPN-a",
     );
 
     navigationMocks.openInNewTab.mockClear();
     fireEvent.click(row, { metaKey: true, shiftKey: true });
     expect(navigationMocks.openInNewTab).toHaveBeenCalledWith(
-      "/test/issues/MUL-a",
-      "MUL-a",
+      "/test/issues/ZOPN-a",
+      "ZOPN-a",
       { activate: true },
     );
     expect(navigationMocks.push).not.toHaveBeenCalled();
@@ -536,7 +536,7 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     const auxClick = (el: HTMLElement) =>
       el.dispatchEvent(
         new MouseEvent("auxclick", { bubbles: true, button: 1, cancelable: true }),
@@ -554,8 +554,8 @@ describe("TableView cell editors under data refresh", () => {
     // Dead space on the row still opens a background tab on middle click.
     auxClick(row);
     expect(navigationMocks.openInNewTab).toHaveBeenCalledWith(
-      "/test/issues/MUL-a",
-      "MUL-a",
+      "/test/issues/ZOPN-a",
+      "ZOPN-a",
     );
   });
 
@@ -575,19 +575,19 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    const row = (await screen.findByText("MUL-a")).closest("tr")!;
+    const row = (await screen.findByText("ZOPN-a")).closest("tr")!;
     const title = within(row).getByRole("button", { name: "Alpha task" });
 
     await user.click(title);
-    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/MUL-a");
+    expect(navigationMocks.push).toHaveBeenCalledWith("/test/issues/ZOPN-a");
     expect(windowOpen).not.toHaveBeenCalled();
 
     fireEvent.click(title, { metaKey: true });
     expect(navigationMocks.getShareableUrl).toHaveBeenCalledWith(
-      "/test/issues/MUL-a",
+      "/test/issues/ZOPN-a",
     );
     expect(windowOpen).toHaveBeenCalledWith(
-      "https://app.example/test/issues/MUL-a",
+      "https://app.example/test/issues/ZOPN-a",
       "_blank",
       "noopener,noreferrer",
     );
@@ -609,13 +609,13 @@ describe("TableView cell editors under data refresh", () => {
       </QueryClientProvider>,
     );
 
-    await screen.findByText("MUL-a");
+    await screen.findByText("ZOPN-a");
     const scroller = document.querySelector<HTMLElement>(
       '[data-tab-scroll-root="table"]',
     )!;
     // Marked so the tab coordinator captures it on the way out, and given
     // both saved offsets back when it attaches.
-    expect(scroller).toContainElement(screen.getByText("MUL-a"));
+    expect(scroller).toContainElement(screen.getByText("ZOPN-a"));
     expect(scroller.scrollTop).toBe(820);
     expect(scroller.scrollLeft).toBe(160);
   });
@@ -624,7 +624,7 @@ describe("TableView cell editors under data refresh", () => {
 // Row virtualization unmounts a cell when its row scrolls out of the window
 // (data-table.tsx). Base UI does not fire onOpenChange(false) on unmount, so
 // the hoisted editing key — and the frozen structure it holds — needs an
-// explicit release when the owning cell leaves the DOM (MUL-5108 review R1#3).
+// explicit release when the owning cell leaves the DOM (ZOPN-5108 review R1#3).
 // A cell unmounting is exactly what a virtual-window change does; probing the
 // hook directly keeps the assertion deterministic (jsdom has no layout for a
 // real virtualizer to react to).

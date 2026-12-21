@@ -3,7 +3,7 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import type { Issue, UpdateIssueRequest } from "@zopn/core/types";
 import { BatchActionToolbar } from "./batch-action-toolbar";
 
-// MUL-4155: batch status changes must apply directly (no run-confirm modal),
+// ZOPN-4155: batch status changes must apply directly (no run-confirm modal),
 // while agent/squad assignment still confirms and delete still confirms. These
 // tests drive the pickers' onUpdate callbacks and assert which path is taken.
 
@@ -117,7 +117,7 @@ function makeIssue(overrides: Partial<Issue> = {}): Issue {
     id: "a",
     workspace_id: "ws-1",
     number: 1,
-    identifier: "MUL-1",
+    identifier: "ZOPN-1",
     title: "Issue",
     description: null,
     status: "todo",
@@ -151,7 +151,7 @@ beforeEach(() => {
   toast.warning.mockClear();
 });
 
-describe("BatchActionToolbar status routing (MUL-4155)", () => {
+describe("BatchActionToolbar status routing (ZOPN-4155)", () => {
   it("applies every status target directly, never opening the run-confirm modal", () => {
     for (const status of [...ACTIVE_STATUSES, ...TERMINAL_STATUSES, "backlog"]) {
       batchUpdate.mockClear();
@@ -215,7 +215,7 @@ describe("BatchActionToolbar status routing (MUL-4155)", () => {
   });
 });
 
-describe("BatchActionToolbar selection after apply (MUL-8179)", () => {
+describe("BatchActionToolbar selection after apply (ZOPN-8179)", () => {
   it("keeps the selection after an update by default, so edits can be chained", async () => {
     render(<BatchActionToolbar issues={[makeIssue()]} />);
     fireEvent.click(screen.getByTestId("status-done"));

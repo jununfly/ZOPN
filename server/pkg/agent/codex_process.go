@@ -490,7 +490,7 @@ func (p *codexProcess) readStdout() {
 		// process is gone, and bufio.ErrTooLong to tell "we could not read
 		// the response" apart from "codex died". startOrResumeThread needs
 		// that distinction to report an oversized resume as a rejected
-		// resume rather than a crash (MUL-5722).
+		// resume rather than a crash (ZOPN-5722).
 		c.markProcessExited(fmt.Errorf("%w: %w", errCodexProcessExited, err))
 		return
 	}

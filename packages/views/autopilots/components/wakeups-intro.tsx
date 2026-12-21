@@ -26,7 +26,7 @@ import { parseCron } from "./schedule-editor/cron-mapping";
 import { useDescribeSchedule } from "./schedule-editor/describe";
 
 const TURING = { name: "Turing", initials: "T", avatarUrl: formatAvatarEmoji("🧩"), isAgent: true };
-const ISSUE_ID = "MUL-219";
+const ISSUE_ID = "ZOPN-219";
 const PR_NUMBER = "#284";
 const WAKE_AT = new Date(2026, 10, 5, 14, 0);
 const WEEKDAYS_AT_NINE = "0 9 * * 1-5";
@@ -169,8 +169,8 @@ function EndsArt() {
   const { t } = useT("autopilots");
   const rows = [
     { id: ISSUE_ID, status: "in_progress", title: t(($) => $.wakeups.intro.art.issue_inbox), ended: false },
-    { id: "MUL-224", status: "in_review", title: t(($) => $.wakeups.intro.art.issue_board), ended: false },
-    { id: "MUL-207", status: "done", title: t(($) => $.wakeups.intro.art.issue_paste), ended: true },
+    { id: "ZOPN-224", status: "in_review", title: t(($) => $.wakeups.intro.art.issue_board), ended: false },
+    { id: "ZOPN-207", status: "done", title: t(($) => $.wakeups.intro.art.issue_paste), ended: true },
   ];
   return (
     <IntroArtCard className="p-1.5">

@@ -162,7 +162,7 @@ func seedBoundTurn(t *testing.T, pool *pgxpool.Pool) boundTurn {
 	      VALUES ($1, $2, $3, 'completed', now())`, inputTaskID, agentID, turn.sessionID)
 	exec(`INSERT INTO agent_task_queue (id, agent_id, chat_session_id, status, completed_at, chat_input_task_id)
 	      VALUES ($1, $2, $3, 'completed', now(), $4)`, turn.taskID, agentID, turn.sessionID, inputTaskID)
-	// Since MUL-6661 (#7468) the outbound address is a per-task delivery
+	// Since ZOPN-6661 (#7468) the outbound address is a per-task delivery
 	// snapshot, not the session binding: processEvent resolves the route via
 	// GetChannelTaskDelivery(task_id) and returns silently without a row. The
 	// engine writes this row when it ingests the message; a seed that skips it

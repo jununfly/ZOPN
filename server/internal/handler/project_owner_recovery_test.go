@@ -9,7 +9,7 @@ import (
 	"github.com/jununfly/zopn/server/internal/testutil"
 )
 
-// MUL-9284: the workspace owner can list every private project and let
+// ZOPN-9284: the workspace owner can list every private project and let
 // themselves into one; nobody else can, and listing opens no content.
 
 func TestWorkspaceOwnerListsPrivateProjects(t *testing.T) {

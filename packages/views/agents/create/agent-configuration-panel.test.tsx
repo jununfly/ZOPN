@@ -59,7 +59,7 @@ function membersOption() {
   return screen.getByRole("radio", { name: /Specific people/ });
 }
 
-describe("AgentConfigurationPanel member access (MUL-9491)", () => {
+describe("AgentConfigurationPanel member access (ZOPN-9491)", () => {
   beforeEach(() => {
     feature = "available";
     setApiInstance({

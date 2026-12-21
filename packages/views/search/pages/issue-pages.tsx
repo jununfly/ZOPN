@@ -78,7 +78,7 @@ export function IssueStatusPage({ target, query }: { target: IssueTarget; query:
   });
   // A selection inside one project offers that project's workflow statuses;
   // one spanning projects offers the statuses every selected issue's
-  // workflow allows — the batch toolbar's rule. (MUL-7420)
+  // workflow allows — the batch toolbar's rule. (ZOPN-7420)
   const { options, workflow } = useIssueStatusOptions(
     wsId,
     single ? single.project_id : (sharedProjectId ?? undefined),

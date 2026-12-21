@@ -1,7 +1,7 @@
 import type { IssueStatusCategory } from "./issue";
 
 /**
- * A workspace's issue status catalog (MUL-6243).
+ * A workspace's issue status catalog (ZOPN-6243).
  *
  * Seven concrete built-in statuses are grouped into four lifecycle categories.
  * Category is presentation and workflow phase; the server keeps the legacy
@@ -11,7 +11,7 @@ import type { IssueStatusCategory } from "./issue";
 
 // IssueStatusCategory is defined in ./issue, next to IssueStatus, because the
 // two only make sense read together. Re-exported here so catalog consumers can
-// import both from one place. (MUL-6243, MUL-7240)
+// import both from one place. (ZOPN-6243, ZOPN-7240)
 export type { IssueStatusCategory } from "./issue";
 
 /** Visual geometry only; never use these values to infer workflow behavior. */

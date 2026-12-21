@@ -1,5 +1,5 @@
 -- Bound AdvanceCancelledChatSessionPointer's newer-task guard to one chat
--- instead of scanning the global task population (MUL-7247).
+-- instead of scanning the global task population (ZOPN-7247).
 --
 -- This is a net-new index on the hottest write table and may contain most
 -- historical chat tasks: session_id is normally present once a chat task has

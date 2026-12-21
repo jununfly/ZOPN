@@ -43,12 +43,12 @@ afterEach(() => {
 
 describe("useIssueInTree", () => {
   it("finds the issue once an expanded row's list holds it", () => {
-    const { qc, hook } = setup("MUL-1");
+    const { qc, hook } = setup("ZOPN-1");
     expect(hook.result.current.issueId).toBeNull();
 
     act(() => {
       observe(qc, LIST_KEY);
-      qc.setQueryData(LIST_KEY, list(issue("i-1", "MUL-1")));
+      qc.setQueryData(LIST_KEY, list(issue("i-1", "ZOPN-1")));
     });
 
     expect(hook.result.current).toEqual({ issueId: "i-1", sources: [SOURCE] });
@@ -65,16 +65,16 @@ describe("useIssueInTree", () => {
 
     // The kept issue's detail arriving is what lets the answer match it.
     act(() => {
-      qc.setQueryData(issueKeys.detail(WS, "i-1"), issue("i-1", "MUL-1"));
+      qc.setQueryData(issueKeys.detail(WS, "i-1"), issue("i-1", "ZOPN-1"));
     });
 
     expect(hook.result.current).toEqual({ issueId: "i-1", sources: [SOURCE] });
   });
 
-  // MUL-9375: opening an issue mounts hundreds of observers on unrelated
+  // ZOPN-9375: opening an issue mounts hundreds of observers on unrelated
   // queries, and a rescan of the whole cache for each blocked the main thread.
   it("does not rescan the cache for queries the answer does not read", () => {
-    const { qc } = setup("MUL-1");
+    const { qc } = setup("ZOPN-1");
     const findAll = vi.spyOn(qc.getQueryCache(), "findAll");
 
     act(() => {
@@ -84,7 +84,7 @@ describe("useIssueInTree", () => {
       }
       // A detail no list keeps.
       observe(qc, issueKeys.detail(WS, "i-2"));
-      qc.setQueryData(issueKeys.detail(WS, "i-2"), issue("i-2", "MUL-2"));
+      qc.setQueryData(issueKeys.detail(WS, "i-2"), issue("i-2", "ZOPN-2"));
     });
 
     expect(findAll).not.toHaveBeenCalled();

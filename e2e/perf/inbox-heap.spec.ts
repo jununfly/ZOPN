@@ -1,5 +1,5 @@
 /**
- * Inbox heap growth (MUL-9634): click through the Work panel's twenty Inbox
+ * Inbox heap growth (ZOPN-9634): click through the Work panel's twenty Inbox
  * rows, round and round, as `desktop-memory` does, and read the JS heap after
  * a forced GC at checkpoints. Retained memory that grows with the number of
  * switches is a leak; a heap that levels off is caches filling.

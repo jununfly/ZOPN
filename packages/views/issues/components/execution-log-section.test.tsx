@@ -89,15 +89,15 @@ describe("subtree execution log", () => {
     queryClient.setQueryData([...issueKeys.subtreeTasks("issue-1"), "history"], subtree);
     return renderWithI18n(
       <QueryClientProvider client={queryClient}>
-        <ExecutionLogSection issueId="issue-1" identifier="MUL-1" hasChildren />
+        <ExecutionLogSection issueId="issue-1" identifier="ZOPN-1" hasChildren />
       </QueryClientProvider>,
     );
   }
 
   it("switches counts, cost, active status, rows, and the full timeline together", () => {
     const own = makeTask({ id: "own", status: "completed", completed_at: "2026-06-08T08:02:00Z", trigger_summary: "Parent run", usage: [usageSlice({ cost_usd_ticks: 1e10 })] });
-    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "MUL-2", issue_title: "Child", status: "completed", completed_at: "2026-06-08T08:03:00Z", trigger_summary: "Child run", usage: [usageSlice({ cost_usd_ticks: 2e10 })] });
-    const grandchild = makeTask({ id: "grandchild", issue_id: "deep-issue", issue_identifier: "MUL-3", issue_title: "Grandchild", trigger_summary: "Grandchild run" });
+    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "ZOPN-2", issue_title: "Child", status: "completed", completed_at: "2026-06-08T08:03:00Z", trigger_summary: "Child run", usage: [usageSlice({ cost_usd_ticks: 2e10 })] });
+    const grandchild = makeTask({ id: "grandchild", issue_id: "deep-issue", issue_identifier: "ZOPN-3", issue_title: "Grandchild", trigger_summary: "Grandchild run" });
     renderParent([own], [own, child, grandchild]);
     const toggle = screen.getByRole("checkbox", { name: "Include sub-issues" });
     expect(toggle).not.toBeChecked();
@@ -108,8 +108,8 @@ describe("subtree execution log", () => {
     expect(screen.getByTestId("execution-log-spend")).toHaveTextContent("$3.00");
     expect(screen.getByText("Child run")).toBeInTheDocument();
     expect(screen.getByText("Grandchild run")).toBeInTheDocument();
-    expect(screen.getByText("MUL-2")).toHaveAttribute("title", "Child");
-    expect(screen.getByText("MUL-3")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-2")).toHaveAttribute("title", "Child");
+    expect(screen.getByText("ZOPN-3")).toBeInTheDocument();
     const header = screen.getByText("Execution log").closest("div")!;
     expect(within(header).queryByText("1 active")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Open timeline" }));
@@ -117,7 +117,7 @@ describe("subtree execution log", () => {
     const dialogToggle = within(dialog).getByRole("checkbox", { name: "Include sub-issues" });
     expect(dialogToggle).toBeChecked();
     expect(within(dialog).getByRole("img", { name: "Run activity: $3.00 across 3 runs" })).toBeInTheDocument();
-    expect(within(dialog).getByText("MUL-3")).toBeInTheDocument();
+    expect(within(dialog).getByText("ZOPN-3")).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Cumulative" }));
     expect(within(dialog).getByRole("img", { name: "Cumulative cost over time: $3.00 across 3 runs" })).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole("button", { name: "Per run" }));
@@ -128,7 +128,7 @@ describe("subtree execution log", () => {
     expect(within(dialog).getByRole("img", { name: "Run activity: $1.00 across 1 run" })).toBeInTheDocument();
     expect(within(dialog).getByText("Parent run")).toBeInTheDocument();
     expect(within(dialog).queryByText("Grandchild run")).not.toBeInTheDocument();
-    expect(within(dialog).queryByText("MUL-2")).not.toBeInTheDocument();
+    expect(within(dialog).queryByText("ZOPN-2")).not.toBeInTheDocument();
     expect(within(dialog).queryByText(/1 running/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Open timeline" }));
@@ -147,7 +147,7 @@ describe("subtree execution log", () => {
   it("keeps descendant scope while using the shared disclosure and scrolling active list", () => {
     const own = makeTask({ id: "own", status: "completed", completed_at: "2026-06-08T08:02:00Z" });
     const descendants = Array.from({ length: 8 }, (_, index) => makeTask({
-      id: `child-${index}`, issue_id: `child-issue-${index}`, issue_identifier: `MUL-${index + 2}`,
+      id: `child-${index}`, issue_id: `child-issue-${index}`, issue_identifier: `ZOPN-${index + 2}`,
       status: "queued", trigger_summary: `Descendant ${index}`,
     }));
     renderParent([own], [own, ...descendants]);
@@ -156,7 +156,7 @@ describe("subtree execution log", () => {
     expect(within(active).queryByText(/^Descendant /)).not.toBeInTheDocument();
     fireEvent.click(within(active).getByRole("button", { name: /8 queued/ }));
     expect(within(active).getAllByText(/^Descendant /)).toHaveLength(8);
-    expect(within(active).getByText("MUL-9")).toBeInTheDocument();
+    expect(within(active).getByText("ZOPN-9")).toBeInTheDocument();
     expect(active).toHaveClass("max-h-48", "overflow-y-auto");
     const disclosure = screen.getByRole("button", { name: "Execution log" });
     fireEvent.click(disclosure);
@@ -166,7 +166,7 @@ describe("subtree execution log", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open timeline" }));
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("checkbox", { name: "Include sub-issues" })).toBeChecked();
-    expect(within(dialog).getByText("MUL-9")).toBeInTheDocument();
+    expect(within(dialog).getByText("ZOPN-9")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(disclosure);
     expect(screen.getByRole("checkbox", { name: "Include sub-issues" })).toBeChecked();
@@ -175,7 +175,7 @@ describe("subtree execution log", () => {
   it("can expand only the dialog when the sidebar excludes descendants", async () => {
     vi.useRealTimers();
     const own = makeTask({ status: "completed", completed_at: "2026-06-08T08:02:00Z", trigger_summary: "Parent run" });
-    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "MUL-2", trigger_summary: "Child run" });
+    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "ZOPN-2", trigger_summary: "Child run" });
     const client = new ApiClient("https://api.example.test");
     setApiInstance(client);
     let rejectRequest!: (error: Error) => void;
@@ -224,7 +224,7 @@ describe("subtree execution log", () => {
   });
 
   it("offers subtree history even when the parent has no runs, and retries the owning child", async () => {
-    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "MUL-2", status: "failed", completed_at: "2026-06-08T08:03:00Z" });
+    const child = makeTask({ id: "child", issue_id: "child-issue", issue_identifier: "ZOPN-2", status: "failed", completed_at: "2026-06-08T08:03:00Z" });
     renderParent([], [child]);
     expect(screen.getByText("No runs in this scope.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("checkbox", { name: "Include sub-issues" }));
@@ -248,12 +248,12 @@ describe("subtree execution log", () => {
 
   it("stops an expanded queued descendant through its owning issue", async () => {
     renderParent([], [
-      makeTask({ id: "child-queued", issue_id: "child-issue", issue_identifier: "MUL-2", status: "queued" }),
-      makeTask({ id: "deep-queued", issue_id: "grandchild-issue", issue_identifier: "MUL-3", status: "queued" }),
+      makeTask({ id: "child-queued", issue_id: "child-issue", issue_identifier: "ZOPN-2", status: "queued" }),
+      makeTask({ id: "deep-queued", issue_id: "grandchild-issue", issue_identifier: "ZOPN-3", status: "queued" }),
     ]);
     fireEvent.click(screen.getByRole("checkbox", { name: "Include sub-issues" }));
     fireEvent.click(screen.getByRole("button", { name: /2 queued/ }));
-    const row = screen.getByText("MUL-3").parentElement!;
+    const row = screen.getByText("ZOPN-3").parentElement!;
     const client = new ApiClient("https://api.example.test");
     setApiInstance(client);
     const stop = vi.spyOn(client, "cancelTask").mockResolvedValue({} as never);
@@ -283,9 +283,9 @@ describe("subtree execution log", () => {
     expect(list).toHaveBeenCalledWith("issue-1", true, { view: "timeline" });
     await act(async () => { rejectRequest(new Error("unavailable")); });
     const retry = await screen.findByRole("button", { name: "Could not load runs. Retry" });
-    list.mockResolvedValue([makeTask({ id: "deep", issue_id: "deep-issue", issue_identifier: "MUL-9" })]);
+    list.mockResolvedValue([makeTask({ id: "deep", issue_id: "deep-issue", issue_identifier: "ZOPN-9" })]);
     fireEvent.click(retry);
-    expect(await screen.findByText("MUL-9")).toBeInTheDocument();
+    expect(await screen.findByText("ZOPN-9")).toBeInTheDocument();
     expect(list).toHaveBeenCalledTimes(2);
     queryClient.clear();
   });
@@ -559,7 +559,7 @@ describe("execution log header geometry", () => {
     if (seedHistory) queryClient.setQueryData([...issueKeys.tasks("issue-1"), "history"], tasks);
     return renderWithI18n(
       <QueryClientProvider client={queryClient}>
-        <ExecutionLogSection issueId="issue-1" identifier="MUL-1" />
+        <ExecutionLogSection issueId="issue-1" identifier="ZOPN-1" />
       </QueryClientProvider>,
     );
   }
@@ -665,7 +665,7 @@ describe("execution log past runs", () => {
     queryClient.setQueryData(issueKeys.tasks("issue-1"), tasks);
     return renderWithI18n(
       <QueryClientProvider client={queryClient}>
-        <ExecutionLogSection issueId="issue-1" identifier="MUL-1" issueTitle="Wakeups" />
+        <ExecutionLogSection issueId="issue-1" identifier="ZOPN-1" issueTitle="Wakeups" />
       </QueryClientProvider>,
     );
   }
@@ -693,7 +693,7 @@ describe("execution log past runs", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Open timeline/ }));
     expect(screen.getByRole("heading", { name: "Runs" })).toBeInTheDocument();
-    expect(screen.getByText("MUL-1 · Wakeups")).toBeInTheDocument();
+    expect(screen.getByText("ZOPN-1 · Wakeups")).toBeInTheDocument();
   });
 
   it("lets active runs take the three rows first and fills the rest with past runs", () => {

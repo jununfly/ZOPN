@@ -95,7 +95,7 @@ func Auth(queries *db.Queries, patCache *auth.PATCache, cfSigner *auth.CloudFron
 			// X-Actor-Source is server-set only — any value supplied by
 			// the client is untrusted and discarded before the auth
 			// branches run. Only the mat_ branch below re-sets it. This
-			// is what prevents a client from sending a normal mul_ PAT
+			// is what prevents a client from sending a normal zopn_ PAT
 			// plus a forged `X-Actor-Source: member` (or anything else)
 			// to convince a downstream handler that its request came
 			// from a non-task-token path.
@@ -110,8 +110,8 @@ func Auth(queries *db.Queries, patCache *auth.PATCache, cfSigner *auth.CloudFron
 			// boundary: BOTH ids are readable by any workspace member
 			// (GET /api/issues/{id}/task-runs returns agent_id + task_id),
 			// so a member could replay a live pair on their own JWT/PAT and
-			// be resolved as that agent — and, since MUL-6951, act with the
-			// authority of that run's originator. MUL-3428, reported and
+			// be resolved as that agent — and, since ZOPN-6951, act with the
+			// authority of that run's originator. ZOPN-3428, reported and
 			// fixed in #4313.
 			r.Header.Del("X-Agent-ID")
 			r.Header.Del("X-Task-ID")
@@ -139,7 +139,7 @@ func Auth(queries *db.Queries, patCache *auth.PATCache, cfSigner *auth.CloudFron
 			// tricked by a client that strips or forges X-Agent-ID /
 			// X-Task-ID. Human-only endpoints (e.g. agent env
 			// management) reject requests authenticated this way; see
-			// `actorSourceFromRequest`. MUL-2600.
+			// `actorSourceFromRequest`. ZOPN-2600.
 			if strings.HasPrefix(tokenString, "mat_") {
 				if queries == nil {
 					http.Error(w, `{"error":"invalid token"}`, http.StatusUnauthorized)
@@ -189,8 +189,8 @@ func Auth(queries *db.Queries, patCache *auth.PATCache, cfSigner *auth.CloudFron
 				return
 			}
 
-			// PAT: tokens starting with "mul_"
-			if strings.HasPrefix(tokenString, "mul_") {
+			// PAT: tokens starting with "zopn_"
+			if strings.HasPrefix(tokenString, "zopn_") {
 				hash := auth.HashToken(tokenString)
 
 				// Cache hit: TTL has not expired, the token was valid the
@@ -284,7 +284,7 @@ func Auth(queries *db.Queries, patCache *auth.PATCache, cfSigner *auth.CloudFron
 			// Sliding session: a browser that keeps using the app keeps its
 			// cookie, instead of being logged out on the anniversary of its
 			// login. No-op until the session drops below half its TTL
-			// (MUL-7436).
+			// (ZOPN-7436).
 			r = renewCookieSession(w, r, claims, fromCookie, cfSigner)
 
 			next.ServeHTTP(w, r)

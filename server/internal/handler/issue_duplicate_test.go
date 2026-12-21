@@ -10,7 +10,7 @@ import (
 	"github.com/jununfly/zopn/server/pkg/protocol"
 )
 
-// Enable step for duplicate marks (MUL-7349). The column and the code that
+// Enable step for duplicate marks (ZOPN-7349). The column and the code that
 // keeps it correct shipped in the previous release; these tests cover creating
 // a mark and reading both sides of it. How a mark is maintained across writes
 // lives in issue_duplicate_maintenance_test.go.
@@ -270,7 +270,7 @@ func TestDuplicateReadsIgnoreLeftoverMarks(t *testing.T) {
 	})
 }
 
-// Responses carry the original as a validated summary (MUL-7349). An older
+// Responses carry the original as a validated summary (ZOPN-7349). An older
 // server can delete an original without clearing the pointers of its
 // duplicates, so detail, list and search must all check the original exists
 // rather than expose the bare pointer.

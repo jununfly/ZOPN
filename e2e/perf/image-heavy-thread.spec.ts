@@ -1,5 +1,5 @@
 /**
- * Comment typing beside an image-heavy thread (MUL-8182).
+ * Comment typing beside an image-heavy thread (ZOPN-8182).
  *
  * A long thread of replies that each carry a large screenshot sits in the
  * viewport while the reader types a comment. Every inline image that mounts

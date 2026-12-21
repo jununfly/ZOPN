@@ -34,7 +34,7 @@ afterEach(cleanup);
 const project = { id: "project-1", title: "Zopn 线上发布", workflow_id: "wf-release" } as Project;
 
 describe("ProjectWorkflowControl", () => {
-  // MUL-8119: in the narrow project sidebar the handoff count used to keep its
+  // ZOPN-8119: in the narrow project sidebar the handoff count used to keep its
   // width and squeeze the workflow name down to a single glyph.
   it("gives the whole row to the workflow name and moves the handoff count to the title", () => {
     renderWithI18n(<ProjectWorkflowControl project={project} onOpen={vi.fn()} />);
@@ -44,7 +44,7 @@ describe("ProjectWorkflowControl", () => {
     expect(trigger.textContent).toBe("版本发布");
   });
 
-  // MUL-8941: the row opens the flow panel instead of a second switch list.
+  // ZOPN-8941: the row opens the flow panel instead of a second switch list.
   it("opens the flow panel when clicked", () => {
     const onOpen = vi.fn();
     renderWithI18n(<ProjectWorkflowControl project={project} onOpen={onOpen} />);

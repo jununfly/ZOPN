@@ -357,7 +357,7 @@ func TestNotification_StatusChanged(t *testing.T) {
 }
 
 // TestNotification_StatusChanged_Muted verifies that status changes are muted
-// by default (MUL-9449): only a member who turned them on gets a row, and an
+// by default (ZOPN-9449): only a member who turned them on gets a row, and an
 // explicit "muted" still drops it.
 func TestNotification_StatusChanged_Muted(t *testing.T) {
 	queries := db.New(testPool)
@@ -615,7 +615,7 @@ func TestNotification_CommentCreated(t *testing.T) {
 	}
 }
 
-// TestNotification_SystemCommentSkipsInboxAndMentions guards the MUL-2538
+// TestNotification_SystemCommentSkipsInboxAndMentions guards the ZOPN-2538
 // must-fix: a comment with author_type='system' (the platform-generated
 // child-done parent notify) must NOT create any inbox rows for parent
 // subscribers and must NOT spawn mention-inbox rows even if the body string

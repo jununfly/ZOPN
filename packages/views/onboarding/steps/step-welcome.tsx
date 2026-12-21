@@ -368,7 +368,7 @@ function StatusFooter({
 }) {
   // The illustration's statuses are hard-coded BUILT-IN keys, so the label
   // resolves from i18n exactly the way `useStatusLabel` does for real issues
-  // (MUL-6243) — `STATUS_CONFIG` still owns the icon color, but its `.label`
+  // (ZOPN-6243) — `STATUS_CONFIG` still owns the icon color, but its `.label`
   // is the server's English seed and must never reach the screen.
   const { t } = useT("issues");
   const category = statusCategoryOfKey(status);

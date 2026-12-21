@@ -20,7 +20,7 @@ export function stepHandlerActor(
 }
 
 /**
- * Names who a workflow step hands an issue to (MUL-7420): the agent, squad or
+ * Names who a workflow step hands an issue to (ZOPN-7420): the agent, squad or
  * member it names, the project lead, or the issue creator. Returns null for a
  * step that keeps the assignee.
  */

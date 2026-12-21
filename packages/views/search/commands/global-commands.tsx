@@ -42,7 +42,7 @@ export function useGlobalCommands(contexts: readonly CommandBarContext[]): Palet
   const toggleChatShortcut = useShortcut("toggleChat");
   const markAllRead = useMarkAllInboxRead();
   const archiveAllRead = useArchiveAllReadInbox();
-  // A guest (MUL-9420) creates nothing and never chats with agents.
+  // A guest (ZOPN-9420) creates nothing and never chats with agents.
   const guest = useIsGuest(useCurrentWorkspace()?.id);
 
   const projectContext = contexts.find((c) => c.kind === "project");

@@ -178,7 +178,7 @@ function ProjectInlineCell({
 
 // Scope splits the lifecycle in two: still being worked on, or closed. The
 // status filter narrows further within it. Archived projects sit outside the
-// lifecycle scopes, in their own. (MUL-8861)
+// lifecycle scopes, in their own. (ZOPN-8861)
 type ProjectScope = "all" | "active" | "closed" | "archived";
 const PROJECT_SCOPES: ProjectScope[] = ["all", "active", "closed", "archived"];
 const CLOSED_STATUSES: ReadonlySet<ProjectStatus> = new Set(["completed", "cancelled"]);

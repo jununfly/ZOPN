@@ -400,7 +400,7 @@ const daysFromNow = (days) => new Date(Date.now() + days * 86_400_000).toISOStri
 // One agent at a time holds a running task on the issue it owns; its actions
 // use that task's token, so they are attributed to the agent. No action
 // touches an issue assigned to another agent, which would wake that agent.
-// Status changes are muted by default (MUL-9449), so they move the board but
+// Status changes are muted by default (ZOPN-9449), so they move the board but
 // every issue also gets an action that notifies.
 const SIDEBAR_SCRIPTS = [
   {

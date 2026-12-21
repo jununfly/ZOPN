@@ -159,7 +159,7 @@ func TestConversationRootOwnersReadOnlyRoutingData(t *testing.T) {
 		}
 	}
 	// A root folded into a queued task keeps its owner after the merge moved
-	// trigger_comment_id to the newer comment (MUL-8416).
+	// trigger_comment_id to the newer comment (ZOPN-8416).
 	foldedID := dbfx.Comment(t, issueID, "Root folded into a queued task")
 	followUpID := dbfx.Comment(t, issueID, "Follow-up that took over the trigger", testutil.Cols{"parent_id": foldedID})
 	folded, err := testHandler.Queries.GetComment(ctx, parseUUID(foldedID))

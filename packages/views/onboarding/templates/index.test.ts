@@ -6,9 +6,8 @@ import { pickContentLang } from "./index";
 describe("pickContentLang", () => {
   it("uses the shared locale matcher before selecting persisted content", () => {
     expect(pickContentLang("en-US")).toBe("en");
+    expect(pickContentLang("zh-Hans")).toBe("zh");
     expect(pickContentLang("zh-Hant")).toBe("zh");
-    expect(pickContentLang("ko-KR")).toBe("ko");
-    expect(pickContentLang("ja-JP")).toBe("ja");
   });
 
   it("falls back to English for unsupported or missing languages", () => {
@@ -17,11 +16,10 @@ describe("pickContentLang", () => {
     expect(pickContentLang(undefined)).toBe("en");
   });
 
-  it("uses English authored content for the supported French UI locale", () => {
+  it("uses English authored content for a retired locale", () => {
+    expect(pickContentLang("ko-KR")).toBe("en");
+    expect(pickContentLang("ja-JP")).toBe("en");
     expect(pickContentLang("fr-FR")).toBe("en");
-  });
-
-  it("uses English authored content for the supported Spanish UI locale", () => {
     expect(pickContentLang("es-ES")).toBe("en");
   });
 });

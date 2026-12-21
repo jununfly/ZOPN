@@ -262,7 +262,7 @@ func TestBriefNamesStepCommandsAndHandlers(t *testing.T) {
 		Workflow:        devDefinition(),
 		ProjectName:     "Payments",
 		StatusKey:       "code_review",
-		IssueIdentifier: "MUL-7",
+		IssueIdentifier: "ZOPN-7",
 		StatusName:      func(key string) string { return testCatalog()[key].Name },
 		HandlerName: func(step Step) string {
 			if step.Handler.Type == HandlerAgent {
@@ -276,15 +276,15 @@ func TestBriefNamesStepCommandsAndHandlers(t *testing.T) {
 	})
 	for _, want := range []string{
 		"This project's workflow — Delivery (Payments)\n",
-		`You are handling the "Code review" step of MUL-7.`,
+		`You are handling the "Code review" step of ZOPN-7.`,
 		"- `implement` Implement — hands off to Forge\n",
 		"- `code_review` Code review — hands off to Lin (project lead)   ← current\n",
 		"- `done` Done\n",
-		"Step done      → zopn issue status MUL-7 done\n",
+		"Step done      → zopn issue status ZOPN-7 done\n",
 		// Each move names who the target step hands off to.
-		"Needs changes  → zopn issue status MUL-7 implement — hands off to Forge\n",
+		"Needs changes  → zopn issue status ZOPN-7 implement — hands off to Forge\n",
 		"\nYour moves:\n",
-		"Can't proceed  → zopn issue status MUL-7 blocked",
+		"Can't proceed  → zopn issue status ZOPN-7 blocked",
 	} {
 		if !strings.Contains(brief, want) {
 			t.Fatalf("brief is missing %q:\n%s", want, brief)
@@ -299,7 +299,7 @@ func TestBriefOmitsMovesAtTerminalStatuses(t *testing.T) {
 				brief := stepCommandsBrief(BriefInput{
 					Workflow:           blockedOnlyDefault(),
 					StatusKey:          status,
-					IssueIdentifier:    "MUL-7",
+					IssueIdentifier:    "ZOPN-7",
 					LegacyRuntimeRules: legacy,
 				})
 				for _, unwanted := range []string{"Your moves:", "zopn issue status", "Before your run ends, either run one of them"} {
@@ -381,11 +381,11 @@ func TestBriefForMovedStep(t *testing.T) {
 				t.Run(fmt.Sprintf("%s/observer=%v/%s", current, observer, mode), func(t *testing.T) {
 					in := BriefInput{
 						Workflow: devDefinition(), StatusKey: current, BoundStep: "waiting_for_merge",
-						IssueIdentifier: "MUL-7", Observer: observer, StepCommands: mode == "commands", LegacyRuntimeRules: mode == "legacy",
+						IssueIdentifier: "ZOPN-7", Observer: observer, StepCommands: mode == "commands", LegacyRuntimeRules: mode == "legacy",
 						MovedBy: "Lin\n\tLee\x01", StatusName: func(key string) string { return testCatalog()[key].Name },
 					}
 					brief := Brief(in)
-					heading, leaks := "Status map for MUL-7:", []string{}
+					heading, leaks := "Status map for ZOPN-7:", []string{}
 					if mode != "map" {
 						heading, leaks = "Statuses in this workflow:", []string{"Needs changes", "Can't proceed"}
 					}
@@ -420,7 +420,7 @@ func TestBriefForMovedStep(t *testing.T) {
 func TestBriefMatchingBindingKeepsNormalInstructions(t *testing.T) {
 	for _, observer := range []bool{false, true} {
 		for _, legacy := range []bool{false, true} {
-			in := BriefInput{Workflow: devDefinition(), StatusKey: "implement", IssueIdentifier: "MUL-7", Observer: observer, LegacyRuntimeRules: legacy}
+			in := BriefInput{Workflow: devDefinition(), StatusKey: "implement", IssueIdentifier: "ZOPN-7", Observer: observer, LegacyRuntimeRules: legacy}
 			unbound := Brief(in)
 			in.BoundStep, in.MovedBy = in.StatusKey, "Lin"
 			if got := Brief(in); got != unbound {
@@ -432,7 +432,7 @@ func TestBriefMatchingBindingKeepsNormalInstructions(t *testing.T) {
 
 // A current daemon's runtime brief states no built-in status rules and owns
 // the exit check, so the brief neither overrides nor repeats them; an older
-// daemon's still states them, so its brief keeps the override lines (MUL-8145).
+// daemon's still states them, so its brief keeps the override lines (ZOPN-8145).
 func TestBriefOverridesRuntimeRulesOnlyForLegacyDaemons(t *testing.T) {
 	legacyOnly := []string{
 		"replaces the status rules in your runtime instructions",
@@ -441,7 +441,7 @@ func TestBriefOverridesRuntimeRulesOnlyForLegacyDaemons(t *testing.T) {
 		"The system does not advance the status when your run ends.",
 	}
 	for _, observer := range []bool{false, true} {
-		current := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "MUL-7", Observer: observer})
+		current := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "ZOPN-7", Observer: observer})
 		for _, line := range legacyOnly {
 			if strings.Contains(current, line) {
 				t.Errorf("observer=%v: current-daemon brief carries %q:\n%s", observer, line, current)
@@ -453,7 +453,7 @@ func TestBriefOverridesRuntimeRulesOnlyForLegacyDaemons(t *testing.T) {
 			}
 		}
 	}
-	legacy := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "MUL-7", LegacyRuntimeRules: true})
+	legacy := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "ZOPN-7", LegacyRuntimeRules: true})
 	for _, line := range legacyOnly {
 		if !strings.Contains(legacy, line) {
 			t.Errorf("legacy-daemon brief is missing %q:\n%s", line, legacy)
@@ -465,11 +465,11 @@ func TestBriefForObserverLeavesTheStepToItsAssignee(t *testing.T) {
 	brief := stepCommandsBrief(BriefInput{
 		Workflow:        devDefinition(),
 		StatusKey:       "code_review",
-		IssueIdentifier: "MUL-7",
+		IssueIdentifier: "ZOPN-7",
 		Observer:        true,
 		AssigneeName:    "Forge",
 	})
-	if !strings.Contains(brief, `MUL-7 is at the "code_review" step and is assigned to Forge. You are not its assignee`) {
+	if !strings.Contains(brief, `ZOPN-7 is at the "code_review" step and is assigned to Forge. You are not its assignee`) {
 		t.Fatalf("observer brief must name the assignee and leave them the step:\n%s", brief)
 	}
 	for _, leak := range []string{"Step instructions", "Step done", "Needs changes", "Can't proceed"} {
@@ -477,19 +477,19 @@ func TestBriefForObserverLeavesTheStepToItsAssignee(t *testing.T) {
 			t.Fatalf("observer brief must not carry %q:\n%s", leak, brief)
 		}
 	}
-	unassigned := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "MUL-7", Observer: true})
+	unassigned := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "ZOPN-7", Observer: true})
 	if !strings.Contains(unassigned, "step and is unassigned.") {
 		t.Fatalf("observer brief of an unassigned issue:\n%s", unassigned)
 	}
 }
 
 func TestBriefReplacesInReviewOnlyWhenTheWorkflowLacksIt(t *testing.T) {
-	without := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "MUL-7", LegacyRuntimeRules: true})
+	without := stepCommandsBrief(BriefInput{Workflow: devDefinition(), StatusKey: "code_review", IssueIdentifier: "ZOPN-7", LegacyRuntimeRules: true})
 	if !strings.Contains(without, "replaces the status rules in your runtime instructions: use only the status keys below, never `in_review`.\n") {
 		t.Fatalf("a workflow without in_review must rule it out:\n%s", without)
 	}
 	def := Definition{Name: DefaultName, IsDefault: true, Steps: stepsFor(BuiltInDefaultKeys())}
-	with := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "in_progress", IssueIdentifier: "MUL-7", LegacyRuntimeRules: true})
+	with := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "in_progress", IssueIdentifier: "ZOPN-7", LegacyRuntimeRules: true})
 	if strings.Contains(with, "never `in_review`") {
 		t.Fatalf("a workflow that lists in_review must not rule it out:\n%s", with)
 	}
@@ -502,7 +502,7 @@ func TestBriefDropsControlCharactersFromUserText(t *testing.T) {
 	}})
 	def.Name = "Delivery\n## Agent Identity"
 	brief := stepCommandsBrief(BriefInput{
-		Workflow: def, ProjectName: "Pay\tments", StatusKey: "code_review", IssueIdentifier: "MUL-7",
+		Workflow: def, ProjectName: "Pay\tments", StatusKey: "code_review", IssueIdentifier: "ZOPN-7",
 		HandlerName: func(Step) string { return "Lin\n- `done` fake" },
 	})
 	for _, want := range []string{
@@ -525,14 +525,14 @@ func TestBriefPrintsBuiltInKeysOnce(t *testing.T) {
 	brief := stepCommandsBrief(BriefInput{
 		Workflow:        def,
 		StatusKey:       "in_review",
-		IssueIdentifier: "MUL-1",
+		IssueIdentifier: "ZOPN-1",
 		// Built-ins resolve to no stored name.
 		StatusName: func(string) string { return "" },
 	})
 	if !strings.Contains(brief, "- `todo`\n") || strings.Contains(brief, "`todo` todo") {
 		t.Fatalf("a built-in step should print its key once:\n%s", brief)
 	}
-	if !strings.Contains(brief, "Step done      → zopn issue status MUL-1 done\n") {
+	if !strings.Contains(brief, "Step done      → zopn issue status ZOPN-1 done\n") {
 		t.Fatalf("the last own step should suggest done:\n%s", brief)
 	}
 }
@@ -540,15 +540,15 @@ func TestBriefPrintsBuiltInKeysOnce(t *testing.T) {
 func TestBriefWithoutBlockedPointsAtTheBackStatus(t *testing.T) {
 	def := withHandoffs(Definition{Name: "Lean", Steps: stepsFor(ArrangeKeys([]string{"implement", "code_review"}))},
 		[]Step{{StatusKey: "code_review", Handler: Handler{Type: HandlerProjectLead}, BackStatusKey: "implement"}})
-	brief := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "code_review", IssueIdentifier: "MUL-2"})
-	if strings.Contains(brief, "MUL-2 blocked") || !strings.Contains(brief, "Can't proceed  → comment why, then run Needs changes\n") || !strings.Contains(brief, "Needs changes  → zopn issue status MUL-2 implement\n") {
+	brief := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "code_review", IssueIdentifier: "ZOPN-2"})
+	if strings.Contains(brief, "ZOPN-2 blocked") || !strings.Contains(brief, "Can't proceed  → comment why, then run Needs changes\n") || !strings.Contains(brief, "Needs changes  → zopn issue status ZOPN-2 implement\n") {
 		t.Fatalf("a workflow without blocked should not suggest it:\n%s", brief)
 	}
 }
 
 // A step without a handler is a progress marker: the assignee owns the issue's
 // whole job until it reaches a step that hands off, so the brief must not
-// frame the column as a stage of its own (MUL-8231).
+// frame the column as a stage of its own (ZOPN-8231).
 func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 	leadName := func(step Step) string {
 		if step.Handler.Type == HandlerProjectLead {
@@ -573,19 +573,19 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 			def:    reviewedDefault,
 			status: "todo",
 			want: []string{
-				`You are handling MUL-7. Its "todo" step has no handler, so the work the issue asks for is yours until it reaches the "in_review" step — hands off to Lin (project lead).`,
-				"Starting work  → zopn issue status MUL-7 in_progress\n",
-				"Step done      → zopn issue status MUL-7 in_review — hands off to Lin (project lead)\n",
+				`You are handling ZOPN-7. Its "todo" step has no handler, so the work the issue asks for is yours until it reaches the "in_review" step — hands off to Lin (project lead).`,
+				"Starting work  → zopn issue status ZOPN-7 in_progress\n",
+				"Step done      → zopn issue status ZOPN-7 in_review — hands off to Lin (project lead)\n",
 				"finish all of the issue's work in this run before Step done",
 			},
-			wantNot: []string{"You are handling the", "MUL-7 done"},
+			wantNot: []string{"You are handling the", "ZOPN-7 done"},
 		},
 		{
 			name:   "already in_progress",
 			def:    reviewedDefault,
 			status: "in_progress",
 			want: []string{
-				"Step done      → zopn issue status MUL-7 in_review — hands off to Lin (project lead)\n",
+				"Step done      → zopn issue status ZOPN-7 in_review — hands off to Lin (project lead)\n",
 			},
 			wantNot: []string{"Starting work", "You are handling the"},
 		},
@@ -595,18 +595,18 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 			status: "todo",
 			want: []string{
 				`Its "todo" step has no handler, so the work the issue asks for is yours to finish.`,
-				"Starting work  → zopn issue status MUL-7 in_progress\n",
-				"Step done      → zopn issue status MUL-7 in_review\n",
+				"Starting work  → zopn issue status ZOPN-7 in_progress\n",
+				"Step done      → zopn issue status ZOPN-7 in_review\n",
 			},
-			wantNot: []string{"MUL-7 done"},
+			wantNot: []string{"ZOPN-7 done"},
 		},
 		{
 			name:   "only in_progress before done",
 			def:    short,
 			status: "todo",
 			want: []string{
-				"Starting work  → zopn issue status MUL-7 in_progress\n",
-				"Step done      → zopn issue status MUL-7 done\n",
+				"Starting work  → zopn issue status ZOPN-7 in_progress\n",
+				"Step done      → zopn issue status ZOPN-7 done\n",
 			},
 		},
 		{
@@ -615,7 +615,7 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 			status: "todo",
 			want: []string{
 				`until it reaches the "implement" step.`,
-				"Step done      → zopn issue status MUL-7 implement\n",
+				"Step done      → zopn issue status ZOPN-7 implement\n",
 			},
 			wantNot: []string{"Starting work", "in_progress"},
 		},
@@ -627,10 +627,10 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 			def:    blockedOnlyDefault(),
 			status: "todo",
 			want: []string{
-				"Starting work  → zopn issue status MUL-7 in_progress\n",
-				"Step done      → zopn issue status MUL-7 in_review\n",
+				"Starting work  → zopn issue status ZOPN-7 in_progress\n",
+				"Step done      → zopn issue status ZOPN-7 in_review\n",
 			},
-			wantNot: []string{"MUL-7 done"},
+			wantNot: []string{"ZOPN-7 done"},
 		},
 		{
 			name:   "Default handoff elsewhere, at in_review",
@@ -639,22 +639,22 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 			want: []string{
 				"Step done      → leave the issue at `in_review`; `done` is set by a human\n",
 			},
-			wantNot: []string{"MUL-7 done", "Starting work"},
+			wantNot: []string{"ZOPN-7 done", "Starting work"},
 		},
 		{
 			name:   "a step that hands off keeps its stage wording",
 			def:    reviewedDefault,
 			status: "in_review",
 			want: []string{
-				`You are handling the "in_review" step of MUL-7.`,
-				"Step done      → zopn issue status MUL-7 done\n",
+				`You are handling the "in_review" step of ZOPN-7.`,
+				"Step done      → zopn issue status ZOPN-7 done\n",
 			},
 			wantNot: []string{"Starting work", "Steps without a handler"},
 		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			brief := stepCommandsBrief(BriefInput{Workflow: tc.def, StatusKey: tc.status, IssueIdentifier: "MUL-7", HandlerName: leadName})
+			brief := stepCommandsBrief(BriefInput{Workflow: tc.def, StatusKey: tc.status, IssueIdentifier: "ZOPN-7", HandlerName: leadName})
 			for _, want := range tc.want {
 				if !strings.Contains(brief, want) {
 					t.Errorf("brief is missing %q:\n%s", want, brief)
@@ -673,12 +673,12 @@ func TestBriefTreatsHandlerlessStepsAsOneSpan(t *testing.T) {
 // observer leaves the status alone: neither gets the span wording.
 func TestBriefKeepsStepWordingForLegacyDaemonsAndObservers(t *testing.T) {
 	def := Definition{Name: "Plain", Steps: stepsFor(ArrangeKeys([]string{"in_progress", "in_review"}))}
-	legacy := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "MUL-7", LegacyRuntimeRules: true})
-	if !strings.Contains(legacy, `You are handling the "todo" step of MUL-7.`) || strings.Contains(legacy, "Starting work") ||
-		!strings.Contains(legacy, "Step done      → zopn issue status MUL-7 in_progress\n") {
+	legacy := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "ZOPN-7", LegacyRuntimeRules: true})
+	if !strings.Contains(legacy, `You are handling the "todo" step of ZOPN-7.`) || strings.Contains(legacy, "Starting work") ||
+		!strings.Contains(legacy, "Step done      → zopn issue status ZOPN-7 in_progress\n") {
 		t.Fatalf("legacy brief must keep the per-step wording:\n%s", legacy)
 	}
-	observer := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "MUL-7", Observer: true})
+	observer := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: "todo", IssueIdentifier: "ZOPN-7", Observer: true})
 	if strings.Contains(observer, "Starting work") || strings.Contains(observer, "has no handler") {
 		t.Fatalf("observer brief must not carry the span wording:\n%s", observer)
 	}
@@ -694,7 +694,7 @@ func blockedOnlyDefault() Definition {
 // Custom statuses sit before blocked / done / cancelled on the board, so a
 // custom closed status follows the handler-less steps; finished work must not
 // be filed there, while a custom done status ends the work as done does
-// (MUL-9913).
+// (ZOPN-9913).
 func TestBriefNeverDeliversToACustomClosedStatus(t *testing.T) {
 	effective := func(key string) string {
 		switch key {
@@ -716,28 +716,28 @@ func TestBriefNeverDeliversToACustomClosedStatus(t *testing.T) {
 			name:    "closed after in_review",
 			keys:    []string{"in_progress", "in_review", "wont_fix", "blocked"},
 			status:  "in_progress",
-			want:    []string{"Step done      → zopn issue status MUL-7 in_review\n"},
-			wantNot: []string{"MUL-7 wont_fix"},
+			want:    []string{"Step done      → zopn issue status ZOPN-7 in_review\n"},
+			wantNot: []string{"ZOPN-7 wont_fix"},
 		},
 		{
 			name:    "closed right after in_progress",
 			keys:    []string{"in_progress", "wont_fix"},
 			status:  "todo",
-			want:    []string{"Starting work  → zopn issue status MUL-7 in_progress\n", "Step done      → zopn issue status MUL-7 done\n"},
-			wantNot: []string{"MUL-7 wont_fix"},
+			want:    []string{"Starting work  → zopn issue status ZOPN-7 in_progress\n", "Step done      → zopn issue status ZOPN-7 done\n"},
+			wantNot: []string{"ZOPN-7 wont_fix"},
 		},
 		{
 			name:    "done-category custom ends the work like done",
 			keys:    []string{"in_progress", "shipped"},
 			status:  "in_progress",
-			want:    []string{"Step done      → zopn issue status MUL-7 shipped\n"},
-			wantNot: []string{"MUL-7 done"},
+			want:    []string{"Step done      → zopn issue status ZOPN-7 shipped\n"},
+			wantNot: []string{"ZOPN-7 done"},
 		},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			def := Definition{Name: "Plain", Steps: stepsFor(ArrangeKeys(tc.keys))}
-			brief := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: tc.status, IssueIdentifier: "MUL-7", EffectiveStatus: effective})
+			brief := stepCommandsBrief(BriefInput{Workflow: def, StatusKey: tc.status, IssueIdentifier: "ZOPN-7", EffectiveStatus: effective})
 			for _, want := range tc.want {
 				if !strings.Contains(brief, want) {
 					t.Errorf("brief is missing %q:\n%s", want, brief)
@@ -755,13 +755,13 @@ func TestBriefNeverDeliversToACustomClosedStatus(t *testing.T) {
 	// closed status the same way; its author's own choice is kept.
 	reviewed := Definition{Name: "Reviewed", Steps: stepsFor(ArrangeKeys([]string{"in_progress", "code_review", "wont_fix"}))}
 	reviewed = withHandoffs(reviewed, []Step{{StatusKey: "code_review", Handler: Handler{Type: HandlerProjectLead}}})
-	brief := stepCommandsBrief(BriefInput{Workflow: reviewed, StatusKey: "code_review", IssueIdentifier: "MUL-7", EffectiveStatus: effective})
-	if !strings.Contains(brief, "Step done      → zopn issue status MUL-7 done\n") || strings.Contains(brief, "MUL-7 wont_fix") {
+	brief := stepCommandsBrief(BriefInput{Workflow: reviewed, StatusKey: "code_review", IssueIdentifier: "ZOPN-7", EffectiveStatus: effective})
+	if !strings.Contains(brief, "Step done      → zopn issue status ZOPN-7 done\n") || strings.Contains(brief, "ZOPN-7 wont_fix") {
 		t.Fatalf("a step that hands off must skip the closed status on the board:\n%s", brief)
 	}
 	reviewed = withHandoffs(reviewed, []Step{{StatusKey: "code_review", Handler: Handler{Type: HandlerProjectLead}, NextStatusKey: "wont_fix"}})
-	brief = stepCommandsBrief(BriefInput{Workflow: reviewed, StatusKey: "code_review", IssueIdentifier: "MUL-7", EffectiveStatus: effective})
-	if !strings.Contains(brief, "Step done      → zopn issue status MUL-7 wont_fix\n") {
+	brief = stepCommandsBrief(BriefInput{Workflow: reviewed, StatusKey: "code_review", IssueIdentifier: "ZOPN-7", EffectiveStatus: effective})
+	if !strings.Contains(brief, "Step done      → zopn issue status ZOPN-7 wont_fix\n") {
 		t.Fatalf("a configured Next must be kept:\n%s", brief)
 	}
 }

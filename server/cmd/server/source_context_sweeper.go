@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	// sourceContextSweepInterval paces snapshot cleanup (MUL-6555). Nothing
+	// sourceContextSweepInterval paces snapshot cleanup (ZOPN-6555). Nothing
 	// here is latency-critical: an orphaned object intent only becomes eligible
 	// one hour after its capture failed and carries a five-minute retry
 	// backoff, and an abandoned capture waits out a 30-day retention window.

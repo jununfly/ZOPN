@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-const deliveryBrief = "This project's workflow — Delivery\nYou are handling the \"Code review\" step of MUL-1.\n"
+const deliveryBrief = "This project's workflow — Delivery\nYou are handling the \"Code review\" step of ZOPN-1.\n"
 
-// Project workflow block of the per-turn prompt (MUL-7420). The brief has no
+// Project workflow block of the per-turn prompt (ZOPN-7420). The brief has no
 // workflow input at all; the block is appended after everything else, so the
 // prompt ahead of it is the same whatever the workflow says.
 func TestBuildPromptAppendsProjectWorkflowBlock(t *testing.T) {
@@ -57,7 +57,7 @@ func TestBuildPromptQuotesEveryHandoffNoteLine(t *testing.T) {
 }
 
 // The runtime brief swaps its built-in status rules exactly when the per-turn
-// prompt carries the [Project workflow] block it points at (MUL-8145).
+// prompt carries the [Project workflow] block it points at (ZOPN-8145).
 func TestTaskHasProjectWorkflowMatchesTheRenderedBlock(t *testing.T) {
 	for name, task := range map[string]Task{
 		"none":        {IssueID: "issue-1"},

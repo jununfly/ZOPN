@@ -14,7 +14,7 @@ const TEST_RESOURCES = {
   en: { common: enCommon, agents: enAgents, issues: enIssues },
 };
 
-// MUL-6961. The create-agent dropdown and this inspector picker are two
+// ZOPN-6961. The create-agent dropdown and this inspector picker are two
 // separate renderers over one catalog, and the first attempt at unavailable
 // models only taught the dropdown about them — leaving the inspector, which is
 // where an ALREADY configured agent gets edited, still offering a model whose

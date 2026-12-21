@@ -813,14 +813,14 @@ describe("InboxSection", () => {
   it("puts the snoozed issues in a tab of their own, with their count, each opening on the Inbox page", async () => {
     const until = "2099-01-01T09:00:00Z";
     renderSection([item({ id: "n1", issue_id: "issue-a" })], null, "/acme/issues", [], [
-      { issue_id: "issue-z", issue_identifier: "MUL-26", item_id: "z1", snoozed_until: until, snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
+      { issue_id: "issue-z", issue_identifier: "ZOPN-26", item_id: "z1", snoozed_until: until, snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
     ]);
 
     const tab = screen.getByRole("tab", { name: /^Snoozed/ });
     expect(tab).toHaveTextContent("1");
     fireEvent.click(tab);
     expect(tab).toHaveAttribute("aria-selected", "true");
-    expect(await screen.findByRole("link", { name: /^MUL-26/ })).toHaveAttribute("href", "/acme/inbox?view=snoozed&issue=issue-z");
+    expect(await screen.findByRole("link", { name: /^ZOPN-26/ })).toHaveAttribute("href", "/acme/inbox?view=snoozed&issue=issue-z");
     expect(rows()).toHaveLength(0);
     // The bulk actions act on the live Inbox and snoozed issues have no filter: no actions menu here.
     expect(screen.queryByRole("button", { name: "Inbox actions" })).toBeNull();
@@ -833,7 +833,7 @@ describe("InboxSection", () => {
     renderSection([item({ id: "n1", issue_id: "issue-a" })], null, "/acme/issues", [], [
       {
         issue_id: "issue-z",
-        issue_identifier: "MUL-26",
+        issue_identifier: "ZOPN-26",
         issue_title: "Ship the release notes",
         issue_status: "todo",
         item_id: "z1",
@@ -899,12 +899,12 @@ describe("InboxSection", () => {
   it("swaps the lists at once with reduced motion", () => {
     useAppearanceStore.getState().set({ reduceMotion: true });
     renderSection([item({ id: "n1", issue_id: "issue-a" })], null, "/acme/issues", [], [
-      { issue_id: "issue-z", issue_identifier: "MUL-26", item_id: "z1", snoozed_until: "2099-01-01T09:00:00Z", snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
+      { issue_id: "issue-z", issue_identifier: "ZOPN-26", item_id: "z1", snoozed_until: "2099-01-01T09:00:00Z", snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
     ]);
     try {
       fireEvent.click(screen.getByRole("tab", { name: /^Snoozed/ }));
       expect(rows()).toHaveLength(0);
-      expect(screen.getByRole("link", { name: /^MUL-26/ })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: /^ZOPN-26/ })).toBeInTheDocument();
     } finally {
       useAppearanceStore.getState().reset();
     }
@@ -913,7 +913,7 @@ describe("InboxSection", () => {
   it("lets go of the list's height when another tab opens while the archive is still loading", async () => {
     apiMock.listArchivedInboxPage.mockReturnValue(new Promise(() => {}));
     renderSection([item({ id: "n1", issue_id: "issue-a" })], null, "/acme/issues", [], [
-      { issue_id: "issue-z", issue_identifier: "MUL-26", item_id: "z1", snoozed_until: "2099-01-01T09:00:00Z", snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
+      { issue_id: "issue-z", issue_identifier: "ZOPN-26", item_id: "z1", snoozed_until: "2099-01-01T09:00:00Z", snoozed_at: "2026-11-10T09:00:00Z", updates: 0 },
     ]);
     const body = () => document.querySelector<HTMLElement>("[data-inbox-body]")!;
 
@@ -922,7 +922,7 @@ describe("InboxSection", () => {
     expect(body()).toHaveClass("overflow-hidden");
 
     fireEvent.click(screen.getByRole("tab", { name: /^Snoozed/ }));
-    expect(await screen.findByRole("link", { name: /^MUL-26/ })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /^ZOPN-26/ })).toBeInTheDocument();
     await waitFor(() => expect(body()).not.toHaveClass("overflow-hidden"));
     expect(body().style.height).not.toMatch(/px$/);
   });
@@ -1032,7 +1032,7 @@ describe("InboxSection", () => {
         [
           {
             issue_id: "issue-z",
-            issue_identifier: "MUL-26",
+            issue_identifier: "ZOPN-26",
             item_id: "z1",
             snoozed_until: "2099-01-01T09:00:00Z",
             snoozed_at: "2026-11-10T09:00:00Z",

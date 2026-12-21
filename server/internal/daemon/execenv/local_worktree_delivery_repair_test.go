@@ -58,7 +58,7 @@ func requireRepairable(t *testing.T, repo string, wt *LocalWorktree, wantReason 
 func TestCheckDeliveryRepairsASquashThatDroppedTheBaseline(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "turn one\n")
 	gitRun(t, wt.Path, "add", "-A")
@@ -76,7 +76,7 @@ func TestCheckDeliveryRepairsWorkCommittedOffTheBranch(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
 	head := gitRun(t, repo, "rev-parse", "HEAD")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	gitRun(t, wt.Path, "checkout", "--quiet", "--detach", head)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "on a sibling\n")
@@ -94,7 +94,7 @@ func TestCheckDeliveryRepairsWorkCommittedOffTheBranch(t *testing.T) {
 func TestCheckDeliveryRepairsWorkOnAFeatureBranch(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	gitRun(t, wt.Path, "checkout", "--quiet", "-b", "feature/x")
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "feature\n")
@@ -121,7 +121,7 @@ func TestCheckDeliveryRepairsWorkOnAFeatureBranch(t *testing.T) {
 func TestCheckDeliveryRepairOfASquashKeepsLeftoversOffTheBranch(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "turn one\n")
 	gitRun(t, wt.Path, "add", "-A")
@@ -189,7 +189,7 @@ func TestCheckDeliveryRepairSavesTheSameLeftoversAsNoRepair(t *testing.T) {
 				writeFile(t, filepath.Join(repo, ".gitignore"), "fixtures/*.bin\n")
 				gitRun(t, repo, "add", ".gitignore")
 				gitRun(t, repo, "commit", "-m", "ignore generated fixtures")
-				wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+				wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 				if repair {
 					gitRun(t, wt.Path, "checkout", "--quiet", "-b", "feature/x")
 				}
@@ -240,7 +240,7 @@ func TestCheckDeliveryRepairSavesTheSameLeftoversAsNoRepair(t *testing.T) {
 func TestCheckDeliveryRepairsUncommittedWorkOnADetachedHead(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	gitRun(t, wt.Path, "checkout", "--quiet", "--detach")
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "detached\n")
@@ -256,11 +256,11 @@ func TestCheckDeliveryRepairsAFollowUpThatSquashedTheWholeBranch(t *testing.T) {
 	repo := newTestRepo(t)
 	head := gitRun(t, repo, "rev-parse", "HEAD")
 
-	first := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	first := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 	writeFile(t, filepath.Join(first.WorkDir, "one.txt"), "turn one\n")
 	finalizeOK(t, first)
 
-	second := prepareTurn(t, repo, "MUL-9404", turnTwoTask)
+	second := prepareTurn(t, repo, "ZOPN-9404", turnTwoTask)
 	if !second.Continued {
 		t.Fatal("second turn did not continue the branch")
 	}
@@ -285,7 +285,7 @@ func TestCheckDeliveryDoesNotOfferARepairThatRevertsTheUsersEdits(t *testing.T) 
 	repo := newTestRepo(t)
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user work in progress\n")
 	head := gitRun(t, repo, "rev-parse", "HEAD")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	gitRun(t, wt.Path, "checkout", "--quiet", "--force", "--detach", head)
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "off the baseline\n")
@@ -306,7 +306,7 @@ func TestCheckDeliveryRepairsASquashThatKeptTheUsersEdits(t *testing.T) {
 	t.Parallel()
 	repo := newTestRepo(t)
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user work in progress\n")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "turn one\n")
 	gitRun(t, wt.Path, "add", "-A")
@@ -320,7 +320,7 @@ func TestCheckDeliveryRepairsASquashThatKeptTheUsersEdits(t *testing.T) {
 	})
 }
 
-// MUL-8139 review: the same file carries both sides. The user's uncommitted
+// ZOPN-8139 review: the same file carries both sides. The user's uncommitted
 // edit changed one line; the agent, working on a checkout without it, changed
 // another. Path-level checks see "both touched it" — only the content shows the
 // user's line would be reverted, so no repair may be offered.
@@ -332,7 +332,7 @@ func TestCheckDeliveryDoesNotOfferARepairThatRevertsAUserEditInTheSameFile(t *te
 	gitRun(t, repo, "commit", "-m", "two independent settings")
 	head := gitRun(t, repo, "rev-parse", "HEAD")
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user=NEW\nagent=old\n")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	gitRun(t, wt.Path, "checkout", "--quiet", "--force", "--detach", head)
 	writeFile(t, filepath.Join(wt.Path, "tracked.txt"), "user=old\nagent=NEW\n")
@@ -360,7 +360,7 @@ func TestCheckDeliveryRepairsASquashThatAlsoEditedTheUsersFile(t *testing.T) {
 	gitRun(t, repo, "add", "-A")
 	gitRun(t, repo, "commit", "-m", "two independent settings")
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user=NEW\nctx1\nctx2\nctx3\nagent=old\n")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.Path, "tracked.txt"), "user=NEW\nctx1\nctx2\nctx3\nagent=NEW\n")
 	gitRun(t, wt.Path, "add", "-A")
@@ -388,14 +388,14 @@ func userChmodBaseline(t *testing.T) (string, string, *LocalWorktree) {
 	if err := os.Chmod(filepath.Join(repo, "run.sh"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 	if entry := gitRun(t, repo, "ls-tree", wt.BaseCommit, "--", "run.sh"); !strings.HasPrefix(entry, "100755 ") {
 		t.Fatalf("baseline did not record the user's chmod: %s", entry)
 	}
 	return repo, head, wt
 }
 
-// MUL-8139 review: a mode-only change carries no content difference, so a
+// ZOPN-8139 review: a mode-only change carries no content difference, so a
 // content check alone would offer a repair that delivers run.sh as 100644 —
 // a silent revert of the user's chmod +x.
 func TestCheckDeliveryDoesNotOfferARepairThatRevertsAUsersChmod(t *testing.T) {
@@ -432,7 +432,7 @@ func TestCheckDeliveryRepairsASquashThatKeptTheUsersChmod(t *testing.T) {
 	}
 }
 
-// The MUL-6881 case stays a plain refusal: a run that reset back to the user's
+// The ZOPN-6881 case stays a plain refusal: a run that reset back to the user's
 // own HEAD discarded what the baseline carried, and re-committing that tree on
 // top of the baseline would deliver a revert of the user's edits.
 func TestCheckDeliveryDoesNotOfferToRepairAResetPastTheBaseline(t *testing.T) {
@@ -440,7 +440,7 @@ func TestCheckDeliveryDoesNotOfferToRepairAResetPastTheBaseline(t *testing.T) {
 	repo := newTestRepo(t)
 	writeFile(t, filepath.Join(repo, "tracked.txt"), "user work in progress\n")
 	head := gitRun(t, repo, "rev-parse", "HEAD")
-	wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+	wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 
 	writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "turn one\n")
 	gitRun(t, wt.Path, "reset", "--hard", head)
@@ -461,7 +461,7 @@ func TestCheckDeliveryAcceptsOrdinaryTurns(t *testing.T) {
 	t.Run("committed on the branch", func(t *testing.T) {
 		t.Parallel()
 		repo := newTestRepo(t)
-		wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+		wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 		writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "x\n")
 		gitRun(t, wt.Path, "add", "-A")
 		gitRun(t, wt.Path, "commit", "-m", "work")
@@ -474,7 +474,7 @@ func TestCheckDeliveryAcceptsOrdinaryTurns(t *testing.T) {
 	t.Run("left uncommitted on the branch", func(t *testing.T) {
 		t.Parallel()
 		repo := newTestRepo(t)
-		wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+		wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 		writeFile(t, filepath.Join(wt.WorkDir, "agent.txt"), "x\n")
 		if problem := wt.CheckDelivery(); problem != nil {
 			t.Fatalf("unexpected problem: %s", problem.Reason)
@@ -485,7 +485,7 @@ func TestCheckDeliveryAcceptsOrdinaryTurns(t *testing.T) {
 	t.Run("read-only", func(t *testing.T) {
 		t.Parallel()
 		repo := newTestRepo(t)
-		wt := prepareTurn(t, repo, "MUL-9404", turnOneTask)
+		wt := prepareTurn(t, repo, "ZOPN-9404", turnOneTask)
 		if problem := wt.CheckDelivery(); problem != nil {
 			t.Fatalf("unexpected problem: %s", problem.Reason)
 		}

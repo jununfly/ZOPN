@@ -89,10 +89,10 @@ AI 代理會隨工作進展更新任務狀態。預設情況下，開始工作�
 ## 使用 CLI
 
 ```bash
-zopn issue assign MUL-42 --to "Agent name"
-zopn issue assign MUL-42 --to-id <agent-uuid> --no-start
-zopn issue status MUL-42 in_progress --no-start
-zopn issue assign MUL-42 --unassign
+zopn issue assign ZOPN-42 --to "Agent name"
+zopn issue assign ZOPN-42 --to-id <agent-uuid> --no-start
+zopn issue status ZOPN-42 in_progress --no-start
+zopn issue assign ZOPN-42 --unassign
 ```
 
 指令碼中用 `--to-id <uuid>` 可避免同名物件匹配錯誤。UUID 透過 `zopn agent list --output json` 或 `zopn workspace member list --output json` 檢視。

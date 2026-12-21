@@ -206,7 +206,7 @@ func (h *Handler) RerunTaskByUser(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// A run in a private project the caller cannot see is a missing run
-	// (MUL-8472), before its issue's own lookup can answer for it.
+	// (ZOPN-8472), before its issue's own lookup can answer for it.
 	if !h.requireTaskVisible(w, r, uuidToString(workspaceID), source, http.StatusNotFound, "task not found") {
 		return
 	}
@@ -232,7 +232,7 @@ func (h *Handler) RerunTaskByUser(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handler) rerunIssue(w http.ResponseWriter, r *http.Request, issue db.Issue, sourceTaskID pgtype.UUID, fresh bool) {
 	// A manual rerun is a direct human action: attribute the new run to the
-	// rerunning member (MUL-4302 §5). Resolve the actor the same way assign/promote
+	// rerunning member (ZOPN-4302 §5). Resolve the actor the same way assign/promote
 	// does; an agent A2A actor is not a human and threads an invalid actor.
 	userID, ok := requireUserID(w, r)
 	if !ok {
@@ -243,7 +243,7 @@ func (h *Handler) rerunIssue(w http.ResponseWriter, r *http.Request, issue db.Is
 	actorUserID := memberActorUserID(actorType, actorID)
 
 	// Re-validate the operator's invoke permission on the resolved target agent
-	// before cancelling / creating anything (MUL-4525). Issue visibility does not
+	// before cancelling / creating anything (ZOPN-4525). Issue visibility does not
 	// grant the right to trigger a private agent — a task_id rerun must gate the
 	// historical agent, not the (possibly reassigned) current assignee.
 	originatorUserID := h.invokeOriginatorFromRequest(r, actorType, actorID)
@@ -307,7 +307,7 @@ func (h *Handler) RetrySourceContextQuickCreate(w http.ResponseWriter, r *http.R
 	if err == nil {
 		if hidden {
 			// The requester may have lost access to the project the context
-			// was captured from since (MUL-8472); the run is gone for them.
+			// was captured from since (ZOPN-8472); the run is gone for them.
 			err = service.ErrSourceContextRetryUnavailable
 		} else {
 			task, err = h.TaskService.RetrySourceContextQuickCreate(r.Context(), workspaceID, requesterID, taskID, canInvoke)
