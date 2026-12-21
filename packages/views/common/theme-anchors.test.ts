@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { THEME_ANCHORS, THEME_PUBLIC_SLOTS } from "@zopn/core/appearance";
 
 /**
- * The theme anchors are a public contract (docs/theming.md). This keeps the
+ * The theme anchors are a public contract (docs/references/theming.md). This keeps the
  * registry, the source and the docs in step: every listed anchor is still
  * rendered, nothing renders an unlisted one, and the docs mention each
  * anchor and slot.
@@ -37,7 +37,7 @@ for (const file of files) {
     used.set(match[1]!, [...(used.get(match[1]!) ?? []), relative(REPO, file)]);
   }
 }
-const docs = readFileSync(join(REPO, "docs/theming.md"), "utf8");
+const docs = readFileSync(join(REPO, "docs/references/theming.md"), "utf8");
 
 describe("theme anchors", () => {
   it("renders every registered anchor somewhere", () => {

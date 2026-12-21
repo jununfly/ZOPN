@@ -11,7 +11,7 @@ import {
 /**
  * THEME_VARIABLES is the public contract for themes. This keeps it honest:
  * each variable is read where the registry says, with the default it
- * documents, and the reference table in docs/theming.md is generated from
+ * documents, and the reference table in docs/references/theming.md is generated from
  * it. Run with UPDATE_THEME_DOCS=1 to rewrite the table.
  */
 
@@ -118,15 +118,15 @@ describe("theme variables", () => {
     expect(unknown).toEqual([]);
   });
 
-  it("keeps the reference in docs/theming.md generated", () => {
-    const docs = read("docs/theming.md");
+  it("keeps the reference in docs/references/theming.md generated", () => {
+    const docs = read("docs/references/theming.md");
     const start = docs.indexOf(START);
     const end = docs.indexOf(END);
-    expect(start, "docs/theming.md is missing the generated reference markers").toBeGreaterThanOrEqual(0);
+    expect(start, "docs/references/theming.md is missing the generated reference markers").toBeGreaterThanOrEqual(0);
     const expected = `${START}\n\n${referenceTables()}\n${END}`;
     const current = docs.slice(start, end + END.length);
     if (process.env.UPDATE_THEME_DOCS && current !== expected) {
-      writeFileSync(join(REPO, "docs/theming.md"), docs.slice(0, start) + expected + docs.slice(end + END.length));
+      writeFileSync(join(REPO, "docs/references/theming.md"), docs.slice(0, start) + expected + docs.slice(end + END.length));
       return;
     }
     expect(current).toBe(expected);

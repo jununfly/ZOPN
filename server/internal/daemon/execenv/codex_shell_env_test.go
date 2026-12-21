@@ -68,16 +68,16 @@ func TestCodexShellEnvAllowlistUsesExactTaskAndSafeInheritedNames(t *testing.T) 
 		"HTTPS_PROXY",
 		"LANG",
 		"LOCALAPPDATA",
-		"ZOPN_QUICK_CREATE_DEFAULT_ASSIGNEE_ID",
-		"ZOPN_QUICK_CREATE_DEFAULT_ASSIGNEE_TYPE",
-		"ZOPN_SERVER_URL",
-		"ZOPN_TOKEN",
 		"PATH",
 		"PATHEXT",
 		"SDKROOT",
 		"SSL_CERT_FILE",
 		"SystemRoot",
 		"USERPROFILE",
+		"ZOPN_QUICK_CREATE_DEFAULT_ASSIGNEE_ID",
+		"ZOPN_QUICK_CREATE_DEFAULT_ASSIGNEE_TYPE",
+		"ZOPN_SERVER_URL",
+		"ZOPN_TOKEN",
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("CodexShellEnvAllowlist() = %#v, want %#v", got, want)
@@ -110,10 +110,10 @@ func TestCodexShellEnvAllowlistOnlyAuthorizesExplicitCustomSecrets(t *testing.T)
 	got := CodexShellEnvAllowlist(inherited, explicit, authorizedExplicit)
 	want := []string{
 		"CUSTOM_ACCESS_TOKEN",
-		"ZOPN_TOKEN",
 		"PATH",
 		"x_secret",
 		"Y_KEY",
+		"ZOPN_TOKEN",
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("CodexShellEnvAllowlist() = %#v, want %#v", got, want)
