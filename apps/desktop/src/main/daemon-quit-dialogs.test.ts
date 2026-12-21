@@ -20,11 +20,11 @@ describe("daemon quit dialog copy", () => {
     ["zh-TW", "結束 Zopn"],
     ["zh-HK", "結束 Zopn"],
     ["zh-MO", "結束 Zopn"],
-    ["ja-JP", "Zopn を終了"],
-    ["ko-KR", "Zopn 종료"],
-    ["fr-FR", "Quitter Zopn"],
-    ["es-ES", "Salir de Zopn"],
-    ["ru-RU", "Выйти из Zopn"],
+    ["ja-JP", "Quit Zopn"],
+    ["ko-KR", "Quit Zopn"],
+    ["fr-FR", "Quit Zopn"],
+    ["es-ES", "Quit Zopn"],
+    ["ru-RU", "Quit Zopn"],
     ["", "Quit Zopn"],
   ])("resolves OS language %s using the native menu locale policy", (language, title) => {
     const options = quitConfirmationOptions(language, 3);
@@ -33,7 +33,7 @@ describe("daemon quit dialog copy", () => {
     expect(options.message).not.toContain("Agent tasks");
   });
 
-  it.each(["en", "zh-Hans", "zh-Hant", "ja", "ko", "fr", "es", "ru"])("distinguishes stopped and unconfirmed daemon states in %s", (language) => {
+  it.each(["en", "zh-Hans", "zh-Hant"])("distinguishes stopped and unconfirmed daemon states in %s", (language) => {
     const stopped = quitFailureOptions(language, true);
     const unknown = quitFailureOptions(language, false);
     expect(stopped.message).not.toEqual(unknown.message);

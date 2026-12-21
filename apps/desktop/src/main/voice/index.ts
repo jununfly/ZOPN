@@ -44,7 +44,7 @@ function broadcast(channel: string, payload?: unknown) {
 }
 
 /** Matches VOICE_LANGUAGES in @zopn/core/voice. */
-const LANGUAGES = new Set(["auto", "zh", "en", "ja", "ko", "yue"]);
+const LANGUAGES = new Set(["auto", "zh", "en", "yue"]);
 
 /**
  * `asarUnpack: resources/**` puts the engine's native files next to the

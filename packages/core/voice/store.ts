@@ -17,7 +17,7 @@ export type VoiceActivation = "auto" | "toggle" | "hold";
  * Languages a model can be told to expect, for models that take a hint;
  * "auto" lets the model detect.
  */
-export const VOICE_LANGUAGES = ["auto", "zh", "en", "ja", "ko", "yue"] as const;
+export const VOICE_LANGUAGES = ["auto", "zh", "en", "yue"] as const;
 export type VoiceLanguage = (typeof VOICE_LANGUAGES)[number];
 
 export const MAX_VOCABULARY_WORDS = 40;
