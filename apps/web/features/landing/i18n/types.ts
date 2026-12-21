@@ -360,20 +360,6 @@ export type LandingDict = {
       install: { title: string; dmg: string; zip: string; exe: string; appImage: string; deb: string; rpm: string };
       signIn: { title: string; body: string; installed: string; open: string };
       agents: { title: string; body: string };
-      community: {
-        label: string;
-        githubTitle: string;
-        githubBody: string;
-        star: string;
-        /** `{count}` is the repo's star count. */
-        stars: string;
-        discordTitle: string;
-        discordBody: string;
-        join: string;
-        xTitle: string;
-        xBody: string;
-        follow: string;
-      };
     };
   };
   contactSales: {
