@@ -104,7 +104,7 @@ FROM (
     SELECT (get_byte(head, 1)::bigint << 24 | get_byte(head, 2) << 16
             | get_byte(head, 3) << 8 | get_byte(head, 4))::bigint
     FROM (
-        SELECT decode(substring(runtime_mcp_overlay #>> '{}' FROM 19 FOR 8), 'base64') AS head
+        SELECT decode(substring(runtime_mcp_overlay #>> '{}' FROM 16 FOR 8), 'base64') AS head
         FROM agent_task_queue
         WHERE runtime_mcp_overlay IS NOT NULL
           AND jsonb_typeof(runtime_mcp_overlay) = 'string'

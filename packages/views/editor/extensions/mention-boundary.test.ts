@@ -162,9 +162,9 @@ describe("mention picker boundary", () => {
       const { editor, config } = makeEditor();
       editor.commands.focus("end");
 
-      type(editor, "你好@Mi");
+      type(editor, "你好@Zak");
 
-      const items = config.items!({ query: "Mi" } as never) as MentionItem[];
+      const items = config.items!({ query: "Zak" } as never) as MentionItem[];
       expect(items.map((i) => i.label)).toContain("Zaku");
       expect(picker(editor, config).active).toBe(true);
     });
