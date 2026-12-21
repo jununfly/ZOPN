@@ -81,11 +81,10 @@ export const enSiteCopy: Pick<LandingDict, "site" | "home" | "demo" | "meta"> = 
       dashboard: "Dashboard",
     },
     footer: {
-      tagline: "The team workspace for coding agents.",
+      tagline: "Every person, a collaboration. Every connection, the world.",
       navigation: "Footer",
       language: "Language",
       copyright: "© {year} Zopn. All rights reserved.",
-      starTurns: "Everyone has blown the star round {count} times",
     },
     localeSuggestion: {
       message: "Zopn is available in English.",
