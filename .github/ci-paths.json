@@ -6,7 +6,7 @@
     "apps/collab/**",
     "packages/**",
     "server/internal/handler/testdata/quick_action_bodies.json",
-    "docs/theming.md",
+    "docs/references/theming.md",
     "apps/*/package.json",
     "package.json",
     ".npmrc",
