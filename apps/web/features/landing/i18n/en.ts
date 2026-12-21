@@ -693,7 +693,7 @@ export function createEnDict(): LandingDict {
         title: "Appearance themes, private projects for everyone, and Issue environments",
         changes: [],
         features: [
-          "The Zopn website is redesigned, with its own address for each language (/zh, /ja, /ko).",
+          "The Zopn website is redesigned, with its own address for each language (English at the root, Chinese under /zh).",
           "Settings → Appearance: pick one of five built-in themes and set fonts, sizes, density, and contrast.",
           "Private projects are available in every workspace. Their Issues are visible only to project members and workspace owners and admins.",
           "An Issue's sidebar lists the services its runs started under Environments. On macOS and Linux, agents can keep a service running with zopn env start.",

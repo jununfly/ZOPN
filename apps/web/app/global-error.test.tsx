@@ -63,11 +63,11 @@ describe("resolveEmergencyLocale", () => {
   });
 
   it("hydrates with the browser locale when no cookie exists", async () => {
-    setBrowserLanguages(["ja-JP", "ja"]);
-    const { reset, onRecoverableError } = await hydrateGlobalError("ja-JP");
+    setBrowserLanguages(["zh-Hant"]);
+    const { reset, onRecoverableError } = await hydrateGlobalError("zh-TW");
 
-    expect(document.documentElement.lang).toBe("ja-JP");
-    expect(document.body).toHaveTextContent("問題が発生しました");
+    expect(document.documentElement.lang).toBe("zh-TW");
+    expect(document.body).toHaveTextContent("發生了問題");
     expect(document.body).not.toHaveTextContent("Something went wrong");
     expect(onRecoverableError).not.toHaveBeenCalled();
 
@@ -79,18 +79,17 @@ describe("resolveEmergencyLocale", () => {
 
   it.each([
     { locale: "zh-Hans", lang: "zh-CN", title: "出现了问题", reload: "重新加载" },
-    { locale: "fr", lang: "fr-FR", title: "Une erreur s'est produite", reload: "Recharger" },
+    { locale: "zh-Hant", lang: "zh-TW", title: "發生了問題", reload: "重新載入" },
   ])("hydrates in $locale from the cookie when the browser uses another language", async ({ locale, lang, title, reload }) => {
     document.cookie = `${LOCALE_COOKIE}=${locale};path=/`;
-    setBrowserLanguages(["ja-JP"]);
+    setBrowserLanguages(["en-US"]);
 
-    const { onRecoverableError } = await hydrateGlobalError("ja-JP");
+    const { onRecoverableError } = await hydrateGlobalError("en-US");
 
     expect(document.documentElement.lang).toBe(lang);
     expect(document.body).toHaveTextContent(title);
     expect(document.querySelector("button")).toHaveTextContent(reload);
     expect(document.body).not.toHaveTextContent("Something went wrong");
-    expect(document.body).not.toHaveTextContent("問題が発生しました");
     expect(onRecoverableError).not.toHaveBeenCalled();
   });
 });
