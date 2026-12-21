@@ -4032,10 +4032,6 @@ export function createJaDict(): LandingDict {
           linuxAmd64AppImage: "AppImage をダウンロード",
           linuxArm64AppImage: "AppImage をダウンロード",
         },
-        alternate: {
-          macArm64Dmg: "Apple Silicon 版",
-          macX64Dmg: "Intel 版",
-        },
         released: "{date} リリース",
         whatsNew: "新着情報",
         versionUnavailable: "バージョンを確認できません。GitHub ですべてのリリースをご確認ください。",

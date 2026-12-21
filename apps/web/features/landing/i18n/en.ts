@@ -4544,10 +4544,6 @@ export function createEnDict(): LandingDict {
         linuxAmd64AppImage: "Download AppImage",
         linuxArm64AppImage: "Download AppImage",
       },
-      alternate: {
-        macArm64Dmg: "Apple Silicon Mac",
-        macX64Dmg: "Intel Mac",
-      },
       released: "Released {date}",
       whatsNew: "What’s new",
       versionUnavailable: "Version unavailable. See all releases on GitHub.",

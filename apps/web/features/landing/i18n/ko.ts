@@ -4054,10 +4054,6 @@ export function createKoDict(): LandingDict {
           linuxAmd64AppImage: "AppImage 다운로드",
           linuxArm64AppImage: "AppImage 다운로드",
         },
-        alternate: {
-          macArm64Dmg: "Apple Silicon Mac",
-          macX64Dmg: "Intel Mac",
-        },
         released: "{date} 출시",
         whatsNew: "새로운 내용",
         versionUnavailable: "버전을 확인할 수 없습니다. GitHub에서 모든 릴리스를 확인하세요.",

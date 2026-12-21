@@ -325,7 +325,6 @@ export type LandingDict = {
         linuxArm64AppImage: string;
       };
       /** The other Mac architecture, offered beside a guessed one. */
-      alternate: { macArm64Dmg: string; macX64Dmg: string };
       /** `{date}` is the release date. */
       released: string;
       whatsNew: string;

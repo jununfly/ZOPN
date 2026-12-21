@@ -4524,10 +4524,6 @@ export function createZhDict(): LandingDict {
         linuxAmd64AppImage: "下载 AppImage",
         linuxArm64AppImage: "下载 AppImage",
       },
-      alternate: {
-        macArm64Dmg: "Apple 芯片版",
-        macX64Dmg: "Intel 版",
-      },
       released: "{date} 发布",
       whatsNew: "更新内容",
       versionUnavailable: "暂时获取不到版本信息，请到 GitHub 查看所有版本。",
