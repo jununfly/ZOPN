@@ -266,13 +266,13 @@ describe("CallbackPage", () => {
     ).toBeInTheDocument();
 
     view.rerender(
-      <I18nProvider locale="ja" resources={RESOURCES}>
+      <I18nProvider locale="zh-Hant" resources={RESOURCES}>
         <CallbackPage />
       </I18nProvider>,
     );
 
     expect(
-      await screen.findByText("Googleから今回のログインに必要なメールアドレスが提供されませんでした。"),
+      await screen.findByText("Google 未提供本次登入所需的信箱地址。"),
     ).toBeInTheDocument();
     expect(mockLoginWithGoogle).toHaveBeenCalledTimes(1);
     expect(mockPush).not.toHaveBeenCalled();
