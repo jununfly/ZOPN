@@ -298,8 +298,6 @@ describe("proxy marketing-site language URLs", () => {
   it.each([
     ["/zh", "/", "zh-Hans"],
     ["/zh/download", "/download", "zh-Hans"],
-    ["/ko/usecases/auto-data-analysis", "/usecases/auto-data-analysis", "ko"],
-    ["/ja/about?ref=x", "/about?ref=x", "ja"],
   ])("serves %s as %s in its language", (path, page, locale) => {
     const res = proxy(makeRequest(path, { "zopn-locale": "en" }));
 
@@ -316,26 +314,27 @@ describe("proxy marketing-site language URLs", () => {
     expect(localeOf(res)).toBe("en");
   });
 
-  it("keeps locales without a translated site on the English URL", () => {
+  it("keeps an unsupported locale cookie on the English URL", () => {
     const res = proxy(makeRequest("/about", { "zopn-locale": "fr" }));
 
     expect(res.headers.get("location")).toBeNull();
-    expect(localeOf(res)).toBe("fr");
+    expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(localeOf(res)).toBe("en");
   });
 
   it.each([
     ["/", { "zopn-locale": "zh-Hans" }, "/zh"],
-    ["/download?started=mac", { "zopn-locale": "ko" }, "/ko/download?started=mac"],
+    ["/download?started=mac", { "zopn-locale": "zh-Hans" }, "/zh/download?started=mac"],
     ["/about", { "zopn-locale": "zh-Hant" }, "/zh/about"],
   ])("sends %s to the language the visitor picked", (path, cookies, location) => {
     expect(redirectLocation(path, cookies, "www.zopn.ai")).toBe(`https://www.zopn.ai${location}`);
   });
 
   it("leaves app routes under a language-like slug to the app", () => {
-    const res = proxy(makeRequest("/zh/issues", { "zopn-locale": "ja" }));
+    const res = proxy(makeRequest("/zh/issues", { "zopn-locale": "zh-Hant" }));
 
     expect(res.headers.get("x-middleware-rewrite")).toBeNull();
-    expect(localeOf(res)).toBe("ja");
+    expect(localeOf(res)).toBe("zh-Hant");
   });
 
   it("keeps the bare root of an existing workspace with a language slug", () => {
@@ -415,7 +414,7 @@ describe("proxy AI visit log", () => {
 
   it("records the redirect status the proxy answers with", () => {
     const info = vi.spyOn(console, "info").mockImplementation(() => {});
-    visit("/about", { "user-agent": "GPTBot/1.1", cookie: "zopn-locale=ko" });
+    visit("/about", { "user-agent": "GPTBot/1.1", cookie: "zopn-locale=zh-Hans" });
     expect(loggedLines(info)).toEqual([expect.objectContaining({ path: "/about", status: 307 })]);
   });
 
