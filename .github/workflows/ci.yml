@@ -1130,17 +1130,19 @@ jobs:
   installer:
     # Stub-driven shell tests for scripts/install.sh and scripts/install.ps1.
     # Kept off the heavy backend job so installer regressions surface
-    # independently, and exercised on macOS too because the installer targets
-    # macOS/Homebrew and `tar` / `sed` / `mktemp` differ between BSD and GNU
-    # userlands. Windows runs the PowerShell installer's own suite: the two
-    # installers share one port contract, and neither is covered by the
-    # frontend job.
+    # independently. The ubuntu cell exercises the shell installer on GNU
+    # userland and stays wired into the `backend` aggregate; Windows runs the
+    # PowerShell installer's own suite: the two installers share one port
+    # contract, and neither is covered by the frontend job. macOS runs the same
+    # shell suite as the advisory `installer-macos` job below rather than as a
+    # matrix cell here, so a flaky GitHub-hosted macOS runner can no longer
+    # turn the backend gate red.
     needs: changes
     if: ${{ needs.changes.outputs.installer == 'true' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -1159,6 +1161,29 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: ./scripts/install.ps1.test.ps1
+
+  installer-macos:
+    # BSD vs GNU userland (`tar` / `sed` / `mktemp`) means the shell installer
+    # must be exercised on macOS, so this preserves that coverage. It is split
+    # out of the blocking `installer` matrix on purpose: install.test.sh is fully
+    # self-contained (it stubs curl / brew / docker and never touches the
+    # network), so a genuine regression fails in seconds. A run that instead
+    # stalls to the timeout is GitHub-hosted macOS runner flakiness
+    # (job abandoned / Azure BlobNotFound on the log fetch), not a code fault.
+    # This job is therefore advisory: it is NOT a dependency of the `backend`
+    # aggregate and is absent from that gate's JOB_SCOPES, so macOS runner
+    # instability surfaces as a warning instead of blocking merges. The
+    # `installer` ubuntu cell keeps the shell suite blocking on GNU userland.
+    needs: changes
+    if: ${{ needs.changes.outputs.installer == 'true' }}
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Test shell installers
+        run: bash scripts/install.test.sh
 
   script-checks:
     needs: changes
