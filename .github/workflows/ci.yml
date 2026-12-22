@@ -730,7 +730,7 @@ jobs:
   # Preserve the existing required-check name while allowing tests, generated
   # SQL verification, and the vulnerability scan to run independently.
   backend:
-    needs: [changes, backend-tests, backend-agent-tests, backend-darwin-vet, sqlc-check, go-vulnerability-scan, macos-runtime, macos-processtree, windows-execenv, script-checks, installer]
+    needs: [changes, backend-tests, backend-agent-tests, backend-darwin-vet, sqlc-check, go-vulnerability-scan, macos-runtime, windows-execenv, script-checks, installer]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -738,7 +738,12 @@ jobs:
       - name: Check backend job results
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-          JOB_SCOPES: '{"backend-tests":"backend","backend-agent-tests":"backend","backend-darwin-vet":"backend","sqlc-check":"sqlc","go-vulnerability-scan":"backend","macos-runtime":"full","macos-processtree":"processtree","windows-execenv":"runtime","script-checks":"scripts","installer":"installer"}'
+          # macos-processtree is deliberately absent: it is a macOS-only Go
+          # suite on the flaky GitHub-hosted macOS pool (job abandoned ~15m), and
+          # unlike the installer matrix it has no non-mac cell to keep a blocking
+          # signal. It now runs as an advisory job (see macos-processtree), so a
+          # runner flake surfaces as a warning instead of turning this gate red.
+          JOB_SCOPES: '{"backend-tests":"backend","backend-agent-tests":"backend","backend-darwin-vet":"backend","sqlc-check":"sqlc","go-vulnerability-scan":"backend","macos-runtime":"full","windows-execenv":"runtime","script-checks":"scripts","installer":"installer"}'
         run: node scripts/ci-scope.mjs gate
 
   windows-execenv:
@@ -1087,9 +1092,17 @@ jobs:
   # -count=3 because the test lands in the drain window only a few times per
   # thousand iterations.
   macos-processtree:
+    # macOS process-group drain handling has no non-mac equivalent, so it must
+    # run on macOS. It is kept as an ADVISORY job: it is deliberately NOT a
+    # dependency of the `backend` aggregate and is absent from that gate's
+    # JOB_SCOPES, so a flaky GitHub-hosted macOS runner (job abandoned / log
+    # BlobNotFound) surfaces as a warning instead of blocking merges. The
+    # `timeout-minutes` bounds that runner stall well under the ~15m abandonment
+    # the suite never reaches on its own (go test -timeout=5m, -count=3).
     needs: changes
     if: ${{ needs.changes.outputs.processtree == 'true' }}
     runs-on: macos-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v5
